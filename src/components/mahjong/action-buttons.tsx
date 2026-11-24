@@ -1,5 +1,4 @@
 import {
-  ArrowSquareOutIcon,
   CheckIcon,
   CopyIcon,
   DownloadSimpleIcon,
@@ -29,7 +28,12 @@ import {
   shareToThreads,
   shareToX,
 } from "@/lib/share-link";
-import { downloadJpg, downloadPng, downloadSvg } from "@/lib/tiles-export";
+import {
+  copyPng,
+  downloadJpg,
+  downloadPng,
+  downloadSvg,
+} from "@/lib/tiles-export";
 import { encodeToQuery } from "@/lib/url-state";
 
 interface ActionButtonsProps {
@@ -69,13 +73,14 @@ export function ActionButtons({ text, theme, tileColor }: ActionButtonsProps) {
     }
   };
 
-  // File sharing lets touch users save directly to Photos; desktop uses the format dialog.
-  const handleDownloadClick = () => {
-    if (isTouchDevice()) {
-      void handleDownload("png");
-      return;
+  const handleCopyImage = async () => {
+    try {
+      await copyPng({ text, theme, tileColor });
+      setDownloadOpen(false);
+      toast.success(t("ui.imageCopied"));
+    } catch {
+      toast.error(t("ui.imageCopyFailed"));
     }
-    setDownloadOpen(true);
   };
 
   const preview = (
@@ -100,10 +105,6 @@ export function ActionButtons({ text, theme, tileColor }: ActionButtonsProps) {
       `/img/${encodeURIComponent(text)}${query ? `?${query}` : ""}`,
       window.location.origin
     ).href;
-  };
-
-  const openImgPage = () => {
-    window.open(getImageApiUrl(), "_blank", "noopener,noreferrer");
   };
 
   const handleCopyImageApi = async () => {
@@ -147,7 +148,7 @@ export function ActionButtons({ text, theme, tileColor }: ActionButtonsProps) {
 
   return (
     <div className="flex flex-wrap items-center justify-center gap-2">
-      <Button onClick={handleDownloadClick}>
+      <Button onClick={() => setDownloadOpen(true)}>
         <DownloadSimpleIcon aria-hidden="true" />
         {t("ui.saveAsImage")}
       </Button>
@@ -201,11 +202,12 @@ export function ActionButtons({ text, theme, tileColor }: ActionButtonsProps) {
             <Button
               variant="outline"
               className={gridButtonClass}
-              onClick={openImgPage}
-              aria-label={t("ui.openImageApiNewTab")}
+              onClick={handleCopyImage}
+              aria-label={t("ui.copyImagePng")}
             >
-              <ArrowSquareOutIcon aria-hidden="true" />
-              <span>{t("ui.navImageApi")}</span>
+              <CopyIcon aria-hidden="true" />
+              <span className="sm:hidden">{t("ui.copyImageShort")}</span>
+              <span className="hidden sm:inline">{t("ui.copyImagePng")}</span>
             </Button>
           </div>
         </DialogContent>

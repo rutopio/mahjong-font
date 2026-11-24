@@ -110,10 +110,23 @@ async function deliverRaster(blob: Blob, filename: string, mime: string) {
 }
 
 export async function downloadPng(opts: ExportOptions) {
+  const blob = await buildPngBlob(opts);
+  await deliverRaster(blob, `${opts.filename}.png`, "image/png");
+}
+
+async function buildPngBlob(opts: Omit<ExportOptions, "filename">) {
   const svg = await buildSvg(opts);
   if (!svg) throw new Error("Nothing to export");
-  const blob = await svgToRasterBlob(svg, "image/png");
-  await deliverRaster(blob, `${opts.filename}.png`, "image/png");
+  return svgToRasterBlob(svg, "image/png");
+}
+
+export async function copyPng(opts: Omit<ExportOptions, "filename">) {
+  if (!navigator.clipboard?.write || typeof ClipboardItem === "undefined") {
+    throw new Error("Image clipboard is not supported");
+  }
+  await navigator.clipboard.write([
+    new ClipboardItem({ "image/png": buildPngBlob(opts) }),
+  ]);
 }
 
 export async function downloadJpg(opts: ExportOptions) {

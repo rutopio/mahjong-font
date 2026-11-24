@@ -56,8 +56,8 @@ test("copy link feedback waits for success, reports failure and renews expiry", 
         "react/jsx-runtime": jsx,
         "@phosphor-icons/react": Object.fromEntries(
           [
-            "ArrowSquareOutIcon",
             "CheckIcon",
+            "CopyIcon",
             "DownloadSimpleIcon",
             "FacebookLogoIcon",
             "LinkIcon",
@@ -82,6 +82,7 @@ test("copy link feedback waits for success, reports failure and renews expiry", 
         "@/lib/is-touch-device": { isTouchDevice: () => false },
         "@/lib/share-link": share,
         "@/lib/tiles-export": {
+          copyPng() {},
           downloadJpg() {},
           downloadPng() {},
           downloadSvg() {},
