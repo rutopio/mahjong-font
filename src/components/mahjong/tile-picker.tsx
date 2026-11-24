@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { TileSvg } from "@/components/mahjong/tile-svg";
+import { cn } from "@/lib/utils";
 
 const NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 const MODIFIABLE_TILE_AT_END = /(?:0[mpsz]|[1-9][mps]|[1-7]z|5[mps]\*)$/i;
@@ -46,32 +47,38 @@ function TileButton({
   );
 }
 
-function ModifierButton({
-  suffix,
+function NotationButton({
+  token,
+  symbol,
   label,
   shortLabel,
   disabled,
+  wide = false,
   onSelect,
 }: {
-  suffix: "-" | "=";
+  token: "-" | "=" | " " | "_";
+  symbol: string;
   label: string;
   shortLabel: string;
   disabled: boolean;
+  wide?: boolean;
   onSelect: (suffix: string) => void;
 }) {
+  const accessibleLabel = `${label} (${token === " " ? "space" : token})`;
   return (
     <button
       type="button"
-      aria-label={`${label} (${suffix})`}
-      title={`${label} (${suffix})`}
+      aria-label={accessibleLabel}
+      title={accessibleLabel}
       disabled={disabled}
-      className="border-border bg-muted/60 text-foreground hover:bg-muted focus-visible:ring-ring/50 flex h-12 min-w-0 flex-col items-center justify-center gap-0.5 rounded-md border border-dashed shadow-xs transition-colors duration-150 outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-40 sm:h-16"
-      onClick={() => onSelect(suffix)}
+      className={cn(
+        "border-border bg-muted/60 text-foreground hover:bg-muted focus-visible:ring-ring/50 flex h-12 min-w-0 flex-col items-center justify-center gap-0.5 rounded-md border border-dashed shadow-xs transition-colors duration-150 outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-40 sm:h-16",
+        wide && "col-span-2"
+      )}
+      onClick={() => onSelect(token)}
     >
-      <span className="font-mono text-lg leading-none">
-        {suffix === "-" ? "−" : "="}
-      </span>
-      <span className="text-xs leading-none">{shortLabel}</span>
+      <span className="font-mono text-lg leading-none">{symbol}</span>
+      <span className="text-[9px] leading-none sm:text-xs">{shortLabel}</span>
     </button>
   );
 }
@@ -84,8 +91,8 @@ export function TilePicker({
 }: TilePickerProps) {
   const { t } = useTranslation();
   const lastTile = input.match(MODIFIABLE_TILE_AT_END)?.[0];
-  const canTurnSideways = Boolean(lastTile);
-  const canAddKong = Boolean(lastTile && !lastTile.startsWith("0"));
+  const canMarkFuuro = Boolean(lastTile);
+  const canMarkKakan = Boolean(lastTile && !lastTile.startsWith("0"));
 
   return (
     <section
@@ -115,12 +122,13 @@ export function TilePicker({
                 }
                 if (row.suit === "z" && number === 9) {
                   return (
-                    <ModifierButton
-                      key="horizontal"
-                      suffix="-"
-                      label={t("tilePicker.horizontal")}
-                      shortLabel={t("tilePicker.horizontalShort")}
-                      disabled={!canTurnSideways}
+                    <NotationButton
+                      key="fuuro"
+                      token="-"
+                      symbol="−"
+                      label={t("tilePicker.fuuro")}
+                      shortLabel={t("tilePicker.fuuroShort")}
+                      disabled={!canMarkFuuro}
                       onSelect={onSelect}
                     />
                   );
@@ -141,11 +149,12 @@ export function TilePicker({
                 );
               })}
               {row.suit === "z" ? (
-                <ModifierButton
-                  suffix="="
-                  label={t("tilePicker.addedKong")}
-                  shortLabel={t("tilePicker.addedKongShort")}
-                  disabled={!canAddKong}
+                <NotationButton
+                  token="="
+                  symbol="="
+                  label={t("tilePicker.kakan")}
+                  shortLabel={t("tilePicker.kakanShort")}
+                  disabled={!canMarkKakan}
                   onSelect={onSelect}
                 />
               ) : (
@@ -160,6 +169,44 @@ export function TilePicker({
             </div>
           </fieldset>
         ))}
+        <fieldset
+          aria-label={t("notation.dice")}
+          className="min-w-0 border-0 p-0"
+        >
+          <div className="grid grid-cols-10 gap-0.5 sm:gap-2">
+            {NUMBERS.slice(0, 6).map((number) => {
+              const tile = `${number}.`;
+              return (
+                <TileButton
+                  key={tile}
+                  tile={tile}
+                  label={`${t("notation.dice")} ${number} (${tile})`}
+                  theme={theme}
+                  tileColor={tileColor}
+                  onSelect={onSelect}
+                />
+              );
+            })}
+            <NotationButton
+              token=" "
+              symbol="␣"
+              label={t("notation.space")}
+              shortLabel={t("notation.space")}
+              disabled={!input}
+              wide
+              onSelect={onSelect}
+            />
+            <NotationButton
+              token="_"
+              symbol="_"
+              label={t("notation.big-gap")}
+              shortLabel={t("notation.big-gap")}
+              disabled={!input}
+              wide
+              onSelect={onSelect}
+            />
+          </div>
+        </fieldset>
       </div>
     </section>
   );

@@ -75,10 +75,10 @@
     "dots": "Dots",
     "redFive": "Red Five",
     "faceDown": "Face-down tile",
-    "horizontal": "Turn the previous tile sideways",
-    "horizontalShort": "Side",
-    "addedKong": "Mark the previous tile as an added kong",
-    "addedKongShort": "Kong"
+    "fuuro": "Mark the previous tile as fuuro (sideways)",
+    "fuuroShort": "Fuuro",
+    "kakan": "Mark the previous tile as kakan",
+    "kakanShort": "Kakan"
   },
 
   "groups": {
@@ -176,7 +176,7 @@
     "big-gap": "Large gap",
     "aka-dora": "Aka-Dora",
     "fuuro": "Fuuro",
-    "ka-kan": "Ka-Kan",
+    "ka-kan": "Kakan",
     "an-kan": "An-Kan",
     "explainOfAkaDora": "Add an asterisk (*) after the tile. For example,",
     "explainOfFuuro": "Add a minus sign (-) after the called tile. For example,",
@@ -190,7 +190,7 @@
     "manzu-examples": "Manzu",
     "pinzu-aka-dora-examples": "Pinzu & Aka-Dora",
     "souzu-fuuro-examples": "Souzu & Fuuro",
-    "zipai-ka-kan-examples": "Zipai & Ka-Kan",
+    "zipai-ka-kan-examples": "Zipai & Kakan",
     "zipai-an-kan-examples": "Zipai & An-Kan",
     "big-gap-examples": "Large gap",
     "dice-examples": "Dice"

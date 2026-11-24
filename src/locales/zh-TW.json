@@ -75,10 +75,10 @@
     "dots": "筒子",
     "redFive": "赤五",
     "faceDown": "裏牌",
-    "horizontal": "將前一張牌打橫",
-    "horizontalShort": "打橫",
-    "addedKong": "將前一張牌標記為加槓",
-    "addedKongShort": "加槓"
+    "fuuro": "將前一張牌標記為副露（橫置）",
+    "fuuroShort": "副露",
+    "kakan": "將前一張牌標記為加槓",
+    "kakanShort": "加槓"
   },
 
   "groups": {

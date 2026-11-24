@@ -75,10 +75,10 @@
     "dots": "筒子",
     "redFive": "赤五",
     "faceDown": "裏向き牌",
-    "horizontal": "直前の牌を横向きにする",
-    "horizontalShort": "横",
-    "addedKong": "直前の牌を加槓にする",
-    "addedKongShort": "槓"
+    "fuuro": "直前の牌を副露（横向き）にする",
+    "fuuroShort": "副露",
+    "kakan": "直前の牌を加槓にする",
+    "kakanShort": "加槓"
   },
 
   "groups": {
