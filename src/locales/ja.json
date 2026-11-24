@@ -8,6 +8,7 @@
     "language": "言語",
     "toolTitle": "麻雀牌図作成ツール",
     "placeholder": "表記入力...",
+    "clearInput": "入力をすべて消去",
     "examples": "使用例...",
     "theme": "テーマ",
     "switchToDark": "ダークモードに切り替える",

@@ -1,3 +1,5 @@
+import { XIcon } from "@phosphor-icons/react";
+import { Button } from "@rutopio/ui/button";
 import { Input } from "@rutopio/ui/input";
 import { useTranslation } from "react-i18next";
 import { NotationsButton } from "@/components/mahjong/notations-button";
@@ -31,14 +33,29 @@ export function InputSection({
 
   return (
     <div className="flex w-full flex-col items-center gap-4">
-      <Input
-        type="text"
-        placeholder={t("ui.placeholder")}
-        aria-label={t("ui.placeholder")}
-        className="bg-background h-12 w-full text-center text-base lg:text-lg"
-        value={input}
-        onChange={(e) => onInputChange(e.target.value)}
-      />
+      <div className="relative w-full">
+        <Input
+          type="text"
+          placeholder={t("ui.placeholder")}
+          aria-label={t("ui.placeholder")}
+          className="bg-background h-12 w-full px-12 text-center text-base lg:text-lg"
+          value={input}
+          onChange={(e) => onInputChange(e.target.value)}
+        />
+        {input && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            className="absolute top-1/2 right-2 size-9 -translate-y-1/2"
+            aria-label={t("ui.clearInput")}
+            title={t("ui.clearInput")}
+            onClick={() => onInputChange("")}
+          >
+            <XIcon aria-hidden="true" />
+          </Button>
+        )}
+      </div>
 
       <div className="flex w-full flex-col gap-4 lg:flex-row lg:justify-between">
         <div className="flex flex-col items-center gap-4 lg:flex-row">

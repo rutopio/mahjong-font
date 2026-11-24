@@ -8,6 +8,7 @@
     "language": "语言",
     "toolTitle": "麻雀牌图制作工具",
     "placeholder": "输入表记...",
+    "clearInput": "清除所有输入",
     "examples": "使用示例...",
     "theme": "字体主题",
     "switchToDark": "切换至深色模式",

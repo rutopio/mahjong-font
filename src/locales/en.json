@@ -8,6 +8,7 @@
     "language": "Language",
     "toolTitle": "Mahjong Tile Image Generator",
     "placeholder": "Enter notation...",
+    "clearInput": "Clear all input",
     "examples": "Examples...",
     "theme": "Font Theme",
     "switchToDark": "Switch to dark mode",
