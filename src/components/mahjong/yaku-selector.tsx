@@ -78,7 +78,7 @@ function YakuCommandList({
       <CommandInput placeholder={t("ui.examples")} />
       {scrollArea ? (
         <ScrollArea
-          className="h-auto max-h-[60dvh]"
+          className="h-auto max-h-[60dvh] [&_[data-orientation=horizontal]]:hidden"
           viewportClassName="max-h-[60dvh]"
           scrollFade
           overscrollContain
