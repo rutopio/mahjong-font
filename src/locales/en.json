@@ -74,7 +74,11 @@
     "bamboo": "Bamboo",
     "dots": "Dots",
     "redFive": "Red Five",
-    "faceDown": "Face-down tile"
+    "faceDown": "Face-down tile",
+    "horizontal": "Turn the previous tile sideways",
+    "horizontalShort": "Side",
+    "addedKong": "Mark the previous tile as an added kong",
+    "addedKongShort": "Kong"
   },
 
   "groups": {

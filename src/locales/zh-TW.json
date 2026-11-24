@@ -74,7 +74,11 @@
     "bamboo": "條子",
     "dots": "筒子",
     "redFive": "赤五",
-    "faceDown": "裏牌"
+    "faceDown": "裏牌",
+    "horizontal": "將前一張牌打橫",
+    "horizontalShort": "打橫",
+    "addedKong": "將前一張牌標記為加槓",
+    "addedKongShort": "加槓"
   },
 
   "groups": {

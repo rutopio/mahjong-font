@@ -74,7 +74,11 @@
     "bamboo": "索子",
     "dots": "筒子",
     "redFive": "赤五",
-    "faceDown": "裏向き牌"
+    "faceDown": "裏向き牌",
+    "horizontal": "直前の牌を横向きにする",
+    "horizontalShort": "横",
+    "addedKong": "直前の牌を加槓にする",
+    "addedKongShort": "槓"
   },
 
   "groups": {

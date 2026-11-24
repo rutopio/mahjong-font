@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
 
 import { TileSvg } from "@/components/mahjong/tile-svg";
-import { cn } from "@/lib/utils";
 
 const NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
+const MODIFIABLE_TILE_AT_END = /(?:0[mpsz]|[1-9][mps]|[1-7]z|5[mps]\*)$/i;
 const ROWS = [
   { labelKey: "tilePicker.honors", suit: "z", count: 7 },
   { labelKey: "tilePicker.characters", suit: "m", count: 9 },
@@ -12,6 +12,7 @@ const ROWS = [
 ] as const;
 
 interface TilePickerProps {
+  input: string;
   theme: string;
   tileColor: string;
   onSelect: (tile: string) => void;
@@ -23,17 +24,16 @@ function TileButton({
   theme,
   tileColor,
   onSelect,
-  red = false,
-}: TilePickerProps & { tile: string; label: string; red?: boolean }) {
+}: Omit<TilePickerProps, "input"> & {
+  tile: string;
+  label: string;
+}) {
   return (
     <button
       type="button"
       aria-label={label}
       title={tile}
-      className={cn(
-        "border-input bg-background hover:bg-accent focus-visible:ring-ring/50 flex h-12 min-w-0 items-center justify-center rounded-md border p-0.5 shadow-xs transition-colors duration-150 outline-none focus-visible:ring-[3px] sm:h-16 sm:p-1.5",
-        red && "border-destructive/60"
-      )}
+      className="border-input bg-background hover:bg-accent focus-visible:ring-ring/50 flex h-12 min-w-0 items-center justify-center rounded-md border p-0.5 shadow-xs transition-colors duration-150 outline-none focus-visible:ring-[3px] sm:h-16 sm:p-1.5"
       onClick={() => onSelect(tile)}
     >
       <TileSvg
@@ -46,8 +46,46 @@ function TileButton({
   );
 }
 
-export function TilePicker({ theme, tileColor, onSelect }: TilePickerProps) {
+function ModifierButton({
+  suffix,
+  label,
+  shortLabel,
+  disabled,
+  onSelect,
+}: {
+  suffix: "-" | "=";
+  label: string;
+  shortLabel: string;
+  disabled: boolean;
+  onSelect: (suffix: string) => void;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={`${label} (${suffix})`}
+      title={`${label} (${suffix})`}
+      disabled={disabled}
+      className="border-border bg-muted/60 text-foreground hover:bg-muted focus-visible:ring-ring/50 flex h-12 min-w-0 flex-col items-center justify-center gap-0.5 rounded-md border border-dashed shadow-xs transition-colors duration-150 outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-40 sm:h-16"
+      onClick={() => onSelect(suffix)}
+    >
+      <span className="font-mono text-lg leading-none">
+        {suffix === "-" ? "−" : "="}
+      </span>
+      <span className="text-xs leading-none">{shortLabel}</span>
+    </button>
+  );
+}
+
+export function TilePicker({
+  input,
+  theme,
+  tileColor,
+  onSelect,
+}: TilePickerProps) {
   const { t } = useTranslation();
+  const lastTile = input.match(MODIFIABLE_TILE_AT_END)?.[0];
+  const canTurnSideways = Boolean(lastTile);
+  const canAddKong = Boolean(lastTile && !lastTile.startsWith("0"));
 
   return (
     <section
@@ -75,6 +113,18 @@ export function TilePicker({ theme, tileColor, onSelect }: TilePickerProps) {
                     />
                   );
                 }
+                if (row.suit === "z" && number === 9) {
+                  return (
+                    <ModifierButton
+                      key="horizontal"
+                      suffix="-"
+                      label={t("tilePicker.horizontal")}
+                      shortLabel={t("tilePicker.horizontalShort")}
+                      disabled={!canTurnSideways}
+                      onSelect={onSelect}
+                    />
+                  );
+                }
                 if (number > row.count) {
                   return <span key={number} aria-hidden="true" />;
                 }
@@ -91,7 +141,13 @@ export function TilePicker({ theme, tileColor, onSelect }: TilePickerProps) {
                 );
               })}
               {row.suit === "z" ? (
-                <span aria-hidden="true" />
+                <ModifierButton
+                  suffix="="
+                  label={t("tilePicker.addedKong")}
+                  shortLabel={t("tilePicker.addedKongShort")}
+                  disabled={!canAddKong}
+                  onSelect={onSelect}
+                />
               ) : (
                 <TileButton
                   tile={`5${row.suit}*`}
@@ -99,7 +155,6 @@ export function TilePicker({ theme, tileColor, onSelect }: TilePickerProps) {
                   theme={theme}
                   tileColor={tileColor}
                   onSelect={onSelect}
-                  red
                 />
               )}
             </div>

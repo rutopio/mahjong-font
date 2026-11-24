@@ -77,6 +77,7 @@ export function HomePage() {
       </div>
 
       <TilePicker
+        input={input}
         theme={theme}
         tileColor={tileColor}
         onSelect={(tile) => setInput(`${input}${tile}`)}
