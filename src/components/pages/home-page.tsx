@@ -6,6 +6,7 @@ import { ActionButtons } from "@/components/mahjong/action-buttons";
 import { InputSection } from "@/components/mahjong/input-section";
 import { MahjongPreview } from "@/components/mahjong/mahjong-preview";
 import { NotationHelpPanel } from "@/components/mahjong/notation-help-panel";
+import { TilePicker } from "@/components/mahjong/tile-picker";
 import { useMahjongState } from "@/hooks/use-mahjong-state";
 import { expandMahjongNotation } from "@/lib/mahjong-notation";
 
@@ -74,6 +75,13 @@ export function HomePage() {
           tileColor={tileColor}
         />
       </div>
+
+      <TilePicker
+        theme={theme}
+        tileColor={tileColor}
+        onSelect={(tile) => setInput(`${input}${tile}`)}
+        onClear={() => setInput("")}
+      />
 
       <NotationHelpPanel
         open={showNotations}

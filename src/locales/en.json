@@ -67,6 +67,17 @@
     "copied": "Copied"
   },
 
+  "tilePicker": {
+    "title": "Select tiles",
+    "clear": "Clear",
+    "honors": "Honors",
+    "characters": "Characters",
+    "bamboo": "Bamboo",
+    "dots": "Dots",
+    "flowers": "Flowers",
+    "unavailable": "Not supported yet"
+  },
+
   "groups": {
     "one_han": "One Han",
     "two_han": "Two Han",

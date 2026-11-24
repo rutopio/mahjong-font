@@ -67,6 +67,17 @@
     "copied": "コピーしました"
   },
 
+  "tilePicker": {
+    "title": "牌を選んで入力",
+    "clear": "クリア",
+    "honors": "字牌",
+    "characters": "萬子",
+    "bamboo": "索子",
+    "dots": "筒子",
+    "flowers": "花牌",
+    "unavailable": "未対応"
+  },
+
   "groups": {
     "one_han": "一飜",
     "two_han": "二飜",

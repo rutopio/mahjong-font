@@ -67,6 +67,17 @@
     "copied": "已複製"
   },
 
+  "tilePicker": {
+    "title": "點選牌面輸入",
+    "clear": "清空",
+    "honors": "字牌",
+    "characters": "萬子",
+    "bamboo": "條子",
+    "dots": "筒子",
+    "flowers": "花牌",
+    "unavailable": "尚未支援"
+  },
+
   "groups": {
     "one_han": "一飜",
     "two_han": "二飜",
