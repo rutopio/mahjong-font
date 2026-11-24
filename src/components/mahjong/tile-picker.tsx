@@ -41,7 +41,12 @@ function TileButton({
         text={tile}
         theme={theme}
         tileColor={tileColor}
-        className="flex size-full items-center justify-center [&>svg]:h-auto [&>svg]:max-h-full [&>svg]:w-auto [&>svg]:max-w-full"
+        className={cn(
+          "flex size-full items-center justify-center [&>svg]:h-auto [&>svg]:w-auto",
+          tile.endsWith(".")
+            ? "[&>svg]:max-h-[63%] [&>svg]:max-w-[84%]"
+            : "[&>svg]:max-h-full [&>svg]:max-w-full"
+        )}
       />
     </button>
   );

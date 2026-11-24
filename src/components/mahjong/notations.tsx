@@ -140,7 +140,12 @@ export function Notations({ theme }: { theme: string }) {
             <TileSvg
               text={expandMahjongNotation(example.notation)}
               theme={theme}
-              className="[&>svg]:h-auto [&>svg]:max-h-16 [&>svg]:w-auto [&>svg]:max-w-full sm:[&>svg]:max-h-28"
+              className={cn(
+                "[&>svg]:h-auto [&>svg]:w-auto [&>svg]:max-w-full",
+                example.combination === "notation.dice-examples"
+                  ? "[&>svg]:max-h-10 sm:[&>svg]:max-h-[4.375rem]"
+                  : "[&>svg]:max-h-16 sm:[&>svg]:max-h-28"
+              )}
             />
           </div>
         ))}
