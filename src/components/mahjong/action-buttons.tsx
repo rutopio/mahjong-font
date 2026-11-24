@@ -163,7 +163,7 @@ export function ActionButtons({ text, theme, tileColor }: ActionButtonsProps) {
         onClick={handleCopyImageApi}
       >
         <CopyIcon aria-hidden="true" />
-        {t("ui.copyImageApi")}
+        {t("ui.copyTileImageUrl")}
       </Button>
 
       <Dialog open={downloadOpen} onOpenChange={setDownloadOpen}>

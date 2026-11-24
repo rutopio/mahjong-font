@@ -26,7 +26,7 @@
     "navAbout": "概要",
     "navMenu": "ナビゲーションメニュー",
     "openImageApiNewTab": "Image API のリンクを新しいタブで開く",
-    "copyImageApi": "Image API をコピー",
+    "copyTileImageUrl": "牌図の URL をコピー",
     "close": "閉じる",
     "errorOccurred": "エラーが発生しました",
     "tryAgain": "再試行",
