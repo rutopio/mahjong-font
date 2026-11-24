@@ -55,7 +55,7 @@ export function ThemeSelector({
         <div className="inline-flex items-center gap-2">
           <ColorPickerPopover color={tileColor} onColorChange={onColorChange} />
           <div
-            className="border-input bg-background focus-within:ring-ring/50 data-[active=true]:border-primary/50 relative flex items-center gap-3 rounded-md border p-3 shadow-xs focus-within:ring-[3px]"
+            className="border-input bg-background focus-within:ring-ring/50 data-[active=true]:border-primary/50 relative flex h-8 items-center gap-2 rounded-md border px-2.5 shadow-xs focus-within:ring-[3px]"
             data-active={theme === "colorful-dots"}
           >
             <label
@@ -66,6 +66,7 @@ export function ThemeSelector({
             </label>
             <Switch
               id={`${id}-red-indicator`}
+              size="xs"
               className="focus-visible:ring-0"
               checked={theme === "colorful-dots"}
               onCheckedChange={(checked) =>
