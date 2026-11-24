@@ -11,6 +11,7 @@ from fontTools.ttLib import TTFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 COLORFUL = os.path.join(ROOT, "fonts/woff2/Riichi-Mahjong-Colorful.woff2")
+COLORFUL_DOTS = os.path.join(ROOT, "fonts/woff2/Riichi-Mahjong-Colorful-Dots.woff2")
 MONOCHROME = os.path.join(ROOT, "fonts/woff2/Riichi-Mahjong-Monochrome.woff2")
 OUT = os.path.join(ROOT, "src/data/tiles-data.json")
 
@@ -126,6 +127,7 @@ def add_gap_chars(font, ligatures):
 
 def main():
     colorful = TTFont(COLORFUL)
+    colorful_dots = TTFont(COLORFUL_DOTS)
     monochrome = TTFont(MONOCHROME)
 
     ligatures = get_ligatures(colorful)
@@ -136,6 +138,8 @@ def main():
     hhea = colorful["hhea"]
     hmtx = colorful["hmtx"]
     advances = {g: hmtx[g][0] for g in target_glyphs if g in hmtx.metrics}
+    colorful_paths = extract_colorful(colorful, target_glyphs)
+    dots_paths = extract_colorful(colorful_dots, target_glyphs)
 
     data = {
         "metrics": {
@@ -147,7 +151,12 @@ def main():
         "ligatures": ligatures,
         "advances": advances,
         "bounds": extract_bounds(colorful, target_glyphs),
-        "colorful": extract_colorful(colorful, target_glyphs),
+        "colorful": colorful_paths,
+        "colorfulDots": {
+            name: layers
+            for name, layers in dots_paths.items()
+            if layers != colorful_paths[name]
+        },
         "monochrome": extract_monochrome(monochrome, target_glyphs),
     }
 

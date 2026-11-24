@@ -19,6 +19,8 @@ export interface TilesData {
   bounds: Record<string, [number, number, number, number]>;
   /** Glyph name -> COLR layers for the colorful variant. */
   colorful: Record<string, ColorLayer[]>;
+  /** Only glyphs whose red-five indicator layers differ from colorful. */
+  colorfulDots: Record<string, ColorLayer[]>;
   /** Glyph name -> single outline path for the monochrome variant. */
   monochrome: Record<string, string>;
 }

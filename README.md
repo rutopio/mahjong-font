@@ -129,8 +129,8 @@ https://mahjong.chingru.com/img/<tile>?theme=color&color=AA7942
 | Parameter | Location | Type            | Default  | Description                                                                  |
 | --------- | -------- | --------------- | -------- | ---------------------------------------------------------------------------- |
 | `tile`    | path     | `string`        | required | Tile string (same [notation](#notation)). `_` for a gap, for example `123m456p_5z`. |
-| `theme`   | query    | `color \| mono` | `color`  | `color` for colorful tiles, `mono` for monochrome.                                  |
-| `color`   | query    | `string` (hex)  | `AA7942` | Main tile color, six-digit hex without `#`. Only applies when `theme=color`.        |
+| `theme`   | query    | `color \| color-dots \| mono` | `color`  | `color-dots` shows red-five markers; `mono` is monochrome. |
+| `color`   | query    | `string` (hex)  | `AA7942` | Main tile color, six-digit hex without `#`. Applies to both color themes. |
 
 The SVG is rendered at a fixed height of 500px; width scales proportionally.
 

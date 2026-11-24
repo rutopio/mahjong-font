@@ -42,6 +42,11 @@ const EXAMPLES: { id: string; labelKey: string; path: string }[] = [
     path: "/img/1m2m3m4p5p6p7s8s9s?theme=color&color=2D7D46",
   },
   {
+    id: "example-color-dots",
+    labelKey: "imgApi.exampleColorDots",
+    path: "/img/5m*5p*5s*?theme=color-dots",
+  },
+  {
     id: "example-mono",
     labelKey: "imgApi.exampleMono",
     path: "/img/1z2z3z4z5z6z7z?theme=mono",
@@ -68,7 +73,7 @@ const PARAMS: {
   {
     name: "theme",
     location: "query",
-    type: "color | mono",
+    type: "color | color-dots | mono",
     default: "color",
     descKey: "imgApi.paramThemeDesc",
   },

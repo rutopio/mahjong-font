@@ -3,10 +3,12 @@ import { DEFAULT_TILE_COLOR } from "./constants";
 const THEME_URL_MAP: Record<string, string> = {
   mono: "monochrome",
   color: "colorful",
+  "color-dots": "colorful-dots",
 };
 const THEME_INTERNAL_MAP: Record<string, string> = {
   monochrome: "mono",
   colorful: "color",
+  "colorful-dots": "color-dots",
 };
 
 const DEFAULT_INPUT = "7m7m7m2p3p4p8p8p8p4s5s6s8s_8s";
@@ -28,7 +30,7 @@ const DEFAULT_STATE: MahjongUrlState = {
 export function encodeToQuery(state: MahjongUrlState): string {
   const urlTheme = THEME_INTERNAL_MAP[state.theme] || "color";
   const params = new URLSearchParams({ tile: state.input, theme: urlTheme });
-  if (urlTheme === "color") {
+  if (urlTheme !== "mono") {
     params.set("color", state.tileColor.replace("#", ""));
   }
   return params.toString();
@@ -49,7 +51,7 @@ export function decodeFromQuery(
   const resolvedTheme = theme || DEFAULT_THEME;
   const urlColor = params.get("color");
   const tileColor =
-    resolvedTheme === "colorful" && urlColor && HEX_COLOR.test(urlColor)
+    resolvedTheme !== "monochrome" && urlColor && HEX_COLOR.test(urlColor)
       ? `#${urlColor}`
       : DEFAULT_TILE_COLOR;
 

@@ -47,7 +47,15 @@ export function buildTilesContent({
   tileColor,
   data,
 }: RenderOptions): TilesContent | null {
-  const { palette, ligatures, advances, bounds, colorful, monochrome } = data;
+  const {
+    palette,
+    ligatures,
+    advances,
+    bounds,
+    colorful,
+    colorfulDots,
+    monochrome,
+  } = data;
   const isColorful = theme !== "monochrome";
   // This string is also served as SVG, so validate colors before interpolating attributes.
   const safeTileColor = HEX_COLOR_RE.test(tileColor)
@@ -71,7 +79,11 @@ export function buildTilesContent({
     let paths = "";
 
     if (isColorful) {
-      for (const layer of colorful[name] ?? []) {
+      const layers =
+        theme === "colorful-dots"
+          ? (colorfulDots[name] ?? colorful[name] ?? [])
+          : (colorful[name] ?? []);
+      for (const layer of layers) {
         const fill = resolveColor(layer.p, palette, safeTileColor);
         paths += `<path d="${layer.d}" fill="${fill}"/>`;
       }

@@ -51,8 +51,8 @@ the tile string produces no tiles.
 | Parameter | Location | Type             | Default  | Notes                                                        |
 | --------- | -------- | ---------------- | -------- | ------------------------------------------------------------ |
 | `tile`    | path     | string           | required | Tile notation string (see above). Use `_` for a gap.         |
-| `theme`   | query    | `color` \| `mono`| `color`  | `color` for colorful tiles, `mono` for monochrome.           |
-| `color`   | query    | string (hex)     | `AA7942` | Main tile color, six-digit hex without `#`. Only when `theme=color`. |
+| `theme`   | query    | `color` \| `color-dots` \| `mono` | `color`  | `color-dots` shows red-five markers; `mono` is monochrome. |
+| `color`   | query    | string (hex)     | `AA7942` | Main tile color, six-digit hex without `#`. Applies to both color themes. |
 
 The tile path is required and limited to 512 characters. Omitted theme and
 color parameters use their defaults.
