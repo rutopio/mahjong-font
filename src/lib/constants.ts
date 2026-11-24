@@ -32,6 +32,10 @@ export const fontDownloads: FontDownload[] = [
     labelKey: "ui.colorfulFont",
     url: `${FONT_DOWNLOAD_BASE_URL}/Riichi-Mahjong-Colorful.otf`,
   },
+  {
+    labelKey: "ui.colorfulDotsFont",
+    url: `${FONT_DOWNLOAD_BASE_URL}/Riichi-Mahjong-Colorful-Dots.otf`,
+  },
 ];
 
 // Han and name form the translation key: yaku.<han>.<name>.

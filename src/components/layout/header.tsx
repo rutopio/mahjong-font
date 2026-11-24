@@ -27,7 +27,7 @@ import { type Locale, stripLocale, withLocale } from "@/lib/locale";
 
 const TRAILING_SLASH_RE = /\/$/;
 
-const FONT_VERSION = "v2.1";
+const FONT_VERSION = "v2.2";
 const GITHUB_LABEL: Record<Locale, string> = {
   ja: "GitHub リポジトリ（新しいタブで開く）",
   en: "GitHub repository (opens in a new tab)",

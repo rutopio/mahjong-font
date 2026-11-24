@@ -10,8 +10,8 @@ from fontTools.ttLib import TTFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-COLORFUL = os.path.join(ROOT, "assets/fonts/woff2/Riichi-Mahjong-Colorful.woff2")
-MONOCHROME = os.path.join(ROOT, "assets/fonts/woff2/Riichi-Mahjong-Monochrome.woff2")
+COLORFUL = os.path.join(ROOT, "fonts/woff2/Riichi-Mahjong-Colorful.woff2")
+MONOCHROME = os.path.join(ROOT, "fonts/woff2/Riichi-Mahjong-Monochrome.woff2")
 OUT = os.path.join(ROOT, "src/data/tiles-data.json")
 
 

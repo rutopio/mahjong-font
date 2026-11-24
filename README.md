@@ -104,7 +104,7 @@ The glyph data is extracted ahead of time from the Riichi-Mahjong woff2 fonts
 into `src/data/tiles-data.json`, which the web app and the Image API both read.
 
 - Tile glyph data: extract ligatures, SVG paths, bounds and the COLR/CPAL
-  palette from `assets/fonts/woff2/*.woff2` into `src/data/tiles-data.json`.
+  palette from `fonts/woff2/*.woff2` into `src/data/tiles-data.json`.
   Requires Python with [fontTools](https://github.com/fonttools/fonttools).
   Re-run after changing the source fonts:
 

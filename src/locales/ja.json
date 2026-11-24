@@ -4,6 +4,7 @@
     "downloadFont": "フォントをダウンロード",
     "monochromeFont": "白黒フォント",
     "colorfulFont": "彩色フォント",
+    "colorfulDotsFont": "彩色フォント（赤五に点付き）",
     "language": "言語",
     "toolTitle": "麻雀牌図作成ツール",
     "placeholder": "表記入力...",
