@@ -54,19 +54,25 @@ export function ThemeSelector({
       {isColorful && (
         <div className="inline-flex items-center gap-2">
           <ColorPickerPopover color={tileColor} onColorChange={onColorChange} />
-          <label
-            htmlFor={`${id}-red-indicator`}
-            className="text-foreground inline-flex cursor-pointer items-center gap-2 text-sm whitespace-nowrap"
+          <div
+            className="border-input bg-background focus-within:ring-ring/50 data-[active=true]:border-primary/50 relative flex items-center gap-3 rounded-md border p-3 shadow-xs focus-within:ring-[3px]"
+            data-active={theme === "colorful-dots"}
           >
-            {t("ui.showRedIndicator")}
+            <label
+              htmlFor={`${id}-red-indicator`}
+              className="text-foreground cursor-pointer text-sm font-medium whitespace-nowrap"
+            >
+              {t("ui.showRedIndicator")}
+            </label>
             <Switch
               id={`${id}-red-indicator`}
+              className="focus-visible:ring-0"
               checked={theme === "colorful-dots"}
               onCheckedChange={(checked) =>
                 onThemeChange(checked ? "colorful-dots" : "colorful")
               }
             />
-          </label>
+          </div>
         </div>
       )}
     </div>

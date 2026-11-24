@@ -17,6 +17,7 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "@rutopio/ui/drawer";
+import { ScrollArea } from "@rutopio/ui/scroll-area";
 import { useIsNarrowViewport } from "@rutopio/ui/use-is-narrow-viewport";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -39,36 +40,54 @@ function YakuCommandList({
   onSelect,
   commandClassName,
   listClassName,
+  scrollArea = false,
 }: {
   selectedOption: string;
   onSelect: (item: string) => void;
   commandClassName?: string;
   listClassName?: string;
+  scrollArea?: boolean;
 }) {
   const { t } = useTranslation();
+  const list = (
+    <CommandList className={listClassName} scrollable={!scrollArea}>
+      <CommandEmpty>{t("ui.examples")}</CommandEmpty>
+      {yakuGroups.map((group, index) => (
+        <div key={group.labelKey}>
+          {index > 0 && (
+            <CommandSeparator className={scrollArea ? "mx-0" : undefined} />
+          )}
+          <CommandGroup heading={t(group.labelKey)}>
+            {group.items.map((item) => (
+              <CommandItem
+                key={item}
+                value={t(item)}
+                data-checked={selectedOption === item}
+                onSelect={() => onSelect(item)}
+              >
+                {t(item)}
+              </CommandItem>
+            ))}
+          </CommandGroup>
+        </div>
+      ))}
+    </CommandList>
+  );
   return (
     <Command className={commandClassName}>
       <CommandInput placeholder={t("ui.examples")} />
-      <CommandList className={listClassName}>
-        <CommandEmpty>{t("ui.examples")}</CommandEmpty>
-        {yakuGroups.map((group, index) => (
-          <div key={group.labelKey}>
-            {index > 0 && <CommandSeparator />}
-            <CommandGroup heading={t(group.labelKey)}>
-              {group.items.map((item) => (
-                <CommandItem
-                  key={item}
-                  value={t(item)}
-                  data-checked={selectedOption === item}
-                  onSelect={() => onSelect(item)}
-                >
-                  {t(item)}
-                </CommandItem>
-              ))}
-            </CommandGroup>
-          </div>
-        ))}
-      </CommandList>
+      {scrollArea ? (
+        <ScrollArea
+          className="h-auto max-h-[60dvh]"
+          viewportClassName="max-h-[60dvh]"
+          scrollFade
+          overscrollContain
+        >
+          {list}
+        </ScrollArea>
+      ) : (
+        list
+      )}
     </Command>
   );
 }
@@ -156,7 +175,7 @@ export function YakuSelector({
         </DialogHeader>
         <YakuCommandList
           selectedOption={selectedOption}
-          listClassName="max-h-[60vh]"
+          scrollArea
           onSelect={(item) => {
             onOptionChange(item);
             setOpen(false);
