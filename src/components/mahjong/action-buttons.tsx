@@ -1,6 +1,7 @@
 import {
   ArrowSquareOutIcon,
   CheckIcon,
+  CopyIcon,
   DownloadSimpleIcon,
   FacebookLogoIcon,
   LinkIcon,
@@ -89,14 +90,29 @@ export function ActionButtons({ text, theme, tileColor }: ActionButtonsProps) {
     </div>
   );
 
-  const openImgPage = () => {
+  const getImageApiUrl = () => {
     const params = new URLSearchParams(
       encodeToQuery({ input: text, theme, tileColor })
     );
     params.delete("tile");
     const query = params.toString();
-    const url = `/img/${encodeURIComponent(text)}${query ? `?${query}` : ""}`;
-    window.open(url, "_blank", "noopener,noreferrer");
+    return new URL(
+      `/img/${encodeURIComponent(text)}${query ? `?${query}` : ""}`,
+      window.location.origin
+    ).href;
+  };
+
+  const openImgPage = () => {
+    window.open(getImageApiUrl(), "_blank", "noopener,noreferrer");
+  };
+
+  const handleCopyImageApi = async () => {
+    try {
+      await navigator.clipboard.writeText(getImageApiUrl());
+      toast.success(t("imgApi.copied"));
+    } catch {
+      toast.error(t("imgApi.copyFailed"));
+    }
   };
 
   const handleCopy = async () => {
@@ -130,7 +146,7 @@ export function ActionButtons({ text, theme, tileColor }: ActionButtonsProps) {
   };
 
   return (
-    <div className="inline-grid grid-cols-2 gap-2">
+    <div className="flex flex-wrap items-center justify-center gap-2">
       <Button onClick={handleDownloadClick}>
         <DownloadSimpleIcon aria-hidden="true" />
         {t("ui.saveAsImage")}
@@ -139,6 +155,15 @@ export function ActionButtons({ text, theme, tileColor }: ActionButtonsProps) {
       <Button variant="outline" className="bg-white" onClick={handleShareClick}>
         <ShareNetworkIcon aria-hidden="true" />
         {t("share.share")}
+      </Button>
+
+      <Button
+        variant="outline"
+        className="bg-white"
+        onClick={handleCopyImageApi}
+      >
+        <CopyIcon aria-hidden="true" />
+        {t("ui.copyImageApi")}
       </Button>
 
       <Dialog open={downloadOpen} onOpenChange={setDownloadOpen}>
