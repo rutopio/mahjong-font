@@ -63,6 +63,18 @@ export function TilePicker({ theme, tileColor, onSelect }: TilePickerProps) {
           >
             <div className="grid grid-cols-10 gap-0.5 sm:gap-2">
               {NUMBERS.map((number) => {
+                if (row.suit === "z" && number === 8) {
+                  return (
+                    <TileButton
+                      key="0z"
+                      tile="0z"
+                      label={`${t(row.labelKey)} ${t("tilePicker.faceDown")} (0z)`}
+                      theme={theme}
+                      tileColor={tileColor}
+                      onSelect={onSelect}
+                    />
+                  );
+                }
                 if (number > row.count) {
                   return <span key={number} aria-hidden="true" />;
                 }
