@@ -34,7 +34,7 @@ function TileButton({
       type="button"
       aria-label={label}
       title={tile}
-      className="border-input bg-background hover:bg-accent focus-visible:ring-ring/50 flex h-12 min-w-0 items-center justify-center rounded-md border p-0.5 shadow-xs transition-colors duration-150 outline-none focus-visible:ring-[3px] sm:h-16 sm:p-1.5"
+      className="border-input bg-background hover:bg-accent focus-visible:ring-ring/50 flex h-16 min-w-0 items-center justify-center rounded-md border p-1.5 shadow-xs transition-colors duration-150 outline-none focus-visible:ring-[3px]"
       onClick={() => onSelect(tile)}
     >
       <TileSvg
@@ -77,7 +77,7 @@ function NotationButton({
       title={accessibleLabel}
       disabled={disabled}
       className={cn(
-        "border-border bg-muted/60 text-foreground hover:bg-muted focus-visible:ring-ring/50 flex h-12 min-w-0 flex-col items-center justify-center gap-0.5 rounded-md border border-dashed shadow-xs transition-colors duration-150 outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-40 sm:h-16",
+        "border-border bg-muted/60 text-foreground hover:bg-muted focus-visible:ring-ring/50 flex h-16 min-w-0 flex-col items-center justify-center gap-0.5 rounded-md border border-dashed shadow-xs transition-colors duration-150 outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-40",
         wide && "col-span-2"
       )}
       onClick={() => onSelect(token)}
@@ -111,7 +111,7 @@ export function TilePicker({
             aria-label={t(row.labelKey)}
             className="min-w-0 border-0 p-0"
           >
-            <div className="grid grid-cols-10 gap-0.5 sm:gap-2">
+            <div className="grid grid-cols-5 gap-2 sm:grid-cols-10">
               {NUMBERS.map((number) => {
                 if (row.suit === "z" && number === 8) {
                   return (
@@ -178,7 +178,7 @@ export function TilePicker({
           aria-label={t("notation.dice")}
           className="min-w-0 border-0 p-0"
         >
-          <div className="grid grid-cols-10 gap-0.5 sm:gap-2">
+          <div className="grid grid-cols-5 gap-2 sm:grid-cols-10">
             {NUMBERS.slice(0, 6).map((number) => {
               const tile = `${number}.`;
               return (
