@@ -69,11 +69,11 @@
 
   "tilePicker": {
     "title": "Select tiles",
-    "clear": "Clear",
     "honors": "Honors",
     "characters": "Characters",
     "bamboo": "Bamboo",
-    "dots": "Dots"
+    "dots": "Dots",
+    "redFive": "Red Five"
   },
 
   "groups": {

@@ -80,7 +80,6 @@ export function HomePage() {
         theme={theme}
         tileColor={tileColor}
         onSelect={(tile) => setInput(`${input}${tile}`)}
-        onClear={() => setInput("")}
       />
 
       <NotationHelpPanel

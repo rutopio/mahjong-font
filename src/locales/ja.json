@@ -69,11 +69,11 @@
 
   "tilePicker": {
     "title": "牌を選んで入力",
-    "clear": "クリア",
     "honors": "字牌",
     "characters": "萬子",
     "bamboo": "索子",
-    "dots": "筒子"
+    "dots": "筒子",
+    "redFive": "赤五"
   },
 
   "groups": {
