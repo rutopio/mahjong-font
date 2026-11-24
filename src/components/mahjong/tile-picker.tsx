@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 const NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 const MODIFIABLE_TILE_AT_END = /(?:0[mpsz]|[1-9][mps]|[1-7]z|5[mps]\*)$/i;
 const CONTROL_BUTTON_CLASS =
-  "border-border bg-muted/60 text-foreground hover:bg-muted focus-visible:ring-ring/50 flex h-16 min-w-0 flex-col items-center justify-center gap-0.5 rounded-md border border-dashed shadow-xs transition-colors duration-150 outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-40";
+  "border-border bg-muted/60 text-foreground hover:bg-muted focus-visible:ring-ring/50 flex h-16 min-w-0 flex-col items-center justify-center gap-1.5 rounded-md border border-dashed shadow-xs transition-colors duration-150 outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-40";
 const ROWS = [
   { labelKey: "tilePicker.honors", suit: "z", count: 7 },
   { labelKey: "tilePicker.characters", suit: "m", count: 9 },
