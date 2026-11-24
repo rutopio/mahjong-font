@@ -13,6 +13,7 @@ interface InputSectionProps {
   onOptionChange: (value: string) => void;
   theme: string;
   onThemeChange: (value: string) => void;
+  onRedIndicatorChange: (enabled: boolean) => void;
   onShowNotations: () => void;
   tileColor: string;
   onColorChange: (value: string) => void;
@@ -25,6 +26,7 @@ export function InputSection({
   onOptionChange,
   theme,
   onThemeChange,
+  onRedIndicatorChange,
   onShowNotations,
   tileColor,
   onColorChange,
@@ -66,6 +68,7 @@ export function InputSection({
           <ThemeSelector
             theme={theme}
             onThemeChange={onThemeChange}
+            onRedIndicatorChange={onRedIndicatorChange}
             tileColor={tileColor}
             onColorChange={onColorChange}
           />

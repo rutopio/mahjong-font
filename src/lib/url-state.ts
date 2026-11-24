@@ -21,12 +21,6 @@ interface MahjongUrlState {
   tileColor: string;
 }
 
-const DEFAULT_STATE: MahjongUrlState = {
-  input: DEFAULT_INPUT,
-  theme: DEFAULT_THEME,
-  tileColor: DEFAULT_TILE_COLOR,
-};
-
 export function encodeToQuery(state: MahjongUrlState): string {
   const urlTheme = THEME_INTERNAL_MAP[state.theme] || "color";
   const params = new URLSearchParams({ tile: state.input, theme: urlTheme });
@@ -46,8 +40,6 @@ export function decodeFromQuery(
   const urlTheme = params.get("theme");
   const theme = urlTheme ? THEME_URL_MAP[urlTheme] : undefined;
 
-  if (input === null) return DEFAULT_STATE;
-
   const resolvedTheme = theme || DEFAULT_THEME;
   const urlColor = params.get("color");
   const tileColor =
@@ -55,5 +47,5 @@ export function decodeFromQuery(
       ? `#${urlColor}`
       : DEFAULT_TILE_COLOR;
 
-  return { input, theme: resolvedTheme, tileColor };
+  return { input: input ?? DEFAULT_INPUT, theme: resolvedTheme, tileColor };
 }

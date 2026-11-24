@@ -74,3 +74,85 @@ test("clearing the generator updates its URL and an explicit empty value round-t
     await window.happyDOM.abort();
   }
 });
+
+test("red indicator preference persists while explicit URL themes take priority", async () => {
+  const window = new Window({
+    url: "https://mahjong.chingru.com/?tile=1m",
+  });
+  window.localStorage.setItem("mahjong-show-red-indicator", "true");
+  Object.assign(globalThis, {
+    window,
+    document: window.document,
+    IS_REACT_ACT_ENVIRONMENT: true,
+  });
+  const { createRoot } = await import("react-dom/client");
+  const constants = await loadSource(
+    new URL("../src/lib/constants.ts", import.meta.url)
+  );
+  const notation = await loadSource(
+    new URL("../src/lib/mahjong-notation.ts", import.meta.url)
+  );
+  const urlState = await loadSource(
+    new URL("../src/lib/url-state.ts", import.meta.url),
+    { imports: { "./constants": constants } }
+  );
+  const { useMahjongState } = await loadSource(
+    new URL("../src/hooks/use-mahjong-state.ts", import.meta.url),
+    {
+      globals: { window },
+      imports: {
+        react: React,
+        "@/lib/constants": constants,
+        "@/lib/mahjong-notation": notation,
+        "@/lib/url-state": urlState,
+      },
+    }
+  );
+  let state;
+  const publish = (next) => {
+    state = next;
+  };
+  const root = createRoot(document.createElement("div"));
+  try {
+    await React.act(() =>
+      root.render(
+        React.createElement(Probe, { useValue: useMahjongState, publish })
+      )
+    );
+    assert.equal(state.theme, "colorful-dots");
+    await React.act(() => state.setTheme("monochrome"));
+    await React.act(() => state.setTheme("colorful"));
+    assert.equal(state.theme, "colorful-dots");
+    await React.act(() => state.setRedIndicator(false));
+    assert.equal(state.theme, "colorful");
+    assert.equal(
+      window.localStorage.getItem("mahjong-show-red-indicator"),
+      "false"
+    );
+    await React.act(() => root.unmount());
+
+    window.localStorage.setItem("mahjong-show-red-indicator", "true");
+    window.history.replaceState(null, "", "/?tile=2m&theme=color");
+    const sharedRoot = createRoot(document.createElement("div"));
+    try {
+      await React.act(() =>
+        sharedRoot.render(
+          React.createElement(Probe, { useValue: useMahjongState, publish })
+        )
+      );
+      assert.equal(state.theme, "colorful");
+      assert.equal(
+        window.localStorage.getItem("mahjong-show-red-indicator"),
+        "true"
+      );
+    } finally {
+      await React.act(() => sharedRoot.unmount());
+    }
+    assert.equal(
+      urlState.decodeFromQuery("?theme=color-dots").theme,
+      "colorful-dots"
+    );
+  } finally {
+    await window.happyDOM.abort();
+  }
+});

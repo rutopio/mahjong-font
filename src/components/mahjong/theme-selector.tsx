@@ -9,6 +9,7 @@ import { themeOptions } from "@/lib/constants";
 interface ThemeSelectorProps {
   theme: string;
   onThemeChange: (value: string) => void;
+  onRedIndicatorChange: (enabled: boolean) => void;
   tileColor: string;
   onColorChange: (value: string) => void;
 }
@@ -16,6 +17,7 @@ interface ThemeSelectorProps {
 export function ThemeSelector({
   theme,
   onThemeChange,
+  onRedIndicatorChange,
   tileColor,
   onColorChange,
 }: ThemeSelectorProps) {
@@ -69,9 +71,7 @@ export function ThemeSelector({
               size="xs"
               className="focus-visible:ring-0"
               checked={theme === "colorful-dots"}
-              onCheckedChange={(checked) =>
-                onThemeChange(checked ? "colorful-dots" : "colorful")
-              }
+              onCheckedChange={onRedIndicatorChange}
             />
           </div>
         </div>

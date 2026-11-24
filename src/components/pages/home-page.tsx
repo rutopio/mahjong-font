@@ -21,6 +21,7 @@ export function HomePage() {
     selectedOption,
     theme,
     setTheme,
+    setRedIndicator,
     tileColor,
     setTileColor,
     handleOptionChange,
@@ -58,6 +59,7 @@ export function HomePage() {
         onOptionChange={handleOptionChange}
         theme={theme}
         onThemeChange={setTheme}
+        onRedIndicatorChange={setRedIndicator}
         onShowNotations={() => setShowNotations(true)}
         tileColor={tileColor}
         onColorChange={setTileColor}

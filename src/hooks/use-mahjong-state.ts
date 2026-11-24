@@ -13,12 +13,33 @@ const findMatchingOption = (inputValue: string): string => {
   return "";
 };
 
-const getInitialState = () => decodeFromQuery(window.location.search);
+const RED_INDICATOR_STORAGE_KEY = "mahjong-show-red-indicator";
 
-// Initialize from the shared URL, not a previous visitor session.
+function readRedIndicatorPreference() {
+  try {
+    return window.localStorage.getItem(RED_INDICATOR_STORAGE_KEY) === "true";
+  } catch {
+    return false;
+  }
+}
+
+const getInitialState = () => {
+  const initial = decodeFromQuery(window.location.search);
+  if (new URLSearchParams(window.location.search).has("theme")) return initial;
+  return readRedIndicatorPreference()
+    ? { ...initial, theme: "colorful-dots" }
+    : initial;
+};
+
+// A shared URL's explicit theme takes priority over the saved preference.
 export function useMahjongState() {
   const [state, setState] = useState(getInitialState);
   const { input, theme, tileColor } = state;
+  const [redIndicatorEnabled, setRedIndicatorEnabled] = useState(
+    () =>
+      theme === "colorful-dots" ||
+      (theme === "monochrome" && readRedIndicatorPreference())
+  );
   const selectedOption = findMatchingOption(input);
 
   const update = (next: typeof state) => {
@@ -32,7 +53,21 @@ export function useMahjongState() {
   };
 
   const setInput = (value: string) => update({ ...state, input: value });
-  const setTheme = (value: string) => update({ ...state, theme: value });
+  const setTheme = (value: string) =>
+    update({
+      ...state,
+      theme:
+        value === "colorful" && redIndicatorEnabled ? "colorful-dots" : value,
+    });
+  const setRedIndicator = (enabled: boolean) => {
+    setRedIndicatorEnabled(enabled);
+    try {
+      window.localStorage.setItem(RED_INDICATOR_STORAGE_KEY, String(enabled));
+    } catch {
+      // The switch still works when browser storage is unavailable.
+    }
+    update({ ...state, theme: enabled ? "colorful-dots" : "colorful" });
+  };
   const setTileColor = (value: string) =>
     update({ ...state, tileColor: value });
 
@@ -49,6 +84,7 @@ export function useMahjongState() {
     selectedOption,
     theme,
     setTheme,
+    setRedIndicator,
     tileColor,
     setTileColor,
     handleOptionChange,
