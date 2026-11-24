@@ -73,25 +73,6 @@ export function TilePicker({
             </div>
           </div>
         ))}
-
-        <div>
-          <h3 className="text-muted-foreground mb-2 text-sm font-medium">
-            {t("tilePicker.flowers")}
-            <span className="ml-2 text-xs font-normal">
-              {t("tilePicker.unavailable")}
-            </span>
-          </h3>
-          <div className="grid grid-cols-9 gap-1 sm:gap-2" aria-hidden="true">
-            {NUMBERS.map((number) => (
-              <span
-                key={number}
-                className="border-border bg-muted/40 text-muted-foreground/60 flex h-12 items-center justify-center rounded-md border border-dashed text-xs sm:h-16"
-              >
-                {number}
-              </span>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );
