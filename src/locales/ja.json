@@ -79,7 +79,10 @@
     "fuuro": "直前の牌を副露（横向き）にする",
     "fuuroShort": "副露",
     "kakan": "直前の牌を加槓にする",
-    "kakanShort": "加槓"
+    "kakanShort": "加槓",
+    "removeLast": "最後の牌または間隔を削除",
+    "removeLastShort": "一つ削除",
+    "clearShort": "すべて消去"
   },
 
   "groups": {

@@ -26,3 +26,16 @@ export function expandMahjongNotation(text: string) {
   }
   return result.concat(stack).join("");
 }
+
+/** Remove the final tile or separator without changing grouped notation. */
+export function removeLastNotationItem(text: string) {
+  const tile = text.match(/([0-9]+)([mpsz])\*?[-=]?$/i);
+  if (tile?.[1] && tile[2]) {
+    const before = text.slice(0, -tile[0].length);
+    return tile[1].length > 1
+      ? `${before}${tile[1].slice(0, -1)}${tile[2]}`
+      : before;
+  }
+  if (/[1-6]\.$/.test(text)) return text.slice(0, -2);
+  return text.slice(0, -1);
+}

@@ -1,3 +1,4 @@
+import { BackspaceIcon, XIcon } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
 
 import { TileSvg } from "@/components/mahjong/tile-svg";
@@ -5,6 +6,8 @@ import { cn } from "@/lib/utils";
 
 const NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 const MODIFIABLE_TILE_AT_END = /(?:0[mpsz]|[1-9][mps]|[1-7]z|5[mps]\*)$/i;
+const CONTROL_BUTTON_CLASS =
+  "border-border bg-muted/60 text-foreground hover:bg-muted focus-visible:ring-ring/50 flex h-16 min-w-0 flex-col items-center justify-center gap-0.5 rounded-md border border-dashed shadow-xs transition-colors duration-150 outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-40";
 const ROWS = [
   { labelKey: "tilePicker.honors", suit: "z", count: 7 },
   { labelKey: "tilePicker.characters", suit: "m", count: 9 },
@@ -17,6 +20,8 @@ interface TilePickerProps {
   theme: string;
   tileColor: string;
   onSelect: (tile: string) => void;
+  onRemoveLast: () => void;
+  onClear: () => void;
 }
 
 function TileButton({
@@ -25,7 +30,7 @@ function TileButton({
   theme,
   tileColor,
   onSelect,
-}: Omit<TilePickerProps, "input"> & {
+}: Pick<TilePickerProps, "theme" | "tileColor" | "onSelect"> & {
   tile: string;
   label: string;
 }) {
@@ -58,7 +63,6 @@ function NotationButton({
   label,
   shortLabel,
   disabled,
-  wide = false,
   onSelect,
 }: {
   token: "-" | "=" | " " | "_";
@@ -66,7 +70,6 @@ function NotationButton({
   label: string;
   shortLabel: string;
   disabled: boolean;
-  wide?: boolean;
   onSelect: (suffix: string) => void;
 }) {
   const accessibleLabel = `${label} (${token === " " ? "space" : token})`;
@@ -76,13 +79,38 @@ function NotationButton({
       aria-label={accessibleLabel}
       title={accessibleLabel}
       disabled={disabled}
-      className={cn(
-        "border-border bg-muted/60 text-foreground hover:bg-muted focus-visible:ring-ring/50 flex h-16 min-w-0 flex-col items-center justify-center gap-0.5 rounded-md border border-dashed shadow-xs transition-colors duration-150 outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-40",
-        wide && "col-span-2"
-      )}
+      className={CONTROL_BUTTON_CLASS}
       onClick={() => onSelect(token)}
     >
       <span className="font-mono text-lg leading-none">{symbol}</span>
+      <span className="text-[9px] leading-none sm:text-xs">{shortLabel}</span>
+    </button>
+  );
+}
+
+function ActionButton({
+  icon,
+  label,
+  shortLabel,
+  disabled,
+  onClick,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  shortLabel: string;
+  disabled: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      disabled={disabled}
+      className={CONTROL_BUTTON_CLASS}
+      onClick={onClick}
+    >
+      {icon}
       <span className="text-[9px] leading-none sm:text-xs">{shortLabel}</span>
     </button>
   );
@@ -93,6 +121,8 @@ export function TilePicker({
   theme,
   tileColor,
   onSelect,
+  onRemoveLast,
+  onClear,
 }: TilePickerProps) {
   const { t } = useTranslation();
   const lastTile = input.match(MODIFIABLE_TILE_AT_END)?.[0];
@@ -198,7 +228,6 @@ export function TilePicker({
               label={t("notation.space")}
               shortLabel={t("notation.space")}
               disabled={!input}
-              wide
               onSelect={onSelect}
             />
             <NotationButton
@@ -207,8 +236,21 @@ export function TilePicker({
               label={t("notation.big-gap")}
               shortLabel={t("notation.big-gap")}
               disabled={!input}
-              wide
               onSelect={onSelect}
+            />
+            <ActionButton
+              icon={<BackspaceIcon className="size-5" aria-hidden="true" />}
+              label={t("tilePicker.removeLast")}
+              shortLabel={t("tilePicker.removeLastShort")}
+              disabled={!input}
+              onClick={onRemoveLast}
+            />
+            <ActionButton
+              icon={<XIcon className="size-5" aria-hidden="true" />}
+              label={t("ui.clearInput")}
+              shortLabel={t("tilePicker.clearShort")}
+              disabled={!input}
+              onClick={onClear}
             />
           </div>
         </fieldset>

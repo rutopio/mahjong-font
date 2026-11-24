@@ -79,7 +79,10 @@
     "fuuro": "將前一張牌標記為副露（橫置）",
     "fuuroShort": "副露",
     "kakan": "將前一張牌標記為加槓",
-    "kakanShort": "加槓"
+    "kakanShort": "加槓",
+    "removeLast": "移除上一張牌或間隔",
+    "removeLastShort": "移除一張",
+    "clearShort": "清除全部"
   },
 
   "groups": {

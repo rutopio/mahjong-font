@@ -79,7 +79,10 @@
     "fuuro": "Mark the previous tile as fuuro (sideways)",
     "fuuroShort": "Fuuro",
     "kakan": "Mark the previous tile as kakan",
-    "kakanShort": "Kakan"
+    "kakanShort": "Kakan",
+    "removeLast": "Remove the last tile or gap",
+    "removeLastShort": "Remove",
+    "clearShort": "Clear"
   },
 
   "groups": {

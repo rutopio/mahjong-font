@@ -8,7 +8,10 @@ import { MahjongPreview } from "@/components/mahjong/mahjong-preview";
 import { NotationHelpPanel } from "@/components/mahjong/notation-help-panel";
 import { TilePicker } from "@/components/mahjong/tile-picker";
 import { useMahjongState } from "@/hooks/use-mahjong-state";
-import { expandMahjongNotation } from "@/lib/mahjong-notation";
+import {
+  expandMahjongNotation,
+  removeLastNotationItem,
+} from "@/lib/mahjong-notation";
 
 export function HomePage() {
   const { t, ready } = useTranslation();
@@ -81,6 +84,8 @@ export function HomePage() {
         theme={theme}
         tileColor={tileColor}
         onSelect={(tile) => setInput(`${input}${tile}`)}
+        onRemoveLast={() => setInput(removeLastNotationItem(input))}
+        onClear={() => setInput("")}
       />
 
       <NotationHelpPanel
