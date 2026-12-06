@@ -11,7 +11,8 @@
     "build": "pnpm check && vite build",
     "preview": "vite preview",
     "format": "biome check --write .",
-    "check": "biome check . && tsc --noEmit -p tsconfig.json && tsc --noEmit -p functions/tsconfig.json",
+    "verify:conventions": "node scripts/verify-repository-conventions.mjs",
+    "check": "biome check . && tsc --noEmit -p tsconfig.json && tsc --noEmit -p functions/tsconfig.json && pnpm verify:conventions",
     "preview:cf": "pnpm build && wrangler pages dev dist"
   },
   "dependencies": {
