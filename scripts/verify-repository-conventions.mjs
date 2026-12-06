@@ -5,7 +5,7 @@
  *   node scripts/verify-repository-conventions.mjs
  * Sites symlink or copy this file into scripts/.
  */
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -49,7 +49,9 @@ function parseWranglerName() {
     const path = join(ROOT, name);
     const text = readText(path);
     if (!text) continue;
-    const m = text.match(/^\s*name\s*=\s*"([^"]+)"/m) ?? text.match(/"name"\s*:\s*"([^"]+)"/);
+    const m =
+      text.match(/^\s*name\s*=\s*"([^"]+)"/m) ??
+      text.match(/"name"\s*:\s*"([^"]+)"/);
     if (m) return { path, name: m[1] };
   }
   return null;
@@ -89,7 +91,9 @@ function checkPinnedDeps(pkg, fleet) {
     for (const [dep, ver] of Object.entries(deps)) {
       if (typeof ver !== "string") continue;
       if (/^[\^~]/.test(ver)) {
-        fail(`package.json ${section}.${dep}: range "${ver}" must be exact pin`);
+        fail(
+          `package.json ${section}.${dep}: range "${ver}" must be exact pin`
+        );
       }
     }
   }
@@ -99,7 +103,11 @@ function findCssFiles(dir, acc = []) {
   if (!existsSync(dir)) return acc;
   for (const ent of readdirSync(dir, { withFileTypes: true })) {
     const p = join(dir, ent.name);
-    if (ent.isDirectory() && ent.name !== "node_modules" && ent.name !== "dist") {
+    if (
+      ent.isDirectory() &&
+      ent.name !== "node_modules" &&
+      ent.name !== "dist"
+    ) {
       findCssFiles(p, acc);
     } else if (ent.isFile() && ent.name.endsWith(".css")) {
       acc.push(p);
@@ -113,7 +121,11 @@ function checkFontDisplay() {
     ...findCssFiles(join(ROOT, "src")),
     ...findCssFiles(join(ROOT, "public")),
   ];
-  const rootCss = ["src/styles.css", "src/styles/globals.css", "src/styles/fonts.css"];
+  const rootCss = [
+    "src/styles.css",
+    "src/styles/globals.css",
+    "src/styles/fonts.css",
+  ];
   for (const rel of rootCss) {
     const p = join(ROOT, rel);
     if (existsSync(p)) cssFiles.push(p);
@@ -129,24 +141,32 @@ function checkFontDisplay() {
       /font-display\s*:\s*optional/i.test(text) &&
       fleet.fontDisplayPolicy !== "optional-allowed"
     ) {
-      fail(`${relative(ROOT, file)}: font-display:optional is forbidden (use swap)`);
+      fail(
+        `${relative(ROOT, file)}: font-display:optional is forbidden (use swap)`
+      );
     }
     if (/@font-face/.test(text) && !/font-display\s*:\s*swap/i.test(text)) {
       warn(
-        `${relative(ROOT, file)}: @font-face without font-display:swap (verify manually)`,
+        `${relative(ROOT, file)}: @font-face without font-display:swap (verify manually)`
       );
     }
   }
 }
 
 function checkViteFontPreload(fleet) {
-  if (fleet?.kind === "ui" || fleet?.kind === "worker" || fleet?.skipFontPreload) {
+  if (
+    fleet?.kind === "ui" ||
+    fleet?.kind === "worker" ||
+    fleet?.skipFontPreload
+  ) {
     return;
   }
   if (fleet?.fontPreloadInIndexHtml) {
     const html = readText(join(ROOT, "index.html"));
     if (!html?.includes('rel="preload"') || !html.includes('as="font"')) {
-      fail("index.html: missing <link rel=\"preload\" as=\"font\"> for first-paint fonts");
+      fail(
+        'index.html: missing <link rel="preload" as="font"> for first-paint fonts'
+      );
     }
     return;
   }
@@ -159,7 +179,9 @@ function checkViteFontPreload(fleet) {
     return;
   }
   if (!/fontPreloadPlugin|font-preload/.test(text)) {
-    fail("vite.config.ts: missing fontPreloadPlugin (first-paint font preload)");
+    fail(
+      "vite.config.ts: missing fontPreloadPlugin (first-paint font preload)"
+    );
   }
   if (fleet?.fontProfile === "ebbless") {
     if (!/urbanist-latin-wght-normal/.test(text)) {
@@ -170,7 +192,9 @@ function checkViteFontPreload(fleet) {
     }
   } else if (fleet?.fontProfile === "standard") {
     if (!/albert-sans-latin-wght-normal|PRELOAD_FONT_MATCHERS/.test(text)) {
-      warn("vite.config.ts: expected Albert Sans preload matchers (standard fleet)");
+      warn(
+        "vite.config.ts: expected Albert Sans preload matchers (standard fleet)"
+      );
     }
   }
 }
@@ -218,8 +242,14 @@ function checkPnpmWorkspace() {
   const yamlPath = join(ROOT, "pnpm-workspace.yaml");
   if (!existsSync(yamlPath)) return;
   const yaml = readText(yamlPath);
-  if (yaml && existsSync(join(ROOT, "vite.config.ts")) && !/esbuild\s*:\s*true/.test(yaml)) {
-    fail("pnpm-workspace.yaml: allowBuilds must include esbuild: true when Vite is used");
+  if (
+    yaml &&
+    existsSync(join(ROOT, "vite.config.ts")) &&
+    !/esbuild\s*:\s*true/.test(yaml)
+  ) {
+    fail(
+      "pnpm-workspace.yaml: allowBuilds must include esbuild: true when Vite is used"
+    );
   }
   const npmrc = readText(join(ROOT, ".npmrc"));
   if (npmrc) {
@@ -286,9 +316,14 @@ function main() {
 
   const wr = parseWranglerName();
   if (fleet.cloudflareProject) {
-    if (!wr) fail("fleet-project.json sets cloudflareProject but no wrangler name found");
+    if (!wr)
+      fail(
+        "fleet-project.json sets cloudflareProject but no wrangler name found"
+      );
     else if (wr.name !== fleet.cloudflareProject) {
-      fail(`wrangler name "${wr.name}" != fleet-project cloudflareProject "${fleet.cloudflareProject}"`);
+      fail(
+        `wrangler name "${wr.name}" != fleet-project cloudflareProject "${fleet.cloudflareProject}"`
+      );
     }
   }
 
@@ -302,10 +337,16 @@ function main() {
   if (fleet.kind === "cinema") checkCinemaScripts();
 
   if (warnings.length) {
-    console.warn("verify-repository-conventions warnings:\n" + warnings.map((w) => `  ⚠ ${w}`).join("\n"));
+    console.warn(
+      "verify-repository-conventions warnings:\n" +
+        warnings.map((w) => `  ⚠ ${w}`).join("\n")
+    );
   }
   if (errors.length) {
-    console.error("verify-repository-conventions failed:\n" + errors.map((e) => `  ✗ ${e}`).join("\n"));
+    console.error(
+      "verify-repository-conventions failed:\n" +
+        errors.map((e) => `  ✗ ${e}`).join("\n")
+    );
     process.exit(1);
   }
   console.log(`verify-repository-conventions: OK (${ROOT})`);
