@@ -1,6 +1,5 @@
 import {
   CheckIcon,
-  CopyIcon,
   DownloadSimpleIcon,
   FacebookLogoIcon,
   LinkIcon,
@@ -20,6 +19,7 @@ import { useMountEffect } from "@rutopio/ui/use-mount-effect";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import { SaveImageDialog } from "@/components/mahjong/save-image-dialog";
 import { TileSvg } from "@/components/mahjong/tile-svg";
 import { isTouchDevice } from "@/lib/is-touch-device";
 import {
@@ -28,13 +28,6 @@ import {
   shareToThreads,
   shareToX,
 } from "@/lib/share-link";
-import {
-  copyPng,
-  downloadJpg,
-  downloadPng,
-  downloadSvg,
-} from "@/lib/tiles-export";
-import { encodeToQuery } from "@/lib/url-state";
 
 interface ActionButtonsProps {
   text: string;
@@ -60,29 +53,6 @@ export function ActionButtons({ text, theme, tileColor }: ActionButtonsProps) {
     };
   });
 
-  const handleDownload = async (format: "png" | "jpg" | "svg") => {
-    const filename = text || "mahjong";
-    const opts = { text, theme, tileColor, filename };
-    try {
-      if (format === "svg") await downloadSvg(opts);
-      else if (format === "jpg") await downloadJpg(opts);
-      else await downloadPng(opts);
-      setDownloadOpen(false);
-    } catch {
-      toast.error(t("ui.saveAsImage"));
-    }
-  };
-
-  const handleCopyImage = async () => {
-    try {
-      await copyPng({ text, theme, tileColor });
-      setDownloadOpen(false);
-      toast.success(t("ui.imageCopied"));
-    } catch {
-      toast.error(t("ui.imageCopyFailed"));
-    }
-  };
-
   const preview = (
     <div className="flex items-center justify-center overflow-hidden p-2">
       <TileSvg
@@ -94,28 +64,6 @@ export function ActionButtons({ text, theme, tileColor }: ActionButtonsProps) {
       />
     </div>
   );
-
-  const getImageApiUrl = () => {
-    const params = new URLSearchParams(
-      encodeToQuery({ input: text, theme, tileColor })
-    );
-    params.delete("tile");
-    const query = params.toString();
-    return new URL(
-      `/img/${encodeURIComponent(text)}${query ? `?${query}` : ""}`,
-      window.location.origin
-    ).href;
-  };
-
-  const handleCopyImageApi = async () => {
-    const url = getImageApiUrl();
-    try {
-      await navigator.clipboard.writeText(url);
-      toast.success(t("ui.imageLinkCopied"), { description: url });
-    } catch {
-      toast.error(t("imgApi.copyFailed"));
-    }
-  };
 
   const handleCopy = async () => {
     const url = window.location.href;
@@ -161,60 +109,13 @@ export function ActionButtons({ text, theme, tileColor }: ActionButtonsProps) {
         {t("share.share")}
       </Button>
 
-      <Button
-        variant="outline"
-        className="bg-white"
-        onClick={handleCopyImageApi}
-      >
-        <CopyIcon aria-hidden="true" />
-        {t("ui.copyTileImageUrl")}
-      </Button>
-
-      <Dialog open={downloadOpen} onOpenChange={setDownloadOpen}>
-        <DialogContent className="sm:max-w-2xl">
-          <DialogHeader>
-            <DialogTitle>{t("ui.saveAsImage")}</DialogTitle>
-            <DialogDescription>{t("ui.saveDescription")}</DialogDescription>
-          </DialogHeader>
-          {preview}
-          <div className="grid grid-cols-4 gap-2">
-            <Button
-              variant="outline"
-              className={gridButtonClass}
-              onClick={() => handleDownload("png")}
-            >
-              <DownloadSimpleIcon aria-hidden="true" />
-              <span>PNG</span>
-            </Button>
-            <Button
-              variant="outline"
-              className={gridButtonClass}
-              onClick={() => handleDownload("jpg")}
-            >
-              <DownloadSimpleIcon aria-hidden="true" />
-              <span>JPG</span>
-            </Button>
-            <Button
-              variant="outline"
-              className={gridButtonClass}
-              onClick={() => handleDownload("svg")}
-            >
-              <DownloadSimpleIcon aria-hidden="true" />
-              <span>SVG</span>
-            </Button>
-            <Button
-              variant="outline"
-              className={gridButtonClass}
-              onClick={handleCopyImage}
-              aria-label={t("ui.copyImagePng")}
-            >
-              <CopyIcon aria-hidden="true" />
-              <span className="sm:hidden">{t("ui.copyImageShort")}</span>
-              <span className="hidden sm:inline">{t("ui.copyImagePng")}</span>
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
+      <SaveImageDialog
+        open={downloadOpen}
+        onOpenChange={setDownloadOpen}
+        text={text}
+        theme={theme}
+        tileColor={tileColor}
+      />
 
       <Dialog open={shareOpen} onOpenChange={setShareOpen}>
         <DialogContent className="sm:max-w-2xl">

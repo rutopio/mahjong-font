@@ -77,7 +77,13 @@ test("copy link feedback waits for success, reports failure and renews expiry", 
           ].map((name) => [name, Box])
         ),
         "react-i18next": { useTranslation: () => ({ t: (key) => key }) },
-        sonner: { toast: { error: (text) => errors.push(text) } },
+        sonner: {
+          toast: {
+            error: (text) => errors.push(text),
+            success: () => {},
+          },
+        },
+        "@/components/mahjong/save-image-dialog": { SaveImageDialog: Empty },
         "@/components/mahjong/tile-svg": { TileSvg: Empty },
         "@/lib/is-touch-device": { isTouchDevice: () => false },
         "@/lib/share-link": share,

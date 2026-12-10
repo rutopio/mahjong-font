@@ -1,3 +1,4 @@
+import { useMountEffect } from "@rutopio/ui/use-mount-effect";
 import { useState } from "react";
 
 import { optionValues } from "@/lib/constants";
@@ -42,8 +43,7 @@ export function useMahjongState() {
   );
   const selectedOption = findMatchingOption(input);
 
-  const update = (next: typeof state) => {
-    setState(next);
+  const syncUrl = (next: typeof state) => {
     const encoded = encodeToQuery(next);
     const current = window.location.search.slice(1);
     if (current !== encoded) {
@@ -51,6 +51,15 @@ export function useMahjongState() {
       window.history.replaceState(null, "", url);
     }
   };
+
+  const update = (next: typeof state) => {
+    setState(next);
+    syncUrl(next);
+  };
+
+  useMountEffect(() => {
+    syncUrl(state);
+  });
 
   const setInput = (value: string) => update({ ...state, input: value });
   const setTheme = (value: string) =>

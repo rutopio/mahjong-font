@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { useMountEffect } from "@rutopio/ui/use-mount-effect";
 import { Window } from "happy-dom";
 import * as React from "react";
 import { loadSource } from "./helpers/load-source.mjs";
@@ -8,6 +9,57 @@ function Probe({ useValue, publish }) {
   publish(useValue());
   return null;
 }
+
+test("a first visit without a query string syncs the default state into the URL", async () => {
+  const window = new Window({ url: "https://mahjong.chingru.com/#top" });
+  Object.assign(globalThis, {
+    window,
+    document: window.document,
+    IS_REACT_ACT_ENVIRONMENT: true,
+  });
+  const { createRoot } = await import("react-dom/client");
+  const constants = await loadSource(
+    new URL("../src/lib/constants.ts", import.meta.url)
+  );
+  const notation = await loadSource(
+    new URL("../src/lib/mahjong-notation.ts", import.meta.url)
+  );
+  const urlState = await loadSource(
+    new URL("../src/lib/url-state.ts", import.meta.url),
+    { imports: { "./constants": constants } }
+  );
+  const { useMahjongState } = await loadSource(
+    new URL("../src/hooks/use-mahjong-state.ts", import.meta.url),
+    {
+      globals: { window },
+      imports: {
+        react: React,
+        "@rutopio/ui/use-mount-effect": { useMountEffect },
+        "@/lib/constants": constants,
+        "@/lib/mahjong-notation": notation,
+        "@/lib/url-state": urlState,
+      },
+    }
+  );
+  const root = createRoot(document.createElement("div"));
+  try {
+    await React.act(() =>
+      root.render(
+        React.createElement(Probe, {
+          useValue: useMahjongState,
+          publish: () => {},
+        })
+      )
+    );
+    const params = new URLSearchParams(window.location.search);
+    assert.equal(params.get("tile"), urlState.decodeFromQuery("").input);
+    assert.ok(params.get("theme"));
+    assert.equal(window.location.hash, "#top");
+  } finally {
+    await React.act(() => root.unmount());
+    await window.happyDOM.abort();
+  }
+});
 
 test("clearing the generator updates its URL and an explicit empty value round-trips", async () => {
   const window = new Window({
@@ -35,6 +87,7 @@ test("clearing the generator updates its URL and an explicit empty value round-t
       globals: { window },
       imports: {
         react: React,
+        "@rutopio/ui/use-mount-effect": { useMountEffect },
         "@/lib/constants": constants,
         "@/lib/mahjong-notation": notation,
         "@/lib/url-state": urlState,
@@ -102,6 +155,7 @@ test("red indicator preference persists while explicit URL themes take priority"
       globals: { window },
       imports: {
         react: React,
+        "@rutopio/ui/use-mount-effect": { useMountEffect },
         "@/lib/constants": constants,
         "@/lib/mahjong-notation": notation,
         "@/lib/url-state": urlState,
