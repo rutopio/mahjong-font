@@ -1,24 +1,13 @@
-import { initWasm, Resvg } from "@resvg/resvg-wasm";
+import { Resvg } from "@resvg/resvg-wasm";
 import resvgWasm from "@resvg/resvg-wasm/index_bg.wasm";
 import tilesData from "../src/data/tiles-data.json";
 import { isValidImageTile } from "../src/lib/image-input";
 import { OG_WIDTH, renderOgSvg } from "../src/lib/render-og-image";
+import { ensureResvgWasm } from "../src/lib/resvg-wasm";
 import type { TilesData } from "../src/lib/tiles-data";
 import { decodeFromQuery } from "../src/lib/url-state";
 
 const data = tilesData as unknown as TilesData;
-
-// Share initialization across concurrent requests; a failed attempt remains retryable.
-let wasmReady: Promise<void> | null = null;
-function ensureWasm(): Promise<void> {
-  if (!wasmReady) {
-    wasmReady = initWasm(resvgWasm as WebAssembly.Module).catch((error) => {
-      wasmReady = null;
-      throw error;
-    });
-  }
-  return wasmReady;
-}
 
 export const onRequestGet: PagesFunction = async (context) => {
   const { request } = context;
@@ -43,7 +32,7 @@ export const onRequestGet: PagesFunction = async (context) => {
     return new Response("No tiles to render", { status: 400 });
   }
 
-  await ensureWasm();
+  await ensureResvgWasm(resvgWasm);
   const resvg = new Resvg(svg, {
     fitTo: { mode: "width", value: OG_WIDTH },
   });

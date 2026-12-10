@@ -19,7 +19,7 @@
 Hosted on ![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-F38020?logo=cloudflarepages&logoColor=fff&style=flat-square)
 
 
-![](/assets/banner.png)
+![Mahjong Font banner](assets/banner.png)
 
 [[Notation (en)]](#notation) ・ [[表記法 (ja)]](#表記法) ・ [[表記方式 (zh)]](#表記方式)
 
@@ -53,7 +53,7 @@ Hosted on ![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-F3
 1. 萬子（マンズ）：`1m`~`9m`
 2. 筒子（ピンズ）：`1p`~`9p`
 3. 索子（ソーズ）：`1s`~`9s`
-4. 字牌（ジハイ）：`1z`~`9z`（風牌 - 三元牌順）
+4. 字牌（ジハイ）：`1z`~`7z`（風牌 - 三元牌順）
    - `1z`：東
    - `2z`：南
    - `3z`：西
@@ -75,7 +75,7 @@ Hosted on ![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-F3
 1. 萬子：`1m`~`9m`
 2. 筒子：`1p`~`9p`
 3. 索子：`1s`~`9s`
-4. 字牌：`1z`~`9z`（按照風牌 - 三元牌順）
+4. 字牌：`1z`~`7z`（按照風牌 - 三元牌順）
    - `1z`：東
    - `2z`：南
    - `3z`：西
@@ -91,10 +91,6 @@ Hosted on ![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-F3
    - 大明槓：`6m6m6m-6m`
 8. 加槓：在表記牌的後面加上等號（`=`）。例：`3m3m3m-3m=`.
 9. 暗槓：使用 `0p`, `0s`, `0m`, `0z` 表示翻過來的牌。
-
-## Development
-
-See [Development toolchain](#development-toolchain) for setup and commands.
 
 ## Generate tile data
 
@@ -123,6 +119,9 @@ Add a tile string to the URL path to generate an embeddable image. The response
 is SVG by default; use `format=png` or `format=jpg` for raster output. The tile
 path is required (up to 512 characters). `theme`, `color`, `size`, and `format`
 fall back to their defaults when omitted.
+SVG keeps the selected canvas's intrinsic dimensions. PNG and JPG preserve its
+proportions but are scaled to fit within 1600×960 pixels for web use. For
+`story`, `square`, and `wide`, this produces 540×960, 960×960, and 1280×960.
 
 ```
 https://mahjong.chingru.com/img/<tile>?theme=color&color=AA7942&size=default
@@ -134,7 +133,7 @@ https://mahjong.chingru.com/img/<tile>?theme=color&color=AA7942&size=default
 | `theme`   | query    | `color \| color-dots \| mono` | `color`  | `color-dots` shows red-five markers; `mono` is monochrome. |
 | `color`   | query    | `string` (hex)  | `AA7942` | Main tile color, six-digit hex without `#`. Applies to both color themes. |
 | `size`    | query    | `default \| story \| square \| wide` | `default` | Canvas aspect ratio; `default` matches the diagram’s natural size (same as **Default** in the save dialog). |
-| `format`  | query    | `png \| jpg`    | SVG      | Omit for SVG. PNG/JPG use the same canvas rules as the save dialog. |
+| `format`  | query    | `png \| jpg`    | SVG      | Omit for SVG. PNG/JPG use web-sized rasters with the selected canvas layout. |
 
 For example:
 
@@ -186,26 +185,17 @@ Use Node.js 26.13.0 (`nvm use`) and pnpm 12.18.0, as pinned in
 | `pnpm build` | Run `check`, then create the production output in `dist/`. |
 | `pnpm format` | Format code, organize imports and apply safe Biome lint fixes. |
 | `pnpm check` | Check formatting, lint rules, and types for the browser and Pages Functions. |
+| `pnpm test` | Run the Node test suite. |
 | `pnpm preview` | Serve the existing production build locally. |
+| `pnpm preview:cf` | Build and run the local Cloudflare Pages runtime with Functions support. |
 
 `pnpm format` applies safe fixes. Resolve any remaining errors before running
 `pnpm check` again. Use `pnpm outdated`, `pnpm update`, and `pnpm audit` to
 maintain dependencies.
 
-`pnpm preview:cf` builds the site and starts the local Cloudflare Pages runtime
-with Functions support. Use it when testing server routes; `preview` serves the
+Use `pnpm preview:cf` when testing server routes; `pnpm preview` serves the
 static build only.
-
-The five sites share formatting, lint, TypeScript, and pnpm settings. Keep
-shared dependency versions aligned when upgrading. Each site maintains its own
-aliases, content pipeline, and Cloudflare bindings. Biome does not format CSS.
-Tailwind class sorting uses `src/styles/globals.css` and the shared design tokens.
 
 `pnpm-workspace.yaml` records dependency overrides and the security advisories
 they address. Remove the `seroval` override when upstream dependencies resolve
 a version compatible with `seroval-plugins`.
-
-## Repository structure
-
-See [Repository structure](docs/repository-structure.md) for shared directory
-roles, naming rules, asset placement, and the exceptions used by these sites.

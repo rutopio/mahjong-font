@@ -5,6 +5,16 @@ import { deferred, loadSource } from "./helpers/load-source.mjs";
 test("OG requests share initialization, retry rejection, and reuse success", async () => {
   const pending = deferred();
   let calls = 0;
+  const { ensureResvgWasm } = await loadSource(
+    new URL("../src/lib/resvg-wasm.ts", import.meta.url),
+    {
+      imports: {
+        "@resvg/resvg-wasm": {
+          initWasm: () => (++calls === 1 ? pending.promise : Promise.resolve()),
+        },
+      },
+    }
+  );
   const { onRequestGet } = await loadSource(
     new URL("../functions/og.ts", import.meta.url),
     {
@@ -20,7 +30,6 @@ test("OG requests share initialization, retry rejection, and reuse success", asy
       },
       imports: {
         "@resvg/resvg-wasm": {
-          initWasm: () => (++calls === 1 ? pending.promise : Promise.resolve()),
           Resvg: class {
             render() {
               return { asPng: () => new Uint8Array([1]) };
@@ -28,6 +37,7 @@ test("OG requests share initialization, retry rejection, and reuse success", asy
           },
         },
         "@resvg/resvg-wasm/index_bg.wasm": { default: {} },
+        "../src/lib/resvg-wasm": { ensureResvgWasm },
         "../src/lib/inter-og-font": {
           INTER_OG_BOLD_TTF_BASE64: "",
           INTER_OG_REGULAR_TTF_BASE64: "",

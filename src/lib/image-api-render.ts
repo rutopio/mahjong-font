@@ -1,25 +1,37 @@
-import { initWasm, Resvg } from "@resvg/resvg-wasm";
-import resvgWasm from "@resvg/resvg-wasm/index_bg.wasm";
+import { Resvg } from "@resvg/resvg-wasm";
 import { encode as encodeJpeg } from "jpeg-js";
 
 import {
   augmentSvgForRaster,
   type ExportLayout,
   type ImageApiFormat,
+  parseSvgPixelSize,
   renderExportSvg,
 } from "./render-export-svg";
+import { ensureResvgWasm } from "./resvg-wasm";
 import type { TilesData } from "./tiles-data";
 
-let wasmReady: Promise<void> | null = null;
+// Web embeds need fewer pixels than downloads; also bound Workers memory.
+const MAX_WEB_WIDTH = 1600;
+const MAX_WEB_HEIGHT = 960;
 
-function ensureResvgWasm(): Promise<void> {
-  if (!wasmReady) {
-    wasmReady = initWasm(resvgWasm as WebAssembly.Module).catch((error) => {
-      wasmReady = null;
-      throw error;
-    });
+function encodeJpegPixels(image: {
+  data: Uint8Array;
+  width: number;
+  height: number;
+}): Uint8Array {
+  // jpeg-js's CommonJS build calls Buffer.from(byteout), even in Workers.
+  // Encoding is synchronous, so restore the global before another request runs.
+  const scope = globalThis as {
+    Buffer?: { from(values: number[]): Uint8Array };
+  };
+  const previousBuffer = scope.Buffer;
+  scope.Buffer ??= { from: (values) => Uint8Array.from(values) };
+  try {
+    return encodeJpeg(image, 90).data;
+  } finally {
+    if (previousBuffer === undefined) delete scope.Buffer;
   }
-  return wasmReady;
 }
 
 export interface ImageApiRenderInput {
@@ -29,6 +41,7 @@ export interface ImageApiRenderInput {
   size: ExportLayout;
   format: ImageApiFormat;
   data: TilesData;
+  wasmModule: WebAssembly.Module | BufferSource;
 }
 
 export async function renderImageApiResponse({
@@ -38,6 +51,7 @@ export async function renderImageApiResponse({
   size,
   format,
   data,
+  wasmModule,
 }: ImageApiRenderInput): Promise<{
   body: Uint8Array | string;
   contentType: string;
@@ -56,24 +70,38 @@ export async function renderImageApiResponse({
   }
 
   const rasterSvg = augmentSvgForRaster(svg, size, format);
-  await ensureResvgWasm();
-  const resvg = new Resvg(rasterSvg);
-  const rendered = resvg.render();
-
-  if (format === "png") {
-    return {
-      body: rendered.asPng(),
-      contentType: "image/png",
-    };
-  }
-
-  const jpeg = encodeJpeg(
-    {
-      data: rendered.pixels,
-      width: rendered.width,
-      height: rendered.height,
-    },
-    90
+  const { width, height } = parseSvgPixelSize(rasterSvg);
+  const renderWidth = Math.max(
+    1,
+    Math.min(
+      width,
+      MAX_WEB_WIDTH,
+      Math.floor((width * MAX_WEB_HEIGHT) / height)
+    )
   );
-  return { body: jpeg.data, contentType: "image/jpeg" };
+  await ensureResvgWasm(wasmModule);
+  const resvg = new Resvg(rasterSvg, {
+    fitTo: { mode: "width", value: renderWidth },
+  });
+  try {
+    const rendered = resvg.render();
+    try {
+      if (format === "png") {
+        return { body: rendered.asPng(), contentType: "image/png" };
+      }
+
+      return {
+        body: encodeJpegPixels({
+          data: rendered.pixels,
+          width: rendered.width,
+          height: rendered.height,
+        }),
+        contentType: "image/jpeg",
+      };
+    } finally {
+      rendered.free();
+    }
+  } finally {
+    resvg.free();
+  }
 }

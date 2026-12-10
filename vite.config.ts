@@ -16,6 +16,11 @@ function imgBadgePlugin(): Plugin {
   const data = JSON.parse(
     readFileSync(path.resolve(__dirname, "src/data/tiles-data.json"), "utf8")
   ) as TilesData;
+  const wasmModule = new Uint8Array(
+    readFileSync(
+      path.resolve(__dirname, "node_modules/@resvg/resvg-wasm/index_bg.wasm")
+    )
+  );
 
   return {
     name: "img-badge-dev",
@@ -46,6 +51,7 @@ function imgBadgePlugin(): Plugin {
               size,
               format,
               data,
+              wasmModule,
             });
             if (!rendered) {
               res.statusCode = 400;

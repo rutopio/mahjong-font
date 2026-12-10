@@ -1,3 +1,4 @@
+import resvgWasm from "@resvg/resvg-wasm/index_bg.wasm";
 import tilesData from "../../src/data/tiles-data.json";
 import { readImageApiOptions } from "../../src/lib/image-api-params";
 import { renderImageApiResponse } from "../../src/lib/image-api-render";
@@ -19,7 +20,7 @@ export const onRequestGet: PagesFunction = async (context) => {
   const state = decodeFromQuery(url.search, tile);
   const { size, format } = readImageApiOptions(url.searchParams);
 
-  const cache = await caches.open("mahjong-images");
+  const cache = await caches.open("mahjong-images-web-v1");
   const cached = await cache.match(request);
   if (cached) return cached;
 
@@ -30,6 +31,7 @@ export const onRequestGet: PagesFunction = async (context) => {
     size,
     format,
     data,
+    wasmModule: resvgWasm,
   });
 
   if (!rendered) {
