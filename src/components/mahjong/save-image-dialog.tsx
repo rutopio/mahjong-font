@@ -17,6 +17,7 @@ import {
   writeExportFormat,
   writeExportLayout,
 } from "@/lib/export-preferences";
+import { appendImageApiOptions } from "@/lib/image-api-params";
 import {
   buildExportSvg,
   copyExport,
@@ -42,26 +43,22 @@ const layoutRadioClass =
 const LAYOUTS: {
   value: ExportLayout;
   labelKey: string;
-  kind: "download" | "ratio";
   sizeKey?: keyof typeof EXPORT_LAYOUT_SIZE;
 }[] = [
-  { value: "default", labelKey: "ui.exportLayoutDefault", kind: "download" },
+  { value: "default", labelKey: "ui.exportLayoutDefault" },
   {
     value: "story",
     labelKey: "ui.exportLayoutStory",
-    kind: "ratio",
     sizeKey: "story",
   },
   {
     value: "square",
     labelKey: "ui.exportLayoutSquare",
-    kind: "ratio",
     sizeKey: "square",
   },
   {
     value: "wide",
     labelKey: "ui.exportLayoutWide",
-    kind: "ratio",
     sizeKey: "wide",
   },
 ];
@@ -200,6 +197,7 @@ export function SaveImageDialog({
   const { t } = useTranslation();
   const formatId = useId();
   const layoutId = useId();
+  const layoutHintId = useId();
   const [format, setFormat] = useState<ExportFormat>(readExportFormat);
   const [layout, setLayout] = useState<ExportLayout>(readExportLayout);
 
@@ -230,6 +228,7 @@ export function SaveImageDialog({
       encodeToQuery({ input: text, theme, tileColor })
     );
     params.delete("tile");
+    appendImageApiOptions(params, { layout, format });
     const query = params.toString();
     return new URL(
       `/img/${encodeURIComponent(text)}${query ? `?${query}` : ""}`,
@@ -278,6 +277,7 @@ export function SaveImageDialog({
 
         <RadioGroup
           aria-label={t("ui.exportCanvas")}
+          aria-describedby={layoutHintId}
           className="grid grid-cols-2 gap-2 sm:grid-cols-4"
           onValueChange={(value) => handleLayoutChange(value as ExportLayout)}
           value={layout}
@@ -296,14 +296,12 @@ export function SaveImageDialog({
                     "border-primary ring-primary/30 text-foreground ring-[3px]"
                 )}
               >
-                {option.kind === "download" ? (
-                  <DownloadSimpleIcon aria-hidden="true" />
-                ) : size ? (
+                {size && (
                   <CanvasRatioIcon
                     canvasWidth={size.width}
                     canvasHeight={size.height}
                   />
-                ) : null}
+                )}
                 <span className="text-sm font-medium">
                   {t(option.labelKey)}
                 </span>
@@ -326,7 +324,11 @@ export function SaveImageDialog({
           })}
         </RadioGroup>
 
-        <p className="text-muted-foreground shrink-0 text-center text-sm text-pretty">
+        <p
+          id={layoutHintId}
+          aria-live="polite"
+          className="text-muted-foreground shrink-0 text-center text-sm text-pretty"
+        >
           {t(LAYOUT_HINT_KEYS[layout])}
         </p>
 
@@ -358,11 +360,16 @@ export function SaveImageDialog({
               ))}
             </RadioGroup>
           </div>
-          <Button className="min-w-0 flex-1 gap-2" onClick={handleDownload}>
+          <Button
+            type="button"
+            className="min-w-0 flex-1 gap-2"
+            onClick={handleDownload}
+          >
             <DownloadSimpleIcon aria-hidden="true" />
             {t("ui.exportDownload")}
           </Button>
           <Button
+            type="button"
             variant="outline"
             className="min-w-0 flex-1 gap-2"
             onClick={handleCopyImage}
@@ -371,12 +378,13 @@ export function SaveImageDialog({
             {t("ui.exportCopyImage")}
           </Button>
           <Button
+            type="button"
             variant="outline"
             className="min-w-0 flex-1 gap-2"
             onClick={handleCopyImageLink}
           >
             <CopyIcon aria-hidden="true" />
-            {t("ui.copyTileImageUrl")}
+            <span className="truncate">{t("ui.copyTileImageUrl")}</span>
           </Button>
         </div>
       </DialogContent>

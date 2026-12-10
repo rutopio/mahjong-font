@@ -1,25 +1,17 @@
 // Export paths directly; DOM capture with webfonts can produce blank images on iOS.
 
 import { isTouchDevice } from "./is-touch-device";
-import { buildTilesContent } from "./render-tile-svg";
+import {
+  augmentSvgForRaster,
+  EXPORT_LAYOUT_SIZE,
+  type ExportLayout,
+  renderExportSvg,
+} from "./render-export-svg";
 import { loadTilesData } from "./tiles-data";
 
-/** Output scale for tight PNG raster (multiplies the SVG's intrinsic pixel size). */
-const PNG_SCALE = 2;
-const INTRINSIC_PADDING = 48;
-const CANVAS_PADDING = 48;
-
 export type ExportFormat = "png" | "jpg" | "svg";
-export type ExportLayout = "default" | "story" | "square" | "wide";
-
-export const EXPORT_LAYOUT_SIZE: Record<
-  Exclude<ExportLayout, "default">,
-  { width: number; height: number; ratioKey: string }
-> = {
-  story: { width: 1080, height: 1920, ratioKey: "9:16" },
-  square: { width: 1080, height: 1080, ratioKey: "1:1" },
-  wide: { width: 1440, height: 1080, ratioKey: "4:3" },
-};
+export type { ExportLayout };
+export { EXPORT_LAYOUT_SIZE };
 
 function canShareFiles(): boolean {
   return (
@@ -55,34 +47,7 @@ export async function buildExportSvg({
   layout?: ExportLayout;
 }): Promise<string> {
   const data = await loadTilesData();
-  const content = buildTilesContent({ text, theme, tileColor, data });
-  if (!content) return "";
-
-  const { inner, width: tileWidth, height: tileHeight } = content;
-
-  if (layout === "default") {
-    return (
-      `<svg xmlns="http://www.w3.org/2000/svg" ` +
-      `viewBox="0 0 ${tileWidth} ${tileHeight}" ` +
-      `width="${tileWidth}" height="${tileHeight}">${inner}</svg>`
-    );
-  }
-
-  const { width: canvasWidth, height: canvasHeight } =
-    EXPORT_LAYOUT_SIZE[layout];
-  const scale = Math.min(
-    (canvasWidth - CANVAS_PADDING * 2) / tileWidth,
-    (canvasHeight - CANVAS_PADDING * 2) / tileHeight
-  );
-  const offsetX = (canvasWidth - tileWidth * scale) / 2;
-  const offsetY = (canvasHeight - tileHeight * scale) / 2;
-
-  return (
-    `<svg xmlns="http://www.w3.org/2000/svg" ` +
-    `viewBox="0 0 ${canvasWidth} ${canvasHeight}" ` +
-    `width="${canvasWidth}" height="${canvasHeight}">` +
-    `<g transform="translate(${offsetX} ${offsetY}) scale(${scale})">${inner}</g></svg>`
-  );
+  return renderExportSvg({ text, theme, tileColor, layout, data }) ?? "";
 }
 
 async function svgToRasterBlob(
@@ -91,7 +56,11 @@ async function svgToRasterBlob(
   layout: ExportLayout,
   background?: string
 ): Promise<Blob> {
-  const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+  const format = mime === "image/jpeg" ? "jpg" : "png";
+  const rasterSvg = augmentSvgForRaster(svg, layout, format);
+  const url = URL.createObjectURL(
+    new Blob([rasterSvg], { type: "image/svg+xml" })
+  );
   try {
     const img = new Image();
     img.decoding = "async";
@@ -105,30 +74,15 @@ async function svgToRasterBlob(
     const intrinsicH = img.naturalHeight || img.height;
     const canvas = document.createElement("canvas");
 
-    if (layout === "default") {
-      const w = intrinsicW;
-      const h = intrinsicH;
-      canvas.width = (w + INTRINSIC_PADDING * 2) * PNG_SCALE;
-      canvas.height = (h + INTRINSIC_PADDING * 2) * PNG_SCALE;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) throw new Error("Canvas not supported");
-      if (background) {
-        ctx.fillStyle = background;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-      }
-      ctx.scale(PNG_SCALE, PNG_SCALE);
-      ctx.drawImage(img, INTRINSIC_PADDING, INTRINSIC_PADDING, w, h);
-    } else {
-      canvas.width = intrinsicW;
-      canvas.height = intrinsicH;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) throw new Error("Canvas not supported");
-      if (background) {
-        ctx.fillStyle = background;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-      }
-      ctx.drawImage(img, 0, 0, intrinsicW, intrinsicH);
+    canvas.width = intrinsicW;
+    canvas.height = intrinsicH;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Canvas not supported");
+    if (background) {
+      ctx.fillStyle = background;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
     }
+    ctx.drawImage(img, 0, 0, intrinsicW, intrinsicH);
 
     return await new Promise<Blob>((resolve, reject) => {
       canvas.toBlob((blob) => {

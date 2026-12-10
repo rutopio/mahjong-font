@@ -1,6 +1,7 @@
 import tilesData from "../../src/data/tiles-data.json";
+import { readImageApiOptions } from "../../src/lib/image-api-params";
+import { renderImageApiResponse } from "../../src/lib/image-api-render";
 import { decodeImageTilePath } from "../../src/lib/image-input";
-import { renderBadgeSvg } from "../../src/lib/render-badge-svg";
 import type { TilesData } from "../../src/lib/tiles-data";
 import { decodeFromQuery } from "../../src/lib/url-state";
 
@@ -16,25 +17,30 @@ export const onRequestGet: PagesFunction = async (context) => {
     return new Response("Invalid tile path", { status: 400 });
   }
   const state = decodeFromQuery(url.search, tile);
+  const { size, format } = readImageApiOptions(url.searchParams);
+
   const cache = await caches.open("mahjong-images");
   const cached = await cache.match(request);
   if (cached) return cached;
 
-  const svg = renderBadgeSvg({
+  const rendered = await renderImageApiResponse({
     text: state.input,
     theme: state.theme,
     tileColor: state.tileColor,
+    size,
+    format,
     data,
   });
 
-  if (!svg) {
+  if (!rendered) {
     return new Response("No tiles to render", { status: 400 });
   }
 
-  const response = new Response(svg, {
+  const response = new Response(rendered.body, {
     headers: {
-      "content-type": "image/svg+xml;charset=utf-8",
-      "content-security-policy": "sandbox",
+      "content-type": rendered.contentType,
+      "content-security-policy":
+        format === "svg" ? "sandbox" : "default-src 'none'",
       "x-content-type-options": "nosniff",
       "cache-control": "public, max-age=3600, s-maxage=86400",
     },

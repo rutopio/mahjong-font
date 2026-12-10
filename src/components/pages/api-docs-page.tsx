@@ -2,7 +2,7 @@ import { CircleNotchIcon } from "@phosphor-icons/react";
 import { Article, ArticleSection } from "@rutopio/ui/article";
 import type { OutlineListItem as OutlineItem } from "@rutopio/ui/outline-list";
 import { PageIntro } from "@rutopio/ui/page-intro";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { ArticleHeading } from "@/components/article/article-heading";
 import { ApiPageActions } from "@/components/navigation/api-page-actions";
@@ -51,6 +51,11 @@ const EXAMPLES: { id: string; labelKey: string; path: string }[] = [
     labelKey: "imgApi.exampleMono",
     path: "/img/1z2z3z4z5z6z7z?theme=mono",
   },
+  {
+    id: "example-story-png",
+    labelKey: "imgApi.exampleStoryPng",
+    path: "/img/7m7m7m2p3p4p?size=story&format=png",
+  },
 ];
 
 const EMBED_TILE = "7m7m7m2p3p4p8p8p8p4s5s6s8s_8s";
@@ -83,6 +88,19 @@ const PARAMS: {
     type: "string (hex)",
     default: "AA7942",
     descKey: "imgApi.paramColorDesc",
+  },
+  {
+    name: "size",
+    location: "query",
+    type: "story | square | wide",
+    descKey: "imgApi.paramSizeDesc",
+  },
+  {
+    name: "format",
+    location: "query",
+    type: "png | jpg",
+    default: "svg",
+    descKey: "imgApi.paramFormatDesc",
   },
 ];
 
@@ -202,58 +220,59 @@ export function ApiDocsPage() {
                   <th className="px-4 py-2 font-semibold">
                     {t("imgApi.colDefault")}
                   </th>
-                  <th className="px-4 py-2 font-semibold">
-                    {t("imgApi.colDescription")}
-                  </th>
                 </tr>
               </thead>
               <tbody>
                 {PARAMS.map((p) => (
-                  <tr
-                    key={p.name}
-                    className="border-t align-top last:border-b-0"
-                  >
-                    <td className="px-4 py-3">
-                      <div className="flex items-center gap-2">
-                        <code className="font-mono font-semibold">
-                          {p.name}
-                        </code>
-                        {p.required && (
-                          <span className="bg-secondary text-secondary-foreground rounded-full px-2 py-0.5 text-base">
-                            {t("imgApi.required")}
-                          </span>
-                        )}
-                      </div>
-                    </td>
-                    <td className="px-4 py-3">
-                      <code className="text-muted-foreground font-mono text-base">
-                        {p.location}
-                      </code>
-                    </td>
-                    <td className="px-4 py-3">
-                      <code className="text-primary font-mono text-base break-words">
-                        {p.type}
-                      </code>
-                    </td>
-                    <td className="px-4 py-3">
-                      {p.default ? (
+                  <Fragment key={p.name}>
+                    <tr className="border-t align-top">
+                      <td className="px-4 pt-3 pb-1">
+                        <div className="flex items-center gap-2">
+                          <code className="font-mono font-semibold">
+                            {p.name}
+                          </code>
+                          {p.required && (
+                            <span className="bg-secondary text-secondary-foreground rounded-full px-2 py-0.5 text-base">
+                              {t("imgApi.required")}
+                            </span>
+                          )}
+                        </div>
+                      </td>
+                      <td className="px-4 pt-3 pb-1">
                         <code className="text-muted-foreground font-mono text-base">
-                          {p.default}
+                          {p.location}
                         </code>
-                      ) : (
-                        <span className="text-muted-foreground/60">—</span>
-                      )}
-                    </td>
-                    <td className="text-muted-foreground px-4 py-3">
-                      {parseDescription(t(p.descKey))}
-                    </td>
-                  </tr>
+                      </td>
+                      <td className="px-4 pt-3 pb-1">
+                        <code className="text-primary font-mono text-base break-words">
+                          {p.type}
+                        </code>
+                      </td>
+                      <td className="px-4 pt-3 pb-1">
+                        {p.default ? (
+                          <code className="text-muted-foreground font-mono text-base">
+                            {p.default}
+                          </code>
+                        ) : (
+                          <span className="text-muted-foreground/60">—</span>
+                        )}
+                      </td>
+                    </tr>
+                    <tr className="border-b">
+                      <td
+                        colSpan={4}
+                        className="text-muted-foreground px-4 pt-1 pb-4 text-pretty"
+                      >
+                        {parseDescription(t(p.descKey))}
+                      </td>
+                    </tr>
+                  </Fragment>
                 ))}
               </tbody>
             </table>
           </div>
           <p className="text-muted-foreground text-pretty">
-            {t("imgApi.inputRules")}
+            {parseDescription(t("imgApi.inputRules"))}
           </p>
         </ArticleSection>
 

@@ -4,12 +4,13 @@ import tailwindcss from "@tailwindcss/vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
+import { readImageApiOptions } from "./src/lib/image-api-params";
+import { renderImageApiResponse } from "./src/lib/image-api-render";
 import { decodeImageTilePath } from "./src/lib/image-input";
-import { renderBadgeSvg } from "./src/lib/render-badge-svg";
 import type { TilesData } from "./src/lib/tiles-data";
 import { decodeFromQuery } from "./src/lib/url-state";
 
-// Vite does not run Pages Functions, so expose the badge renderer during development.
+// Vite does not run Pages Functions, so mirror the Image API during development.
 function imgBadgePlugin(): Plugin {
   const data = JSON.parse(
     readFileSync(path.resolve(__dirname, "src/data/tiles-data.json"), "utf8")
@@ -19,32 +20,41 @@ function imgBadgePlugin(): Plugin {
     name: "img-badge-dev",
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        const url = new URL(req.url ?? "", "http://localhost");
-        if (!url.pathname.startsWith("/img/")) return next();
+        void (async () => {
+          const url = new URL(req.url ?? "", "http://localhost");
+          if (!url.pathname.startsWith("/img/")) return next();
 
-        const rawTile = url.pathname.slice("/img/".length);
-        if (!rawTile) return next();
-        const tile = decodeImageTilePath(rawTile);
-        if (tile === null) {
-          res.statusCode = 400;
-          res.end("Invalid tile path");
-          return;
-        }
-        const state = decodeFromQuery(url.search, tile);
-        const svg = renderBadgeSvg({
-          text: state.input,
-          theme: state.theme,
-          tileColor: state.tileColor,
-          data,
-        });
-
-        if (!svg) {
-          res.statusCode = 400;
-          res.end("No tiles to render");
-          return;
-        }
-        res.setHeader("content-type", "image/svg+xml;charset=utf-8");
-        res.end(svg);
+          const rawTile = url.pathname.slice("/img/".length);
+          if (!rawTile) return next();
+          const tile = decodeImageTilePath(rawTile);
+          if (tile === null) {
+            res.statusCode = 400;
+            res.end("Invalid tile path");
+            return;
+          }
+          const state = decodeFromQuery(url.search, tile);
+          const { size, format } = readImageApiOptions(url.searchParams);
+          try {
+            const rendered = await renderImageApiResponse({
+              text: state.input,
+              theme: state.theme,
+              tileColor: state.tileColor,
+              size,
+              format,
+              data,
+            });
+            if (!rendered) {
+              res.statusCode = 400;
+              res.end("No tiles to render");
+              return;
+            }
+            res.setHeader("content-type", rendered.contentType);
+            res.end(rendered.body);
+          } catch {
+            res.statusCode = 500;
+            res.end("Image render failed");
+          }
+        })();
       });
     },
   };
@@ -81,8 +91,6 @@ export default defineConfig({
     fontPreloadPlugin(),
   ],
   resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-    },
+    alias: { "@": path.resolve(__dirname, "./src") },
   },
 });
