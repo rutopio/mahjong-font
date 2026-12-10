@@ -2,10 +2,13 @@ import type { ExportLayout, ImageApiFormat } from "./render-export-svg";
 
 const API_SIZES = new Set<ExportLayout>(["default", "story", "square", "wide"]);
 
-export function parseImageApiSize(
-  value: string | null
-): Exclude<ExportLayout, "default"> | "default" {
-  if (value === "story" || value === "square" || value === "wide") {
+export function parseImageApiSize(value: string | null): ExportLayout {
+  if (
+    value === "default" ||
+    value === "story" ||
+    value === "square" ||
+    value === "wide"
+  ) {
     return value;
   }
   return "default";
@@ -30,7 +33,7 @@ export function appendImageApiOptions(
   params: URLSearchParams,
   options: { layout: ExportLayout; format: "png" | "jpg" | "svg" }
 ) {
-  if (options.layout !== "default" && API_SIZES.has(options.layout)) {
+  if (API_SIZES.has(options.layout)) {
     params.set("size", options.layout);
   }
   if (options.format === "png" || options.format === "jpg") {

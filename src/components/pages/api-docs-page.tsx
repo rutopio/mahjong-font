@@ -92,7 +92,8 @@ const PARAMS: {
   {
     name: "size",
     location: "query",
-    type: "story | square | wide",
+    type: "default | story | square | wide",
+    default: "default",
     descKey: "imgApi.paramSizeDesc",
   },
   {

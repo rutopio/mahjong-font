@@ -3,8 +3,8 @@
 > A web playground and font for rendering Japanese (Riichi) Mahjong tile
 > diagrams. Tiles are written as a short notation string (e.g. `123m456p11z`)
 > and rendered as scalable color or monochrome SVG. The site also exposes an
-> Image API that turns any notation string into an embeddable SVG image,
-> shields.io-style.
+> Image API that turns any notation string into an embeddable image
+> (SVG by default; PNG or JPG optional), shields.io-style.
 
 Site: https://mahjong.chingru.com
 Source: https://github.com/rutopio/mahjong-font
@@ -31,20 +31,23 @@ Example string: `7m7m7m2p3p4p8p8p8p4s5s6s8s_8s`
 
 ## Image API
 
-Put a tile notation string in the URL path to get an inline SVG image you can
-embed anywhere (Markdown, HTML, GitHub READMEs, chat). The response is a vector
-SVG, so it can be resized freely. Output is a pure function of the URL and is
-cached aggressively at the edge.
+Put a tile notation string in the URL path to get an image you can embed anywhere
+(Markdown, HTML, GitHub READMEs, chat). Default response is SVG (vector, freely
+resizable). Use `format=png` or `format=jpg` for raster output with the same
+canvas rules as the playground save dialog. Output is a pure function of the URL
+and is cached aggressively at the edge.
 
 ### Endpoint
 
 ```
-GET https://mahjong.chingru.com/img/<tile>?theme=<color|mono>&color=<hex>
+GET https://mahjong.chingru.com/img/<tile>?theme=<color|color-dots|mono>&color=<hex>&size=<default|story|square|wide>&format=<png|jpg>
 ```
 
-Returns: `Content-Type: image/svg+xml`. Rendered at a fixed height of 500px;
-width scales proportionally. Returns HTTP 400 with `No tiles to render` when
-the tile string produces no tiles.
+Returns: `Content-Type: image/svg+xml` when `format` is omitted; `image/png` or
+`image/jpeg` when `format=png` or `format=jpg`. With `size=default` (or omitted),
+dimensions follow the tile diagram; `story` (9:16), `square` (1:1), and `wide`
+(4:3) pad the diagram on a canvas. Returns HTTP 400 with `No tiles to render`
+when the tile string produces no tiles.
 
 ### Parameters
 
@@ -53,18 +56,23 @@ the tile string produces no tiles.
 | `tile`    | path     | string           | required | Tile notation string (see above). Use `_` for a gap.         |
 | `theme`   | query    | `color` \| `color-dots` \| `mono` | `color`  | `color-dots` shows red-five markers; `mono` is monochrome. |
 | `color`   | query    | string (hex)     | `AA7942` | Main tile color, six-digit hex without `#`. Applies to both color themes. |
+| `size`    | query    | `default` \| `story` \| `square` \| `wide` | `default` | Canvas aspect ratio; `default` is the diagram’s natural size. |
+| `format`  | query    | `png` \| `jpg`   | SVG      | Omit for SVG. Raster formats use white (or opaque) background like the save dialog. |
 
-The tile path is required and limited to 512 characters. Omitted theme and
-color parameters use their defaults.
+The tile path is required and limited to 512 characters. Omitted query
+parameters use their defaults. Invalid `size` or `format` values fall back to
+default behavior.
 
 ### Examples
 
-- Default colors:
+- Default colors and size (SVG):
   `https://mahjong.chingru.com/img/7m7m7m2p3p4p8p8p8p4s5s6s8s_8s`
 - Custom color (green):
   `https://mahjong.chingru.com/img/1m2m3m4p5p6p7s8s9s?theme=color&color=2D7D46`
 - Monochrome:
   `https://mahjong.chingru.com/img/1z2z3z4z5z6z7z?theme=mono`
+- Story canvas (PNG):
+  `https://mahjong.chingru.com/img/7m7m7m2p3p4p?size=story&format=png`
 
 ### Embedding
 
@@ -83,11 +91,12 @@ HTML:
 ### Tip
 
 Any share URL from the playground can be turned into an image by swapping the
-`?tile=` query for the `/img/` path:
+`?tile=` query for the `/img/` path (add `size` / `format` from the save dialog
+when needed):
 
 ```
 https://mahjong.chingru.com/?tile=123m456p_5z&theme=color&color=AA7942
-https://mahjong.chingru.com/img/123m456p_5z?theme=color&color=AA7942
+https://mahjong.chingru.com/img/123m456p_5z?theme=color&color=AA7942&size=default
 ```
 
 ## Pages

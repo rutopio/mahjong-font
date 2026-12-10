@@ -44,6 +44,11 @@ test("image api query params round-trip size and format", async () => {
     layout: "default",
     format: "svg",
   });
-  assert.equal(natural.get("size"), null);
+  assert.equal(natural.get("size"), "default");
   assert.equal(natural.get("format"), null);
+
+  const explicitDefault = params.readImageApiOptions(
+    new URLSearchParams("size=default")
+  );
+  assert.equal(explicitDefault.size, "default");
 });

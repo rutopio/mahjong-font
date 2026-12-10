@@ -119,11 +119,13 @@ into `src/data/tiles-data.json`, which the web app and the Image API both read.
 
 ## Image API
 
-Add a tile string to the URL path to generate an SVG image for embedding. The tile path is required (up to 512 characters).
-Theme and color fall back to their defaults when omitted.
+Add a tile string to the URL path to generate an embeddable image. The response
+is SVG by default; use `format=png` or `format=jpg` for raster output. The tile
+path is required (up to 512 characters). `theme`, `color`, `size`, and `format`
+fall back to their defaults when omitted.
 
 ```
-https://mahjong.chingru.com/img/<tile>?theme=color&color=AA7942
+https://mahjong.chingru.com/img/<tile>?theme=color&color=AA7942&size=default
 ```
 
 | Parameter | Location | Type            | Default  | Description                                                                  |
@@ -131,10 +133,10 @@ https://mahjong.chingru.com/img/<tile>?theme=color&color=AA7942
 | `tile`    | path     | `string`        | required | Tile string (same [notation](#notation)). `_` for a gap, for example `123m456p_5z`. |
 | `theme`   | query    | `color \| color-dots \| mono` | `color`  | `color-dots` shows red-five markers; `mono` is monochrome. |
 | `color`   | query    | `string` (hex)  | `AA7942` | Main tile color, six-digit hex without `#`. Applies to both color themes. |
+| `size`    | query    | `default \| story \| square \| wide` | `default` | Canvas aspect ratio; `default` matches the diagram’s natural size (same as **Default** in the save dialog). |
+| `format`  | query    | `png \| jpg`    | SVG      | Omit for SVG. PNG/JPG use the same canvas rules as the save dialog. |
 
-The SVG is rendered at a fixed height of 500px; width scales proportionally.
-
-It is a vector, so you can resize it freely when embedding. For example:
+For example:
 
 ```md
 ![Mahjong tile diagram: 7m7m7m2p3p4p8p8p8p4s5s6s8s_8s](https://mahjong.chingru.com/img/7m7m7m2p3p4p8p8p8p4s5s6s8s_8s)
