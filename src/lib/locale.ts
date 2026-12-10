@@ -1,6 +1,16 @@
 // Language codes use BCP-47 casing; URL prefixes use lowercase underscores.
 
-export type Locale = "ja" | "en" | "zh-TW" | "zh-CN" | "ko";
+export type Locale =
+  | "ja"
+  | "en"
+  | "zh-TW"
+  | "zh-CN"
+  | "ko"
+  | "fr"
+  | "de"
+  | "es"
+  | "id"
+  | "vi";
 
 export interface LocaleMeta {
   /** i18next language code (matches the resources keys in lib/i18n.ts) */
@@ -18,6 +28,11 @@ const LOCALES: [LocaleMeta, ...LocaleMeta[]] = [
   { code: "zh-TW", prefix: "/zh_tw", htmlLang: "zh-Hant", label: "繁體中文" },
   { code: "zh-CN", prefix: "/zh_cn", htmlLang: "zh-Hans", label: "简体中文" },
   { code: "ko", prefix: "/ko", htmlLang: "ko", label: "한국어" },
+  { code: "fr", prefix: "/fr", htmlLang: "fr", label: "Français" },
+  { code: "de", prefix: "/de", htmlLang: "de", label: "Deutsch" },
+  { code: "es", prefix: "/es", htmlLang: "es", label: "Español" },
+  { code: "id", prefix: "/id", htmlLang: "id", label: "Bahasa Indonesia" },
+  { code: "vi", prefix: "/vi", htmlLang: "vi", label: "Tiếng Việt" },
 ];
 
 const DEFAULT_LOCALE: LocaleMeta = LOCALES[0];

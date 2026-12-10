@@ -1,6 +1,16 @@
 const TRAILING_SLASHES_RE = /\/+$/;
 
-export type Lang = "ja" | "en" | "zh-TW" | "zh-CN" | "ko";
+export type Lang =
+  | "ja"
+  | "en"
+  | "zh-TW"
+  | "zh-CN"
+  | "ko"
+  | "fr"
+  | "de"
+  | "es"
+  | "id"
+  | "vi";
 export type Page = "home" | "api" | "about";
 
 export interface RouteMeta {
@@ -99,6 +109,91 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
         "Mahjong Font는 패보 문자열로 컬러 또는 흑백 마작패 이미지를 제작하는 도구입니다.",
     },
   },
+  fr: {
+    home: {
+      title: "Générateur d'images de tuiles de mahjong",
+      description:
+        "Créez de belles images de tuiles de mahjong à partir de notations personnalisables. Thèmes monochrome et couleur disponibles.",
+    },
+    api: {
+      title: "Image API | Générateur d'images de tuiles de mahjong",
+      description:
+        "Insérez une notation de tuiles dans le chemin URL pour obtenir une image SVG intégrable. Les paramètres omis utilisent les valeurs par défaut.",
+    },
+    about: {
+      title: "À propos | Générateur d'images de tuiles de mahjong",
+      description:
+        "Mahjong Font crée des diagrammes de tuiles de mahjong en couleur ou en noir et blanc à partir de chaînes de notation.",
+    },
+  },
+  de: {
+    home: {
+      title: "Mahjong-Stein-Bildgenerator",
+      description:
+        "Erstellen Sie schöne Mahjong-Stein-Bilder mit anpassbarer Notation. Unterstützt monochrome und farbige Designs.",
+    },
+    api: {
+      title: "Image API | Mahjong-Stein-Bildgenerator",
+      description:
+        "Geben Sie eine Steinnotation im URL-Pfad ein, um ein einbettbares SVG-Bild zu erhalten. Fehlende Parameter verwenden Standardwerte.",
+    },
+    about: {
+      title: "Über | Mahjong-Stein-Bildgenerator",
+      description:
+        "Mahjong Font erstellt farbige oder schwarz-weiße Mahjong-Stein-Diagramme aus Notationszeichenketten.",
+    },
+  },
+  es: {
+    home: {
+      title: "Generador de imágenes de fichas de mahjong",
+      description:
+        "Crea hermosas imágenes de fichas de mahjong con notación personalizable. Compatible con temas monocromo y color.",
+    },
+    api: {
+      title: "Image API | Generador de imágenes de fichas de mahjong",
+      description:
+        "Introduce una notación de fichas en la ruta URL para obtener una imagen SVG incrustable. Los parámetros omitidos usan valores predeterminados.",
+    },
+    about: {
+      title: "Acerca de | Generador de imágenes de fichas de mahjong",
+      description:
+        "Mahjong Font crea diagramas de fichas de mahjong en color o blanco y negro a partir de cadenas de notación.",
+    },
+  },
+  id: {
+    home: {
+      title: "Pembuat Gambar Batu Mahjong",
+      description:
+        "Buat gambar batu mahjong yang indah dengan notasi yang dapat disesuaikan. Mendukung tema monokrom dan warna.",
+    },
+    api: {
+      title: "Image API | Pembuat Gambar Batu Mahjong",
+      description:
+        "Masukkan notasi batu di jalur URL untuk mendapatkan gambar SVG yang bisa disematkan. Parameter yang dihilangkan menggunakan nilai default.",
+    },
+    about: {
+      title: "Tentang | Pembuat Gambar Batu Mahjong",
+      description:
+        "Mahjong Font membuat diagram batu mahjong berwarna atau hitam-putih dari string notasi.",
+    },
+  },
+  vi: {
+    home: {
+      title: "Công cụ tạo hình quân mạt chược",
+      description:
+        "Tạo hình ảnh quân mạt chược đẹp mắt với ký hiệu tùy chỉnh. Hỗ trợ chế độ đen trắng và màu.",
+    },
+    api: {
+      title: "Image API | Công cụ tạo hình quân mạt chược",
+      description:
+        "Nhập chuỗi ký hiệu vào đường dẫn URL để nhận hình ảnh SVG có thể nhúng. Các tham số bỏ qua sẽ dùng giá trị mặc định.",
+    },
+    about: {
+      title: "Giới thiệu | Công cụ tạo hình quân mạt chược",
+      description:
+        "Mahjong Font tạo sơ đồ quân mạt chược màu hoặc đen trắng từ chuỗi ký hiệu.",
+    },
+  },
 };
 
 export const OG_LOCALE: Record<Lang, string> = {
@@ -107,6 +202,11 @@ export const OG_LOCALE: Record<Lang, string> = {
   "zh-TW": "zh_TW",
   "zh-CN": "zh_CN",
   ko: "ko_KR",
+  fr: "fr_FR",
+  de: "de_DE",
+  es: "es_ES",
+  id: "id_ID",
+  vi: "vi_VN",
 };
 
 export const HREFLANG: Record<Lang, string> = {
@@ -115,6 +215,11 @@ export const HREFLANG: Record<Lang, string> = {
   "zh-TW": "zh-Hant",
   "zh-CN": "zh-Hans",
   ko: "ko",
+  fr: "fr",
+  de: "de",
+  es: "es",
+  id: "id",
+  vi: "vi",
 };
 
 const IMAGE_ALT: Record<Lang, string> = {
@@ -123,6 +228,11 @@ const IMAGE_ALT: Record<Lang, string> = {
   "zh-TW": "麻雀牌圖，牌譜：",
   "zh-CN": "麻将牌图，牌谱：",
   ko: "마작패 이미지, 패보: ",
+  fr: "Diagramme de tuiles de mahjong, notation : ",
+  de: "Mahjong-Steindiagramm, Notation: ",
+  es: "Diagrama de fichas de mahjong, notación: ",
+  id: "Diagram batu mahjong, notasi: ",
+  vi: "Sơ đồ quân mạt chược, ký hiệu: ",
 };
 
 export function imageAltFor(lang: Lang, tile: string): string {
@@ -135,9 +245,25 @@ const PREFIX: Record<Lang, string> = {
   "zh-TW": "/zh_tw",
   "zh-CN": "/zh_cn",
   ko: "/ko",
+  fr: "/fr",
+  de: "/de",
+  es: "/es",
+  id: "/id",
+  vi: "/vi",
 };
 
-export const LANGS: Lang[] = ["ja", "en", "zh-TW", "zh-CN", "ko"];
+export const LANGS: Lang[] = [
+  "ja",
+  "en",
+  "zh-TW",
+  "zh-CN",
+  "ko",
+  "fr",
+  "de",
+  "es",
+  "id",
+  "vi",
+];
 
 export function pathFor(lang: Lang, page: Page): string {
   const base = page === "home" ? "/" : `/${page}`;

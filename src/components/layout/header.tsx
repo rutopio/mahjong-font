@@ -34,6 +34,11 @@ const GITHUB_LABEL: Record<Locale, string> = {
   "zh-TW": "GitHub 原始碼（在新分頁開啟）",
   "zh-CN": "GitHub 源代码（在新标签页打开）",
   ko: "GitHub 저장소 (새 탭에서 열기)",
+  fr: "Dépôt GitHub (ouvre un nouvel onglet)",
+  de: "GitHub-Repository (öffnet neuen Tab)",
+  es: "Repositorio GitHub (abre en nueva pestaña)",
+  id: "Repositori GitHub (buka di tab baru)",
+  vi: "Kho GitHub (mở trong tab mới)",
 };
 
 export function Header() {
@@ -74,15 +79,20 @@ export function Header() {
     <SiteHeader
       className="bg-background font-heading"
       label={
-        language === "ja"
-          ? "メインナビゲーション"
-          : language === "en"
-            ? "Main navigation"
-            : language === "zh-TW"
-              ? "主要導覽"
-              : language === "ko"
-                ? "메인 내비게이션"
-                : "主要导航"
+        (
+          {
+            ja: "メインナビゲーション",
+            en: "Main navigation",
+            "zh-TW": "主要導覽",
+            "zh-CN": "主要导航",
+            ko: "메인 내비게이션",
+            fr: "Navigation principale",
+            de: "Hauptnavigation",
+            es: "Navegación principal",
+            id: "Navigasi utama",
+            vi: "Điều hướng chính",
+          } satisfies Record<Locale, string>
+        )[language]
       }
       brand={
         <Link
