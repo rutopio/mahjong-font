@@ -33,6 +33,7 @@ const GITHUB_LABEL: Record<Locale, string> = {
   en: "GitHub repository (opens in a new tab)",
   "zh-TW": "GitHub 原始碼（在新分頁開啟）",
   "zh-CN": "GitHub 源代码（在新标签页打开）",
+  ko: "GitHub 저장소 (새 탭에서 열기)",
 };
 
 export function Header() {
@@ -79,7 +80,9 @@ export function Header() {
             ? "Main navigation"
             : language === "zh-TW"
               ? "主要導覽"
-              : "主要导航"
+              : language === "ko"
+                ? "메인 내비게이션"
+                : "主要导航"
       }
       brand={
         <Link

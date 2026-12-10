@@ -5,12 +5,13 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import { readImageApiOptions } from "./src/lib/image-api-params";
-import { renderImageApiResponse } from "./src/lib/image-api-render";
 import { decodeImageTilePath } from "./src/lib/image-input";
 import type { TilesData } from "./src/lib/tiles-data";
 import { decodeFromQuery } from "./src/lib/url-state";
 
 // Vite does not run Pages Functions, so mirror the Image API during development.
+// The render module imports @resvg/resvg-wasm which requires Vite's transform
+// pipeline (not jiti), so it is loaded lazily via server.ssrLoadModule.
 function imgBadgePlugin(): Plugin {
   const data = JSON.parse(
     readFileSync(path.resolve(__dirname, "src/data/tiles-data.json"), "utf8")
@@ -35,6 +36,9 @@ function imgBadgePlugin(): Plugin {
           const state = decodeFromQuery(url.search, tile);
           const { size, format } = readImageApiOptions(url.searchParams);
           try {
+            const { renderImageApiResponse } = (await server.ssrLoadModule(
+              "./src/lib/image-api-render"
+            )) as typeof import("./src/lib/image-api-render");
             const rendered = await renderImageApiResponse({
               text: state.input,
               theme: state.theme,

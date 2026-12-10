@@ -3,6 +3,7 @@ import { initReactI18next } from "react-i18next";
 
 import translationEN from "@/locales/en.json";
 import translationJA from "@/locales/ja.json";
+import translationKO from "@/locales/ko.json";
 import translationZHCN from "@/locales/zh-CN.json";
 import translationZHTW from "@/locales/zh-TW.json";
 
@@ -11,6 +12,7 @@ const resources = {
   "zh-TW": { translation: translationZHTW },
   "zh-CN": { translation: translationZHCN },
   ja: { translation: translationJA },
+  ko: { translation: translationKO },
 };
 
 // Route entry controls language; browser detection would disagree with shared URLs.

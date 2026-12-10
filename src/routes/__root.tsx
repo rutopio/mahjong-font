@@ -29,6 +29,7 @@ const SKIP_LABEL = {
   en: "Skip to main content",
   "zh-TW": "跳到主要內容",
   "zh-CN": "跳到主要内容",
+  ko: "본문으로 건너뛰기",
 } as const;
 
 export const Route = createRootRoute({

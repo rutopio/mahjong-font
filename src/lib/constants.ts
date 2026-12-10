@@ -15,6 +15,7 @@ export const languages: LanguageOption[] = [
   { value: "en", label: "English" },
   { value: "zh-TW", label: "繁體中文" },
   { value: "zh-CN", label: "简体中文" },
+  { value: "ko", label: "한국어" },
 ];
 
 interface FontDownload {

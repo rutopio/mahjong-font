@@ -1,6 +1,6 @@
 const TRAILING_SLASHES_RE = /\/+$/;
 
-export type Lang = "ja" | "en" | "zh-TW" | "zh-CN";
+export type Lang = "ja" | "en" | "zh-TW" | "zh-CN" | "ko";
 export type Page = "home" | "api" | "about";
 
 export interface RouteMeta {
@@ -82,6 +82,23 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
       description: "Mahjong Font 能用牌谱文字制作彩色或黑白麻将牌图。",
     },
   },
+  ko: {
+    home: {
+      title: "마작패 이미지 제작 도구 | Mahjong Tile Image Generator",
+      description:
+        "패보로 아름다운 마작패 이미지를 제작합니다. 흑백과 컬러 테마를 지원하며, OpenType 기능이 탑재된 폰트로 렌더링합니다.",
+    },
+    api: {
+      title: "Image API | 마작패 이미지 제작 도구",
+      description:
+        "패보를 URL 경로에 넣으면 바로 삽입할 수 있는 SVG 이미지를 얻을 수 있습니다. 테마와 색상을 생략하면 기본값이 적용됩니다.",
+    },
+    about: {
+      title: "소개 | 마작패 이미지 제작 도구",
+      description:
+        "Mahjong Font는 패보 문자열로 컬러 또는 흑백 마작패 이미지를 제작하는 도구입니다.",
+    },
+  },
 };
 
 export const OG_LOCALE: Record<Lang, string> = {
@@ -89,6 +106,7 @@ export const OG_LOCALE: Record<Lang, string> = {
   en: "en_US",
   "zh-TW": "zh_TW",
   "zh-CN": "zh_CN",
+  ko: "ko_KR",
 };
 
 export const HREFLANG: Record<Lang, string> = {
@@ -96,6 +114,7 @@ export const HREFLANG: Record<Lang, string> = {
   en: "en",
   "zh-TW": "zh-Hant",
   "zh-CN": "zh-Hans",
+  ko: "ko",
 };
 
 const IMAGE_ALT: Record<Lang, string> = {
@@ -103,6 +122,7 @@ const IMAGE_ALT: Record<Lang, string> = {
   en: "Mahjong tile diagram, notation: ",
   "zh-TW": "麻雀牌圖，牌譜：",
   "zh-CN": "麻将牌图，牌谱：",
+  ko: "마작패 이미지, 패보: ",
 };
 
 export function imageAltFor(lang: Lang, tile: string): string {
@@ -114,9 +134,10 @@ const PREFIX: Record<Lang, string> = {
   en: "/en",
   "zh-TW": "/zh_tw",
   "zh-CN": "/zh_cn",
+  ko: "/ko",
 };
 
-export const LANGS: Lang[] = ["ja", "en", "zh-TW", "zh-CN"];
+export const LANGS: Lang[] = ["ja", "en", "zh-TW", "zh-CN", "ko"];
 
 export function pathFor(lang: Lang, page: Page): string {
   const base = page === "home" ? "/" : `/${page}`;

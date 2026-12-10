@@ -65,6 +65,15 @@ const LABELS = {
     copy: "复制色码",
     copied: "色码已复制",
   },
+  ko: {
+    picker: "패면 색상 선택",
+    area: "채도와 밝기",
+    hue: "색조",
+    eyedropper: "스포이트",
+    hex: "16진수 색상 코드",
+    copy: "색상 코드 복사",
+    copied: "색상 코드가 복사되었습니다",
+  },
 } as const;
 
 function EyeDropperButton() {

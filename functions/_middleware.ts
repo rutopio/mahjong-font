@@ -82,6 +82,7 @@ export const onRequest: PagesFunction = async ({ request, next }) => {
   const enAlt = `${url.origin}${pathFor("en", route.page)}`;
   const zhTwAlt = `${url.origin}${pathFor("zh-TW", route.page)}`;
   const zhCnAlt = `${url.origin}${pathFor("zh-CN", route.page)}`;
+  const koAlt = `${url.origin}${pathFor("ko", route.page)}`;
 
   return new HTMLRewriter()
     .on("html", new LangRewriter(HREFLANG[route.lang]))
@@ -92,6 +93,7 @@ export const onRequest: PagesFunction = async ({ request, next }) => {
     .on('link[hreflang="en"]', new MetaHrefRewriter(enAlt))
     .on('link[hreflang="zh-Hant"]', new MetaHrefRewriter(zhTwAlt))
     .on('link[hreflang="zh-Hans"]', new MetaHrefRewriter(zhCnAlt))
+    .on('link[hreflang="ko"]', new MetaHrefRewriter(koAlt))
     .on('link[hreflang="x-default"]', new MetaHrefRewriter(jaAlt))
     .on('meta[property="og:url"]', setContent(pageUrl))
     .on('meta[property="og:locale"]', setContent(locale))

@@ -7,6 +7,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/"/>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
@@ -17,6 +18,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/"/>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
@@ -27,6 +29,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/"/>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
@@ -37,6 +40,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/"/>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://mahjong.chingru.com/ko</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/"/>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
@@ -47,6 +62,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/api"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/api"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/api"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/api"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/api"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -57,6 +73,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/api"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/api"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/api"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/api"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/api"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -67,6 +84,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/api"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/api"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/api"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/api"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/api"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -77,6 +95,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/api"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/api"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/api"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/api"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/api"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mahjong.chingru.com/ko/api</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/api"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/api"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/api"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/api"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/api"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/api"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -87,6 +117,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/about"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/about"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/about"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/about"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -97,6 +128,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/about"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/about"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/about"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/about"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -107,6 +139,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/about"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/about"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/about"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/about"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -117,6 +150,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/about"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/about"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/about"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/about"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mahjong.chingru.com/ko/about</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/about"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/about"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
