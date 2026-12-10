@@ -11,9 +11,8 @@ import {
 import { ensureResvgWasm } from "./resvg-wasm";
 import type { TilesData } from "./tiles-data";
 
-// Web embeds need fewer pixels than downloads; also bound Workers memory.
-const MAX_WEB_WIDTH = 1600;
-const MAX_WEB_HEIGHT = 960;
+// Bound RGBA buffers (and the JPEG encoder's copies) within Workers memory.
+const MAX_RASTER_PIXELS = 4_000_000;
 
 function encodeJpegPixels(image: {
   data: Uint8Array;
@@ -71,14 +70,16 @@ export async function renderImageApiResponse({
 
   const rasterSvg = augmentSvgForRaster(svg, size, format);
   const { width, height } = parseSvgPixelSize(rasterSvg);
-  const renderWidth = Math.max(
+  let renderWidth = Math.max(
     1,
-    Math.min(
-      width,
-      MAX_WEB_WIDTH,
-      Math.floor((width * MAX_WEB_HEIGHT) / height)
-    )
+    Math.min(width, Math.floor(Math.sqrt((MAX_RASTER_PIXELS * width) / height)))
   );
+  while (
+    renderWidth * Math.ceil((renderWidth * height) / width) >
+    MAX_RASTER_PIXELS
+  ) {
+    renderWidth--;
+  }
   await ensureResvgWasm(wasmModule);
   const resvg = new Resvg(rasterSvg, {
     fitTo: { mode: "width", value: renderWidth },

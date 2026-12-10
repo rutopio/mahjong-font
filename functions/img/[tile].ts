@@ -20,7 +20,7 @@ export const onRequestGet: PagesFunction = async (context) => {
   const state = decodeFromQuery(url.search, tile);
   const { size, format } = readImageApiOptions(url.searchParams);
 
-  const cache = await caches.open("mahjong-images-web-v1");
+  const cache = await caches.open("mahjong-images-web-v2");
   const cached = await cache.match(request);
   if (cached) return cached;
 

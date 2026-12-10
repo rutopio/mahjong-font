@@ -120,8 +120,9 @@ is SVG by default; use `format=png` or `format=jpg` for raster output. The tile
 path is required (up to 512 characters). `theme`, `color`, `size`, and `format`
 fall back to their defaults when omitted.
 SVG keeps the selected canvas's intrinsic dimensions. PNG and JPG preserve its
-proportions but are scaled to fit within 1600×960 pixels for web use. For
-`story`, `square`, and `wide`, this produces 540×960, 960×960, and 1280×960.
+proportions and are scaled down only when they exceed 4 million pixels. The
+`story`, `square`, and `wide` raster sizes remain 1080×1920, 1080×1080, and
+1440×1080.
 
 ```
 https://mahjong.chingru.com/img/<tile>?theme=color&color=AA7942&size=default
@@ -133,7 +134,7 @@ https://mahjong.chingru.com/img/<tile>?theme=color&color=AA7942&size=default
 | `theme`   | query    | `color \| color-dots \| mono` | `color`  | `color-dots` shows red-five markers; `mono` is monochrome. |
 | `color`   | query    | `string` (hex)  | `AA7942` | Main tile color, six-digit hex without `#`. Applies to both color themes. |
 | `size`    | query    | `default \| story \| square \| wide` | `default` | Canvas aspect ratio; `default` matches the diagram’s natural size (same as **Default** in the save dialog). |
-| `format`  | query    | `png \| jpg`    | SVG      | Omit for SVG. PNG/JPG use web-sized rasters with the selected canvas layout. |
+| `format`  | query    | `png \| jpg`    | SVG      | Omit for SVG. PNG/JPG use the selected canvas layout, capped at 4 million pixels. |
 
 For example:
 
