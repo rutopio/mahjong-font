@@ -52,9 +52,9 @@ const EXAMPLES: { id: string; labelKey: string; path: string }[] = [
     path: "/img/1z2z3z4z5z6z7z?theme=mono",
   },
   {
-    id: "example-story-png",
-    labelKey: "imgApi.exampleStoryPng",
-    path: "/img/7m7m7m2p3p4p?size=story&format=png",
+    id: "example-wide-jpg",
+    labelKey: "imgApi.exampleWideJpg",
+    path: "/img/7m7m7m2p3p4p?size=wide&format=jpg",
   },
 ];
 
@@ -292,9 +292,14 @@ export function ApiDocsPage() {
                 <ArticleSection
                   key={ex.id}
                   heading={
-                    <ArticleHeading id={ex.id} level={3}>
-                      {label}
-                    </ArticleHeading>
+                    <>
+                      {ex.id === "example-wide-jpg" && (
+                        <span id="example-story-png" aria-hidden="true" />
+                      )}
+                      <ArticleHeading id={ex.id} level={3}>
+                        {label}
+                      </ArticleHeading>
+                    </>
                   }
                 >
                   <code className="bg-muted block overflow-x-auto rounded-md px-4 py-3 font-mono text-base whitespace-nowrap">
@@ -305,8 +310,8 @@ export function ApiDocsPage() {
                       src={ex.path}
                       alt={label}
                       className={
-                        ex.id === "example-story-png"
-                          ? "h-auto max-h-256 w-auto max-w-full rounded-md border"
+                        ex.id === "example-wide-jpg"
+                          ? "h-auto max-h-72 w-auto max-w-full rounded-md border"
                           : "h-auto max-h-20 w-auto max-w-full"
                       }
                     />

@@ -181,7 +181,7 @@
     "exampleColor": "色を指定",
     "exampleColorDots": "赤牌の目印を表示",
     "exampleMono": "モノクロテーマ",
-    "exampleStoryPng": "Story キャンバス（PNG+story）",
+    "exampleWideJpg": "Wide キャンバス（JPG+wide）",
     "embedHeading": "埋め込み方法",
     "embedAlt": "麻雀牌の画像、牌譜：{{tile}}",
     "copyAria": "リンクをコピー",
