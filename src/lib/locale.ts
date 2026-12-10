@@ -9,6 +9,8 @@ export type Locale =
   | "fr"
   | "de"
   | "es"
+  | "pt"
+  | "nl"
   | "id"
   | "vi";
 
@@ -31,6 +33,8 @@ const LOCALES: [LocaleMeta, ...LocaleMeta[]] = [
   { code: "fr", prefix: "/fr", htmlLang: "fr", label: "Français" },
   { code: "de", prefix: "/de", htmlLang: "de", label: "Deutsch" },
   { code: "es", prefix: "/es", htmlLang: "es", label: "Español" },
+  { code: "pt", prefix: "/pt", htmlLang: "pt", label: "Português" },
+  { code: "nl", prefix: "/nl", htmlLang: "nl", label: "Nederlands" },
   { code: "id", prefix: "/id", htmlLang: "id", label: "Bahasa Indonesia" },
   { code: "vi", prefix: "/vi", htmlLang: "vi", label: "Tiếng Việt" },
 ];

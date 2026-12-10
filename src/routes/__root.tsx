@@ -33,6 +33,8 @@ const SKIP_LABEL = {
   fr: "Aller au contenu principal",
   de: "Zum Hauptinhalt springen",
   es: "Ir al contenido principal",
+  pt: "Ir para o conteúdo principal",
+  nl: "Ga naar hoofdinhoud",
   id: "Langsung ke konten utama",
   vi: "Chuyển đến nội dung chính",
 } as const;

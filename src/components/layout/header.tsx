@@ -37,6 +37,8 @@ const GITHUB_LABEL: Record<Locale, string> = {
   fr: "Dépôt GitHub (ouvre un nouvel onglet)",
   de: "GitHub-Repository (öffnet neuen Tab)",
   es: "Repositorio GitHub (abre en nueva pestaña)",
+  pt: "Repositório GitHub (abre num novo separador)",
+  nl: "GitHub-repository (opent in nieuw tabblad)",
   id: "Repositori GitHub (buka di tab baru)",
   vi: "Kho GitHub (mở trong tab mới)",
 };
@@ -89,6 +91,8 @@ export function Header() {
             fr: "Navigation principale",
             de: "Hauptnavigation",
             es: "Navegación principal",
+            pt: "Navegação principal",
+            nl: "Hoofdnavigatie",
             id: "Navigasi utama",
             vi: "Điều hướng chính",
           } satisfies Record<Locale, string>

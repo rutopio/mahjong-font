@@ -86,6 +86,8 @@ export const onRequest: PagesFunction = async ({ request, next }) => {
   const frAlt = `${url.origin}${pathFor("fr", route.page)}`;
   const deAlt = `${url.origin}${pathFor("de", route.page)}`;
   const esAlt = `${url.origin}${pathFor("es", route.page)}`;
+  const ptAlt = `${url.origin}${pathFor("pt", route.page)}`;
+  const nlAlt = `${url.origin}${pathFor("nl", route.page)}`;
   const idAlt = `${url.origin}${pathFor("id", route.page)}`;
   const viAlt = `${url.origin}${pathFor("vi", route.page)}`;
 
@@ -102,6 +104,8 @@ export const onRequest: PagesFunction = async ({ request, next }) => {
     .on('link[hreflang="fr"]', new MetaHrefRewriter(frAlt))
     .on('link[hreflang="de"]', new MetaHrefRewriter(deAlt))
     .on('link[hreflang="es"]', new MetaHrefRewriter(esAlt))
+    .on('link[hreflang="pt"]', new MetaHrefRewriter(ptAlt))
+    .on('link[hreflang="nl"]', new MetaHrefRewriter(nlAlt))
     .on('link[hreflang="id"]', new MetaHrefRewriter(idAlt))
     .on('link[hreflang="vi"]', new MetaHrefRewriter(viAlt))
     .on('link[hreflang="x-default"]', new MetaHrefRewriter(jaAlt))

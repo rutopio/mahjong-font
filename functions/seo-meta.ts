@@ -9,6 +9,8 @@ export type Lang =
   | "fr"
   | "de"
   | "es"
+  | "pt"
+  | "nl"
   | "id"
   | "vi";
 export type Page = "home" | "api" | "about";
@@ -160,6 +162,40 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
         "Mahjong Font crea diagramas de fichas de mahjong en color o blanco y negro a partir de cadenas de notación.",
     },
   },
+  pt: {
+    home: {
+      title: "Gerador de imagens de pedras de mahjong",
+      description:
+        "Crie belas imagens de pedras de mahjong com notação personalizável. Suporta temas a preto e branco e colorido.",
+    },
+    api: {
+      title: "Image API | Gerador de imagens de pedras de mahjong",
+      description:
+        "Insira uma notação de pedras no caminho do URL para obter uma imagem SVG incorporável. Parâmetros omitidos utilizam valores predefinidos.",
+    },
+    about: {
+      title: "Sobre | Gerador de imagens de pedras de mahjong",
+      description:
+        "Mahjong Font cria diagramas de pedras de mahjong a cores ou a preto e branco a partir de cadeias de notação.",
+    },
+  },
+  nl: {
+    home: {
+      title: "Mahjong-stenen afbeeldinggenerator",
+      description:
+        "Maak prachtige afbeeldingen van mahjong-stenen met aanpasbare notatie. Ondersteunt zwart-wit en gekleurde thema's.",
+    },
+    api: {
+      title: "Image API | Mahjong-stenen afbeeldinggenerator",
+      description:
+        "Voeg een steennotatie toe aan het URL-pad om een insluitbare SVG-afbeelding te krijgen. Weggelaten parameters gebruiken standaardwaarden.",
+    },
+    about: {
+      title: "Over | Mahjong-stenen afbeeldinggenerator",
+      description:
+        "Mahjong Font maakt gekleurde of zwart-witte mahjong-steendiagrammen van notatietekens.",
+    },
+  },
   id: {
     home: {
       title: "Pembuat Gambar Batu Mahjong",
@@ -205,6 +241,8 @@ export const OG_LOCALE: Record<Lang, string> = {
   fr: "fr_FR",
   de: "de_DE",
   es: "es_ES",
+  pt: "pt_PT",
+  nl: "nl_NL",
   id: "id_ID",
   vi: "vi_VN",
 };
@@ -218,6 +256,8 @@ export const HREFLANG: Record<Lang, string> = {
   fr: "fr",
   de: "de",
   es: "es",
+  pt: "pt",
+  nl: "nl",
   id: "id",
   vi: "vi",
 };
@@ -231,6 +271,8 @@ const IMAGE_ALT: Record<Lang, string> = {
   fr: "Diagramme de tuiles de mahjong, notation : ",
   de: "Mahjong-Steindiagramm, Notation: ",
   es: "Diagrama de fichas de mahjong, notación: ",
+  pt: "Diagrama de pedras de mahjong, notação: ",
+  nl: "Mahjong-steendiagram, notatie: ",
   id: "Diagram batu mahjong, notasi: ",
   vi: "Sơ đồ quân mạt chược, ký hiệu: ",
 };
@@ -248,6 +290,8 @@ const PREFIX: Record<Lang, string> = {
   fr: "/fr",
   de: "/de",
   es: "/es",
+  pt: "/pt",
+  nl: "/nl",
   id: "/id",
   vi: "/vi",
 };
@@ -261,6 +305,8 @@ export const LANGS: Lang[] = [
   "fr",
   "de",
   "es",
+  "pt",
+  "nl",
   "id",
   "vi",
 ];

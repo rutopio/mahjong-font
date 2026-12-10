@@ -19,6 +19,8 @@ export const languages: LanguageOption[] = [
   { value: "fr", label: "Français" },
   { value: "de", label: "Deutsch" },
   { value: "es", label: "Español" },
+  { value: "pt", label: "Português" },
+  { value: "nl", label: "Nederlands" },
   { value: "id", label: "Bahasa Indonesia" },
   { value: "vi", label: "Tiếng Việt" },
 ];

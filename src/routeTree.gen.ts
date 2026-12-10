@@ -10,11 +10,15 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LocaleRouteRouteImport } from './routes/$locale/route'
+import { Route as LocaleIndexRouteImport } from './routes/$locale/index'
 import { Route as AboutIndexRouteImport } from './routes/about/index'
 import { Route as ApiIndexRouteImport } from './routes/api/index'
 import { Route as EnIndexRouteImport } from './routes/en/index'
 import { Route as Zh_cnIndexRouteImport } from './routes/zh_cn/index'
 import { Route as Zh_twIndexRouteImport } from './routes/zh_tw/index'
+import { Route as LocaleAboutIndexRouteImport } from './routes/$locale/about/index'
+import { Route as LocaleApiIndexRouteImport } from './routes/$locale/api/index'
 import { Route as EnAboutIndexRouteImport } from './routes/en/about/index'
 import { Route as EnApiIndexRouteImport } from './routes/en/api/index'
 import { Route as Zh_cnAboutIndexRouteImport } from './routes/zh_cn/about/index'
@@ -26,6 +30,16 @@ const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleRouteRoute = LocaleRouteRouteImport.update({
+  id: '/$locale',
+  path: '/$locale',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleIndexRoute = LocaleIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LocaleRouteRoute,
 } as any)
 const AboutIndexRoute = AboutIndexRouteImport.update({
   id: '/about/',
@@ -51,6 +65,16 @@ const Zh_twIndexRoute = Zh_twIndexRouteImport.update({
   id: '/zh_tw/',
   path: '/zh_tw/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleAboutIndexRoute = LocaleAboutIndexRouteImport.update({
+  id: '/about/',
+  path: '/about/',
+  getParentRoute: () => LocaleRouteRoute,
+} as any)
+const LocaleApiIndexRoute = LocaleApiIndexRouteImport.update({
+  id: '/api/',
+  path: '/api/',
+  getParentRoute: () => LocaleRouteRoute,
 } as any)
 const EnAboutIndexRoute = EnAboutIndexRouteImport.update({
   id: '/en/about/',
@@ -85,11 +109,15 @@ const Zh_twApiIndexRoute = Zh_twApiIndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$locale': typeof LocaleRouteRouteWithChildren
+  '/$locale/': typeof LocaleIndexRoute
   '/about/': typeof AboutIndexRoute
   '/api/': typeof ApiIndexRoute
   '/en/': typeof EnIndexRoute
   '/zh_cn/': typeof Zh_cnIndexRoute
   '/zh_tw/': typeof Zh_twIndexRoute
+  '/$locale/about/': typeof LocaleAboutIndexRoute
+  '/$locale/api/': typeof LocaleApiIndexRoute
   '/en/about/': typeof EnAboutIndexRoute
   '/en/api/': typeof EnApiIndexRoute
   '/zh_cn/about/': typeof Zh_cnAboutIndexRoute
@@ -99,11 +127,14 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$locale': typeof LocaleIndexRoute
   '/about': typeof AboutIndexRoute
   '/api': typeof ApiIndexRoute
   '/en': typeof EnIndexRoute
   '/zh_cn': typeof Zh_cnIndexRoute
   '/zh_tw': typeof Zh_twIndexRoute
+  '/$locale/about': typeof LocaleAboutIndexRoute
+  '/$locale/api': typeof LocaleApiIndexRoute
   '/en/about': typeof EnAboutIndexRoute
   '/en/api': typeof EnApiIndexRoute
   '/zh_cn/about': typeof Zh_cnAboutIndexRoute
@@ -114,11 +145,15 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$locale': typeof LocaleRouteRouteWithChildren
+  '/$locale/': typeof LocaleIndexRoute
   '/about/': typeof AboutIndexRoute
   '/api/': typeof ApiIndexRoute
   '/en/': typeof EnIndexRoute
   '/zh_cn/': typeof Zh_cnIndexRoute
   '/zh_tw/': typeof Zh_twIndexRoute
+  '/$locale/about/': typeof LocaleAboutIndexRoute
+  '/$locale/api/': typeof LocaleApiIndexRoute
   '/en/about/': typeof EnAboutIndexRoute
   '/en/api/': typeof EnApiIndexRoute
   '/zh_cn/about/': typeof Zh_cnAboutIndexRoute
@@ -130,11 +165,15 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$locale'
+    | '/$locale/'
     | '/about/'
     | '/api/'
     | '/en/'
     | '/zh_cn/'
     | '/zh_tw/'
+    | '/$locale/about/'
+    | '/$locale/api/'
     | '/en/about/'
     | '/en/api/'
     | '/zh_cn/about/'
@@ -144,11 +183,14 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/$locale'
     | '/about'
     | '/api'
     | '/en'
     | '/zh_cn'
     | '/zh_tw'
+    | '/$locale/about'
+    | '/$locale/api'
     | '/en/about'
     | '/en/api'
     | '/zh_cn/about'
@@ -158,11 +200,15 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/$locale'
+    | '/$locale/'
     | '/about/'
     | '/api/'
     | '/en/'
     | '/zh_cn/'
     | '/zh_tw/'
+    | '/$locale/about/'
+    | '/$locale/api/'
     | '/en/about/'
     | '/en/api/'
     | '/zh_cn/about/'
@@ -173,6 +219,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LocaleRouteRoute: typeof LocaleRouteRouteWithChildren
   AboutIndexRoute: typeof AboutIndexRoute
   ApiIndexRoute: typeof ApiIndexRoute
   EnIndexRoute: typeof EnIndexRoute
@@ -194,6 +241,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/$locale': {
+      id: '/$locale'
+      path: '/$locale'
+      fullPath: '/$locale'
+      preLoaderRoute: typeof LocaleRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/': {
+      id: '/$locale/'
+      path: '/'
+      fullPath: '/$locale/'
+      preLoaderRoute: typeof LocaleIndexRouteImport
+      parentRoute: typeof LocaleRouteRoute
     }
     '/about/': {
       id: '/about/'
@@ -229,6 +290,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/zh_tw/'
       preLoaderRoute: typeof Zh_twIndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/$locale/about/': {
+      id: '/$locale/about/'
+      path: '/about'
+      fullPath: '/$locale/about/'
+      preLoaderRoute: typeof LocaleAboutIndexRouteImport
+      parentRoute: typeof LocaleRouteRoute
+    }
+    '/$locale/api/': {
+      id: '/$locale/api/'
+      path: '/api'
+      fullPath: '/$locale/api/'
+      preLoaderRoute: typeof LocaleApiIndexRouteImport
+      parentRoute: typeof LocaleRouteRoute
     }
     '/en/about/': {
       id: '/en/about/'
@@ -275,8 +350,25 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface LocaleRouteRouteChildren {
+  LocaleIndexRoute: typeof LocaleIndexRoute
+  LocaleAboutIndexRoute: typeof LocaleAboutIndexRoute
+  LocaleApiIndexRoute: typeof LocaleApiIndexRoute
+}
+
+const LocaleRouteRouteChildren: LocaleRouteRouteChildren = {
+  LocaleIndexRoute: LocaleIndexRoute,
+  LocaleAboutIndexRoute: LocaleAboutIndexRoute,
+  LocaleApiIndexRoute: LocaleApiIndexRoute,
+}
+
+const LocaleRouteRouteWithChildren = LocaleRouteRoute._addFileChildren(
+  LocaleRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LocaleRouteRoute: LocaleRouteRouteWithChildren,
   AboutIndexRoute: AboutIndexRoute,
   ApiIndexRoute: ApiIndexRoute,
   EnIndexRoute: EnIndexRoute,
