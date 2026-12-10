@@ -60,7 +60,7 @@ export function InputSection({
       </div>
 
       <div className="flex w-full flex-col gap-4 lg:flex-row lg:justify-between">
-        <div className="flex flex-col items-center gap-4 lg:flex-row">
+        <div className="flex flex-col items-center gap-4 lg:flex-row lg:flex-wrap lg:gap-2">
           <YakuSelector
             selectedOption={selectedOption}
             onOptionChange={onOptionChange}

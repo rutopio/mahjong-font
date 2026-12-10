@@ -2,8 +2,8 @@ import { useId } from "react";
 import { useTranslation } from "react-i18next";
 
 import { ColorPickerPopover } from "@/components/mahjong/color-picker-popover";
+import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Switch } from "@/components/ui/switch";
 import { themeOptions } from "@/lib/constants";
 
 interface ThemeSelectorProps {
@@ -27,7 +27,7 @@ export function ThemeSelector({
   const selectedTheme = isColorful ? "colorful" : "monochrome";
 
   return (
-    <div className="flex flex-wrap items-center justify-center gap-2">
+    <div className="flex flex-wrap items-center justify-center gap-2 lg:contents">
       <div className="bg-muted inline-flex h-9 rounded-lg p-[3px]">
         <RadioGroup
           aria-label={t("ui.theme")}
@@ -54,27 +54,26 @@ export function ThemeSelector({
         </RadioGroup>
       </div>
       {isColorful && (
-        <div className="inline-flex items-center gap-2">
+        <>
           <ColorPickerPopover color={tileColor} onColorChange={onColorChange} />
           <div
             className="border-input bg-background focus-within:ring-ring/50 data-[active=true]:border-primary/50 relative flex h-8 items-center gap-2 rounded-md border px-2.5 shadow-xs focus-within:ring-[3px]"
             data-active={theme === "colorful-dots"}
           >
+            <Checkbox
+              id={`${id}-red-indicator`}
+              className="focus-visible:ring-0"
+              checked={theme === "colorful-dots"}
+              onCheckedChange={onRedIndicatorChange}
+            />
             <label
               htmlFor={`${id}-red-indicator`}
               className="text-foreground cursor-pointer text-sm font-medium whitespace-nowrap"
             >
               {t("ui.showRedIndicator")}
             </label>
-            <Switch
-              id={`${id}-red-indicator`}
-              size="xs"
-              className="focus-visible:ring-0"
-              checked={theme === "colorful-dots"}
-              onCheckedChange={onRedIndicatorChange}
-            />
           </div>
-        </div>
+        </>
       )}
     </div>
   );

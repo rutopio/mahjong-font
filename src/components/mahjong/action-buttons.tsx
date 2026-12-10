@@ -108,15 +108,17 @@ export function ActionButtons({ text, theme, tileColor }: ActionButtonsProps) {
   };
 
   const handleCopyImageApi = async () => {
+    const url = getImageApiUrl();
     try {
-      await navigator.clipboard.writeText(getImageApiUrl());
-      toast.success(t("imgApi.copied"));
+      await navigator.clipboard.writeText(url);
+      toast.success(t("ui.imageLinkCopied"), { description: url });
     } catch {
       toast.error(t("imgApi.copyFailed"));
     }
   };
 
   const handleCopy = async () => {
+    const url = window.location.href;
     try {
       await copyLink();
       if (!mounted.current) return;
@@ -126,6 +128,7 @@ export function ActionButtons({ text, theme, tileColor }: ActionButtonsProps) {
         copyTimer.current = undefined;
         setCopied(false);
       }, 2000);
+      toast.success(t("imgApi.copied"), { description: url });
     } catch {
       toast.error(t("imgApi.copyFailed"));
     }
