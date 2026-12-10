@@ -304,7 +304,11 @@ export function ApiDocsPage() {
                     <img
                       src={ex.path}
                       alt={label}
-                      className="h-auto max-h-20 w-auto max-w-full"
+                      className={
+                        ex.id === "example-story-png"
+                          ? "h-auto max-h-256 w-auto max-w-full rounded-md border"
+                          : "h-auto max-h-20 w-auto max-w-full"
+                      }
                     />
                   </div>
                 </ArticleSection>
