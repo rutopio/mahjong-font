@@ -3,7 +3,7 @@ import { Article, ArticleSection } from "@rutopio/ui/article";
 import type { OutlineListItem as OutlineItem } from "@rutopio/ui/outline-list";
 import { PageIntro } from "@rutopio/ui/page-intro";
 import { Fragment, type ReactNode } from "react";
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import { ArticleHeading } from "@/components/article/article-heading";
 import { ApiPageActions } from "@/components/navigation/api-page-actions";
 
@@ -145,7 +145,7 @@ export function ApiDocsPage() {
         <header className="flex flex-col gap-6">
           <PageIntro title={t("imgApi.title")} />
           <p className="text-base leading-[1.65] text-pretty">
-            {t("imgApi.intro")}
+            {parseDescription(t("imgApi.intro"))}
           </p>
         </header>
 
@@ -175,15 +175,7 @@ export function ApiDocsPage() {
           }
         >
           <p className="text-base leading-[1.65] text-pretty">
-            <Trans
-              i18nKey="imgApi.convertIntro"
-              components={{
-                from: (
-                  <code className="bg-muted rounded px-1 py-0.5 font-mono" />
-                ),
-                to: <code className="bg-muted rounded px-1 py-0.5 font-mono" />,
-              }}
-            />
+            {parseDescription(t("imgApi.convertIntro"))}
           </p>
           <div className="flex flex-col gap-6">
             <code className="bg-muted block overflow-x-auto rounded-md px-4 py-3 font-mono text-base whitespace-nowrap">

@@ -162,7 +162,7 @@
     "tilePlaceholder": "牌谱",
     "encodingIntro": "用程序组合网址时，请先用 `encodeURIComponent(tile)` 编码牌谱，让空格与特殊字符能安全地放在路径中。",
     "convertHeading": "从分享网址转换",
-    "convertIntro": "把首页分享网址里的 <from>?tile=</from> 换成 <to>/img/</to> 路径，就能得到对应的图片（默认 SVG）；`size`、`format` 等参数可一并保留，或从保存对话框复制链接。",
+    "convertIntro": "把首页分享网址里的 `?tile=` 换成 `/img/` 路径，就能得到对应的图片（默认 SVG）；`size`、`format` 等参数可一并保留，或从保存对话框复制链接。",
     "paramsHeading": "参数",
     "colName": "参数",
     "colLocation": "位置",

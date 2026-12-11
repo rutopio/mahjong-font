@@ -162,7 +162,7 @@
     "tilePlaceholder": "牌譜",
     "encodingIntro": "用程式組合網址時，請先以 `encodeURIComponent(tile)` 編碼牌譜，讓空格與特殊字元能安全地放在路徑中。",
     "convertHeading": "從分享網址轉換",
-    "convertIntro": "把首頁分享網址裡的 <from>?tile=</from> 換成 <to>/img/</to> 路徑，就能得到對應的圖片（預設 SVG）；`size`、`format` 等參數可一併保留或從儲存對話框複製連結取得。",
+    "convertIntro": "把首頁分享網址裡的 `?tile=` 換成 `/img/` 路徑，就能得到對應的圖片（預設 SVG）；`size`、`format` 等參數可一併保留或從儲存對話框複製連結取得。",
     "paramsHeading": "參數",
     "colName": "參數",
     "colLocation": "位置",

@@ -162,7 +162,7 @@
     "tilePlaceholder": "牌譜",
     "encodingIntro": "プログラムで URL を組み立てる際は、`encodeURIComponent(tile)` で牌譜をエンコードしてください。空白や特殊文字をパスに安全に含められます。",
     "convertHeading": "共有 URL から変換",
-    "convertIntro": "トップページの共有 URL の <from>?tile=</from> を <to>/img/</to> パスに置き換えると、対応する画像が得られます（既定は SVG）。`size` や `format` はそのまま残すか、保存ダイアログのリンクをコピーしてください。",
+    "convertIntro": "トップページの共有 URL の `?tile=` を `/img/` パスに置き換えると、対応する画像が得られます（既定は SVG）。`size` や `format` はそのまま残すか、保存ダイアログのリンクをコピーしてください。",
     "paramsHeading": "パラメータ",
     "colName": "パラメータ",
     "colLocation": "位置",

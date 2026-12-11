@@ -162,7 +162,7 @@
     "tilePlaceholder": "ubin",
     "encodingIntro": "Saat membangun URL dalam kode, encode string ubin dengan `encodeURIComponent(tile)` agar spasi dan karakter khusus aman di jalur.",
     "convertHeading": "Konversi dari URL berbagi",
-    "convertIntro": "Ganti <from>?tile=</from> di URL berbagi dengan jalur <to>/img/</to> untuk mendapatkan gambar yang sesuai (SVG secara default). Pertahankan parameter lainnya atau salin tautan dari dialog simpan.",
+    "convertIntro": "Ganti `?tile=` di URL berbagi dengan jalur `/img/` untuk mendapatkan gambar yang sesuai (SVG secara default). Pertahankan parameter lainnya atau salin tautan dari dialog simpan.",
     "paramsHeading": "Parameter",
     "colName": "Parameter",
     "colLocation": "Lokasi",

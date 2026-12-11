@@ -162,7 +162,7 @@
     "tilePlaceholder": "quân bài",
     "encodingIntro": "Khi tạo URL bằng mã, hãy mã hóa chuỗi bằng `encodeURIComponent(tile)` để khoảng trắng và ký tự đặc biệt an toàn trong đường dẫn.",
     "convertHeading": "Chuyển đổi từ URL chia sẻ",
-    "convertIntro": "Thay <from>?tile=</from> trong URL chia sẻ bằng đường dẫn <to>/img/</to> để lấy hình ảnh tương ứng (mặc định SVG). Giữ nguyên các tham số khác hoặc sao chép liên kết từ hộp thoại lưu.",
+    "convertIntro": "Thay `?tile=` trong URL chia sẻ bằng đường dẫn `/img/` để lấy hình ảnh tương ứng (mặc định SVG). Giữ nguyên các tham số khác hoặc sao chép liên kết từ hộp thoại lưu.",
     "paramsHeading": "Tham số",
     "colName": "Tham số",
     "colLocation": "Vị trí",

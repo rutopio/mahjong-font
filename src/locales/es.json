@@ -162,7 +162,7 @@
     "tilePlaceholder": "fichas",
     "encodingIntro": "Al construir la URL en código, codifica la cadena con `encodeURIComponent(tile)` para que los espacios y caracteres especiales sean seguros en la ruta.",
     "convertHeading": "Convertir desde una URL compartida",
-    "convertIntro": "Reemplaza el <from>?tile=</from> de una URL compartida por la ruta <to>/img/</to> para obtener la imagen correspondiente (SVG por defecto). Conserva los demás parámetros o copia un enlace desde el diálogo de guardado.",
+    "convertIntro": "Reemplaza el `?tile=` de una URL compartida por la ruta `/img/` para obtener la imagen correspondiente (SVG por defecto). Conserva los demás parámetros o copia un enlace desde el diálogo de guardado.",
     "paramsHeading": "Parámetros",
     "colName": "Parámetro",
     "colLocation": "Ubicación",

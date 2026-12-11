@@ -7,8 +7,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@rutopio/ui/dialog";
-import { useEffect, useId, useMemo, useState } from "react";
-import { isTouchDevice } from "@/lib/is-touch-device";
+import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -202,7 +201,6 @@ export function SaveImageDialog({
   const [format, setFormat] = useState<ExportFormat>(readExportFormat);
   const [layout, setLayout] = useState<ExportLayout>(readExportLayout);
 
-  const touch = useMemo(() => isTouchDevice(), []);
   const filename = text || "mahjong";
   const exportOpts = { text, theme, tileColor, filename };
 
@@ -368,28 +366,24 @@ export function SaveImageDialog({
             <DownloadSimpleIcon aria-hidden="true" />
             {t("ui.exportDownload")}
           </Button>
-          {!touch && (
-            <Button
-              type="button"
-              variant="outline"
-              className="min-w-0 flex-1 gap-2"
-              onClick={handleCopyImage}
-            >
-              <CopyIcon aria-hidden="true" />
-              {t("ui.exportCopyImage")}
-            </Button>
-          )}
-          {!touch && (
-            <Button
-              type="button"
-              variant="outline"
-              className="min-w-0 flex-1 gap-2"
-              onClick={handleCopyImageLink}
-            >
-              <CopyIcon aria-hidden="true" />
-              <span className="truncate">{t("ui.copyTileImageUrl")}</span>
-            </Button>
-          )}
+          <Button
+            type="button"
+            variant="outline"
+            className="hidden min-w-0 flex-1 gap-2 sm:inline-flex"
+            onClick={handleCopyImage}
+          >
+            <CopyIcon aria-hidden="true" />
+            {t("ui.exportCopyImage")}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            className="hidden min-w-0 flex-1 gap-2 sm:inline-flex"
+            onClick={handleCopyImageLink}
+          >
+            <CopyIcon aria-hidden="true" />
+            <span className="truncate">{t("ui.copyTileImageUrl")}</span>
+          </Button>
         </div>
       </DialogContent>
     </Dialog>

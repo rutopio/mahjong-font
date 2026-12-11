@@ -162,7 +162,7 @@
     "tilePlaceholder": "stenen",
     "encodingIntro": "Codeer bij het opbouwen van de URL in code de tekenreeks met `encodeURIComponent(tile)` zodat spaties en speciale tekens veilig in het pad staan.",
     "convertHeading": "Converteren vanuit een gedeelde URL",
-    "convertIntro": "Vervang <from>?tile=</from> in de gedeelde URL door het pad <to>/img/</to> om de bijbehorende afbeelding te krijgen (standaard SVG). Behoud andere parameters of kopieer de link vanuit het opslagdialoogvenster.",
+    "convertIntro": "Vervang `?tile=` in de gedeelde URL door het pad `/img/` om de bijbehorende afbeelding te krijgen (standaard SVG). Behoud andere parameters of kopieer de link vanuit het opslagdialoogvenster.",
     "paramsHeading": "Parameters",
     "colName": "Parameter",
     "colLocation": "Locatie",

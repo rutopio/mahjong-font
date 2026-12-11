@@ -162,7 +162,7 @@
     "tilePlaceholder": "pedras",
     "encodingIntro": "Ao criar o URL em código, codifique a cadeia com `encodeURIComponent(tile)` para que espaços e caracteres especiais fiquem seguros no caminho.",
     "convertHeading": "Converter a partir de um URL de partilha",
-    "convertIntro": "Substitua <from>?tile=</from> no URL de partilha por <to>/img/</to> para obter a imagem correspondente (SVG por predefinição). Mantenha os restantes parâmetros ou copie a ligação a partir do diálogo de guardar.",
+    "convertIntro": "Substitua `?tile=` no URL de partilha por `/img/` para obter a imagem correspondente (SVG por predefinição). Mantenha os restantes parâmetros ou copie a ligação a partir do diálogo de guardar.",
     "paramsHeading": "Parâmetros",
     "colName": "Parâmetro",
     "colLocation": "Localização",

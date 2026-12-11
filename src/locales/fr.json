@@ -162,7 +162,7 @@
     "tilePlaceholder": "tuiles",
     "encodingIntro": "Pour construire l'URL en code, encodez la chaîne avec `encodeURIComponent(tile)` afin que les espaces et caractères spéciaux soient sûrs dans le chemin.",
     "convertHeading": "Convertir depuis une URL partagée",
-    "convertIntro": "Remplacez le <from>?tile=</from> d'une URL partagée par le chemin <to>/img/</to> pour obtenir l'image correspondante (SVG par défaut). Conservez les autres paramètres ou copiez un lien depuis la boîte de dialogue d'enregistrement.",
+    "convertIntro": "Remplacez le `?tile=` d'une URL partagée par le chemin `/img/` pour obtenir l'image correspondante (SVG par défaut). Conservez les autres paramètres ou copiez un lien depuis la boîte de dialogue d'enregistrement.",
     "paramsHeading": "Paramètres",
     "colName": "Paramètre",
     "colLocation": "Emplacement",

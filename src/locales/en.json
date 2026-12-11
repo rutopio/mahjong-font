@@ -162,7 +162,7 @@
     "tilePlaceholder": "tiles",
     "encodingIntro": "When building a URL in code, encode the tile string with `encodeURIComponent(tile)` so spaces and special characters are safe in the path.",
     "convertHeading": "Convert from a share URL",
-    "convertIntro": "Swap the <from>?tile=</from> in a home-page share URL for the <to>/img/</to> path to get the matching image (SVG by default). Keep other parameters, or copy a link from the save dialog with `size` and `format` included.",
+    "convertIntro": "Swap the `?tile=` in a home-page share URL for the `/img/` path to get the matching image (SVG by default). Keep other parameters, or copy a link from the save dialog with `size` and `format` included.",
     "paramsHeading": "Parameters",
     "colName": "Parameter",
     "colLocation": "Location",

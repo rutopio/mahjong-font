@@ -162,7 +162,7 @@
     "tilePlaceholder": "Steine",
     "encodingIntro": "Beim Erstellen der URL im Code kodiere die Zeichenfolge mit `encodeURIComponent(tile)`, damit Leerzeichen und Sonderzeichen sicher im Pfad stehen.",
     "convertHeading": "Aus einer geteilten URL konvertieren",
-    "convertIntro": "Ersetze das <from>?tile=</from> einer geteilten URL durch den Pfad <to>/img/</to>, um das passende Bild zu erhalten (Standard: SVG). Weitere Parameter beibehalten oder aus dem Speicherdialog kopieren.",
+    "convertIntro": "Ersetze das `?tile=` einer geteilten URL durch den Pfad `/img/`, um das passende Bild zu erhalten (Standard: SVG). Weitere Parameter beibehalten oder aus dem Speicherdialog kopieren.",
     "paramsHeading": "Parameter",
     "colName": "Parameter",
     "colLocation": "Ort",
