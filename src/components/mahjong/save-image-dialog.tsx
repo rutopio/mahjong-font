@@ -7,7 +7,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@rutopio/ui/dialog";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
+import { isTouchDevice } from "@/lib/is-touch-device";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -201,6 +202,7 @@ export function SaveImageDialog({
   const [format, setFormat] = useState<ExportFormat>(readExportFormat);
   const [layout, setLayout] = useState<ExportLayout>(readExportLayout);
 
+  const touch = useMemo(() => isTouchDevice(), []);
   const filename = text || "mahjong";
   const exportOpts = { text, theme, tileColor, filename };
 
@@ -217,7 +219,6 @@ export function SaveImageDialog({
   const handleDownload = async () => {
     try {
       await downloadExport(exportOpts, format, layout);
-      onOpenChange(false);
     } catch {
       toast.error(t("ui.saveAsImage"));
     }
@@ -239,7 +240,6 @@ export function SaveImageDialog({
   const handleCopyImage = async () => {
     try {
       await copyExport({ text, theme, tileColor }, format, layout);
-      onOpenChange(false);
       toast.success(
         format === "svg" ? t("ui.exportSvgCopied") : t("ui.imageCopied")
       );
@@ -368,24 +368,28 @@ export function SaveImageDialog({
             <DownloadSimpleIcon aria-hidden="true" />
             {t("ui.exportDownload")}
           </Button>
-          <Button
-            type="button"
-            variant="outline"
-            className="min-w-0 flex-1 gap-2"
-            onClick={handleCopyImage}
-          >
-            <CopyIcon aria-hidden="true" />
-            {t("ui.exportCopyImage")}
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            className="min-w-0 flex-1 gap-2"
-            onClick={handleCopyImageLink}
-          >
-            <CopyIcon aria-hidden="true" />
-            <span className="truncate">{t("ui.copyTileImageUrl")}</span>
-          </Button>
+          {!touch && (
+            <Button
+              type="button"
+              variant="outline"
+              className="min-w-0 flex-1 gap-2"
+              onClick={handleCopyImage}
+            >
+              <CopyIcon aria-hidden="true" />
+              {t("ui.exportCopyImage")}
+            </Button>
+          )}
+          {!touch && (
+            <Button
+              type="button"
+              variant="outline"
+              className="min-w-0 flex-1 gap-2"
+              onClick={handleCopyImageLink}
+            >
+              <CopyIcon aria-hidden="true" />
+              <span className="truncate">{t("ui.copyTileImageUrl")}</span>
+            </Button>
+          )}
         </div>
       </DialogContent>
     </Dialog>
