@@ -57,13 +57,23 @@ export const onRequest: PagesFunction = async ({ request, next }) => {
 
   if (url.pathname === "/og" || url.pathname === "/og/") return next();
 
+  const path =
+    url.pathname.toLowerCase().replace(TRAILING_SLASHES_RE, "") || "/";
+  const route = resolveRoute(path);
+  if (
+    (request.method === "GET" || request.method === "HEAD") &&
+    path !== url.pathname &&
+    route.path === path
+  ) {
+    url.pathname = path;
+    return Response.redirect(url.href, 301);
+  }
   const response = await next();
   const contentType = response.headers.get("content-type") || "";
   if (response.status !== 200 || !contentType.includes("text/html"))
     return response;
 
-  const route = resolveRoute(url.pathname);
-  if (route.path !== (url.pathname.replace(TRAILING_SLASHES_RE, "") || "/")) {
+  if (route.path !== path) {
     const headers = new Headers(response.headers);
     headers.set("X-Robots-Tag", "noindex");
     return new Response(response.body, { status: 404, headers });
