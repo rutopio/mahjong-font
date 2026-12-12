@@ -15,6 +15,10 @@ const DEFAULT_ADVANCE = 854;
 /** Font-unit padding prevents outlines from clipping at the viewBox edge. */
 const MARGIN = 16;
 
+/** Fill the inside of dice glyphs while keeping their rounded outline visible. */
+const DICE_BACKGROUND =
+  '<rect x="16" y="16" width="527" height="525" rx="68" fill="#fff"/>';
+
 function resolveColor(
   index: number,
   palette: TilesData["palette"],
@@ -91,7 +95,7 @@ export function buildTilesContent({
     for (const name of glyphs) {
       const advance = advances[name] ?? DEFAULT_ADVANCE;
       const [bxMin, byMin, bxMax, byMax] = bounds[name] ?? [0, 0, advance, 0];
-      let paths = "";
+      let paths = /^uni268[0-5]$/.test(name) ? DICE_BACKGROUND : "";
 
       if (isColorful) {
         const layers =

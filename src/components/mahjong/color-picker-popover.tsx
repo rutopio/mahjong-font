@@ -170,13 +170,18 @@ interface ColorPickerPopoverProps {
   /** Hex color. */
   color: string;
   onColorChange: (color: string) => void;
+  presetColors?: readonly string[];
+  label?: string;
 }
 
 export function ColorPickerPopover({
   color,
   onColorChange,
+  presetColors = PRESET_COLORS,
+  label,
 }: ColorPickerPopoverProps) {
   const labels = LABELS[useLang()];
+  const pickerLabel = label ?? labels.picker;
   const colorValue = parseColor(color).toFormat("hsb");
   const isDraggingRef = useRef(false);
 
@@ -189,7 +194,7 @@ export function ColorPickerPopover({
       >
         <input
           type="color"
-          aria-label={labels.picker}
+          aria-label={pickerLabel}
           value={color}
           onChange={(e) => onColorChange(e.target.value)}
           className="absolute inset-0 size-full opacity-0"
@@ -205,7 +210,7 @@ export function ColorPickerPopover({
   return (
     <DialogTrigger>
       <AriaButton
-        aria-label={labels.picker}
+        aria-label={pickerLabel}
         className="size-8 rounded-md p-0 outline-none focus:ring focus:ring-offset-2"
         style={{ backgroundColor: color }}
       >
@@ -218,7 +223,7 @@ export function ColorPickerPopover({
       >
         <Dialog
           className="relative flex flex-col gap-4 rounded-lg border bg-white p-4 shadow-lg outline-none"
-          aria-label={labels.picker}
+          aria-label={pickerLabel}
         >
           <ColorPicker value={colorValue} onChange={handleColorChange}>
             <div
@@ -280,10 +285,10 @@ export function ColorPickerPopover({
 
             <div className="grid grid-cols-6 gap-2">
               <EyeDropperButton />
-              {PRESET_COLORS.map((presetColor) => (
+              {presetColors.map((presetColor) => (
                 <ColorSwatchPicker key={presetColor}>
                   <ColorSwatchPickerItem color={presetColor}>
-                    <ColorSwatch />
+                    <ColorSwatch className="size-full" />
                   </ColorSwatchPickerItem>
                 </ColorSwatchPicker>
               ))}

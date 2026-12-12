@@ -108,6 +108,13 @@ const PARAMS: {
     default: "svg",
     descKey: "imgApi.paramFormatDesc",
   },
+  {
+    name: "bg",
+    location: "query",
+    type: "string (hex)",
+    default: "ffffff",
+    descKey: "imgApi.paramBackgroundDesc",
+  },
 ];
 
 export function ApiDocsPage() {

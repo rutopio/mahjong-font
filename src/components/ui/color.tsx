@@ -90,8 +90,8 @@ function ColorSwatchPickerItem({
     <AriaColorSwatchPickerItem
       className={composeRenderProps(className, (className) =>
         cn(
-          "ring-offset-background size-8 overflow-hidden rounded-md transition-colors",
-          "data-selected:border-white",
+          "border-border ring-offset-background size-8 overflow-hidden rounded-md border transition-colors",
+          "data-selected:ring-ring data-selected:ring-2 data-selected:ring-offset-1",
           "data-disabled:pointer-events-none data-disabled:opacity-50",
           "data-focus-visible:ring-ring data-focus-visible:ring-2 data-focus-visible:outline-none",
           className

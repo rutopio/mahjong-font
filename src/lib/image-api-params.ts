@@ -1,3 +1,7 @@
+import {
+  DEFAULT_JPG_BACKGROUND,
+  normalizeJpgBackground,
+} from "./jpg-background";
 import type { ExportLayout, ImageApiFormat } from "./render-export-svg";
 
 const API_SIZES = new Set<ExportLayout>(["default", "story", "square", "wide"]);
@@ -22,21 +26,37 @@ export function parseImageApiFormat(value: string | null): ImageApiFormat {
 export function readImageApiOptions(searchParams: URLSearchParams): {
   size: ExportLayout;
   format: ImageApiFormat;
+  backgroundColor: string;
 } {
   return {
     size: parseImageApiSize(searchParams.get("size")),
     format: parseImageApiFormat(searchParams.get("format")),
+    backgroundColor: normalizeJpgBackground(searchParams.get("bg")),
   };
 }
 
 export function appendImageApiOptions(
   params: URLSearchParams,
-  options: { layout: ExportLayout; format: "png" | "jpg" | "svg" }
+  options: {
+    layout: ExportLayout;
+    format: "png" | "jpg" | "svg";
+    backgroundColor?: string;
+  }
 ) {
   if (API_SIZES.has(options.layout)) {
     params.set("size", options.layout);
   }
   if (options.format === "png" || options.format === "jpg") {
     params.set("format", options.format);
+  }
+  if (options.format === "jpg") {
+    const background = normalizeJpgBackground(options.backgroundColor);
+    if (background !== DEFAULT_JPG_BACKGROUND) {
+      params.set("bg", background.slice(1));
+    } else {
+      params.delete("bg");
+    }
+  } else {
+    params.delete("bg");
   }
 }

@@ -39,6 +39,7 @@ export interface ImageApiRenderInput {
   tileColor: string;
   size: ExportLayout;
   format: ImageApiFormat;
+  backgroundColor?: string;
   data: TilesData;
   wasmModule: WebAssembly.Module | BufferSource;
 }
@@ -49,6 +50,7 @@ export async function renderImageApiResponse({
   tileColor,
   size,
   format,
+  backgroundColor,
   data,
   wasmModule,
 }: ImageApiRenderInput): Promise<{
@@ -68,7 +70,7 @@ export async function renderImageApiResponse({
     return { body: svg, contentType: "image/svg+xml;charset=utf-8" };
   }
 
-  const rasterSvg = augmentSvgForRaster(svg, size, format);
+  const rasterSvg = augmentSvgForRaster(svg, size, format, backgroundColor);
   const { width, height } = parseSvgPixelSize(rasterSvg);
   let renderWidth = Math.max(
     1,

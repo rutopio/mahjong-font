@@ -10,6 +10,7 @@ import {
 import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import { ColorPickerPopover } from "@/components/mahjong/color-picker-popover";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
   readExportFormat,
@@ -19,6 +20,10 @@ import {
 } from "@/lib/export-preferences";
 import { appendImageApiOptions } from "@/lib/image-api-params";
 import { encodeImageTilePath } from "@/lib/image-input";
+import {
+  DEFAULT_JPG_BACKGROUND,
+  JPG_BACKGROUND_PRESETS,
+} from "@/lib/jpg-background";
 import {
   buildExportSvg,
   copyExport,
@@ -127,6 +132,7 @@ function ExportCanvasPreview({
   tileColor,
   layout,
   format,
+  backgroundColor,
   readyLabel,
 }: {
   text: string;
@@ -134,6 +140,7 @@ function ExportCanvasPreview({
   tileColor: string;
   layout: ExportLayout;
   format: ExportFormat;
+  backgroundColor: string;
   readyLabel: string;
 }) {
   const [preview, setPreview] = useState<{
@@ -166,13 +173,11 @@ function ExportCanvasPreview({
     >
       {preview ? (
         <div
-          className={cn(
-            "border-input shrink-0 overflow-hidden rounded-md border",
-            format === "jpg" ? "bg-white" : "bg-transparent"
-          )}
+          className="border-input shrink-0 overflow-hidden rounded-md border"
           style={{
             aspectRatio: `${preview.width} / ${preview.height}`,
             width: `min(100cqw, calc(100cqh * ${preview.width / preview.height}))`,
+            backgroundColor: format === "jpg" ? backgroundColor : "transparent",
           }}
         >
           <div
@@ -201,9 +206,12 @@ export function SaveImageDialog({
   const layoutHintId = useId();
   const [format, setFormat] = useState<ExportFormat>(readExportFormat);
   const [layout, setLayout] = useState<ExportLayout>(readExportLayout);
+  const [backgroundColor, setBackgroundColor] = useState(
+    DEFAULT_JPG_BACKGROUND
+  );
 
   const filename = text || "mahjong";
-  const exportOpts = { text, theme, tileColor, filename };
+  const exportOpts = { text, theme, tileColor, filename, backgroundColor };
 
   const handleFormatChange = (value: ExportFormat) => {
     setFormat(value);
@@ -228,7 +236,7 @@ export function SaveImageDialog({
       encodeToQuery({ input: text, theme, tileColor })
     );
     params.delete("tile");
-    appendImageApiOptions(params, { layout, format });
+    appendImageApiOptions(params, { layout, format, backgroundColor });
     const query = params.toString();
     return new URL(
       `/img/${encodeImageTilePath(text)}${query ? `?${query}` : ""}`,
@@ -238,7 +246,11 @@ export function SaveImageDialog({
 
   const handleCopyImage = async () => {
     try {
-      await copyExport({ text, theme, tileColor }, format, layout);
+      await copyExport(
+        { text, theme, tileColor, backgroundColor },
+        format,
+        layout
+      );
       toast.success(
         format === "svg" ? t("ui.exportSvgCopied") : t("ui.imageCopied")
       );
@@ -271,6 +283,7 @@ export function SaveImageDialog({
           tileColor={tileColor}
           layout={layout}
           format={format}
+          backgroundColor={backgroundColor}
           readyLabel={t("ui.mahjongPreview")}
         />
 
@@ -359,6 +372,16 @@ export function SaveImageDialog({
               ))}
             </RadioGroup>
           </div>
+          {format === "jpg" && (
+            <div className="border-input flex h-9 shrink-0 items-center rounded-md border px-0.5">
+              <ColorPickerPopover
+                color={backgroundColor}
+                onColorChange={setBackgroundColor}
+                presetColors={JPG_BACKGROUND_PRESETS}
+                label={t("ui.exportBackground")}
+              />
+            </div>
+          )}
           <Button
             type="button"
             className="min-w-0 flex-1 gap-2"

@@ -1,6 +1,7 @@
 // Export paths directly; DOM capture with webfonts can produce blank images on iOS.
 
 import { isTouchDevice } from "./is-touch-device";
+import { normalizeJpgBackground } from "./jpg-background";
 import {
   augmentSvgForRaster,
   EXPORT_LAYOUT_SIZE,
@@ -36,6 +37,7 @@ export interface ExportOptions {
   tileColor: string;
   filename: string;
   layout?: ExportLayout;
+  backgroundColor?: string;
 }
 
 export async function buildExportSvg({
@@ -57,7 +59,7 @@ async function svgToRasterBlob(
   background?: string
 ): Promise<Blob> {
   const format = mime === "image/jpeg" ? "jpg" : "png";
-  const rasterSvg = augmentSvgForRaster(svg, layout, format);
+  const rasterSvg = augmentSvgForRaster(svg, layout, format, background);
   const url = URL.createObjectURL(
     new Blob([rasterSvg], { type: "image/svg+xml" })
   );
@@ -137,7 +139,8 @@ export async function downloadExport(
   }
 
   const mime = format === "jpg" ? "image/jpeg" : "image/png";
-  const background = format === "jpg" ? "#ffffff" : undefined;
+  const background =
+    format === "jpg" ? normalizeJpgBackground(opts.backgroundColor) : undefined;
   const blob = await svgToRasterBlob(svg, mime, layout, background);
   await deliverRaster(blob, downloadFilename(filename, layout, format), mime);
 }
@@ -162,7 +165,8 @@ async function buildRasterBlob(
   const svg = await buildExportSvg({ ...opts, layout });
   if (!svg) throw new Error("Nothing to export");
   const mime = format === "jpg" ? "image/jpeg" : "image/png";
-  const background = format === "jpg" ? "#ffffff" : undefined;
+  const background =
+    format === "jpg" ? normalizeJpgBackground(opts.backgroundColor) : undefined;
   return svgToRasterBlob(svg, mime, layout, background);
 }
 

@@ -1,3 +1,4 @@
+import { normalizeJpgBackground } from "./jpg-background";
 import { buildTilesContent } from "./render-tile-svg";
 import type { TilesData } from "./tiles-data";
 
@@ -86,10 +87,12 @@ function extractSvgInner(svg: string): string {
 export function augmentSvgForRaster(
   svg: string,
   layout: ExportLayout,
-  format: "png" | "jpg"
+  format: "png" | "jpg",
+  backgroundColor?: string
 ): string {
   const { width, height } = parseSvgPixelSize(svg);
   const inner = extractSvgInner(svg);
+  const background = normalizeJpgBackground(backgroundColor);
 
   if (layout === "default") {
     const pad = EXPORT_INTRINSIC_PADDING;
@@ -99,7 +102,7 @@ export function augmentSvgForRaster(
     const pixelH = viewH * EXPORT_PNG_SCALE;
     const bg =
       format === "jpg"
-        ? `<rect width="${viewW}" height="${viewH}" fill="#ffffff"/>`
+        ? `<rect width="${viewW}" height="${viewH}" fill="${background}"/>`
         : "";
     return (
       `<svg xmlns="http://www.w3.org/2000/svg" ` +
@@ -110,7 +113,7 @@ export function augmentSvgForRaster(
 
   const bg =
     format === "jpg"
-      ? `<rect width="${width}" height="${height}" fill="#ffffff"/>`
+      ? `<rect width="${width}" height="${height}" fill="${background}"/>`
       : "";
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" ` +

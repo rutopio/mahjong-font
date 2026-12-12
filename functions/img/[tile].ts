@@ -18,9 +18,11 @@ export const onRequestGet: PagesFunction = async (context) => {
     return new Response("Invalid tile path", { status: 400 });
   }
   const state = decodeFromQuery(url.search, tile);
-  const { size, format } = readImageApiOptions(url.searchParams);
+  const { size, format, backgroundColor } = readImageApiOptions(
+    url.searchParams
+  );
 
-  const cache = await caches.open("mahjong-images-web-v2");
+  const cache = await caches.open("mahjong-images-web-v4");
   const cached = await cache.match(request);
   if (cached) return cached;
 
@@ -30,6 +32,7 @@ export const onRequestGet: PagesFunction = async (context) => {
     tileColor: state.tileColor,
     size,
     format,
+    backgroundColor,
     data,
     wasmModule: resvgWasm,
   });
