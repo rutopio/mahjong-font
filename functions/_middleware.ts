@@ -12,6 +12,8 @@ import {
   resolveRoute,
 } from "./seo-meta";
 
+const TRAILING_SLASHES_RE = /\/+$/;
+
 class MetaContentRewriter {
   constructor(private readonly content: string) {}
   element(el: Element) {
@@ -53,13 +55,19 @@ export const onRequest: PagesFunction = async ({ request, next }) => {
     );
   }
 
-  if (url.pathname.startsWith("/og")) return next();
+  if (url.pathname === "/og" || url.pathname === "/og/") return next();
 
   const response = await next();
   const contentType = response.headers.get("content-type") || "";
-  if (!contentType.includes("text/html")) return response;
+  if (response.status !== 200 || !contentType.includes("text/html"))
+    return response;
 
   const route = resolveRoute(url.pathname);
+  if (route.path !== (url.pathname.replace(TRAILING_SLASHES_RE, "") || "/")) {
+    const headers = new Headers(response.headers);
+    headers.set("X-Robots-Tag", "noindex");
+    return new Response(response.body, { status: 404, headers });
+  }
   const { title, description } = metaFor(route);
   const locale = OG_LOCALE[route.lang];
 
