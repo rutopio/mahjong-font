@@ -27,6 +27,7 @@ export function HomePage() {
     handleOptionChange,
   } = useMahjongState();
   const [showNotations, setShowNotations] = useState(false);
+  const [keyboardVisible, setKeyboardVisible] = useState(true);
 
   const transformedText = expandMahjongNotation(input);
 
@@ -47,7 +48,7 @@ export function HomePage() {
   }
 
   return (
-    <div className="mx-auto my-auto flex w-full min-w-0 flex-col items-center gap-8 py-6 sm:py-12 lg:w-[calc(100vw-3rem)] lg:max-w-5xl lg:self-center">
+    <div className="mx-auto flex w-full min-w-0 flex-col items-center gap-8 py-6 sm:py-12 lg:w-[calc(100vw-3rem)] lg:max-w-5xl lg:self-center">
       <h1 className="text-center text-2xl font-semibold text-balance">
         {t("ui.toolTitle")}
       </h1>
@@ -61,6 +62,8 @@ export function HomePage() {
         onThemeChange={setTheme}
         onRedIndicatorChange={setRedIndicator}
         onShowNotations={() => setShowNotations(true)}
+        keyboardVisible={keyboardVisible}
+        onToggleKeyboard={() => setKeyboardVisible((visible) => !visible)}
         tileColor={tileColor}
         onColorChange={setTileColor}
       />
@@ -81,14 +84,22 @@ export function HomePage() {
         />
       </div>
 
-      <TilePicker
-        input={input}
-        theme={theme}
-        tileColor={tileColor}
-        onSelect={(tile) => setInput(`${input}${tile}`)}
-        onRemoveLast={() => setInput(removeLastNotationItem(input))}
-        onClear={() => setInput("")}
-      />
+      <div
+        id="mahjong-tile-picker"
+        className="w-full max-w-3xl"
+        hidden={!keyboardVisible}
+      >
+        {keyboardVisible && (
+          <TilePicker
+            input={input}
+            theme={theme}
+            tileColor={tileColor}
+            onSelect={(tile) => setInput(`${input}${tile}`)}
+            onRemoveLast={() => setInput(removeLastNotationItem(input))}
+            onNewLine={() => setInput(`${input}\n`)}
+          />
+        )}
+      </div>
 
       <NotationHelpPanel
         open={showNotations}

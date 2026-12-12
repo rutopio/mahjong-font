@@ -2,7 +2,7 @@ const TILE_SUFFIX_RE = /([A-Za-z]|\.)/;
 const DIGIT_RE = /\d/;
 /** Expand grouped notation, e.g. "123m" to "1m2m3m". */
 export function expandMahjongNotation(text: string) {
-  const charArr = text.trim().split("");
+  const charArr = text.replace(/\r\n?/g, "\n").split("");
   const result: string[] = [];
   let stack: string[] = [];
   let indicator: string;

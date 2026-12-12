@@ -1,7 +1,10 @@
-import { Suspense, use } from "react";
+import { type CSSProperties, Suspense, use } from "react";
 
 import { DEFAULT_TILE_COLOR } from "@/lib/constants";
-import { renderTilesSvg } from "@/lib/render-tile-svg";
+import {
+  buildTilesContent,
+  renderTilesSvgContent,
+} from "@/lib/render-tile-svg";
 import { loadTilesData } from "@/lib/tiles-data";
 
 interface TileSvgProps {
@@ -11,6 +14,7 @@ interface TileSvgProps {
   tileColor?: string;
   className?: string;
   ariaLabel?: string;
+  limitTileHeight?: boolean;
 }
 
 function TileSvgContent({
@@ -19,9 +23,18 @@ function TileSvgContent({
   tileColor = DEFAULT_TILE_COLOR,
   className,
   ariaLabel,
+  limitTileHeight,
 }: TileSvgProps) {
   const data = use(loadTilesData());
-  const svg = renderTilesSvg({ text, theme, tileColor, data });
+  const content = buildTilesContent({ text, theme, tileColor, data });
+  const svg = content ? renderTilesSvgContent(content) : "";
+  const previewStyle =
+    limitTileHeight && content && content.maxRowHeight > 0
+      ? ({
+          "--preview-max-height": `calc(${content.height / content.maxRowHeight} * 3.5rem)`,
+          "--preview-lg-max-height": `calc(${content.height / content.maxRowHeight} * 6rem)`,
+        } as CSSProperties)
+      : undefined;
 
   const ariaProps = ariaLabel
     ? ({ role: "img", "aria-label": ariaLabel } as const)
@@ -31,6 +44,7 @@ function TileSvgContent({
     <div
       {...ariaProps}
       className={className}
+      style={previewStyle}
       // biome-ignore lint/security/noDangerouslySetInnerHtml: trusted, locally generated SVG
       dangerouslySetInnerHTML={{ __html: svg }}
     />

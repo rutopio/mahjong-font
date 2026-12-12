@@ -1,4 +1,5 @@
 import { useMountEffect } from "@rutopio/ui/use-mount-effect";
+import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 
 import { optionValues } from "@/lib/constants";
@@ -34,6 +35,7 @@ const getInitialState = () => {
 
 // A shared URL's explicit theme takes priority over the saved preference.
 export function useMahjongState() {
+  const navigate = useNavigate();
   const [state, setState] = useState(getInitialState);
   const { input, theme, tileColor } = state;
   const [redIndicatorEnabled, setRedIndicatorEnabled] = useState(
@@ -48,7 +50,7 @@ export function useMahjongState() {
     const current = window.location.search.slice(1);
     if (current !== encoded) {
       const url = `${window.location.pathname}?${encoded}${window.location.hash}`;
-      window.history.replaceState(null, "", url);
+      void navigate({ href: url, replace: true, resetScroll: false });
     }
   };
 

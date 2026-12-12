@@ -1,5 +1,9 @@
 import { NOT_FOUND_TITLE } from "@rutopio/ui/not-found";
-import { createRouter, RouterProvider } from "@tanstack/react-router";
+import {
+  createRouter,
+  defaultStringifySearch,
+  RouterProvider,
+} from "@tanstack/react-router";
 import { ThemeProvider } from "next-themes";
 import React from "react";
 import ReactDOM from "react-dom/client";
@@ -17,7 +21,11 @@ import { localeByCode } from "./lib/locale";
 import { decodeFromQuery, encodeToQuery } from "./lib/url-state";
 import { routeTree } from "./routeTree.gen";
 
-const router = createRouter({ routeTree });
+const router = createRouter({
+  routeTree,
+  stringifySearch: (search) =>
+    defaultStringifySearch(search).replaceAll("%7E", "~"),
+});
 
 function syncMetadata(pathname: string) {
   const route = resolveRoute(pathname);

@@ -7,7 +7,7 @@
     "colorfulDotsFont": "Pedras coloridas (cincos vermelhos com ponto)",
     "language": "Idioma",
     "toolTitle": "Gerador de imagens de pedras de mahjong",
-    "placeholder": "Introduza a notação...",
+    "placeholder": "Use quebras de linha para mostrar várias filas de peças...",
     "clearInput": "Limpar tudo",
     "examples": "Exemplos...",
     "theme": "Tema",
@@ -16,6 +16,8 @@
     "monochrome": "Preto e branco",
     "colorful": "Colorido",
     "showRedIndicator": "Mostrar indicadores de cincos vermelhos",
+    "showKeyboard": "Mostrar teclado",
+    "hideKeyboard": "Ocultar teclado",
     "howToUse": "Notação",
     "dice": "Dados",
     "saveAsImage": "Guardar como imagem",
@@ -100,7 +102,7 @@
     "kakanShort": "Kakan",
     "removeLast": "Remover última pedra ou espaço",
     "removeLastShort": "Remover",
-    "clearShort": "Limpar tudo"
+    "newLine": "Nova linha"
   },
 
   "groups": {
@@ -160,7 +162,7 @@
     "intro": "Adicione uma cadeia de pedras no caminho do URL para obter uma imagem incorporável (SVG por predefinição; use `format` para PNG ou JPG). O caminho é obrigatório; `theme`, `color`, `size` e `format` utilizam os valores predefinidos quando omitidos.",
     "urlFormatHeading": "Formato do URL",
     "tilePlaceholder": "pedras",
-    "encodingIntro": "Ao criar o URL em código, codifique a cadeia com `encodeURIComponent(tile)` para que espaços e caracteres especiais fiquem seguros no caminho.",
+    "encodingIntro": "Ao criar o URL em código, codifique a cadeia com `encodeURIComponent` para que espaços e caracteres especiais fiquem seguros no caminho.",
     "convertHeading": "Converter a partir de um URL de partilha",
     "convertIntro": "Substitua `?tile=` no URL de partilha por `/img/` para obter a imagem correspondente (SVG por predefinição). Mantenha os restantes parâmetros ou copie a ligação a partir do diálogo de guardar.",
     "paramsHeading": "Parâmetros",
@@ -175,9 +177,11 @@
     "paramColorDesc": "Cor principal das pedras, código hex de seis dígitos **sem** `#`, ex.: `2D7D46`. Aplica-se a `theme=color` e `theme=color-dots`; ignorado quando `theme=mono`.",
     "paramSizeDesc": "Proporção de tela: `default` (tamanho real), `story` (9:16), `square` (1:1), `wide` (4:3). Predefinição: `default` (igual a «Predefinido» no diálogo de guardar).",
     "paramFormatDesc": "Formato de resposta: `png` ou `jpg` (transparência ou fundo branco como no diálogo de guardar). Predefinição: SVG.",
+    "multilineRule": "Nos URLs partilhados e caminhos de imagem, `~` inicia uma nova linha alinhada à esquerda. Exemplo: `?tile=1m2m3m~4p5p6p` ou `/img/1m2m3m~4p5p6p`.",
     "inputRules": "A notação tem um limite de 512 caracteres. Códigos de cor inválidos utilizam a cor predefinida. Valores inválidos de `size` ou `format` recorrem ao comportamento predefinido.",
     "examplesHeading": "Exemplos",
     "exampleDefault": "Predefinido (colorido / #AA7942)",
+    "exampleMultiline": "Várias linhas",
     "exampleColor": "Cor personalizada",
     "exampleColorDots": "Indicadores de cincos vermelhos",
     "exampleMono": "Tema preto e branco",

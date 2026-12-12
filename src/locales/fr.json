@@ -7,7 +7,7 @@
     "colorfulDotsFont": "Tuiles en couleur (cinq rouges pointés)",
     "language": "Langue",
     "toolTitle": "Générateur d'images de tuiles de mahjong",
-    "placeholder": "Saisir la notation...",
+    "placeholder": "Ajoutez des sauts de ligne pour afficher plusieurs rangées de tuiles...",
     "clearInput": "Tout effacer",
     "examples": "Exemples...",
     "theme": "Thème",
@@ -16,6 +16,8 @@
     "monochrome": "Monochrome",
     "colorful": "Couleur",
     "showRedIndicator": "Afficher les marqueurs de tuiles rouges",
+    "showKeyboard": "Afficher le clavier",
+    "hideKeyboard": "Masquer le clavier",
     "howToUse": "Notation",
     "dice": "Dés",
     "saveAsImage": "Enregistrer en image",
@@ -100,7 +102,7 @@
     "kakanShort": "Kakan",
     "removeLast": "Supprimer la dernière tuile ou l'espace",
     "removeLastShort": "Supprimer",
-    "clearShort": "Tout effacer"
+    "newLine": "Nouvelle ligne"
   },
 
   "groups": {
@@ -160,7 +162,7 @@
     "intro": "Ajoutez une chaîne de tuiles au chemin de l'URL pour obtenir une image intégrable (SVG par défaut ; utilisez `format` pour PNG ou JPG). Le chemin est obligatoire ; `theme`, `color`, `size` et `format` utilisent leurs valeurs par défaut s'ils sont omis.",
     "urlFormatHeading": "Format de l'URL",
     "tilePlaceholder": "tuiles",
-    "encodingIntro": "Pour construire l'URL en code, encodez la chaîne avec `encodeURIComponent(tile)` afin que les espaces et caractères spéciaux soient sûrs dans le chemin.",
+    "encodingIntro": "Pour construire l'URL en code, encodez la chaîne avec `encodeURIComponent` afin que les espaces et caractères spéciaux soient sûrs dans le chemin.",
     "convertHeading": "Convertir depuis une URL partagée",
     "convertIntro": "Remplacez le `?tile=` d'une URL partagée par le chemin `/img/` pour obtenir l'image correspondante (SVG par défaut). Conservez les autres paramètres ou copiez un lien depuis la boîte de dialogue d'enregistrement.",
     "paramsHeading": "Paramètres",
@@ -175,9 +177,11 @@
     "paramColorDesc": "Couleur principale des tuiles, code hexadécimal à six chiffres **sans** `#`, par exemple `2D7D46`. Appliqué avec `theme=color` et `theme=color-dots` ; ignoré avec `theme=mono`.",
     "paramSizeDesc": "Ratio du canevas : `default` (taille réelle), `story` (9:16), `square` (1:1), `wide` (4:3). Par défaut `default` (identique à « Par défaut » dans la boîte de dialogue).",
     "paramFormatDesc": "Format de réponse : `png` ou `jpg` (transparence ou fond blanc comme dans la boîte de dialogue). Par défaut SVG.",
+    "multilineRule": "Dans les URL partagées et les chemins d’image, `~` commence une nouvelle ligne alignée à gauche. Exemple : `?tile=1m2m3m~4p5p6p` ou `/img/1m2m3m~4p5p6p`.",
     "inputRules": "La notation est limitée à 512 caractères. Un code couleur invalide utilise la couleur par défaut. Un `size` ou `format` invalide revient au comportement par défaut.",
     "examplesHeading": "Exemples",
     "exampleDefault": "Par défaut (couleur / #AA7942)",
+    "exampleMultiline": "Plusieurs lignes",
     "exampleColor": "Couleur personnalisée",
     "exampleColorDots": "Marqueurs de cinq rouges",
     "exampleMono": "Thème monochrome",

@@ -7,7 +7,7 @@
     "colorfulDotsFont": "彩色麻雀牌（赤五有點）",
     "language": "語言",
     "toolTitle": "麻雀牌圖製作工具",
-    "placeholder": "輸入表記...",
+    "placeholder": "可以換行來顯示多行的牌譜...",
     "clearInput": "清除所有輸入",
     "examples": "使用範例...",
     "theme": "字型主題",
@@ -16,6 +16,8 @@
     "monochrome": "黑白",
     "colorful": "彩色",
     "showRedIndicator": "顯示赤牌指示",
+    "showKeyboard": "顯示鍵盤",
+    "hideKeyboard": "隱藏鍵盤",
     "howToUse": "表記方法",
     "dice": "骰子",
     "saveAsImage": "儲存為圖片",
@@ -100,7 +102,7 @@
     "kakanShort": "加槓",
     "removeLast": "移除上一張牌或間隔",
     "removeLastShort": "移除一張",
-    "clearShort": "清除全部"
+    "newLine": "換行"
   },
 
   "groups": {
@@ -160,7 +162,7 @@
     "intro": "把牌譜放進網址路徑就能得到可直接內嵌的圖片（預設 SVG，亦可用 `format` 要求 PNG 或 JPG）。牌譜路徑為必填；`theme`、`color`、`size`、`format` 省略時會套用預設值。",
     "urlFormatHeading": "網址格式",
     "tilePlaceholder": "牌譜",
-    "encodingIntro": "用程式組合網址時，請先以 `encodeURIComponent(tile)` 編碼牌譜，讓空格與特殊字元能安全地放在路徑中。",
+    "encodingIntro": "用程式組合網址時，請先以 `encodeURIComponent` 編碼牌譜，讓空格與特殊字元能安全地放在路徑中。",
     "convertHeading": "從分享網址轉換",
     "convertIntro": "把首頁分享網址裡的 `?tile=` 換成 `/img/` 路徑，就能得到對應的圖片（預設 SVG）；`size`、`format` 等參數可一併保留或從儲存對話框複製連結取得。",
     "paramsHeading": "參數",
@@ -175,9 +177,11 @@
     "paramColorDesc": "牌面主色，六位十六進位色碼，**不含** `#`，例如 `2D7D46`。在 `theme=color` 或 `theme=color-dots` 時生效；`theme=mono` 時忽略。",
     "paramSizeDesc": "畫布比例：`default`（牌譜實際尺寸）、`story`（9:16）、`square`（1:1）、`wide`（4:3）。省略時為 `default`（與匯出對話框的「預設」相同）。",
     "paramFormatDesc": "回應格式。`png` 或 `jpg`（透明或白底與匯出對話框相同）。省略時回傳 SVG。",
+    "multilineRule": "分享網址與圖片路徑都用 `~` 換行，每一行都靠左排列。例如 `?tile=1m2m3m~4p5p6p` 或 `/img/1m2m3m~4p5p6p`。",
     "inputRules": "牌譜最多 512 個字元；無效的色碼會改用預設色；無效的 `size` 或 `format` 會使用預設行為。",
     "examplesHeading": "範例",
     "exampleDefault": "預設（彩色 / #AA7942）",
+    "exampleMultiline": "多行牌譜",
     "exampleColor": "指定顏色",
     "exampleColorDots": "顯示赤牌指示",
     "exampleMono": "單色主題",

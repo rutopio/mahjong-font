@@ -39,6 +39,8 @@ export interface TilesContent {
   inner: string;
   width: number;
   height: number;
+  /** Tallest row's visible glyph height, excluding the image padding. */
+  maxRowHeight: number;
 }
 
 export function buildTilesContent({
@@ -62,64 +64,103 @@ export function buildTilesContent({
     ? tileColor
     : DEFAULT_TILE_COLOR;
 
-  const glyphs = shapeTiles(text, ligatures);
-  if (glyphs.length === 0) return null;
+  // Shape each line separately so ligatures cannot cross a line break.
+  const lines = text.replace(/\r\n?/g, "\n").split("\n");
+  const glyphLines = lines.map((line) => shapeTiles(line, ligatures));
+  if (glyphLines.every((glyphs) => glyphs.length === 0)) return null;
 
-  let x = 0;
-  const groups: string[] = [];
+  const rows: {
+    groups: string;
+    minX: number;
+    maxX: number;
+    minY: number;
+    maxY: number;
+    overlap: number;
+  }[] = [];
   // Overlapping tiles can extend beyond their advances; measure visible glyph bounds.
-  let minX = Infinity;
-  let maxX = -Infinity;
-  let minY = Infinity;
-  let maxY = -Infinity;
 
-  for (const name of glyphs) {
-    const advance = advances[name] ?? DEFAULT_ADVANCE;
-    const [bxMin, byMin, bxMax, byMax] = bounds[name] ?? [0, 0, advance, 0];
-    let paths = "";
+  for (const glyphs of glyphLines) {
+    let x = 0;
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+    let overlap = 0;
+    const groups: string[] = [];
 
-    if (isColorful) {
-      const layers =
-        theme === "colorful-dots"
-          ? (colorfulDots[name] ?? colorful[name] ?? [])
-          : (colorful[name] ?? []);
-      for (const layer of layers) {
-        const fill = resolveColor(layer.p, palette, safeTileColor);
-        paths += `<path d="${layer.d}" fill="${fill}"/>`;
+    for (const name of glyphs) {
+      const advance = advances[name] ?? DEFAULT_ADVANCE;
+      const [bxMin, byMin, bxMax, byMax] = bounds[name] ?? [0, 0, advance, 0];
+      let paths = "";
+
+      if (isColorful) {
+        const layers =
+          theme === "colorful-dots"
+            ? (colorfulDots[name] ?? colorful[name] ?? [])
+            : (colorful[name] ?? []);
+        for (const layer of layers) {
+          const fill = resolveColor(layer.p, palette, safeTileColor);
+          paths += `<path d="${layer.d}" fill="${fill}"/>`;
+        }
+      } else {
+        const d = monochrome[name];
+        if (d) paths += `<path d="${d}" fill="#000"/>`;
       }
-    } else {
-      const d = monochrome[name];
-      if (d) paths += `<path d="${d}" fill="#000"/>`;
+
+      groups.push(`<g transform="translate(${x} 0)">${paths}</g>`);
+
+      minX = Math.min(minX, x + bxMin);
+      maxX = Math.max(maxX, x + bxMax);
+      minY = Math.min(minY, byMin);
+      maxY = Math.max(maxY, byMax);
+      if (advance > 0) {
+        overlap = Math.max(overlap, bxMax - bxMin - advance);
+      }
+      x += advance;
     }
-
-    groups.push(`<g transform="translate(${x} 0)">${paths}</g>`);
-
-    minX = Math.min(minX, x + bxMin);
-    maxX = Math.max(maxX, x + bxMax);
-    minY = Math.min(minY, byMin);
-    maxY = Math.max(maxY, byMax);
-    x += advance;
+    rows.push({ groups: groups.join(""), minX, maxX, minY, maxY, overlap });
   }
 
-  const width = maxX - minX + MARGIN * 2;
-  const height = maxY - minY + MARGIN * 2;
+  const fallbackRowHeight = Math.max(
+    ...rows.map((row) => (row.groups ? row.maxY - row.minY : 0))
+  );
+  const width = Math.max(
+    ...rows.map((row) => (row.groups ? row.maxX - row.minX + MARGIN * 2 : 0))
+  );
 
-  // Flip y-up font coordinates to y-down SVG coordinates, keeping the top-left margin.
-  const inner =
-    `<g transform="translate(${MARGIN - minX} ${MARGIN + maxY}) scale(1 -1)">` +
-    `${groups.join("")}</g>`;
+  // Keep padding around the image; tile outlines overlap between adjacent rows.
+  let y = MARGIN;
+  let previousOverlap = 0;
+  const inner = rows
+    .map((row) => {
+      if (!row.groups) {
+        y += fallbackRowHeight;
+        previousOverlap = 0;
+        return "";
+      }
+      // Tile outlines extend past their horizontal advances; match that overlap vertically.
+      y -= Math.min(previousOverlap, row.overlap);
+      const group = `<g transform="translate(${MARGIN - row.minX} ${y + row.maxY}) scale(1 -1)">${row.groups}</g>`;
+      y += row.maxY - row.minY;
+      previousOverlap = row.overlap;
+      return group;
+    })
+    .join("");
+  const height = y + MARGIN;
 
-  return { inner, width, height };
+  return { inner, width, height, maxRowHeight: fallbackRowHeight };
 }
 
-export function renderTilesSvg(options: RenderOptions): string {
-  const content = buildTilesContent(options);
-  if (!content) return "";
-
+export function renderTilesSvgContent(content: TilesContent): string {
   const { inner, width, height } = content;
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" ` +
     `viewBox="0 0 ${width} ${height}" ` +
     `width="${width}" height="${height}">${inner}</svg>`
   );
+}
+
+export function renderTilesSvg(options: RenderOptions): string {
+  const content = buildTilesContent(options);
+  return content ? renderTilesSvgContent(content) : "";
 }

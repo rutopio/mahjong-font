@@ -1,6 +1,5 @@
 import { XIcon } from "@phosphor-icons/react";
 import { Button } from "@rutopio/ui/button";
-import { Input } from "@rutopio/ui/input";
 import { useTranslation } from "react-i18next";
 import { NotationsButton } from "@/components/mahjong/notations-button";
 import { ThemeSelector } from "@/components/mahjong/theme-selector";
@@ -15,6 +14,8 @@ interface InputSectionProps {
   onThemeChange: (value: string) => void;
   onRedIndicatorChange: (enabled: boolean) => void;
   onShowNotations: () => void;
+  keyboardVisible: boolean;
+  onToggleKeyboard: () => void;
   tileColor: string;
   onColorChange: (value: string) => void;
 }
@@ -28,6 +29,8 @@ export function InputSection({
   onThemeChange,
   onRedIndicatorChange,
   onShowNotations,
+  keyboardVisible,
+  onToggleKeyboard,
   tileColor,
   onColorChange,
 }: InputSectionProps) {
@@ -36,11 +39,11 @@ export function InputSection({
   return (
     <div className="flex w-full flex-col items-center gap-4">
       <div className="relative w-full">
-        <Input
-          type="text"
+        <textarea
           placeholder={t("ui.placeholder")}
           aria-label={t("ui.placeholder")}
-          className="bg-background h-12 w-full px-12 text-center text-base lg:text-lg"
+          rows={Math.min(6, input.split(/\r\n?|\n/).length)}
+          className="border-input bg-background focus-visible:border-ring focus-visible:ring-ring/50 min-h-12 w-full resize-y rounded-md border px-4 py-2 pr-12 font-mono text-base leading-7 outline-none focus-visible:ring-[3px] lg:text-lg"
           value={input}
           onChange={(e) => onInputChange(e.target.value)}
         />
@@ -49,7 +52,7 @@ export function InputSection({
             type="button"
             variant="ghost"
             size="icon-sm"
-            className="absolute top-1/2 right-2 size-9 -translate-y-1/2"
+            className="absolute top-2 right-2 size-9"
             aria-label={t("ui.clearInput")}
             title={t("ui.clearInput")}
             onClick={() => onInputChange("")}
@@ -75,6 +78,15 @@ export function InputSection({
         </div>
 
         <div className="mx-auto flex items-center gap-2 lg:mx-0">
+          <Button
+            type="button"
+            variant="outline"
+            aria-controls="mahjong-tile-picker"
+            aria-expanded={keyboardVisible}
+            onClick={onToggleKeyboard}
+          >
+            {t(keyboardVisible ? "ui.hideKeyboard" : "ui.showKeyboard")}
+          </Button>
           <NotationsButton onClick={onShowNotations} />
         </div>
       </div>

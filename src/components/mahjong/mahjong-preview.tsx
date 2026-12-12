@@ -21,10 +21,11 @@ export function MahjongPreview({
         text={text}
         theme={theme}
         tileColor={tileColor}
+        limitTileHeight
         ariaLabel={
           text ? `${t("ui.mahjongPreview")}: ${text}` : t("ui.mahjongPreview")
         }
-        className="[&>svg]:h-auto [&>svg]:max-h-14 [&>svg]:w-auto [&>svg]:max-w-full lg:[&>svg]:max-h-24"
+        className="[&>svg]:h-auto [&>svg]:max-h-[var(--preview-max-height)] [&>svg]:w-auto [&>svg]:max-w-full lg:[&>svg]:max-h-[var(--preview-lg-max-height)]"
       />
     </div>
   );

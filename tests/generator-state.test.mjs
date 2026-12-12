@@ -35,6 +35,12 @@ test("a first visit without a query string syncs the default state into the URL"
       imports: {
         react: React,
         "@rutopio/ui/use-mount-effect": { useMountEffect },
+        "@tanstack/react-router": {
+          useNavigate:
+            () =>
+            ({ href }) =>
+              window.history.replaceState(null, "", href),
+        },
         "@/lib/constants": constants,
         "@/lib/mahjong-notation": notation,
         "@/lib/url-state": urlState,
@@ -88,6 +94,12 @@ test("clearing the generator updates its URL and an explicit empty value round-t
       imports: {
         react: React,
         "@rutopio/ui/use-mount-effect": { useMountEffect },
+        "@tanstack/react-router": {
+          useNavigate:
+            () =>
+            ({ href }) =>
+              window.history.replaceState(null, "", href),
+        },
         "@/lib/constants": constants,
         "@/lib/mahjong-notation": notation,
         "@/lib/url-state": urlState,
@@ -156,6 +168,12 @@ test("red indicator preference persists while explicit URL themes take priority"
       imports: {
         react: React,
         "@rutopio/ui/use-mount-effect": { useMountEffect },
+        "@tanstack/react-router": {
+          useNavigate:
+            () =>
+            ({ href }) =>
+              window.history.replaceState(null, "", href),
+        },
         "@/lib/constants": constants,
         "@/lib/mahjong-notation": notation,
         "@/lib/url-state": urlState,

@@ -130,7 +130,7 @@ https://mahjong.chingru.com/img/<tile>?theme=color&color=AA7942&size=default
 
 | Parameter | Location | Type            | Default  | Description                                                                  |
 | --------- | -------- | --------------- | -------- | ---------------------------------------------------------------------------- |
-| `tile`    | path     | `string`        | required | Tile string (same [notation](#notation)). `_` for a gap, for example `123m456p_5z`. |
+| `tile`    | path     | `string`        | required | Tile string (same [notation](#notation)). `_` for a gap; `~` starts a new left-aligned row, for example `1m2m3m~4p5p6p`. |
 | `theme`   | query    | `color \| color-dots \| mono` | `color`  | `color-dots` shows red-five markers; `mono` is monochrome. |
 | `color`   | query    | `string` (hex)  | `AA7942` | Main tile color, six-digit hex without `#`. Applies to both color themes. |
 | `size`    | query    | `default \| story \| square \| wide` | `default` | Canvas aspect ratio; `default` matches the diagram’s natural size (same as **Default** in the save dialog). |
@@ -147,7 +147,8 @@ For example:
 
 
 Tip: take any share URL from the app and swap `?tile=` for the `/img/` path to
-get the matching image. See the [API documentation and examples](https://mahjong.chingru.com/en/api).
+get the matching image. Both URLs use `~` for a new row. See the
+[API documentation and examples](https://mahjong.chingru.com/en/api).
 
 ## Site files
 

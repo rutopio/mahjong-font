@@ -42,6 +42,11 @@ const EXAMPLES: { id: string; labelKey: string; path: string }[] = [
     path: "/img/1m2m3m4p5p6p7s8s9s?theme=color&color=2D7D46",
   },
   {
+    id: "example-multiline",
+    labelKey: "imgApi.exampleMultiline",
+    path: "/img/1m2m3m~4p5p6p~7s8s9s",
+  },
+  {
     id: "example-color-dots",
     labelKey: "imgApi.exampleColorDots",
     path: "/img/5m*5p*5s*?theme=color-dots",
@@ -163,8 +168,11 @@ export function ApiDocsPage() {
             {parseDescription(t("imgApi.encodingIntro"))}
           </p>
           <code className="bg-muted block overflow-x-auto rounded-md px-4 py-3 font-mono text-base whitespace-nowrap">
-            {`const imageUrl = \`${origin}/img/\${encodeURIComponent(tile)}\`;`}
+            {`const imageUrl = \`${origin}/img/\${encodeURIComponent(tile.replace(/\\r\\n?|\\n/g, "~"))}\`;`}
           </code>
+          <p className="text-pretty">
+            {parseDescription(t("imgApi.multilineRule"))}
+          </p>
         </ArticleSection>
 
         <ArticleSection

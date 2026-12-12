@@ -7,7 +7,7 @@
     "colorfulDotsFont": "Gekleurde stenen (rode vijven met punt)",
     "language": "Taal",
     "toolTitle": "Mahjong-stenen afbeeldinggenerator",
-    "placeholder": "Notatie invoeren...",
+    "placeholder": "Gebruik regeleinden om meerdere rijen stenen te tonen...",
     "clearInput": "Alles wissen",
     "examples": "Voorbeelden...",
     "theme": "Thema",
@@ -16,6 +16,8 @@
     "monochrome": "Zwart-wit",
     "colorful": "Gekleurd",
     "showRedIndicator": "Rode-vijven-indicatoren tonen",
+    "showKeyboard": "Toetsenbord tonen",
+    "hideKeyboard": "Toetsenbord verbergen",
     "howToUse": "Notatie",
     "dice": "Dobbelstenen",
     "saveAsImage": "Opslaan als afbeelding",
@@ -100,7 +102,7 @@
     "kakanShort": "Kakan",
     "removeLast": "Laatste steen of tussenruimte verwijderen",
     "removeLastShort": "Verwijderen",
-    "clearShort": "Alles wissen"
+    "newLine": "Nieuwe regel"
   },
 
   "groups": {
@@ -160,7 +162,7 @@
     "intro": "Voeg een steennotatie toe aan het URL-pad om een insluitbare afbeelding te krijgen (standaard SVG; gebruik `format` voor PNG of JPG). Het pad is verplicht; `theme`, `color`, `size` en `format` gebruiken standaardwaarden wanneer weggelaten.",
     "urlFormatHeading": "URL-formaat",
     "tilePlaceholder": "stenen",
-    "encodingIntro": "Codeer bij het opbouwen van de URL in code de tekenreeks met `encodeURIComponent(tile)` zodat spaties en speciale tekens veilig in het pad staan.",
+    "encodingIntro": "Codeer bij het opbouwen van de URL in code de tekenreeks met `encodeURIComponent` zodat spaties en speciale tekens veilig in het pad staan.",
     "convertHeading": "Converteren vanuit een gedeelde URL",
     "convertIntro": "Vervang `?tile=` in de gedeelde URL door het pad `/img/` om de bijbehorende afbeelding te krijgen (standaard SVG). Behoud andere parameters of kopieer de link vanuit het opslagdialoogvenster.",
     "paramsHeading": "Parameters",
@@ -175,9 +177,11 @@
     "paramColorDesc": "Hoofdkleur van de stenen, zescijferige hexcode **zonder** `#`, bijv. `2D7D46`. Geldt voor `theme=color` en `theme=color-dots`; genegeerd bij `theme=mono`.",
     "paramSizeDesc": "Canvasverhouding: `default` (werkelijke grootte), `story` (9:16), `square` (1:1), `wide` (4:3). Standaard is `default` (gelijk aan «Standaard» in het opslagdialoogvenster).",
     "paramFormatDesc": "Antwoordformaat: `png` of `jpg` (transparant of witte achtergrond zoals in het opslagdialoogvenster). Standaard is SVG.",
+    "multilineRule": "In gedeelde URL’s en afbeeldingspaden begint `~` een nieuwe, links uitgelijnde regel. Voorbeeld: `?tile=1m2m3m~4p5p6p` of `/img/1m2m3m~4p5p6p`.",
     "inputRules": "De notatie is beperkt tot 512 tekens. Ongeldige kleurcodes gebruiken de standaardkleur. Ongeldige `size`- of `format`-waarden vallen terug op standaardgedrag.",
     "examplesHeading": "Voorbeelden",
     "exampleDefault": "Standaard (gekleurd / #AA7942)",
+    "exampleMultiline": "Meerdere regels",
     "exampleColor": "Aangepaste kleur",
     "exampleColorDots": "Rode-vijven-indicatoren",
     "exampleMono": "Zwart-wit thema",

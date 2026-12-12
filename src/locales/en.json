@@ -7,7 +7,7 @@
     "colorfulDotsFont": "Colorful (Red Five Dots)",
     "language": "Language",
     "toolTitle": "Mahjong Tile Image Generator",
-    "placeholder": "Enter notation...",
+    "placeholder": "Add line breaks to display multiple rows of tiles...",
     "clearInput": "Clear all input",
     "examples": "Examples...",
     "theme": "Font Theme",
@@ -16,6 +16,8 @@
     "monochrome": "Monochrome",
     "colorful": "Colorful",
     "showRedIndicator": "Show red tile markers",
+    "showKeyboard": "Show keyboard",
+    "hideKeyboard": "Hide keyboard",
     "howToUse": "How to Use",
     "dice": "Dice",
     "saveAsImage": "Save as Image",
@@ -100,7 +102,7 @@
     "kakanShort": "Kakan",
     "removeLast": "Remove the last tile or gap",
     "removeLastShort": "Remove",
-    "clearShort": "Clear"
+    "newLine": "New line"
   },
 
   "groups": {
@@ -160,7 +162,7 @@
     "intro": "Add a tile string to the URL path to get an embeddable image (SVG by default; use `format` for PNG or JPG). The tile path is required. `theme`, `color`, `size`, and `format` fall back to their defaults when omitted.",
     "urlFormatHeading": "URL format",
     "tilePlaceholder": "tiles",
-    "encodingIntro": "When building a URL in code, encode the tile string with `encodeURIComponent(tile)` so spaces and special characters are safe in the path.",
+    "encodingIntro": "When building a URL in code, encode the tile string with `encodeURIComponent` so spaces and special characters are safe in the path.",
     "convertHeading": "Convert from a share URL",
     "convertIntro": "Swap the `?tile=` in a home-page share URL for the `/img/` path to get the matching image (SVG by default). Keep other parameters, or copy a link from the save dialog with `size` and `format` included.",
     "paramsHeading": "Parameters",
@@ -175,9 +177,11 @@
     "paramColorDesc": "Main tile color, a six-digit hex code **without** the `#`, for example `2D7D46`. Applies to `theme=color` and `theme=color-dots`; ignored when `theme=mono`.",
     "paramSizeDesc": "Canvas aspect ratio: `default` (diagram size), `story` (9:16), `square` (1:1), or `wide` (4:3). Omit for `default` (same as **Default** in the save dialog).",
     "paramFormatDesc": "Response format: `png` or `jpg` (transparency and white backgrounds match the save dialog). Omit to return SVG.",
+    "multilineRule": "Use `~` to start a new left-aligned row in both shared page URLs and image paths. Example: `?tile=1m2m3m~4p5p6p` or `/img/1m2m3m~4p5p6p`.",
     "inputRules": "Tile notation is limited to 512 characters; invalid color codes use the default color; invalid `size` or `format` values fall back to defaults.",
     "examplesHeading": "Examples",
     "exampleDefault": "Default (colorful / #AA7942)",
+    "exampleMultiline": "Multiple rows",
     "exampleColor": "Custom color",
     "exampleColorDots": "Red-five markers",
     "exampleMono": "Monochrome theme",

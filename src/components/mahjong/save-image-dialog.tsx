@@ -18,6 +18,7 @@ import {
   writeExportLayout,
 } from "@/lib/export-preferences";
 import { appendImageApiOptions } from "@/lib/image-api-params";
+import { encodeImageTilePath } from "@/lib/image-input";
 import {
   buildExportSvg,
   copyExport,
@@ -230,7 +231,7 @@ export function SaveImageDialog({
     appendImageApiOptions(params, { layout, format });
     const query = params.toString();
     return new URL(
-      `/img/${encodeURIComponent(text)}${query ? `?${query}` : ""}`,
+      `/img/${encodeImageTilePath(text)}${query ? `?${query}` : ""}`,
       window.location.origin
     ).href;
   };

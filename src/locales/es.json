@@ -7,7 +7,7 @@
     "colorfulDotsFont": "Fichas a color (cincos rojos marcados)",
     "language": "Idioma",
     "toolTitle": "Generador de imágenes de fichas de mahjong",
-    "placeholder": "Escribir notación...",
+    "placeholder": "Añade saltos de línea para mostrar varias filas de fichas...",
     "clearInput": "Borrar todo",
     "examples": "Ejemplos...",
     "theme": "Tema",
@@ -16,6 +16,8 @@
     "monochrome": "Monocromo",
     "colorful": "Color",
     "showRedIndicator": "Mostrar marcas de fichas rojas",
+    "showKeyboard": "Mostrar teclado",
+    "hideKeyboard": "Ocultar teclado",
     "howToUse": "Notación",
     "dice": "Dados",
     "saveAsImage": "Guardar como imagen",
@@ -100,7 +102,7 @@
     "kakanShort": "Kakan",
     "removeLast": "Eliminar la última ficha o espacio",
     "removeLastShort": "Eliminar",
-    "clearShort": "Borrar todo"
+    "newLine": "Nueva línea"
   },
 
   "groups": {
@@ -160,7 +162,7 @@
     "intro": "Añade una cadena de fichas a la ruta de la URL para obtener una imagen incrustable (SVG por defecto; usa `format` para PNG o JPG). La ruta es obligatoria; `theme`, `color`, `size` y `format` usan valores por defecto si se omiten.",
     "urlFormatHeading": "Formato de la URL",
     "tilePlaceholder": "fichas",
-    "encodingIntro": "Al construir la URL en código, codifica la cadena con `encodeURIComponent(tile)` para que los espacios y caracteres especiales sean seguros en la ruta.",
+    "encodingIntro": "Al construir la URL en código, codifica la cadena con `encodeURIComponent` para que los espacios y caracteres especiales sean seguros en la ruta.",
     "convertHeading": "Convertir desde una URL compartida",
     "convertIntro": "Reemplaza el `?tile=` de una URL compartida por la ruta `/img/` para obtener la imagen correspondiente (SVG por defecto). Conserva los demás parámetros o copia un enlace desde el diálogo de guardado.",
     "paramsHeading": "Parámetros",
@@ -175,9 +177,11 @@
     "paramColorDesc": "Color principal de las fichas, código hexadecimal de seis dígitos **sin** `#`, por ejemplo `2D7D46`. Se aplica con `theme=color` y `theme=color-dots`; se ignora con `theme=mono`.",
     "paramSizeDesc": "Proporción del lienzo: `default` (tamaño real), `story` (9:16), `square` (1:1), `wide` (4:3). Por defecto `default` (igual que «Predeterminado» en el diálogo).",
     "paramFormatDesc": "Formato de respuesta: `png` o `jpg` (transparencia o fondo blanco como en el diálogo). Por defecto SVG.",
+    "multilineRule": "En las URL compartidas y las rutas de imagen, `~` inicia una fila nueva alineada a la izquierda. Ejemplo: `?tile=1m2m3m~4p5p6p` o `/img/1m2m3m~4p5p6p`.",
     "inputRules": "La notación está limitada a 512 caracteres. Un código de color inválido usa el color por defecto. Un `size` o `format` inválido se revierte al comportamiento por defecto.",
     "examplesHeading": "Ejemplos",
     "exampleDefault": "Predeterminado (color / #AA7942)",
+    "exampleMultiline": "Varias líneas",
     "exampleColor": "Color personalizado",
     "exampleColorDots": "Marcas de cincos rojos",
     "exampleMono": "Tema monocromo",

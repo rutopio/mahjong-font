@@ -7,7 +7,7 @@
     "colorfulDotsFont": "Ubin berwarna (lima merah bertitik)",
     "language": "Bahasa",
     "toolTitle": "Pembuat Gambar Ubin Mahjong",
-    "placeholder": "Masukkan notasi...",
+    "placeholder": "Gunakan baris baru untuk menampilkan beberapa baris ubin...",
     "clearInput": "Hapus semua",
     "examples": "Contoh...",
     "theme": "Tema",
@@ -16,6 +16,8 @@
     "monochrome": "Hitam-putih",
     "colorful": "Berwarna",
     "showRedIndicator": "Tampilkan penanda ubin merah",
+    "showKeyboard": "Tampilkan papan tombol",
+    "hideKeyboard": "Sembunyikan papan tombol",
     "howToUse": "Notasi",
     "dice": "Dadu",
     "saveAsImage": "Simpan sebagai gambar",
@@ -100,7 +102,7 @@
     "kakanShort": "Kakan",
     "removeLast": "Hapus ubin atau spasi terakhir",
     "removeLastShort": "Hapus",
-    "clearShort": "Hapus semua"
+    "newLine": "Baris baru"
   },
 
   "groups": {
@@ -160,7 +162,7 @@
     "intro": "Tambahkan string ubin ke jalur URL untuk mendapatkan gambar yang dapat disematkan (SVG secara default; gunakan `format` untuk PNG atau JPG). Jalur ubin wajib diisi; `theme`, `color`, `size`, dan `format` menggunakan nilai default jika dihilangkan.",
     "urlFormatHeading": "Format URL",
     "tilePlaceholder": "ubin",
-    "encodingIntro": "Saat membangun URL dalam kode, encode string ubin dengan `encodeURIComponent(tile)` agar spasi dan karakter khusus aman di jalur.",
+    "encodingIntro": "Saat membangun URL dalam kode, encode string ubin dengan `encodeURIComponent` agar spasi dan karakter khusus aman di jalur.",
     "convertHeading": "Konversi dari URL berbagi",
     "convertIntro": "Ganti `?tile=` di URL berbagi dengan jalur `/img/` untuk mendapatkan gambar yang sesuai (SVG secara default). Pertahankan parameter lainnya atau salin tautan dari dialog simpan.",
     "paramsHeading": "Parameter",
@@ -175,9 +177,11 @@
     "paramColorDesc": "Warna utama ubin, kode hex enam digit **tanpa** `#`, misalnya `2D7D46`. Berlaku untuk `theme=color` dan `theme=color-dots`; diabaikan untuk `theme=mono`.",
     "paramSizeDesc": "Rasio kanvas: `default` (ukuran asli), `story` (9:16), `square` (1:1), `wide` (4:3). Default `default` (sama dengan «Default» di dialog simpan).",
     "paramFormatDesc": "Format respons: `png` atau `jpg` (transparansi atau latar putih seperti dialog simpan). Default SVG.",
+    "multilineRule": "Dalam URL yang dibagikan dan path gambar, `~` memulai baris baru yang rata kiri. Contoh: `?tile=1m2m3m~4p5p6p` atau `/img/1m2m3m~4p5p6p`.",
     "inputRules": "Notasi dibatasi 512 karakter. Kode warna tidak valid menggunakan warna default. `size` atau `format` tidak valid kembali ke perilaku default.",
     "examplesHeading": "Contoh",
     "exampleDefault": "Default (berwarna / #AA7942)",
+    "exampleMultiline": "Beberapa baris",
     "exampleColor": "Warna kustom",
     "exampleColorDots": "Penanda lima merah",
     "exampleMono": "Tema hitam-putih",

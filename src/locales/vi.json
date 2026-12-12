@@ -7,7 +7,7 @@
     "colorfulDotsFont": "Quân màu (năm đỏ có chấm)",
     "language": "Ngôn ngữ",
     "toolTitle": "Công cụ tạo hình quân mạt chược",
-    "placeholder": "Nhập ký hiệu...",
+    "placeholder": "Xuống dòng để hiển thị nhiều hàng quân bài...",
     "clearInput": "Xóa tất cả",
     "examples": "Ví dụ...",
     "theme": "Giao diện",
@@ -16,6 +16,8 @@
     "monochrome": "Đen trắng",
     "colorful": "Màu",
     "showRedIndicator": "Hiện dấu quân đỏ",
+    "showKeyboard": "Hiện bàn phím",
+    "hideKeyboard": "Ẩn bàn phím",
     "howToUse": "Ký hiệu",
     "dice": "Xúc xắc",
     "saveAsImage": "Lưu dưới dạng hình ảnh",
@@ -100,7 +102,7 @@
     "kakanShort": "Kan thêm",
     "removeLast": "Xóa quân hoặc khoảng cách cuối cùng",
     "removeLastShort": "Xóa một",
-    "clearShort": "Xóa tất cả"
+    "newLine": "Xuống dòng"
   },
 
   "groups": {
@@ -160,7 +162,7 @@
     "intro": "Thêm chuỗi quân bài vào đường dẫn URL để lấy hình ảnh có thể nhúng (mặc định SVG; dùng `format` cho PNG hoặc JPG). Đường dẫn là bắt buộc; `theme`, `color`, `size` và `format` sẽ dùng giá trị mặc định nếu bỏ qua.",
     "urlFormatHeading": "Định dạng URL",
     "tilePlaceholder": "quân bài",
-    "encodingIntro": "Khi tạo URL bằng mã, hãy mã hóa chuỗi bằng `encodeURIComponent(tile)` để khoảng trắng và ký tự đặc biệt an toàn trong đường dẫn.",
+    "encodingIntro": "Khi tạo URL bằng mã, hãy mã hóa chuỗi bằng `encodeURIComponent` để khoảng trắng và ký tự đặc biệt an toàn trong đường dẫn.",
     "convertHeading": "Chuyển đổi từ URL chia sẻ",
     "convertIntro": "Thay `?tile=` trong URL chia sẻ bằng đường dẫn `/img/` để lấy hình ảnh tương ứng (mặc định SVG). Giữ nguyên các tham số khác hoặc sao chép liên kết từ hộp thoại lưu.",
     "paramsHeading": "Tham số",
@@ -175,9 +177,11 @@
     "paramColorDesc": "Màu chính của quân bài, mã hex sáu chữ số **không** có `#`, ví dụ `2D7D46`. Áp dụng cho `theme=color` và `theme=color-dots`; bị bỏ qua khi `theme=mono`.",
     "paramSizeDesc": "Tỷ lệ canvas: `default` (kích thước thực), `story` (9:16), `square` (1:1), `wide` (4:3). Mặc định `default` (giống «Mặc định» trong hộp thoại lưu).",
     "paramFormatDesc": "Định dạng phản hồi: `png` hoặc `jpg` (trong suốt hoặc nền trắng như hộp thoại lưu). Mặc định SVG.",
+    "multilineRule": "Trong URL chia sẻ và đường dẫn ảnh, `~` bắt đầu dòng mới căn trái. Ví dụ: `?tile=1m2m3m~4p5p6p` hoặc `/img/1m2m3m~4p5p6p`.",
     "inputRules": "Ký hiệu giới hạn 512 ký tự. Mã màu không hợp lệ sẽ dùng màu mặc định. `size` hoặc `format` không hợp lệ sẽ dùng hành vi mặc định.",
     "examplesHeading": "Ví dụ",
     "exampleDefault": "Mặc định (màu / #AA7942)",
+    "exampleMultiline": "Nhiều dòng",
     "exampleColor": "Màu tùy chỉnh",
     "exampleColorDots": "Dấu năm đỏ",
     "exampleMono": "Giao diện đen trắng",

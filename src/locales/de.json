@@ -7,7 +7,7 @@
     "colorfulDotsFont": "Farbige Steine (rote Fünfen markiert)",
     "language": "Sprache",
     "toolTitle": "Mahjong-Stein-Bildgenerator",
-    "placeholder": "Notation eingeben...",
+    "placeholder": "Mit Zeilenumbrüchen mehrere Steinreihen anzeigen...",
     "clearInput": "Alles löschen",
     "examples": "Beispiele...",
     "theme": "Thema",
@@ -16,6 +16,8 @@
     "monochrome": "Schwarz-Weiß",
     "colorful": "Farbig",
     "showRedIndicator": "Rote-Fünfen-Markierungen anzeigen",
+    "showKeyboard": "Tastatur anzeigen",
+    "hideKeyboard": "Tastatur ausblenden",
     "howToUse": "Notation",
     "dice": "Würfel",
     "saveAsImage": "Als Bild speichern",
@@ -100,7 +102,7 @@
     "kakanShort": "Kakan",
     "removeLast": "Letzten Stein oder Lücke entfernen",
     "removeLastShort": "Entfernen",
-    "clearShort": "Alle löschen"
+    "newLine": "Neue Zeile"
   },
 
   "groups": {
@@ -160,7 +162,7 @@
     "intro": "Füge eine Stein-Notation in den URL-Pfad ein, um ein einbettbares Bild zu erhalten (Standard: SVG; für PNG oder JPG verwende `format`). Der Pfad ist erforderlich; `theme`, `color`, `size` und `format` verwenden bei Auslassung Standardwerte.",
     "urlFormatHeading": "URL-Format",
     "tilePlaceholder": "Steine",
-    "encodingIntro": "Beim Erstellen der URL im Code kodiere die Zeichenfolge mit `encodeURIComponent(tile)`, damit Leerzeichen und Sonderzeichen sicher im Pfad stehen.",
+    "encodingIntro": "Beim Erstellen der URL im Code kodiere die Zeichenfolge mit `encodeURIComponent`, damit Leerzeichen und Sonderzeichen sicher im Pfad stehen.",
     "convertHeading": "Aus einer geteilten URL konvertieren",
     "convertIntro": "Ersetze das `?tile=` einer geteilten URL durch den Pfad `/img/`, um das passende Bild zu erhalten (Standard: SVG). Weitere Parameter beibehalten oder aus dem Speicherdialog kopieren.",
     "paramsHeading": "Parameter",
@@ -175,9 +177,11 @@
     "paramColorDesc": "Hauptfarbe der Steine, sechsstelliger Hex-Code **ohne** `#`, z.B. `2D7D46`. Gilt für `theme=color` und `theme=color-dots`; wird bei `theme=mono` ignoriert.",
     "paramSizeDesc": "Seitenverhältnis: `default` (Originalgröße), `story` (9:16), `square` (1:1), `wide` (4:3). Standard ist `default` (wie «Standard» im Speicherdialog).",
     "paramFormatDesc": "Antwortformat: `png` oder `jpg` (Transparenz/weißer Hintergrund wie im Speicherdialog). Standard ist SVG.",
+    "multilineRule": "In geteilten URLs und Bildpfaden beginnt `~` eine neue, linksbündige Zeile. Beispiel: `?tile=1m2m3m~4p5p6p` oder `/img/1m2m3m~4p5p6p`.",
     "inputRules": "Die Notation ist auf 512 Zeichen begrenzt. Ungültige Farbcodes verwenden die Standardfarbe. Ungültige `size`- oder `format`-Werte fallen auf Standardwerte zurück.",
     "examplesHeading": "Beispiele",
     "exampleDefault": "Standard (farbig / #AA7942)",
+    "exampleMultiline": "Mehrere Zeilen",
     "exampleColor": "Benutzerdefinierte Farbe",
     "exampleColorDots": "Rote-Fünfen-Markierungen",
     "exampleMono": "Schwarz-Weiß-Thema",

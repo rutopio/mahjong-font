@@ -1,4 +1,4 @@
-import { BackspaceIcon, XIcon } from "@phosphor-icons/react";
+import { BackspaceIcon, KeyReturnIcon } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
 
 import { TileSvg } from "@/components/mahjong/tile-svg";
@@ -21,7 +21,7 @@ interface TilePickerProps {
   tileColor: string;
   onSelect: (tile: string) => void;
   onRemoveLast: () => void;
-  onClear: () => void;
+  onNewLine: () => void;
 }
 
 function TileButton({
@@ -122,7 +122,7 @@ export function TilePicker({
   tileColor,
   onSelect,
   onRemoveLast,
-  onClear,
+  onNewLine,
 }: TilePickerProps) {
   const { t } = useTranslation();
   const lastTile = input.match(MODIFIABLE_TILE_AT_END)?.[0];
@@ -246,11 +246,11 @@ export function TilePicker({
               onClick={onRemoveLast}
             />
             <ActionButton
-              icon={<XIcon className="size-5" aria-hidden="true" />}
-              label={t("ui.clearInput")}
-              shortLabel={t("tilePicker.clearShort")}
+              icon={<KeyReturnIcon className="size-5" aria-hidden="true" />}
+              label={t("tilePicker.newLine")}
+              shortLabel={t("tilePicker.newLine")}
               disabled={!input}
-              onClick={onClear}
+              onClick={onNewLine}
             />
           </div>
         </fieldset>

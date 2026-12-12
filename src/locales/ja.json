@@ -7,7 +7,7 @@
     "colorfulDotsFont": "彩色フォント（赤五に点付き）",
     "language": "言語",
     "toolTitle": "麻雀牌図作成ツール",
-    "placeholder": "表記入力...",
+    "placeholder": "改行すると牌譜を複数行で表示できます...",
     "clearInput": "入力をすべて消去",
     "examples": "使用例...",
     "theme": "テーマ",
@@ -16,6 +16,8 @@
     "monochrome": "白黒",
     "colorful": "彩色",
     "showRedIndicator": "赤牌の目印を表示",
+    "showKeyboard": "キーボードを表示",
+    "hideKeyboard": "キーボードを非表示",
     "howToUse": "表記法",
     "dice": "サイコロ",
     "saveAsImage": "画像として保存",
@@ -100,7 +102,7 @@
     "kakanShort": "加槓",
     "removeLast": "最後の牌または間隔を削除",
     "removeLastShort": "一つ削除",
-    "clearShort": "すべて消去"
+    "newLine": "改行"
   },
 
   "groups": {
@@ -160,7 +162,7 @@
     "intro": "牌譜を URL のパスに入れるだけで、そのまま埋め込める画像が得られます（既定は SVG、`format` で PNG や JPG も指定可能）。牌譜のパスは必須で、`theme`、`color`、`size`、`format` を省略した場合は既定値が適用されます。",
     "urlFormatHeading": "URL の形式",
     "tilePlaceholder": "牌譜",
-    "encodingIntro": "プログラムで URL を組み立てる際は、`encodeURIComponent(tile)` で牌譜をエンコードしてください。空白や特殊文字をパスに安全に含められます。",
+    "encodingIntro": "プログラムで URL を組み立てる際は、`encodeURIComponent` で牌譜をエンコードしてください。空白や特殊文字をパスに安全に含められます。",
     "convertHeading": "共有 URL から変換",
     "convertIntro": "トップページの共有 URL の `?tile=` を `/img/` パスに置き換えると、対応する画像が得られます（既定は SVG）。`size` や `format` はそのまま残すか、保存ダイアログのリンクをコピーしてください。",
     "paramsHeading": "パラメータ",
@@ -175,9 +177,11 @@
     "paramColorDesc": "牌面のメインカラー。6 桁の 16 進カラーコードで、`#` は**含めません**。例：`2D7D46`。`theme=color` と `theme=color-dots` のときに有効で、`theme=mono` のときは無視されます。",
     "paramSizeDesc": "キャンバス比率：`default`（牌図の実サイズ）、`story`（9:16）、`square`（1:1）、`wide`（4:3）。省略時は `default`（保存ダイアログの「既定」と同じ）。",
     "paramFormatDesc": "応答形式：`png` または `jpg`（透明・白背景は保存ダイアログと同じ）。省略時は SVG。",
+    "multilineRule": "共有 URL と画像のパスでは `~` で改行し、各行は左揃えになります。例: `?tile=1m2m3m~4p5p6p` または `/img/1m2m3m~4p5p6p`。",
     "inputRules": "牌譜は最大 512 文字です。無効な色コードには既定の色が適用されます。無効な `size` / `format` はデフォルト動作になります。",
     "examplesHeading": "例",
     "exampleDefault": "既定（カラー / #AA7942）",
+    "exampleMultiline": "複数行",
     "exampleColor": "色を指定",
     "exampleColorDots": "赤牌の目印を表示",
     "exampleMono": "モノクロテーマ",

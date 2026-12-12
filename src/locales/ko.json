@@ -7,7 +7,7 @@
     "colorfulDotsFont": "컬러 마작패 (적오 표시)",
     "language": "언어",
     "toolTitle": "마작패 이미지 제작 도구",
-    "placeholder": "표기 입력...",
+    "placeholder": "줄바꿈으로 패보를 여러 줄로 표시할 수 있습니다...",
     "clearInput": "입력 모두 지우기",
     "examples": "사용 예시...",
     "theme": "테마",
@@ -16,6 +16,8 @@
     "monochrome": "흑백",
     "colorful": "컬러",
     "showRedIndicator": "적패 표시",
+    "showKeyboard": "키보드 표시",
+    "hideKeyboard": "키보드 숨기기",
     "howToUse": "표기법",
     "dice": "주사위",
     "saveAsImage": "이미지로 저장",
@@ -100,7 +102,7 @@
     "kakanShort": "가깡",
     "removeLast": "마지막 패 또는 간격 삭제",
     "removeLastShort": "하나 삭제",
-    "clearShort": "모두 지우기"
+    "newLine": "줄바꿈"
   },
 
   "groups": {
@@ -160,7 +162,7 @@
     "intro": "패보를 URL 경로에 넣으면 바로 삽입할 수 있는 이미지를 얻을 수 있습니다 (기본은 SVG, `format`으로 PNG 또는 JPG 지정 가능). 패보 경로는 필수이며, `theme`·`color`·`size`·`format`을 생략하면 기본값이 적용됩니다.",
     "urlFormatHeading": "URL 형식",
     "tilePlaceholder": "패보",
-    "encodingIntro": "코드에서 URL을 조립할 때는 `encodeURIComponent(tile)`로 패보를 인코딩하세요. 공백과 특수문자를 경로에 안전하게 포함할 수 있습니다.",
+    "encodingIntro": "코드에서 URL을 조립할 때는 `encodeURIComponent`로 패보를 인코딩하세요. 공백과 특수문자를 경로에 안전하게 포함할 수 있습니다.",
     "convertHeading": "공유 URL에서 변환",
     "convertIntro": "메인 페이지의 공유 URL에서 `?tile=`을 `/img/` 경로로 바꾸면 해당하는 이미지를 얻을 수 있습니다 (기본은 SVG). `size`·`format` 등의 파라미터는 그대로 유지하거나, 저장 대화상자에서 링크를 복사하세요.",
     "paramsHeading": "파라미터",
@@ -175,9 +177,11 @@
     "paramColorDesc": "패면 메인 색상, 6자리 16진수 색상 코드, `#` **미포함**. 예: `2D7D46`. `theme=color` 또는 `theme=color-dots`일 때 적용되며, `theme=mono`일 때는 무시됩니다.",
     "paramSizeDesc": "캔버스 비율: `default` (패보 실제 크기), `story` (9:16), `square` (1:1), `wide` (4:3). 생략 시 `default` (저장 대화상자의 「기본」과 동일).",
     "paramFormatDesc": "응답 형식: `png` 또는 `jpg` (투명/흰 배경은 저장 대화상자와 동일). 생략 시 SVG를 반환합니다.",
+    "multilineRule": "공유 URL과 이미지 경로에서 `~`는 줄바꿈을 뜻하며 각 줄은 왼쪽 정렬됩니다. 예: `?tile=1m2m3m~4p5p6p` 또는 `/img/1m2m3m~4p5p6p`.",
     "inputRules": "패보는 최대 512자입니다. 유효하지 않은 색상 코드에는 기본 색상이 적용됩니다. 유효하지 않은 `size`·`format`은 기본 동작으로 대체됩니다.",
     "examplesHeading": "예시",
     "exampleDefault": "기본 (컬러 / #AA7942)",
+    "exampleMultiline": "여러 줄",
     "exampleColor": "색상 지정",
     "exampleColorDots": "적패 표시",
     "exampleMono": "흑백 테마",
