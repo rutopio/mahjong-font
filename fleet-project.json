@@ -2,6 +2,6 @@
   "kind": "pages-spa",
   "cloudflareProject": "mahjongfont",
   "apexDomain": "mahjong.chingru.com",
-  "fontProfile": "standard",
+  "fontProfile": "custom",
   "license": "split-mahjong"
 }

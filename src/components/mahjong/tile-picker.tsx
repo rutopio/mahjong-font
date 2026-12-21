@@ -17,6 +17,8 @@ const ROWS = [
 
 interface TilePickerProps {
   input: string;
+  cursorStart: number;
+  cursorEnd: number;
   theme: string;
   tileColor: string;
   onSelect: (tile: string) => void;
@@ -118,6 +120,8 @@ function ActionButton({
 
 export function TilePicker({
   input,
+  cursorStart,
+  cursorEnd,
   theme,
   tileColor,
   onSelect,
@@ -125,7 +129,9 @@ export function TilePicker({
   onNewLine,
 }: TilePickerProps) {
   const { t } = useTranslation();
-  const lastTile = input.match(MODIFIABLE_TILE_AT_END)?.[0];
+  const lastTile = input
+    .slice(0, cursorStart)
+    .match(MODIFIABLE_TILE_AT_END)?.[0];
   const canMarkFuuro = Boolean(lastTile);
   const canMarkKakan = Boolean(lastTile && !lastTile.startsWith("0"));
 
@@ -242,7 +248,7 @@ export function TilePicker({
               icon={<BackspaceIcon className="size-5" aria-hidden="true" />}
               label={t("tilePicker.removeLast")}
               shortLabel={t("tilePicker.removeLastShort")}
-              disabled={!input}
+              disabled={cursorStart === 0 && cursorEnd === 0}
               onClick={onRemoveLast}
             />
             <ActionButton

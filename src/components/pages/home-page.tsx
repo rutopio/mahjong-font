@@ -1,5 +1,5 @@
 import { CircleNotchIcon } from "@phosphor-icons/react";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { ActionButtons } from "@/components/mahjong/action-buttons";
@@ -10,7 +10,9 @@ import { TilePicker } from "@/components/mahjong/tile-picker";
 import { useMahjongState } from "@/hooks/use-mahjong-state";
 import {
   expandMahjongNotation,
-  removeLastNotationItem,
+  insertNotationAtSelection,
+  type NotationSelection,
+  removeNotationAtSelection,
 } from "@/lib/mahjong-notation";
 
 export function HomePage() {
@@ -28,6 +30,37 @@ export function HomePage() {
   } = useMahjongState();
   const [showNotations, setShowNotations] = useState(false);
   const [keyboardVisible, setKeyboardVisible] = useState(true);
+  const [selection, setSelection] = useState<NotationSelection | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const pendingCaretRef = useRef<number | null>(null);
+
+  useLayoutEffect(() => {
+    const caret = pendingCaretRef.current;
+    if (caret !== null) {
+      textareaRef.current?.setSelectionRange(caret, caret);
+      pendingCaretRef.current = null;
+    }
+  });
+
+  const applyKeyboardEdit = ({
+    value,
+    caret,
+  }: {
+    value: string;
+    caret: number;
+  }) => {
+    pendingCaretRef.current = caret;
+    setSelection({ start: caret, end: caret });
+    setInput(value);
+  };
+
+  const handleInputChange = (value: string) => {
+    setSelection(null);
+    setInput(value);
+  };
+
+  const cursorStart = selection?.start ?? input.length;
+  const cursorEnd = selection?.end ?? cursorStart;
 
   const transformedText = expandMahjongNotation(input);
 
@@ -55,9 +88,14 @@ export function HomePage() {
 
       <InputSection
         input={input}
-        onInputChange={setInput}
+        onInputChange={handleInputChange}
+        textareaRef={textareaRef}
+        onSelectionChange={(start, end) => setSelection({ start, end })}
         selectedOption={selectedOption}
-        onOptionChange={handleOptionChange}
+        onOptionChange={(value) => {
+          setSelection(null);
+          handleOptionChange(value);
+        }}
         theme={theme}
         onThemeChange={setTheme}
         onRedIndicatorChange={setRedIndicator}
@@ -92,11 +130,23 @@ export function HomePage() {
         {keyboardVisible && (
           <TilePicker
             input={input}
+            cursorStart={cursorStart}
+            cursorEnd={cursorEnd}
             theme={theme}
             tileColor={tileColor}
-            onSelect={(tile) => setInput(`${input}${tile}`)}
-            onRemoveLast={() => setInput(removeLastNotationItem(input))}
-            onNewLine={() => setInput(`${input}\n`)}
+            onSelect={(tile) =>
+              applyKeyboardEdit(
+                insertNotationAtSelection(input, tile, selection)
+              )
+            }
+            onRemoveLast={() =>
+              applyKeyboardEdit(removeNotationAtSelection(input, selection))
+            }
+            onNewLine={() =>
+              applyKeyboardEdit(
+                insertNotationAtSelection(input, "\n", selection)
+              )
+            }
           />
         )}
       </div>

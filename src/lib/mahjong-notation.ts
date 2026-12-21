@@ -39,3 +39,43 @@ export function removeLastNotationItem(text: string) {
   if (/[1-6]\.$/.test(text)) return text.slice(0, -2);
   return text.slice(0, -1);
 }
+
+export interface NotationSelection {
+  start: number;
+  end: number;
+}
+
+function selectionRange(text: string, selection?: NotationSelection | null) {
+  const start = Math.max(
+    0,
+    Math.min(selection?.start ?? text.length, text.length)
+  );
+  const end = Math.max(start, Math.min(selection?.end ?? start, text.length));
+  return { start, end };
+}
+
+/** Replace the selected text, or insert at the caret. */
+export function insertNotationAtSelection(
+  text: string,
+  notation: string,
+  selection?: NotationSelection | null
+) {
+  const { start, end } = selectionRange(text, selection);
+  return {
+    value: `${text.slice(0, start)}${notation}${text.slice(end)}`,
+    caret: start + notation.length,
+  };
+}
+
+/** Delete a selection, or the notation item immediately before the caret. */
+export function removeNotationAtSelection(
+  text: string,
+  selection?: NotationSelection | null
+) {
+  const { start, end } = selectionRange(text, selection);
+  if (start !== end) {
+    return { value: `${text.slice(0, start)}${text.slice(end)}`, caret: start };
+  }
+  const before = removeLastNotationItem(text.slice(0, start));
+  return { value: before + text.slice(end), caret: before.length };
+}

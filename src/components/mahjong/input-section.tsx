@@ -1,5 +1,6 @@
 import { XIcon } from "@phosphor-icons/react";
 import { Button } from "@rutopio/ui/button";
+import type { RefObject } from "react";
 import { useTranslation } from "react-i18next";
 import { NotationsButton } from "@/components/mahjong/notations-button";
 import { ThemeSelector } from "@/components/mahjong/theme-selector";
@@ -8,6 +9,8 @@ import { YakuSelector } from "@/components/mahjong/yaku-selector";
 interface InputSectionProps {
   input: string;
   onInputChange: (value: string) => void;
+  textareaRef: RefObject<HTMLTextAreaElement | null>;
+  onSelectionChange: (start: number, end: number) => void;
   selectedOption: string;
   onOptionChange: (value: string) => void;
   theme: string;
@@ -23,6 +26,8 @@ interface InputSectionProps {
 export function InputSection({
   input,
   onInputChange,
+  textareaRef,
+  onSelectionChange,
   selectedOption,
   onOptionChange,
   theme,
@@ -40,12 +45,22 @@ export function InputSection({
     <div className="flex w-full flex-col items-center gap-4">
       <div className="relative w-full">
         <textarea
+          ref={textareaRef}
           placeholder={t("ui.placeholder")}
           aria-label={t("ui.placeholder")}
           rows={Math.min(6, input.split(/\r\n?|\n/).length)}
           className="border-input bg-background focus-visible:border-ring focus-visible:ring-ring/50 min-h-12 w-full resize-y rounded-md border px-4 py-2 pr-12 font-mono text-base leading-7 outline-none focus-visible:ring-[3px] lg:text-lg"
           value={input}
-          onChange={(e) => onInputChange(e.target.value)}
+          onChange={(e) => {
+            onInputChange(e.target.value);
+            onSelectionChange(e.target.selectionStart, e.target.selectionEnd);
+          }}
+          onSelect={(e) =>
+            onSelectionChange(
+              e.currentTarget.selectionStart,
+              e.currentTarget.selectionEnd
+            )
+          }
         />
         {input && (
           <Button

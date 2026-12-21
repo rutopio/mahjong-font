@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { loadSource } from "./helpers/load-source.mjs";
 
@@ -82,4 +83,39 @@ test("SVG rows share a left edge and empty rows retain vertical space", async ()
   });
   assert.equal(adjacent.height, 222);
   assert.match(adjacent.inner, /translate\(16 186\)/);
+});
+
+test("small gaps advance half a tile and large gaps advance a full tile", async () => {
+  const constants = await loadSource(
+    new URL("../src/lib/constants.ts", import.meta.url)
+  );
+  const shape = await loadSource(
+    new URL("../src/lib/shape-tiles.ts", import.meta.url)
+  );
+  const { buildTilesContent } = await loadSource(
+    new URL("../src/lib/render-tile-svg.ts", import.meta.url),
+    {
+      imports: {
+        "./constants": constants,
+        "./shape-tiles": shape,
+        "./tiles-data": {},
+      },
+    }
+  );
+  const data = JSON.parse(
+    await readFile(new URL("../src/data/tiles-data.json", import.meta.url))
+  );
+  const render = (text) =>
+    buildTilesContent({ text, theme: "colorful", tileColor: "#ffffff", data })
+      .inner;
+
+  assert.match(render("1m1m"), /translate\(632 0\)/);
+  assert.equal(
+    data.bounds[data.ligatures["1m"]][2] - data.advances[data.ligatures["1m"]],
+    33
+  );
+  assert.match(render("1m 1m"), /translate\(948 0\)/);
+  assert.match(render("1m_1m"), /translate\(1264 0\)/);
+  assert.match(render("1m  1m"), /translate\(1264 0\)/);
+  assert.match(render("1m   1m"), /translate\(1580 0\)/);
 });

@@ -591,17 +591,17 @@ layers = (
 {
 layerId = m01;
 vertWidth = 1000;
-width = 64;
+width = 316;
 },
 {
 layerId = m002;
 vertWidth = 1000;
-width = 64;
+width = 316;
 },
 {
 layerId = m003;
 vertWidth = 1000;
-width = 64;
+width = 316;
 }
 );
 note = space;
@@ -632,15 +632,15 @@ lastChange = "2026-11-24 16:30:52 +0000";
 layers = (
 {
 layerId = m01;
-width = 64;
+width = 316;
 },
 {
 layerId = m002;
-width = 64;
+width = 316;
 },
 {
 layerId = m003;
-width = 64;
+width = 316;
 }
 );
 metricWidth = space;
@@ -29819,17 +29819,17 @@ layers = (
 {
 layerId = m01;
 vertWidth = 1000;
-width = 316;
+width = 632;
 },
 {
 layerId = m002;
 vertWidth = 1000;
-width = 316;
+width = 632;
 },
 {
 layerId = m003;
 vertWidth = 1000;
-width = 316;
+width = 632;
 }
 );
 note = uni3000;
@@ -29842,17 +29842,17 @@ layers = (
 {
 layerId = m01;
 vertWidth = 1000;
-width = 632;
+width = 948;
 },
 {
 layerId = m002;
 vertWidth = 1000;
-width = 632;
+width = 948;
 },
 {
 layerId = m003;
 vertWidth = 1000;
-width = 632;
+width = 948;
 }
 );
 note = uni3000.double;
@@ -29864,17 +29864,17 @@ layers = (
 {
 layerId = m01;
 vertWidth = 1000;
-width = 158;
+width = 316;
 },
 {
 layerId = m002;
 vertWidth = 1000;
-width = 158;
+width = 316;
 },
 {
 layerId = m003;
 vertWidth = 1000;
-width = 158;
+width = 316;
 }
 );
 note = uni3000.half;
@@ -31233,11 +31233,11 @@ SHP[0]	/* ShiftPointByLastPoint */
 IUP[0]	/* InterpolateUntPts */
 IUP[1]	/* InterpolateUntPts */";
 };
-width = 316;
+width = 632;
 },
 {
 layerId = m002;
-width = 316;
+width = 632;
 },
 {
 layerId = m003;
@@ -31250,7 +31250,7 @@ SHP[0]	/* ShiftPointByLastPoint */
 IUP[0]	/* InterpolateUntPts */
 IUP[1]	/* InterpolateUntPts */";
 };
-width = 316;
+width = 632;
 }
 );
 note = underscore;
