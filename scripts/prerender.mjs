@@ -18,6 +18,12 @@ await build({
     emptyOutDir: true,
     copyPublicDir: false,
     manifest: false,
+    rolldownOptions: {
+      output: {
+        entryFileNames: "[name].mjs",
+        chunkFileNames: "chunks/[name]-[hash].mjs",
+      },
+    },
   },
   plugins: [
     {

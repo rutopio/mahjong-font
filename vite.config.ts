@@ -133,7 +133,21 @@ function cjkFontFacesPlugin(): Plugin {
 
 export default defineConfig({
   // scripts/prerender.mjs reads the manifest, then deletes it.
-  build: { manifest: true },
+  build: {
+    manifest: true,
+    rolldownOptions: {
+      output: {
+        // Longer hashes than Vite's default 8 characters: edge caches may hold
+        // an HTML fallback under the shorter names, stored as immutable.
+        entryFileNames: "assets/[name]-[hash:10].js",
+        chunkFileNames: "assets/[name]-[hash:10].js",
+        assetFileNames: ({ names }) =>
+          names.some((name) => name.endsWith(".css"))
+            ? "assets/[name]-[hash:10][extname]"
+            : "assets/[name]-[hash][extname]",
+      },
+    },
+  },
   plugins: [
     imgBadgePlugin(),
     tilesPartsPlugin(),
