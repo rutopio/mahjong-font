@@ -97,7 +97,8 @@ Hosted on ![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-F3
 The app renders tiles as inline SVG. This avoids blank image downloads on iOS
 and displays font palette colors consistently across browsers.
 The glyph data is extracted ahead of time from the Riichi-Mahjong woff2 fonts
-into `src/data/tiles-data.json`, which the web app and the Image API both read.
+into `src/data/tiles-data.json`, which the web app and the Image API both read. Vite splits it into one
+download per theme and tile orientation (`scripts/tiles-parts-plugin.ts`).
 
 - Tile glyph data: extract ligatures, SVG paths, bounds and the COLR/CPAL
   palette from `fonts/woff2/*.woff2` into `src/data/tiles-data.json`.

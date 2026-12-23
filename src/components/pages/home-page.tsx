@@ -1,4 +1,5 @@
 import { CircleNotchIcon } from "@phosphor-icons/react";
+import { useMountEffect } from "@rutopio/ui/use-mount-effect";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -14,6 +15,8 @@ import {
   type NotationSelection,
   removeNotationAtSelection,
 } from "@/lib/mahjong-notation";
+import { prefetchTilesData } from "@/lib/tiles-data";
+import { whenIdle } from "@/lib/when-idle";
 
 export function HomePage() {
   const { t, ready } = useTranslation();
@@ -33,6 +36,8 @@ export function HomePage() {
   const [selection, setSelection] = useState<NotationSelection | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const pendingCaretRef = useRef<number | null>(null);
+
+  useMountEffect(() => whenIdle(prefetchTilesData));
 
   useLayoutEffect(() => {
     const caret = pendingCaretRef.current;

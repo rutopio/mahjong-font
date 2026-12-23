@@ -1,11 +1,11 @@
-import { type CSSProperties, Suspense, use } from "react";
+import { type CSSProperties, Suspense, use, useDeferredValue } from "react";
 
 import { DEFAULT_TILE_COLOR } from "@/lib/constants";
 import {
   buildTilesContent,
   renderTilesSvgContent,
 } from "@/lib/render-tile-svg";
-import { loadTilesData } from "@/lib/tiles-data";
+import { loadTilesData, readTilesData } from "@/lib/tiles-data";
 
 interface TileSvgProps {
   /** Already transformed notation string (e.g. "1m2m3m"). */
@@ -25,7 +25,7 @@ function TileSvgContent({
   ariaLabel,
   limitTileHeight,
 }: TileSvgProps) {
-  const data = use(loadTilesData());
+  const data = readTilesData(theme, text) ?? use(loadTilesData(theme, text));
   const content = buildTilesContent({ text, theme, tileColor, data });
   const svg = content ? renderTilesSvgContent(content) : "";
   const previewStyle =
@@ -52,13 +52,16 @@ function TileSvgContent({
 }
 
 export function TileSvg(props: TileSvgProps) {
+  // Keep the previous tiles on screen while newly needed outlines download.
+  const previous = useDeferredValue(props);
+  const shown = readTilesData(props.theme, props.text) ? props : previous;
   const ariaProps = props.ariaLabel
     ? ({ role: "img", "aria-label": props.ariaLabel } as const)
     : ({ "aria-hidden": true } as const);
 
   return (
     <Suspense fallback={<div {...ariaProps} className={props.className} />}>
-      <TileSvgContent {...props} />
+      <TileSvgContent {...shown} />
     </Suspense>
   );
 }

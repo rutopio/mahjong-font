@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
+import { tilesPartsPlugin } from "./scripts/tiles-parts-plugin";
 import { readImageApiOptions } from "./src/lib/image-api-params";
 import { decodeImageTilePath } from "./src/lib/image-input";
 import type { TilesData } from "./src/lib/tiles-data";
@@ -95,6 +96,7 @@ function fontPreloadPlugin(): Plugin {
 export default defineConfig({
   plugins: [
     imgBadgePlugin(),
+    tilesPartsPlugin(),
     tailwindcss(),
     tanstackRouter(),
     react(),

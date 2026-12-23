@@ -48,7 +48,7 @@ export async function buildExportSvg({
 }: Omit<ExportOptions, "filename"> & {
   layout?: ExportLayout;
 }): Promise<string> {
-  const data = await loadTilesData();
+  const data = await loadTilesData(theme, text);
   return renderExportSvg({ text, theme, tileColor, layout, data }) ?? "";
 }
 
