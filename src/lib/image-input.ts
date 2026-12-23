@@ -18,3 +18,25 @@ export function decodeImageTilePath(segment: string): string | null {
 export function encodeImageTilePath(tile: string): string {
   return encodeURIComponent(tile.replace(/\r\n?|\n/g, "~"));
 }
+
+/** One cache URL per distinct image, however the request ordered its options. */
+export function imageCacheUrl(
+  origin: string,
+  image: {
+    input: string;
+    theme: string;
+    tileColor: string;
+    size: string;
+    format: string;
+    backgroundColor: string;
+  }
+): string {
+  const params = new URLSearchParams({
+    theme: image.theme,
+    color: image.tileColor,
+    size: image.size,
+    format: image.format,
+  });
+  if (image.format === "jpg") params.set("bg", image.backgroundColor);
+  return `${origin}/img/${encodeImageTilePath(image.input)}?${params}`;
+}

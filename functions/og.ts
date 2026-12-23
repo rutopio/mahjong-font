@@ -5,7 +5,7 @@ import { isValidImageTile } from "../src/lib/image-input";
 import { OG_WIDTH, renderOgSvg } from "../src/lib/render-og-image";
 import { ensureResvgWasm } from "../src/lib/resvg-wasm";
 import type { TilesData } from "../src/lib/tiles-data";
-import { decodeFromQuery } from "../src/lib/url-state";
+import { decodeFromQuery, encodeToQuery } from "../src/lib/url-state";
 
 const data = tilesData as unknown as TilesData;
 
@@ -18,7 +18,9 @@ export const onRequestGet: PagesFunction = async (context) => {
   }
   const state = decodeFromQuery(url.search);
   const cache = await caches.open("mahjong-images");
-  const cached = await cache.match(request);
+  // Equivalent URLs (parameter order, unrelated parameters) share one image.
+  const cacheKey = new Request(`${url.origin}/og?${encodeToQuery(state)}`);
+  const cached = await cache.match(cacheKey);
   if (cached) return cached;
 
   const svg = renderOgSvg({
@@ -36,7 +38,18 @@ export const onRequestGet: PagesFunction = async (context) => {
   const resvg = new Resvg(svg, {
     fitTo: { mode: "width", value: OG_WIDTH },
   });
-  const png = resvg.render().asPng();
+  // WASM memory is not garbage collected; unreleased images exhaust the isolate.
+  let png: Uint8Array;
+  try {
+    const rendered = resvg.render();
+    try {
+      png = rendered.asPng();
+    } finally {
+      rendered.free();
+    }
+  } finally {
+    resvg.free();
+  }
 
   const response = new Response(png.buffer as ArrayBuffer, {
     headers: {
@@ -44,7 +57,7 @@ export const onRequestGet: PagesFunction = async (context) => {
       "cache-control": "public, max-age=3600, s-maxage=86400",
     },
   });
-  context.waitUntil(cache.put(request, response.clone()));
+  context.waitUntil(cache.put(cacheKey, response.clone()));
   return response;
 };
 

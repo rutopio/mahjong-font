@@ -5,6 +5,7 @@ import { deferred, loadSource } from "./helpers/load-source.mjs";
 test("OG requests share initialization, retry rejection, and reuse success", async () => {
   const pending = deferred();
   let calls = 0;
+  let live = 0;
   const { ensureResvgWasm } = await loadSource(
     new URL("../src/lib/resvg-wasm.ts", import.meta.url),
     {
@@ -31,8 +32,15 @@ test("OG requests share initialization, retry rejection, and reuse success", asy
       imports: {
         "@resvg/resvg-wasm": {
           Resvg: class {
+            constructor() {
+              live++;
+            }
             render() {
-              return { asPng: () => new Uint8Array([1]) };
+              live++;
+              return { asPng: () => new Uint8Array([1]), free: () => live-- };
+            }
+            free() {
+              live--;
             }
           },
         },
@@ -50,6 +58,7 @@ test("OG requests share initialization, retry rejection, and reuse success", asy
         "../src/data/tiles-data.json": { default: {} },
         "../src/lib/image-input": { isValidImageTile: () => true },
         "../src/lib/url-state": {
+          encodeToQuery: () => "tile=1m",
           decodeFromQuery: () => ({
             input: "1m",
             theme: "colorful",
@@ -72,4 +81,5 @@ test("OG requests share initialization, retry rejection, and reuse success", asy
   assert.equal((await run()).status, 200);
   assert.equal((await run()).status, 200);
   assert.equal(calls, 2);
+  assert.equal(live, 0, "every render releases its WASM memory");
 });

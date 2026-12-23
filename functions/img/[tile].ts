@@ -2,7 +2,7 @@ import resvgWasm from "@resvg/resvg-wasm/index_bg.wasm";
 import tilesData from "../../src/data/tiles-data.json";
 import { readImageApiOptions } from "../../src/lib/image-api-params";
 import { renderImageApiResponse } from "../../src/lib/image-api-render";
-import { decodeImageTilePath } from "../../src/lib/image-input";
+import { decodeImageTilePath, imageCacheUrl } from "../../src/lib/image-input";
 import type { TilesData } from "../../src/lib/tiles-data";
 import { decodeFromQuery } from "../../src/lib/url-state";
 
@@ -23,7 +23,10 @@ export const onRequestGet: PagesFunction = async (context) => {
   );
 
   const cache = await caches.open("mahjong-images-web-v4");
-  const cached = await cache.match(request);
+  const cacheKey = new Request(
+    imageCacheUrl(url.origin, { ...state, size, format, backgroundColor })
+  );
+  const cached = await cache.match(cacheKey);
   if (cached) return cached;
 
   const rendered = await renderImageApiResponse({
@@ -50,7 +53,7 @@ export const onRequestGet: PagesFunction = async (context) => {
       "cache-control": "public, max-age=3600, s-maxage=86400",
     },
   });
-  context.waitUntil(cache.put(request, response.clone()));
+  context.waitUntil(cache.put(cacheKey, response.clone()));
   return response;
 };
 
