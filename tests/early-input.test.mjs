@@ -1,0 +1,108 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { test } from "node:test";
+import { runInNewContext } from "node:vm";
+import { Window } from "happy-dom";
+import { loadSource } from "./helpers/load-source.mjs";
+
+const recorder = await readFile(
+  new URL("../scripts/early-input-recorder.js", import.meta.url),
+  "utf8"
+);
+
+async function setup(t, search = "") {
+  const window = new Window();
+  t.after(() => window.close());
+  const { document } = window;
+  document.body.innerHTML =
+    '<div id="startup-error" hidden><button>Retry</button></div><div id="root"><main></main></div>';
+  let retries = 0;
+  let timeout;
+  runInNewContext(
+    recorder.replace("__DEFAULT_QUERY__", "tile=1m&theme=color"),
+    {
+      window,
+      document,
+      URLSearchParams,
+      AbortController: window.AbortController,
+      addEventListener: window.addEventListener.bind(window),
+      location: { search, reload: () => retries++ },
+      localStorage: window.localStorage,
+      setTimeout: (callback) => {
+        timeout = callback;
+        return 1;
+      },
+      clearTimeout: () => {
+        timeout = undefined;
+      },
+      __IS_HOME__: true,
+      __TILE_CHUNKS__: {
+        core: "/core.js",
+        "colorful-upright": "/color.js",
+        "monochrome-upright": "/mono.js",
+        "monochrome-rotated": "/rotated.js",
+      },
+    }
+  );
+  const { replayEarlyInput } = await loadSource(
+    new URL("../src/lib/early-input.ts", import.meta.url),
+    { globals: { document, window } }
+  );
+  return {
+    document,
+    window,
+    main: document.querySelector("main"),
+    replayEarlyInput,
+    retries: () => retries,
+    expire: () => timeout?.(),
+  };
+}
+
+test("early tile taps keep their identity across touch picker and control changes", async (t) => {
+  const { main, replayEarlyInput, document, expire } = await setup(t);
+  main.innerHTML =
+    '<button>Color</button><button title="1m"></button><button title="2m"><span></span></button><button title="3m"></button>';
+  main.querySelector("span").click();
+  main.querySelector('[title="3m"]').click();
+  main.querySelector('[title="2m"]').click();
+  main.innerHTML =
+    '<label><input type="color"></label><button title="1m"></button><button title="2m"></button><button title="3m"></button>';
+  const seen = [];
+  main.addEventListener("click", (event) => {
+    seen.push(event.target.title);
+    main.querySelector('[title="3m"]')?.remove();
+  });
+  await replayEarlyInput();
+  assert.deepEqual(seen, ["2m", "2m"]);
+  expire();
+  assert.equal(document.getElementById("startup-error"), null);
+});
+
+test("custom links offer explicit retry on module failure and recover after a slow start", async (t) => {
+  const { document, window, retries, expire, replayEarlyInput } = await setup(
+    t,
+    "?tile=2m-&theme=mono"
+  );
+  const failure = document.getElementById("startup-error");
+  assert.equal(document.documentElement.hasAttribute("data-restoring"), true);
+  assert.deepEqual(
+    [...document.querySelectorAll("link")].map((el) => el.getAttribute("href")),
+    ["/core.js", "/mono.js", "/rotated.js"]
+  );
+  assert.equal(failure.hidden, true);
+  const entry = document.createElement("script");
+  entry.type = "module";
+  entry.src = "/entry.js";
+  document.head.append(entry);
+  entry.dispatchEvent(new window.Event("error"));
+  assert.equal(failure.hidden, false);
+  assert.equal(retries(), 0);
+  failure.querySelector("button").click();
+  assert.equal(retries(), 1);
+  failure.hidden = true;
+  expire();
+  assert.equal(failure.hidden, false);
+  await replayEarlyInput();
+  assert.equal(document.documentElement.hasAttribute("data-restoring"), false);
+  assert.equal(failure.isConnected, false);
+});

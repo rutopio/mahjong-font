@@ -115,11 +115,3 @@ export function readTilesData(
     ? data
     : undefined;
 }
-
-/** Fetch the remaining parts so theme and notation changes need no network. */
-export function prefetchTilesData(): void {
-  for (const part of Object.keys(IMPORTS) as TilesPart[]) {
-    // A part that fails here is requested again when it is needed.
-    loadPart(part).catch(() => {});
-  }
-}

@@ -39,6 +39,7 @@ export function ThemeSelector({
           {themeOptions.map((option) => (
             <label
               key={option.value}
+              data-early-action={`theme-${option.value}`}
               htmlFor={`${id}-${option.value}`}
               className="text-muted-foreground data-active:text-foreground relative z-10 inline-flex h-full items-center justify-center px-3 whitespace-nowrap transition-colors select-none"
               data-active={selectedTheme === option.value ? "" : undefined}
@@ -61,12 +62,14 @@ export function ThemeSelector({
             data-active={theme === "colorful-dots"}
           >
             <Checkbox
+              data-early-action="red-indicator"
               id={`${id}-red-indicator`}
               className="focus-visible:ring-0"
               checked={theme === "colorful-dots"}
               onCheckedChange={onRedIndicatorChange}
             />
             <label
+              data-early-action="red-label"
               htmlFor={`${id}-red-indicator`}
               className="text-foreground cursor-pointer text-sm font-medium whitespace-nowrap"
             >

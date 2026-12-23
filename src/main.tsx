@@ -117,20 +117,8 @@ if (!rootElement) {
   throw new Error('Root element with id "root" not found.');
 }
 
-// A deployment removes the previous version's chunks. The page state lives in
-// the URL, so reloading picks up the new version without losing work.
-window.addEventListener("vite:preloadError", () => {
-  const KEY = "mahjong-chunk-reload";
-  try {
-    const last = Number(sessionStorage.getItem(KEY));
-    if (!navigator.onLine || Date.now() - last < 60_000) return;
-    sessionStorage.setItem(KEY, String(Date.now()));
-  } catch {
-    return;
-  }
-  window.location.reload();
-});
-
+// Only a failure during startup needs the static retry UI. Optional imports
+// report errors through React's route boundary without reloading the page.
 // The prerendered page stays visible until React can draw all of it at once.
 const loading: Promise<unknown>[] = [
   router.load(),
@@ -145,8 +133,12 @@ if (entryState) {
     loading.push(tiles);
   else tiles.catch(() => {});
 }
-// Rendering reports whatever failed here through the root error boundary.
-await Promise.allSettled(loading);
+try {
+  await Promise.all(loading);
+} catch (error) {
+  window.__earlyInput?.showError();
+  throw error;
+}
 await whenInputSettles();
 
 ReactDOM.createRoot(rootElement).render(

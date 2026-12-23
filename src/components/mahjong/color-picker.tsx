@@ -3,9 +3,10 @@ import { COLOR_PICKER_LABELS } from "@/components/mahjong/color-picker-labels";
 import { useLang } from "@/hooks/use-lang";
 import { isTouchDevice } from "@/lib/is-touch-device";
 
-const loadPopover = () => import("@/components/mahjong/color-picker-popover");
 const ColorPickerPopover = lazy(() =>
-  loadPopover().then((m) => ({ default: m.ColorPickerPopover }))
+  import("@/components/mahjong/color-picker-popover").then((m) => ({
+    default: m.ColorPickerPopover,
+  }))
 );
 
 interface ColorPickerProps {
@@ -41,10 +42,6 @@ export function ColorPicker(props: ColorPickerProps) {
     );
   }
 
-  const preload = () => {
-    // A failed preload is retried when the picker opens.
-    loadPopover().catch(() => {});
-  };
   const swatch = (
     <button
       type="button"
@@ -53,8 +50,6 @@ export function ColorPicker(props: ColorPickerProps) {
       aria-expanded={false}
       className="size-8 rounded-md p-0 outline-none focus:ring focus:ring-offset-2"
       style={{ backgroundColor: color }}
-      onPointerEnter={preload}
-      onFocus={preload}
       onClick={() => setRequested(true)}
     />
   );

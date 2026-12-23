@@ -96,6 +96,7 @@ export function InputSection({
           <Button
             type="button"
             variant="outline"
+            data-early-action="toggle-keyboard"
             aria-controls="mahjong-tile-picker"
             aria-expanded={keyboardVisible}
             onClick={onToggleKeyboard}

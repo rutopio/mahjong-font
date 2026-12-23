@@ -30,21 +30,45 @@
     }
   }
 
-  const controls =
-    "button,label,input,[role=button],[role=radio],[role=checkbox]";
+  // Touch pickers and desktop popovers have different DOM shapes. Match
+  // stable actions, tile titles and accessible names, never sibling positions.
+  const controls = "[data-early-action],button,input[type=color],[role=button]";
+  const keyFor = (el) =>
+    el.dataset.earlyAction ||
+    el.title ||
+    el.getAttribute("aria-label") ||
+    el.textContent.trim();
+  const failure = document.getElementById("startup-error");
+  const showError = () => {
+    failure.hidden = false;
+  };
+  failure.querySelector("button").onclick = () => location.reload();
+  const timeout = setTimeout(showError, 15000);
   const controller = new AbortController();
   const early = {
     clicks: [],
-    controls,
+    find(region, key) {
+      const root = document.querySelector(`#root ${region}`);
+      if (!root) return;
+      const matches = [...root.querySelectorAll(controls)].filter(
+        (el) => keyFor(el) === key
+      );
+      // Never guess when the action is absent or ambiguous.
+      if (matches.length === 1) return matches[0];
+    },
+    showError,
     busy: false,
     field: null,
     edited: false,
     focused: false,
-    stop: () => controller.abort(),
+    stop() {
+      controller.abort();
+      clearTimeout(timeout);
+      failure.remove();
+    },
   };
   window.__earlyInput = early;
 
-  let lastClick = 0;
   const on = (type, listener) =>
     addEventListener(type, listener, {
       capture: true,
@@ -59,17 +83,18 @@
   on("pointercancel", setBusy(false));
   on("compositionstart", setBusy(true));
   on("compositionend", setBusy(false));
+  on("error", (event) => {
+    if (event.target?.matches?.('script[type="module"][src]')) showError();
+  });
   on("click", (event) => {
-    // A label forwards its click to its input; record the pair once.
-    const forwarded = event.timeStamp - lastClick < 5;
-    lastClick = event.timeStamp;
+    // The native input click forwarded by a label is the same action.
+    if (event.target.matches?.('input[type="radio"],input[type="checkbox"]'))
+      return;
     const control = event.target.closest?.(controls);
     const region = control?.closest("header,main,footer");
-    if (forwarded || !region) return;
-    early.clicks.push({
-      region: region.tagName,
-      index: [...region.querySelectorAll(controls)].indexOf(control),
-    });
+    if (!region) return;
+    const key = keyFor(control);
+    if (key) early.clicks.push({ region: region.tagName, key });
   });
   const isField = (event) => event.target.tagName === "TEXTAREA";
   on("focusin", (event) => {

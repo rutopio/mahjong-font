@@ -75,7 +75,18 @@ async function renderViewport(route, narrow) {
   return await renderRoute(route);
 }
 
+function escapeText(text) {
+  return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
+}
+
 for (const route of routes) {
+  // Outside #root so even a missing entry module leaves a usable retry.
+  const { ui } = JSON.parse(
+    await readFile(`src/locales/${route.lang}.json`, "utf8")
+  );
+  const failure = `<div id="startup-error" role="alert" hidden style="padding:1rem;text-align:center">
+    ${escapeText(ui.errorOccurred)} <button type="button" style="padding:.75rem;text-decoration:underline">${escapeText(ui.tryAgain)}</button>
+  </div>`;
   const narrow = await renderViewport(route, true);
   const wide = await renderViewport(route, false);
   // Only the header differs by viewport; include both and let CSS pick one.
@@ -104,7 +115,7 @@ for (const route of routes) {
   html = replaceOnce(
     html,
     '<div id="root"></div>',
-    `<script>${script}</script><div id="root">${body}</div>`
+    `${failure}<script>${script}</script><div id="root">${body}</div>`
   );
   const file = `${DIST}${route.path === "/" ? "/index" : route.path}.html`;
   await mkdir(dirname(file), { recursive: true });

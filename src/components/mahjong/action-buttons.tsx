@@ -27,12 +27,11 @@ import {
   shareToThreads,
   shareToX,
 } from "@/lib/share-link";
-import { whenIdle } from "@/lib/when-idle";
 
-const loadSaveImageDialog = () =>
-  import("@/components/mahjong/save-image-dialog");
 const SaveImageDialog = lazy(() =>
-  loadSaveImageDialog().then((m) => ({ default: m.SaveImageDialog }))
+  import("@/components/mahjong/save-image-dialog").then((m) => ({
+    default: m.SaveImageDialog,
+  }))
 );
 
 interface ActionButtonsProps {
@@ -52,13 +51,6 @@ export function ActionButtons({ text, theme, tileColor }: ActionButtonsProps) {
   const [copied, setCopied] = useState(false);
   const copyTimer = useRef<number | undefined>(undefined);
   const mounted = useRef(false);
-  useMountEffect(() =>
-    whenIdle(() => {
-      // A failed preload is retried when the dialog opens.
-      loadSaveImageDialog().catch(() => {});
-    })
-  );
-
   useMountEffect(() => {
     mounted.current = true;
     return () => {

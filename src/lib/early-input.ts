@@ -2,10 +2,9 @@
 // scripts/early-input-recorder.js, which the prerender step inlines.
 
 interface EarlyInput {
-  /** Clicked controls: landmark tag and position among its controls. */
-  clicks: { region: string; index: number }[];
-  /** Selector whose matches `index` counts. */
-  controls: string;
+  clicks: { region: string; key: string }[];
+  find: (region: string, key: string) => HTMLElement | undefined;
+  showError: () => void;
   /** A press or text composition is in progress. */
   busy: boolean;
   /** The text field, readable even after React removed it from the page. */
@@ -62,11 +61,8 @@ export async function replayEarlyInput(): Promise<void> {
     window.__earlyInput = undefined;
     early.stop();
     await restoreField(early);
-    for (const { region, index } of early.clicks) {
-      document
-        .querySelector(`#root ${region}`)
-        ?.querySelectorAll<HTMLElement>(early.controls)
-        [index]?.click();
+    for (const { region, key } of early.clicks) {
+      early.find(region, key)?.click();
       await settle();
     }
   }
