@@ -16,10 +16,9 @@ import {
   DialogTitle,
 } from "@rutopio/ui/dialog";
 import { useMountEffect } from "@rutopio/ui/use-mount-effect";
-import { useRef, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { SaveImageDialog } from "@/components/mahjong/save-image-dialog";
 import { TileSvg } from "@/components/mahjong/tile-svg";
 import { isTouchDevice } from "@/lib/is-touch-device";
 import {
@@ -28,6 +27,13 @@ import {
   shareToThreads,
   shareToX,
 } from "@/lib/share-link";
+import { whenIdle } from "@/lib/when-idle";
+
+const loadSaveImageDialog = () =>
+  import("@/components/mahjong/save-image-dialog");
+const SaveImageDialog = lazy(() =>
+  loadSaveImageDialog().then((m) => ({ default: m.SaveImageDialog }))
+);
 
 interface ActionButtonsProps {
   text: string;
@@ -41,10 +47,18 @@ const gridButtonClass =
 export function ActionButtons({ text, theme, tileColor }: ActionButtonsProps) {
   const { t } = useTranslation();
   const [downloadOpen, setDownloadOpen] = useState(false);
+  const [downloadRequested, setDownloadRequested] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const copyTimer = useRef<number | undefined>(undefined);
   const mounted = useRef(false);
+  useMountEffect(() =>
+    whenIdle(() => {
+      // A failed preload is retried when the dialog opens.
+      loadSaveImageDialog().catch(() => {});
+    })
+  );
+
   useMountEffect(() => {
     mounted.current = true;
     return () => {
@@ -99,7 +113,12 @@ export function ActionButtons({ text, theme, tileColor }: ActionButtonsProps) {
 
   return (
     <div className="flex flex-wrap items-center justify-center gap-2">
-      <Button onClick={() => setDownloadOpen(true)}>
+      <Button
+        onClick={() => {
+          setDownloadRequested(true);
+          setDownloadOpen(true);
+        }}
+      >
         <DownloadSimpleIcon aria-hidden="true" />
         {t("ui.saveAsImage")}
       </Button>
@@ -109,13 +128,17 @@ export function ActionButtons({ text, theme, tileColor }: ActionButtonsProps) {
         {t("share.share")}
       </Button>
 
-      <SaveImageDialog
-        open={downloadOpen}
-        onOpenChange={setDownloadOpen}
-        text={text}
-        theme={theme}
-        tileColor={tileColor}
-      />
+      {downloadRequested && (
+        <Suspense>
+          <SaveImageDialog
+            open={downloadOpen}
+            onOpenChange={setDownloadOpen}
+            text={text}
+            theme={theme}
+            tileColor={tileColor}
+          />
+        </Suspense>
+      )}
 
       <Dialog open={shareOpen} onOpenChange={setShareOpen}>
         <DialogContent className="sm:max-w-2xl">

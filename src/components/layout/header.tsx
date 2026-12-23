@@ -23,6 +23,7 @@ import { useTranslation } from "react-i18next";
 import { ThemeToggle } from "@/components/navigation/theme-toggle";
 import { useLang } from "@/hooks/use-lang";
 import { fontDownloads, GITHUB_REPO_URL, languages } from "@/lib/constants";
+import { loadLanguage } from "@/lib/i18n";
 import { type Locale, stripLocale, withLocale } from "@/lib/locale";
 
 const TRAILING_SLASH_RE = /\/$/;
@@ -73,8 +74,11 @@ export function Header() {
     }
   };
 
-  const handleLanguageChange = (value: string) => {
-    navigate({ to: withLocale(pathname, value as Locale) });
+  const handleLanguageChange = async (value: string) => {
+    // Keep the current page on screen until its translation is ready; if the
+    // download fails, the page itself retries it.
+    await loadLanguage(value as Locale).catch(() => {});
+    await navigate({ to: withLocale(pathname, value as Locale) });
   };
 
   return (

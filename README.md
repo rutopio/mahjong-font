@@ -97,8 +97,9 @@ Hosted on ![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-F3
 The app renders tiles as inline SVG. This avoids blank image downloads on iOS
 and displays font palette colors consistently across browsers.
 The glyph data is extracted ahead of time from the Riichi-Mahjong woff2 fonts
-into `src/data/tiles-data.json`, which the web app and the Image API both read. Vite splits it into one
-download per theme and tile orientation (`scripts/tiles-parts-plugin.ts`).
+into `src/data/tiles-data.json`, which the web app and the Image API both read.
+Vite splits it into one download per theme and tile orientation
+(`scripts/tiles-parts-plugin.ts`).
 
 - Tile glyph data: extract ligatures, SVG paths, bounds and the COLR/CPAL
   palette from `fonts/woff2/*.woff2` into `src/data/tiles-data.json`.
@@ -185,7 +186,7 @@ Use Node.js 26.13.0 (`nvm use`) and pnpm 12.18.0, as pinned in
 | Command | Purpose |
 | --- | --- |
 | `pnpm dev` | Start the Vite development server. |
-| `pnpm build` | Run `check`, then create the production output in `dist/`. |
+| `pnpm build` | Run `check`, create the production output in `dist/`, then write the HTML of every localized page (`scripts/prerender.mjs`). |
 | `pnpm format` | Format code, organize imports and apply safe Biome lint fixes. |
 | `pnpm check` | Check formatting, lint rules, and types for the browser and Pages Functions. |
 | `pnpm test` | Run the Node test suite. |

@@ -8,7 +8,7 @@
   "scripts": {
     "test": "node --experimental-vm-modules --test tests/*.test.mjs",
     "dev": "vite --host",
-    "build": "pnpm check && vite build",
+    "build": "pnpm check && vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
     "format": "biome check --write .",
     "verify:conventions": "node scripts/verify-repository-conventions.mjs",

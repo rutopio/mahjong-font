@@ -1,6 +1,7 @@
 import { CopyIcon, EyedropperIcon } from "@phosphor-icons/react";
 import { Button } from "@rutopio/ui/button";
-import { use, useRef } from "react";
+import { useMountEffect } from "@rutopio/ui/use-mount-effect";
+import { use, useRef, useState } from "react";
 import type { Color } from "react-aria-components";
 import {
   Button as AriaButton,
@@ -13,6 +14,7 @@ import {
   parseColor,
 } from "react-aria-components";
 import { toast } from "sonner";
+import { COLOR_PICKER_LABELS } from "@/components/mahjong/color-picker-labels";
 import {
   ColorArea,
   ColorField,
@@ -26,122 +28,10 @@ import {
 } from "@/components/ui/color";
 import { useLang } from "@/hooks/use-lang";
 import { PRESET_COLORS } from "@/lib/constants";
-import { isTouchDevice } from "@/lib/is-touch-device";
-
-const LABELS = {
-  ja: {
-    picker: "牌の色を選択",
-    area: "彩度と明るさ",
-    hue: "色相",
-    eyedropper: "スポイト",
-    hex: "16 進カラーコード",
-    copy: "カラーコードをコピー",
-    copied: "カラーコードをコピーしました",
-  },
-  en: {
-    picker: "Pick tile color",
-    area: "Saturation and brightness",
-    hue: "Hue",
-    eyedropper: "Eye dropper",
-    hex: "Hex color",
-    copy: "Copy hex color",
-    copied: "Color copied to clipboard",
-  },
-  "zh-TW": {
-    picker: "選擇牌面顏色",
-    area: "飽和度與亮度",
-    hue: "色相",
-    eyedropper: "滴管",
-    hex: "十六進位色碼",
-    copy: "複製色碼",
-    copied: "色碼已複製",
-  },
-  "zh-CN": {
-    picker: "选择牌面颜色",
-    area: "饱和度与亮度",
-    hue: "色相",
-    eyedropper: "吸管",
-    hex: "十六进制色码",
-    copy: "复制色码",
-    copied: "色码已复制",
-  },
-  ko: {
-    picker: "패면 색상 선택",
-    area: "채도와 밝기",
-    hue: "색조",
-    eyedropper: "스포이트",
-    hex: "16진수 색상 코드",
-    copy: "색상 코드 복사",
-    copied: "색상 코드가 복사되었습니다",
-  },
-  fr: {
-    picker: "Choisir la couleur des tuiles",
-    area: "Saturation et luminosité",
-    hue: "Teinte",
-    eyedropper: "Pipette",
-    hex: "Code couleur hex",
-    copy: "Copier le code couleur",
-    copied: "Code couleur copié",
-  },
-  de: {
-    picker: "Steinfarbe wählen",
-    area: "Sättigung und Helligkeit",
-    hue: "Farbton",
-    eyedropper: "Pipette",
-    hex: "Hex-Farbcode",
-    copy: "Farbcode kopieren",
-    copied: "Farbcode kopiert",
-  },
-  es: {
-    picker: "Elegir color de ficha",
-    area: "Saturación y brillo",
-    hue: "Tono",
-    eyedropper: "Cuentagotas",
-    hex: "Código de color hex",
-    copy: "Copiar código de color",
-    copied: "Código de color copiado",
-  },
-  pt: {
-    picker: "Escolher cor das pedras",
-    area: "Saturação e brilho",
-    hue: "Matiz",
-    eyedropper: "Conta-gotas",
-    hex: "Código de cor hex",
-    copy: "Copiar código de cor",
-    copied: "Código de cor copiado",
-  },
-  nl: {
-    picker: "Steenkleur kiezen",
-    area: "Verzadiging en helderheid",
-    hue: "Tint",
-    eyedropper: "Pipet",
-    hex: "Hex-kleurcode",
-    copy: "Kleurcode kopiëren",
-    copied: "Kleurcode gekopieerd",
-  },
-  id: {
-    picker: "Pilih warna batu",
-    area: "Saturasi dan kecerahan",
-    hue: "Corak",
-    eyedropper: "Pipet",
-    hex: "Kode warna hex",
-    copy: "Salin kode warna",
-    copied: "Kode warna disalin",
-  },
-  vi: {
-    picker: "Chọn màu quân bài",
-    area: "Độ bão hòa và độ sáng",
-    hue: "Sắc độ",
-    eyedropper: "Ống nhỏ giọt",
-    hex: "Mã màu hex",
-    copy: "Sao chép mã màu",
-    copied: "Đã sao chép mã màu",
-  },
-} as const;
 
 function EyeDropperButton() {
   const state = use(ColorPickerStateContext);
-  const labels = LABELS[useLang()];
+  const labels = COLOR_PICKER_LABELS[useLang()];
 
   // @ts-expect-error - EyeDropper API may not be available
   if (!state || typeof EyeDropper === "undefined") {
@@ -174,42 +64,30 @@ interface ColorPickerPopoverProps {
   label?: string;
 }
 
+/** Mounted by ColorPicker on first use, so it starts open. */
 export function ColorPickerPopover({
   color,
   onColorChange,
   presetColors = PRESET_COLORS,
   label,
 }: ColorPickerPopoverProps) {
-  const labels = LABELS[useLang()];
+  const labels = COLOR_PICKER_LABELS[useLang()];
   const pickerLabel = label ?? labels.picker;
   const colorValue = parseColor(color).toFormat("hsb");
   const isDraggingRef = useRef(false);
 
-  // Prefer the OS picker on touch devices to avoid popover drag and dismissal conflicts.
-  if (isTouchDevice()) {
-    return (
-      <label
-        className="relative inline-flex size-8 overflow-hidden rounded-md outline-none focus-within:ring focus-within:ring-offset-2"
-        style={{ backgroundColor: color }}
-      >
-        <input
-          type="color"
-          aria-label={pickerLabel}
-          value={color}
-          onChange={(e) => onColorChange(e.target.value)}
-          className="absolute inset-0 size-full opacity-0"
-        />
-      </label>
-    );
-  }
+  // Open after mounting so closing returns focus to this trigger.
+  const [open, setOpen] = useState(false);
+  useMountEffect(() => setOpen(true));
 
   const handleColorChange = (newColor: Color) => {
     onColorChange(newColor.toString("hex"));
   };
 
   return (
-    <DialogTrigger>
+    <DialogTrigger isOpen={open} onOpenChange={setOpen}>
       <AriaButton
+        autoFocus
         aria-label={pickerLabel}
         className="size-8 rounded-md p-0 outline-none focus:ring focus:ring-offset-2"
         style={{ backgroundColor: color }}

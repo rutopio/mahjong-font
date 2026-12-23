@@ -10,7 +10,7 @@ import {
 import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { ColorPickerPopover } from "@/components/mahjong/color-picker-popover";
+import { ColorPicker } from "@/components/mahjong/color-picker";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
   readExportFormat,
@@ -374,7 +374,7 @@ export function SaveImageDialog({
           </div>
           {format === "jpg" && (
             <div className="border-input flex h-9 shrink-0 items-center rounded-md border px-0.5">
-              <ColorPickerPopover
+              <ColorPicker
                 color={backgroundColor}
                 onColorChange={setBackgroundColor}
                 presetColors={JPG_BACKGROUND_PRESETS}

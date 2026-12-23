@@ -9,42 +9,5 @@
 /fonts/PaperMono%5Bwght%5D.woff2
   Cache-Control: public, max-age=31536000, immutable
 
-# The middleware rewrites <head> per route, but the result depends only on the
-# URL, so the shell is safe to cache at the edge. Without this it was
-# `max-age=0, must-revalidate` (DYNAMIC) and every hit re-ran the middleware.
-# Listed per route instead of /* so asset rules above stay single-valued.
-/
-  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800
-
-/api
-  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800
-
-/about
-  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800
-
-/en
-  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800
-
-/en/api
-  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800
-
-/en/about
-  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800
-
-/zh_tw
-  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800
-
-/zh_tw/api
-  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800
-
-/zh_tw/about
-  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800
-
-/zh_cn
-  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800
-
-/zh_cn/api
-  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800
-
-/zh_cn/about
-  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800
+# HTML keeps the Pages default (max-age=0, must-revalidate): it names hashed
+# assets that disappear with the next deployment, so it must never be stale.

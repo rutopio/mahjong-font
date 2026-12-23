@@ -86,6 +86,7 @@ test("copy link feedback waits for success, reports failure and renews expiry", 
         "@/components/mahjong/save-image-dialog": { SaveImageDialog: Empty },
         "@/components/mahjong/tile-svg": { TileSvg: Empty },
         "@/lib/is-touch-device": { isTouchDevice: () => false },
+        "@/lib/when-idle": { whenIdle() {} },
         "@/lib/share-link": share,
         "@/lib/tiles-export": {
           copyPng() {},

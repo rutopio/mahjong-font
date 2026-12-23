@@ -131,7 +131,10 @@ export function ApiDocsPage() {
     })),
     { id: "embedding", label: t("imgApi.embedHeading"), depth: 2 },
   ];
-  const origin = typeof window !== "undefined" ? window.location.origin : "";
+  const origin =
+    typeof window === "undefined"
+      ? "https://mahjong.chingru.com"
+      : window.location.origin;
   const embedUrl = `${origin}/img/${EMBED_TILE}`;
   const embedAlt = t("imgApi.embedAlt", { tile: EMBED_TILE });
 

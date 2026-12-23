@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 
-import { ColorPickerPopover } from "@/components/mahjong/color-picker-popover";
+import { ColorPicker } from "@/components/mahjong/color-picker";
 import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { themeOptions } from "@/lib/constants";
@@ -55,7 +55,7 @@ export function ThemeSelector({
       </div>
       {isColorful && (
         <>
-          <ColorPickerPopover color={tileColor} onColorChange={onColorChange} />
+          <ColorPicker color={tileColor} onColorChange={onColorChange} />
           <div
             className="border-input bg-background focus-within:ring-ring/50 data-[active=true]:border-primary/50 relative flex h-8 items-center gap-2 rounded-md border px-2.5 shadow-xs focus-within:ring-[3px]"
             data-active={theme === "colorful-dots"}

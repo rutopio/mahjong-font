@@ -1,11 +1,4 @@
 import { NOT_FOUND_TITLE } from "@rutopio/ui/not-found";
-import {
-  createRouter,
-  defaultStringifySearch,
-  RouterProvider,
-} from "@tanstack/react-router";
-import { ThemeProvider } from "next-themes";
-import React from "react";
 import ReactDOM from "react-dom/client";
 import {
   HREFLANG,
@@ -16,16 +9,30 @@ import {
   pathFor,
   resolveRoute,
 } from "../functions/seo-meta";
+import { App, createAppRouter } from "./app";
+import { getInitialState } from "./hooks/use-mahjong-state";
+import { replayEarlyInput, whenInputSettles } from "./lib/early-input";
+import { loadLanguage } from "./lib/i18n";
 import { isValidImageTile } from "./lib/image-input";
-import { localeByCode } from "./lib/locale";
+import { localeByCode, localeForPath, stripLocale } from "./lib/locale";
+import { expandMahjongNotation } from "./lib/mahjong-notation";
+import { loadTilesData } from "./lib/tiles-data";
 import { decodeFromQuery, encodeToQuery } from "./lib/url-state";
-import { routeTree } from "./routeTree.gen";
 
-const router = createRouter({
-  routeTree,
-  stringifySearch: (search) =>
-    defaultStringifySearch(search).replaceAll("%7E", "~"),
-});
+const { pathname } = window.location;
+const entryState =
+  stripLocale(pathname) === "/" ? getInitialState() : undefined;
+if (entryState) {
+  // Write the generator state to the URL before the router reads it; changing
+  // it after the first load would count as a second page view.
+  window.history.replaceState(
+    window.history.state,
+    "",
+    `${pathname}?${encodeToQuery(entryState)}${window.location.hash}`
+  );
+}
+
+const router = createAppRouter();
 
 function syncMetadata(pathname: string) {
   const route = resolveRoute(pathname);
@@ -87,12 +94,6 @@ function syncMetadata(pathname: string) {
 
 syncMetadata(window.location.pathname);
 
-declare module "@tanstack/react-router" {
-  interface Register {
-    router: typeof router;
-  }
-}
-
 // Track the initial load and SPA navigations; gtag config disables automatic page views.
 router.subscribe("onResolved", ({ fromLocation, toLocation }) => {
   syncMetadata(toLocation.pathname);
@@ -116,15 +117,38 @@ if (!rootElement) {
   throw new Error('Root element with id "root" not found.');
 }
 
+// A deployment removes the previous version's chunks. The page state lives in
+// the URL, so reloading picks up the new version without losing work.
+window.addEventListener("vite:preloadError", () => {
+  const KEY = "mahjong-chunk-reload";
+  try {
+    const last = Number(sessionStorage.getItem(KEY));
+    if (!navigator.onLine || Date.now() - last < 60_000) return;
+    sessionStorage.setItem(KEY, String(Date.now()));
+  } catch {
+    return;
+  }
+  window.location.reload();
+});
+
+// The prerendered page stays visible until React can draw all of it at once.
+const loading: Promise<unknown>[] = [
+  router.load(),
+  loadLanguage(localeForPath(pathname).code),
+];
+if (entryState) {
+  const { theme, input } = entryState;
+  const tiles = loadTilesData(theme, expandMahjongNotation(input));
+  // Tiles already on screen must not disappear while their data loads. When the
+  // page is still hidden, show the controls first instead.
+  if (!document.documentElement.hasAttribute("data-restoring"))
+    loading.push(tiles);
+  else tiles.catch(() => {});
+}
+// Rendering reports whatever failed here through the root error boundary.
+await Promise.allSettled(loading);
+await whenInputSettles();
+
 ReactDOM.createRoot(rootElement).render(
-  <React.StrictMode>
-    <ThemeProvider
-      attribute="class"
-      defaultTheme="light"
-      enableSystem={false}
-      disableTransitionOnChange
-    >
-      <RouterProvider router={router} />
-    </ThemeProvider>
-  </React.StrictMode>
+  <App router={router} onReady={replayEarlyInput} />
 );

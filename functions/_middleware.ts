@@ -70,14 +70,16 @@ export const onRequest: PagesFunction = async ({ request, next }) => {
   }
   const response = await next();
   const contentType = response.headers.get("content-type") || "";
-  if (response.status !== 200 || !contentType.includes("text/html"))
-    return response;
+  if (!contentType.includes("text/html")) return response;
 
-  if (route.path !== path) {
+  // Pages answers unknown paths with 404.html.
+  if (response.status === 404 || route.path !== path) {
     const headers = new Headers(response.headers);
     headers.set("X-Robots-Tag", "noindex");
     return new Response(response.body, { status: 404, headers });
   }
+  if (response.status !== 200) return response;
+
   const { title, description } = metaFor(route);
   const locale = OG_LOCALE[route.lang];
 

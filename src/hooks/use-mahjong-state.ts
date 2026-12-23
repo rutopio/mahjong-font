@@ -25,7 +25,8 @@ function readRedIndicatorPreference() {
   }
 }
 
-const getInitialState = () => {
+export const getInitialState = () => {
+  if (typeof window === "undefined") return decodeFromQuery("");
   const initial = decodeFromQuery(window.location.search);
   if (new URLSearchParams(window.location.search).has("theme")) return initial;
   return readRedIndicatorPreference()
