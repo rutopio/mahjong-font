@@ -11,6 +11,8 @@
     "clearInput": "Clear all input",
     "undo": "Undo",
     "examples": "Examples...",
+    "searchYaku": "Search yaku",
+    "noYakuFound": "No matching yaku",
     "theme": "Font Theme",
     "monochrome": "Monochrome",
     "colorful": "Colorful",

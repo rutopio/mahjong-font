@@ -11,6 +11,8 @@
     "clearInput": "Borrar todo",
     "undo": "Deshacer",
     "examples": "Ejemplos...",
+    "searchYaku": "Buscar yaku",
+    "noYakuFound": "Ningún yaku coincide",
     "theme": "Tema",
     "monochrome": "Monocromo",
     "colorful": "Color",

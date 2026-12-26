@@ -11,6 +11,8 @@
     "clearInput": "入力をすべて消去",
     "undo": "元に戻す",
     "examples": "使用例...",
+    "searchYaku": "役を検索",
+    "noYakuFound": "該当する役がありません",
     "theme": "テーマ",
     "monochrome": "白黒",
     "colorful": "彩色",

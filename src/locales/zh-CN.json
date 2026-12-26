@@ -11,6 +11,8 @@
     "clearInput": "清除所有输入",
     "undo": "复原",
     "examples": "使用示例...",
+    "searchYaku": "搜索役种",
+    "noYakuFound": "找不到符合的役种",
     "theme": "字体主题",
     "monochrome": "黑白",
     "colorful": "彩色",

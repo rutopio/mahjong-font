@@ -62,7 +62,7 @@ function YakuCommandList({
   const examples = yakuExamples[players];
   const list = (
     <CommandList className={listClassName} scrollable={!scrollArea}>
-      <CommandEmpty>{t("ui.examples")}</CommandEmpty>
+      <CommandEmpty>{t("ui.noYakuFound")}</CommandEmpty>
       {examples.groups.map((group, index) => (
         <div key={group.labelKey}>
           {index > 0 && (
@@ -92,7 +92,7 @@ function YakuCommandList({
   );
   return (
     <Command className={commandClassName}>
-      <CommandInput placeholder={t("ui.examples")} />
+      <CommandInput placeholder={t("ui.searchYaku")} />
       {scrollArea ? (
         <ScrollArea
           className="h-auto max-h-[60dvh] [&_[data-orientation=horizontal]]:hidden"
