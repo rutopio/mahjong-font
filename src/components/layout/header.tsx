@@ -29,6 +29,9 @@ import { cn } from "@/lib/utils";
 
 const TRAILING_SLASH_RE = /\/$/;
 
+/** The font menu, which sits among the page links on wide screens. */
+const DOWNLOAD_ID = "download";
+const GITHUB_ID = "github";
 const FONT_VERSION = "v2.2";
 const GITHUB_LABEL: Record<Locale, string> = {
   ja: "GitHub リポジトリ（新しいタブで開く）",
@@ -137,31 +140,80 @@ export function Header() {
               href: withLocale("/about", language),
               active: isAbout,
             },
+            {
+              id: DOWNLOAD_ID,
+              label: t("ui.downloadFont"),
+              href: "",
+              active: false,
+            },
+            {
+              id: GITHUB_ID,
+              label: "GitHub",
+              href: GITHUB_REPO_URL,
+              active: false,
+            },
           ]}
           label={t("ui.navMenu")}
           title="Mahjong Font"
           menuIcon={<ListIcon aria-hidden="true" />}
           selectedIcon={<CheckIcon aria-hidden="true" />}
-          renderLink={(item, props) => (
-            <Link
-              to={item.href}
-              activeOptions={{ exact: true }}
-              aria-current={props.ariaCurrent}
-              onClick={props.onClick}
-              className={cn(
-                props.className,
-                // Translucent, so the sliding highlight still shows on the current page.
-                "md:aria-[current=page]:bg-foreground/6 md:h-7 md:px-2.5 md:text-sm"
-              )}
-            >
-              {props.children}
-            </Link>
-          )}
+          renderLink={(item, props) => {
+            if (item.id === DOWNLOAD_ID) {
+              // Only the drawer passes onClick; phones have their own button.
+              return props.onClick ? null : (
+                <ActionMenu
+                  align="start"
+                  label={t("ui.downloadFont")}
+                  trigger={t("ui.downloadFont")}
+                  triggerClassName={textActionClass}
+                  items={fontDownloads.map((font) => ({
+                    id: font.labelKey,
+                    label: t(font.labelKey),
+                    trailing: <Badge variant="secondary">{FONT_VERSION}</Badge>,
+                    onSelect: () => downloadFont(font.url),
+                  }))}
+                />
+              );
+            }
+            if (item.id === GITHUB_ID) {
+              return props.onClick ? null : (
+                <a
+                  // Lets the sliding highlight replace the button's own hover color.
+                  data-slot="button"
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={GITHUB_LABEL[language]}
+                  className={cn(
+                    buttonVariants({ variant: "ghost", size: "icon" }),
+                    textActionClass
+                  )}
+                >
+                  {item.label}
+                </a>
+              );
+            }
+            return (
+              <Link
+                to={item.href}
+                activeOptions={{ exact: true }}
+                aria-current={props.ariaCurrent}
+                onClick={props.onClick}
+                className={cn(
+                  props.className,
+                  // Translucent, so the sliding highlight still shows on the current page.
+                  "md:aria-[current=page]:bg-foreground/6 md:h-7 md:px-2.5 md:text-sm"
+                )}
+              >
+                {props.children}
+              </Link>
+            );
+          }}
         />
       }
       actions={
         <>
-          {isNarrowViewport ? (
+          {isNarrowViewport && (
             <Drawer open={downloadOpen} onOpenChange={setDownloadOpen}>
               <DrawerTrigger
                 render={
@@ -196,38 +248,20 @@ export function Header() {
                 </div>
               </DrawerContent>
             </Drawer>
-          ) : (
-            <ActionMenu
-              label={t("ui.downloadFont")}
-              trigger={t("ui.downloadFont")}
-              triggerClassName={textActionClass}
-              items={fontDownloads.map((font) => ({
-                id: font.labelKey,
-                label: t(font.labelKey),
-                trailing: <Badge variant="secondary">{FONT_VERSION}</Badge>,
-                onSelect: () => downloadFont(font.url),
-              }))}
-            />
           )}
 
-          <a
-            // Lets the sliding highlight replace the button's own hover color.
-            data-slot="button"
-            href={GITHUB_REPO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={GITHUB_LABEL[language]}
-            className={cn(
-              buttonVariants({ variant: "ghost", size: "icon" }),
-              !isNarrowViewport && textActionClass
-            )}
-          >
-            {isNarrowViewport ? (
+          {isNarrowViewport && (
+            <a
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={GITHUB_LABEL[language]}
+              data-slot="button"
+              className={buttonVariants({ variant: "ghost", size: "icon" })}
+            >
               <GithubLogoIcon className="size-4" aria-hidden="true" />
-            ) : (
-              "GitHub"
-            )}
-          </a>
+            </a>
+          )}
 
           <LanguageToggle
             // As much space around the icon as around the text buttons.
