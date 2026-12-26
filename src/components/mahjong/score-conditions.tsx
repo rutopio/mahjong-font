@@ -84,19 +84,19 @@ function CellContent({
 }) {
   return (
     <>
-      <span className="text-muted-foreground text-base font-medium text-pretty">
+      <span className="text-muted-foreground w-full text-center text-base font-medium text-pretty">
         {label}
       </span>
       <span
         className={cn(
-          "mt-auto flex min-h-6 w-full items-center justify-between gap-2 text-base font-semibold",
+          "relative mt-auto flex min-h-6 w-full items-center justify-center px-5 text-center text-base font-semibold",
           disabled && "text-muted-foreground/60"
         )}
       >
         <span className="min-w-0 wrap-anywhere">{value}</span>
         <span
           aria-hidden="true"
-          className="text-muted-foreground shrink-0 [&>svg]:size-3.5"
+          className="text-muted-foreground absolute right-0 [&>svg]:size-3.5"
         >
           {icon}
         </span>
@@ -318,33 +318,31 @@ function CounterCell({
       >
         <span
           aria-hidden="true"
-          className="text-muted-foreground text-base font-medium text-pretty"
+          className="text-muted-foreground text-center text-base font-medium text-pretty"
         >
           {label}
         </span>
-        <div className="mt-auto flex h-6 items-center justify-between gap-2 text-base font-semibold">
-          <output className="tabular-nums">{value}</output>
-          {/* Taller than the row, but without making the cell any taller. */}
-          <div className="-mr-2 flex">
-            <button
-              type="button"
-              aria-label={t("score.decrease")}
-              disabled={value === 0}
-              className={stepClass}
-              onClick={() => onChange(value - 1)}
-            >
-              <MinusIcon aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              aria-label={t("score.increase")}
-              disabled={value >= max}
-              className={stepClass}
-              onClick={() => onChange(value + 1)}
-            >
-              <PlusIcon aria-hidden="true" />
-            </button>
-          </div>
+        {/* The buttons are taller than the row, without making the cell so. */}
+        <div className="mt-auto flex h-6 items-center justify-center gap-1 text-base font-semibold">
+          <button
+            type="button"
+            aria-label={t("score.decrease")}
+            disabled={value === 0}
+            className={stepClass}
+            onClick={() => onChange(value - 1)}
+          >
+            <MinusIcon aria-hidden="true" />
+          </button>
+          <output className="min-w-6 text-center tabular-nums">{value}</output>
+          <button
+            type="button"
+            aria-label={t("score.increase")}
+            disabled={value >= max}
+            className={stepClass}
+            onClick={() => onChange(value + 1)}
+          >
+            <PlusIcon aria-hidden="true" />
+          </button>
         </div>
       </fieldset>
     </Cell>
