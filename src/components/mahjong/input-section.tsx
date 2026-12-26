@@ -332,8 +332,8 @@ export function InputSection({
         <div className="flex w-full min-w-0 items-center gap-2">
           <SegmentedControl
             aria-label={t("players.label")}
-            className="-ml-2"
             earlyAction="players"
+            itemClassName="px-2 sm:px-3"
             options={[
               { value: "4", label: t("players.four") },
               { value: "3", label: t("players.three") },

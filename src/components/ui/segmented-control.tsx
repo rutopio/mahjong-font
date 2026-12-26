@@ -27,7 +27,35 @@ interface SegmentedControlProps<T extends string> extends SegmentedProps<T> {
   className?: string;
 }
 
-/** Picks one setting: all choices are shown, the current one in bold. */
+const trackClass = "bg-muted inline-flex h-9 shrink-0 rounded-lg p-[3px]";
+const listClass =
+  "group/segmented relative inline-grid auto-cols-fr grid-flow-col gap-0";
+const itemClass =
+  "text-quiet hover:text-foreground data-active:text-foreground relative z-10 inline-flex h-full items-center justify-center px-3 text-base font-semibold whitespace-nowrap transition-colors outline-none select-none";
+
+/** The background that slides to the selected option. */
+function Thumb<T extends string>({
+  options,
+  value,
+  className,
+}: Pick<SegmentedProps<T>, "options" | "value"> & { className?: string }) {
+  const index = options.findIndex((option) => option.value === value);
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "bg-background group-has-focus-visible/segmented:ring-ring/50 absolute inset-y-0 left-0 rounded-md shadow-sm transition-[translate] duration-200 ease-out group-has-focus-visible/segmented:ring-[3px] motion-reduce:transition-none",
+        className
+      )}
+      style={{
+        width: `${100 / options.length}%`,
+        translate: `${index * 100}%`,
+      }}
+    />
+  );
+}
+
+/** Picks one setting; looks like tabs. */
 export function SegmentedControl<T extends string>({
   "aria-label": ariaLabel,
   options,
@@ -39,39 +67,32 @@ export function SegmentedControl<T extends string>({
 }: SegmentedControlProps<T>) {
   const id = useId();
   return (
-    <RadioGroup
-      aria-label={ariaLabel}
-      className={cn("flex h-9 w-auto shrink-0 gap-0", className)}
-      onValueChange={(next) => onValueChange(next as T)}
-      value={value}
-    >
-      {options.map((option) => (
-        <label
-          key={option.value}
-          data-active={value === option.value ? "" : undefined}
-          data-early-action={earlyAction && `${earlyAction}-${option.value}`}
-          htmlFor={`${id}-${option.value}`}
-          className={cn(
-            "hover:text-foreground data-active:text-foreground has-focus-visible:ring-ring/50 text-quiet grid h-full cursor-pointer items-center justify-items-center rounded-lg px-2 text-base whitespace-nowrap transition-colors select-none has-focus-visible:ring-[3px] data-active:font-bold",
-            itemClassName
-          )}
-        >
-          <span className="[grid-area:1/1]">{option.label}</span>
-          {/* Holds the bold width, so switching moves nothing. */}
-          <span
-            aria-hidden="true"
-            className="invisible font-bold [grid-area:1/1]"
+    <div className={cn(trackClass, className)}>
+      <RadioGroup
+        aria-label={ariaLabel}
+        className={listClass}
+        onValueChange={(next) => onValueChange(next as T)}
+        value={value}
+      >
+        <Thumb options={options} value={value} />
+        {options.map((option) => (
+          <label
+            key={option.value}
+            data-active={value === option.value ? "" : undefined}
+            data-early-action={earlyAction && `${earlyAction}-${option.value}`}
+            htmlFor={`${id}-${option.value}`}
+            className={cn(itemClass, itemClassName)}
           >
             {option.label}
-          </span>
-          <RadioGroupItem
-            className="sr-only"
-            id={`${id}-${option.value}`}
-            value={option.value}
-          />
-        </label>
-      ))}
-    </RadioGroup>
+            <RadioGroupItem
+              className="sr-only"
+              id={`${id}-${option.value}`}
+              value={option.value}
+            />
+          </label>
+        ))}
+      </RadioGroup>
+    </div>
   );
 }
 
