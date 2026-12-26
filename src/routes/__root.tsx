@@ -7,6 +7,7 @@ import { lazy, Suspense, use, useLayoutEffect, useState } from "react";
 
 import "@/styles/globals.css";
 
+import { CornerLogo } from "@/components/layout/corner-logo";
 import { Frame } from "@/components/layout/frame";
 import { Header } from "@/components/layout/header";
 import { NotFound } from "@/components/layout/not-found";
@@ -113,6 +114,7 @@ function RootComponent() {
           {SKIP_LABEL[lang]}
         </a>
         <Frame />
+        <CornerLogo />
         <Header />
         <ScrollArea
           id={MAIN_SCROLL_ID}
