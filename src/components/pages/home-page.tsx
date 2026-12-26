@@ -2,6 +2,7 @@ import { CircleNotchIcon } from "@phosphor-icons/react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { FrameDot } from "@/components/layout/frame";
 import { ActionButtons } from "@/components/mahjong/action-buttons";
 import { InputSection } from "@/components/mahjong/input-section";
 import { MahjongPreview } from "@/components/mahjong/mahjong-preview";
@@ -67,7 +68,7 @@ export function HomePage() {
   if (!ready) {
     return (
       <div
-        className="flex h-dvh w-full items-center justify-center"
+        className="flex w-full flex-1 items-center justify-center"
         role="status"
         aria-busy="true"
         aria-label={t("ui.loading")}
@@ -81,74 +82,89 @@ export function HomePage() {
   }
 
   return (
-    <div className="mx-auto flex w-full min-w-0 flex-col items-center gap-8 py-6 sm:py-12 lg:w-[calc(100vw-3rem)] lg:max-w-5xl lg:self-center">
-      <h1 className="text-center text-2xl font-semibold text-balance">
-        {t("ui.toolTitle")}
-      </h1>
+    <div className="flex min-h-0 w-full flex-1 flex-col">
+      <h1 className="sr-only">{t("ui.toolTitle")}</h1>
 
-      <InputSection
-        input={input}
-        onInputChange={handleInputChange}
-        textareaRef={textareaRef}
-        onSelectionChange={(start, end) => setSelection({ start, end })}
-        selectedOption={selectedOption}
-        onOptionChange={(value) => {
-          setSelection(null);
-          handleOptionChange(value);
-        }}
-        theme={theme}
-        onThemeChange={setTheme}
-        onRedIndicatorChange={setRedIndicator}
-        onShowNotations={() => setShowNotations(true)}
-        keyboardVisible={keyboardVisible}
-        onToggleKeyboard={() => setKeyboardVisible((visible) => !visible)}
-        tileColor={tileColor}
-        onColorChange={setTileColor}
-      />
-
-      <MahjongPreview
-        text={transformedText}
-        theme={theme}
-        tileColor={tileColor}
-      />
-
-      {/* Always render to reserve layout space so the centered column does not
-          shift when the buttons appear; hide it until there is input. */}
-      <div className={input ? undefined : "invisible"} aria-hidden={!input}>
-        <ActionButtons
-          text={transformedText}
-          theme={theme}
-          tileColor={tileColor}
-        />
-      </div>
-
-      <div
-        id="mahjong-tile-picker"
-        className="w-full max-w-3xl"
-        hidden={!keyboardVisible}
+      <section
+        aria-label={t("ui.mahjongPreview")}
+        className="bg-hatch flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain p-4"
       >
-        {keyboardVisible && (
-          <TilePicker
-            input={input}
-            cursorStart={cursorStart}
-            cursorEnd={cursorEnd}
+        <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center gap-4">
+          <MahjongPreview
+            text={transformedText}
             theme={theme}
             tileColor={tileColor}
-            onSelect={(tile) =>
-              applyKeyboardEdit(
-                insertNotationAtSelection(input, tile, selection)
-              )
-            }
-            onRemoveLast={() =>
-              applyKeyboardEdit(removeNotationAtSelection(input, selection))
-            }
-            onNewLine={() =>
-              applyKeyboardEdit(
-                insertNotationAtSelection(input, "\n", selection)
-              )
-            }
           />
-        )}
+
+          {/* Always render to reserve layout space so the centered column does not
+              shift when the buttons appear; hide it until there is input. */}
+          <div className={input ? undefined : "invisible"} aria-hidden={!input}>
+            <ActionButtons
+              text={transformedText}
+              theme={theme}
+              tileColor={tileColor}
+            />
+          </div>
+        </div>
+      </section>
+
+      <div className="border-border relative flex max-h-[70%] shrink-0 flex-col border-t">
+        <FrameDot className="-top-[4.5px] -left-1" />
+        <FrameDot className="-top-[4.5px] -right-1" />
+        <div className="min-h-0 overflow-y-auto overscroll-contain p-4">
+          <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-4">
+            <InputSection
+              input={input}
+              onInputChange={handleInputChange}
+              textareaRef={textareaRef}
+              onSelectionChange={(start, end) => setSelection({ start, end })}
+              selectedOption={selectedOption}
+              onOptionChange={(value) => {
+                setSelection(null);
+                handleOptionChange(value);
+              }}
+              theme={theme}
+              onThemeChange={setTheme}
+              onRedIndicatorChange={setRedIndicator}
+              onShowNotations={() => setShowNotations(true)}
+              keyboardVisible={keyboardVisible}
+              onToggleKeyboard={() => setKeyboardVisible((visible) => !visible)}
+              tileColor={tileColor}
+              onColorChange={setTileColor}
+            />
+
+            <div
+              id="mahjong-tile-picker"
+              className="w-full max-w-3xl"
+              hidden={!keyboardVisible}
+            >
+              {keyboardVisible && (
+                <TilePicker
+                  input={input}
+                  cursorStart={cursorStart}
+                  cursorEnd={cursorEnd}
+                  theme={theme}
+                  tileColor={tileColor}
+                  onSelect={(tile) =>
+                    applyKeyboardEdit(
+                      insertNotationAtSelection(input, tile, selection)
+                    )
+                  }
+                  onRemoveLast={() =>
+                    applyKeyboardEdit(
+                      removeNotationAtSelection(input, selection)
+                    )
+                  }
+                  onNewLine={() =>
+                    applyKeyboardEdit(
+                      insertNotationAtSelection(input, "\n", selection)
+                    )
+                  }
+                />
+              )}
+            </div>
+          </div>
+        </div>
       </div>
 
       <NotationHelpPanel

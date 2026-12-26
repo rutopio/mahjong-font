@@ -25,6 +25,7 @@ import { useLang } from "@/hooks/use-lang";
 import { fontDownloads, GITHUB_REPO_URL, languages } from "@/lib/constants";
 import { loadLanguage } from "@/lib/i18n";
 import { type Locale, stripLocale, withLocale } from "@/lib/locale";
+import { cn } from "@/lib/utils";
 
 const TRAILING_SLASH_RE = /\/$/;
 
@@ -43,6 +44,12 @@ const GITHUB_LABEL: Record<Locale, string> = {
   id: "Repositori GitHub (buka di tab baru)",
   vi: "Kho GitHub (mở trong tab mới)",
 };
+
+// Slim bar in the top page margin; the shared header's own top space is removed.
+const barClass =
+  "font-heading border-border relative z-20 h-12 shrink-0 border-b px-2 md:h-10 md:border-b-0 [&>nav]:h-full [&>nav]:pt-0 sm:[&>nav]:pt-0";
+const textActionClass =
+  "h-7 w-auto rounded-md px-2.5 text-sm font-medium text-foreground";
 
 export function Header() {
   const { t } = useTranslation();
@@ -83,7 +90,7 @@ export function Header() {
 
   return (
     <SiteHeader
-      className="bg-background font-heading"
+      className={barClass}
       label={
         (
           {
@@ -102,26 +109,7 @@ export function Header() {
           } satisfies Record<Locale, string>
         )[language]
       }
-      brand={
-        <Link
-          to={withLocale("/", language)}
-          activeOptions={{ exact: true, includeSearch: false }}
-          aria-label={t("ui.navHome")}
-          className="focus-visible:outline-ring flex h-12 shrink-0 items-center rounded-md focus-visible:outline-2"
-        >
-          <span className="flex size-12 items-center justify-center">
-            <svg
-              aria-hidden="true"
-              className="text-foreground size-8"
-              fill="currentColor"
-              viewBox="0 0 735 734"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path d="M368,734c203,0,367-164,367-367s-164-367-367-367c-204,0-368,164-368,367s164,367,368,367ZM368,669c-167,0-298-139-298-302c0-165,133-302,298-302c162,0,297,135,297,302c0,162-131,302-297,302ZM368,530c91,0,165-71,165-160c0-91-73-162-165-162c-91,0-165,71-165,162c0,89,74,160,165,160Z" />
-            </svg>
-          </span>
-        </Link>
-      }
+      brand={null}
       navigation={
         <HeaderNavigation
           items={[
@@ -154,7 +142,10 @@ export function Header() {
               activeOptions={{ exact: true }}
               aria-current={props.ariaCurrent}
               onClick={props.onClick}
-              className={props.className}
+              className={cn(
+                props.className,
+                "md:aria-[current=page]:bg-border md:h-7 md:rounded-md md:px-2.5 md:text-sm md:font-medium"
+              )}
             >
               {props.children}
             </Link>
@@ -201,7 +192,8 @@ export function Header() {
           ) : (
             <ActionMenu
               label={t("ui.downloadFont")}
-              trigger={<FileArrowDownIcon aria-hidden="true" />}
+              trigger={t("ui.downloadFont")}
+              triggerClassName={textActionClass}
               items={fontDownloads.map((font) => ({
                 id: font.labelKey,
                 label: t(font.labelKey),
@@ -216,9 +208,16 @@ export function Header() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={GITHUB_LABEL[language]}
-            className={buttonVariants({ variant: "ghost", size: "icon" })}
+            className={cn(
+              buttonVariants({ variant: "ghost", size: "icon" }),
+              !isNarrowViewport && textActionClass
+            )}
           >
-            <GithubLogoIcon className="size-4" aria-hidden="true" />
+            {isNarrowViewport ? (
+              <GithubLogoIcon className="size-4" aria-hidden="true" />
+            ) : (
+              "GitHub"
+            )}
           </a>
 
           <LanguageToggle

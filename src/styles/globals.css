@@ -5,3 +5,42 @@
 @import "@rutopio/ui/neutral-theme.css";
 @import "@rutopio/ui/article.css";
 @import "./fonts.css";
+
+@theme inline {
+  --color-frame: var(--frame);
+}
+
+@utility bg-hatch {
+  background-image: repeating-linear-gradient(
+    45deg,
+    color-mix(in oklab, var(--border) 60%, transparent) 0 1px,
+    transparent 1px 5px
+  );
+}
+
+@layer base {
+  :root {
+    --frame: var(--muted);
+  }
+
+  .dark {
+    --frame: var(--sidebar);
+  }
+
+  /* The content panel scrolls, so the page itself needs no scrollbar gutter. */
+  html {
+    scrollbar-gutter: auto;
+  }
+
+  html,
+  body {
+    background-color: var(--frame);
+  }
+
+  /* Keep the floating page actions inside the frame on medium widths. */
+  @media (min-width: 48rem) {
+    :root {
+      --gutter-offset: min(calc(50% + 21rem + 0.5rem), calc(100% - 5.5rem));
+    }
+  }
+}

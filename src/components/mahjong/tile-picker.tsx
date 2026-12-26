@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 const NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 const MODIFIABLE_TILE_AT_END = /(?:0[mpsz]|[1-9][mps]|[1-7]z|5[mps]\*)$/i;
 const CONTROL_BUTTON_CLASS =
-  "border-border bg-background text-foreground hover:bg-accent focus-visible:ring-ring/50 flex h-16 min-w-0 flex-col items-center justify-center gap-1.5 rounded-md border border-dashed shadow-xs transition-colors duration-150 outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-40";
+  "border-border bg-background text-foreground hover:bg-accent focus-visible:ring-ring/50 flex h-12 sm:h-16 min-w-0 flex-col items-center justify-center gap-1.5 rounded-md border border-dashed shadow-xs transition-colors duration-150 outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-40";
 const ROWS = [
   { labelKey: "tilePicker.honors", suit: "z", count: 7 },
   { labelKey: "tilePicker.characters", suit: "m", count: 9 },
@@ -41,7 +41,7 @@ function TileButton({
       type="button"
       aria-label={label}
       title={tile}
-      className="border-input bg-background hover:bg-accent focus-visible:ring-ring/50 flex h-16 min-w-0 items-center justify-center rounded-md border p-1.5 shadow-xs transition-colors duration-150 outline-none focus-visible:ring-[3px]"
+      className="border-input bg-background hover:bg-accent focus-visible:ring-ring/50 flex h-12 min-w-0 items-center justify-center rounded-md border p-1.5 shadow-xs transition-colors duration-150 outline-none focus-visible:ring-[3px] sm:h-16"
       onClick={() => onSelect(tile)}
     >
       <TileSvg
@@ -136,10 +136,7 @@ export function TilePicker({
   const canMarkKakan = Boolean(lastTile && !lastTile.startsWith("0"));
 
   return (
-    <section
-      aria-label={t("tilePicker.title")}
-      className="border-border bg-card w-full max-w-3xl rounded-xl border p-2 shadow-xs sm:p-5"
-    >
+    <section aria-label={t("tilePicker.title")} className="w-full">
       <div className="space-y-2 sm:space-y-3">
         {ROWS.map((row) => (
           <fieldset

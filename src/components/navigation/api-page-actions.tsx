@@ -16,6 +16,7 @@ import { useMountEffect } from "@rutopio/ui/use-mount-effect";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiShareButton } from "@/components/navigation/api-share-button";
+import { getMainScroll } from "@/lib/main-scroll";
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -39,37 +40,41 @@ export function ApiPageActions({
   const drawerScrollRef = useRef<HTMLElement>(null);
 
   useMountEffect(() => {
+    const scroller = getMainScroll();
+    if (!scroller) return;
     let frame = 0;
     const update = () => {
       frame = 0;
       if (document.body.style.position === "fixed") return;
-      const scrollY = window.scrollY;
-      const scrollable =
-        document.documentElement.scrollHeight - window.innerHeight;
+      const { scrollTop, scrollHeight, clientHeight } = scroller;
+      const scrollable = scrollHeight - clientHeight;
       setProgress(
-        scrollable > 0 ? Math.min(1, Math.max(0, scrollY / scrollable)) : 1
+        scrollable > 0 ? Math.min(1, Math.max(0, scrollTop / scrollable)) : 1
       );
-      const line = scrollY + Math.max(120, Math.round(window.innerHeight / 3));
+      const line =
+        scroller.getBoundingClientRect().top +
+        Math.max(120, Math.round(clientHeight / 3));
       let current = "";
       for (const item of items) {
         const heading = document.getElementById(item.id);
-        if (heading && heading.getBoundingClientRect().top + scrollY <= line)
+        if (heading && heading.getBoundingClientRect().top <= line)
           current = item.id;
       }
-      if (scrollY >= scrollable - 2) current = items.at(-1)?.id ?? current;
+      if (scrollTop >= scrollable - 2) current = items.at(-1)?.id ?? current;
       setActiveId(current);
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
     update();
-    window.addEventListener("scroll", schedule, { passive: true });
+    scroller.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule, { passive: true });
     const observer = new ResizeObserver(schedule);
-    observer.observe(document.body);
+    observer.observe(scroller);
+    for (const child of scroller.children) observer.observe(child);
     return () => {
       if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
+      scroller.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       observer.disconnect();
     };
@@ -107,7 +112,7 @@ export function ApiPageActions({
         size="icon-lg"
         aria-label={t("apiActions.scrollToTop")}
         onClick={() =>
-          window.scrollTo({
+          getMainScroll()?.scrollTo({
             top: 0,
             behavior: prefersReducedMotion() ? "auto" : "smooth",
           })
@@ -119,65 +124,68 @@ export function ApiPageActions({
   );
 
   return (
-    <PageActionRail
-      label={label}
-      mobileOutline={
-        items.length > 0 && (
-          <Drawer open={outlineOpen} onOpenChange={handleOutlineOpenChange}>
-            <DrawerTrigger
-              render={
-                <Button
-                  variant="outline"
-                  size="icon-lg"
-                  aria-label={`${Math.round(progress * 100)}% · ${t("apiActions.outline")}`}
-                />
-              }
-            >
-              <ReadingProgressRing progress={progress} />
-            </DrawerTrigger>
-            <DrawerContent>
-              <DrawerHeader className="border-border border-b pb-4">
-                <DrawerTitle>{pageTitle ?? t("imgApi.title")}</DrawerTitle>
-              </DrawerHeader>
-              <nav
-                ref={drawerScrollRef}
-                aria-label={t("apiActions.outline")}
-                className="min-h-0 flex-1 overflow-y-auto px-4 pt-4 pb-6"
+    // Between 48 and 50rem the corner actions would sit on the frame margin.
+    <div className="contents md:max-[50rem]:[&>.fixed]:right-14 md:max-[50rem]:[&>.fixed]:bottom-14">
+      <PageActionRail
+        label={label}
+        mobileOutline={
+          items.length > 0 && (
+            <Drawer open={outlineOpen} onOpenChange={handleOutlineOpenChange}>
+              <DrawerTrigger
+                render={
+                  <Button
+                    variant="outline"
+                    size="icon-lg"
+                    aria-label={`${Math.round(progress * 100)}% · ${t("apiActions.outline")}`}
+                  />
+                }
               >
-                <OutlineList
-                  items={items}
-                  activeId={selectedId}
-                  onNavigate={navigateToHeading}
-                  indicator={<ArrowLeftIcon className="size-4" />}
-                />
-              </nav>
-            </DrawerContent>
-          </Drawer>
-        )
-      }
-      desktopOutline={
-        items.length > 0 && (
-          <ActionMenu
-            label={t("apiActions.outline")}
-            triggerLabel={`${Math.round(progress * 100)}% · ${t("apiActions.outline")}`}
-            trigger={<ReadingProgressRing progress={progress} />}
-            side="left"
-            indicator={<ArrowLeftIcon className="size-4" />}
-            items={items.map((item) => ({
-              ...item,
-              active: item.id === selectedId,
-              ariaCurrent:
-                item.id === selectedId ? ("location" as const) : undefined,
-              href: `#${encodeURIComponent(item.id)}`,
-              onSelect: (event) => {
-                event.preventDefault();
-                navigateToHeading(item.id);
-              },
-            }))}
-          />
-        )
-      }
-      actions={utilities}
-    />
+                <ReadingProgressRing progress={progress} />
+              </DrawerTrigger>
+              <DrawerContent>
+                <DrawerHeader className="border-border border-b pb-4">
+                  <DrawerTitle>{pageTitle ?? t("imgApi.title")}</DrawerTitle>
+                </DrawerHeader>
+                <nav
+                  ref={drawerScrollRef}
+                  aria-label={t("apiActions.outline")}
+                  className="min-h-0 flex-1 overflow-y-auto px-4 pt-4 pb-6"
+                >
+                  <OutlineList
+                    items={items}
+                    activeId={selectedId}
+                    onNavigate={navigateToHeading}
+                    indicator={<ArrowLeftIcon className="size-4" />}
+                  />
+                </nav>
+              </DrawerContent>
+            </Drawer>
+          )
+        }
+        desktopOutline={
+          items.length > 0 && (
+            <ActionMenu
+              label={t("apiActions.outline")}
+              triggerLabel={`${Math.round(progress * 100)}% · ${t("apiActions.outline")}`}
+              trigger={<ReadingProgressRing progress={progress} />}
+              side="left"
+              indicator={<ArrowLeftIcon className="size-4" />}
+              items={items.map((item) => ({
+                ...item,
+                active: item.id === selectedId,
+                ariaCurrent:
+                  item.id === selectedId ? ("location" as const) : undefined,
+                href: `#${encodeURIComponent(item.id)}`,
+                onSelect: (event) => {
+                  event.preventDefault();
+                  navigateToHeading(item.id);
+                },
+              }))}
+            />
+          )
+        }
+        actions={utilities}
+      />
+    </div>
   );
 }
