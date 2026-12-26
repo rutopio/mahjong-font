@@ -91,7 +91,7 @@ export function AboutPage() {
           <ul className="ml-6 flex list-disc flex-col gap-1">
             <li>
               <a
-                href={`${GITHUB_REPO_URL}/blob/main/LICENSE-FONT`}
+                href={`${GITHUB_REPO_URL}/blob/HEAD/LICENSE-FONT`}
                 className={linkClass}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -101,7 +101,7 @@ export function AboutPage() {
             </li>
             <li>
               <a
-                href={`${GITHUB_REPO_URL}/blob/main/LICENSE`}
+                href={`${GITHUB_REPO_URL}/blob/HEAD/LICENSE`}
                 className={linkClass}
                 target="_blank"
                 rel="noopener noreferrer"

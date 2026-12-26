@@ -101,10 +101,10 @@ function Breakdown({
 }) {
   return (
     <div className="min-w-0 flex-1">
-      <h3 className="border-border flex justify-between gap-4 border-b px-4 py-2 text-base font-bold">
+      <h2 className="border-border flex justify-between gap-4 border-b px-4 py-2 text-base font-bold">
         <span>{title}</span>
         <span className="tabular-nums">{total}</span>
-      </h3>
+      </h2>
       <ul className="flex flex-col px-4 py-2 text-base">
         {items.map(({ key, label, value }) => (
           // As tall as a row with tiles, so that all rows are evenly spaced.
@@ -317,9 +317,9 @@ export function ScorePanel({
 
               {rows.length > 1 && (
                 <div className="flex flex-col gap-2 p-4">
-                  <h3 className="text-muted-foreground text-base font-medium">
+                  <h2 className="text-muted-foreground text-base font-medium">
                     {t("score.pickRow")}
-                  </h3>
+                  </h2>
                   <div className="flex flex-col gap-1">
                     {rows.map((text, index) => (
                       <button

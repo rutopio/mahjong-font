@@ -70,7 +70,7 @@ export function ThemeSelector({
         <label
           data-early-action="red-label"
           htmlFor={`${id}-red-indicator`}
-          className="text-foreground cursor-pointer text-base whitespace-nowrap"
+          className="text-foreground flex h-full cursor-pointer items-center text-base whitespace-nowrap"
         >
           {t("ui.showRedIndicator")}
         </label>

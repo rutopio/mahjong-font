@@ -85,13 +85,7 @@ export function Notations({ theme }: { theme: string }) {
                   <TableCell className="font-semibold">
                     {t(item.titleKey)}
                   </TableCell>
-                  <TableCell
-                    className={
-                      item.titleKey === "notation.aka-dora"
-                        ? "wrap-break-word"
-                        : ""
-                    }
-                  >
+                  <TableCell className="text-pretty wrap-break-word whitespace-normal">
                     <NotationContent item={item} t={t} />
                   </TableCell>
                 </TableRow>

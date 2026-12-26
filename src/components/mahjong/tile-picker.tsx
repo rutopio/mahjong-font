@@ -97,17 +97,18 @@ function NotationButton({
   disabled: boolean;
   onSelect: (suffix: string) => void;
 }) {
-  const accessibleLabel = `${label} (${token === " " ? "space" : token})`;
+  const description = `${label} (${token === " " ? "space" : token})`;
   return (
     <button
       type="button"
-      aria-label={accessibleLabel}
-      title={accessibleLabel}
+      title={description}
       disabled={disabled}
       className={CONTROL_CELL_CLASS}
       onClick={() => onSelect(token)}
     >
-      <span className="font-mono text-lg leading-none">{symbol}</span>
+      <span aria-hidden="true" className="font-mono text-lg leading-none">
+        {symbol}
+      </span>
       <span className={CONTROL_LABEL_CLASS}>{shortLabel}</span>
     </button>
   );
@@ -129,7 +130,6 @@ function ActionButton({
   return (
     <button
       type="button"
-      aria-label={label}
       title={label}
       disabled={disabled}
       className={CONTROL_CELL_CLASS}
