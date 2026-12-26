@@ -1,5 +1,5 @@
 import { Tabs } from "@base-ui/react/tabs";
-import { ArrowUUpLeftIcon, CircleNotchIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon } from "@phosphor-icons/react";
 import { Button } from "@rutopio/ui/button";
 import { FluidHoverControls } from "@rutopio/ui/fluid-hover-controls";
 import { ScrollArea } from "@rutopio/ui/scroll-area";
@@ -14,7 +14,7 @@ import {
 } from "@/components/mahjong/input-section";
 import { MahjongPreview } from "@/components/mahjong/mahjong-preview";
 import { Notations } from "@/components/mahjong/notations";
-import { ScorePanel } from "@/components/mahjong/score-panel";
+import { ScoreBreakdown, ScorePanel } from "@/components/mahjong/score-panel";
 import { StyleDrawer } from "@/components/mahjong/style-drawer";
 import { ThemeSelector } from "@/components/mahjong/theme-selector";
 import { TilePicker } from "@/components/mahjong/tile-picker";
@@ -167,6 +167,14 @@ export function HomePage() {
             </div>
           </div>
         </div>
+        {isScoring && (
+          <ScoreBreakdown
+            input={input}
+            settings={scoreSettings}
+            theme={theme}
+            tileColor={tileColor}
+          />
+        )}
       </section>
 
       <Tabs.Root
@@ -278,29 +286,6 @@ export function HomePage() {
           </FluidHoverControls>
         </div>
       )}
-
-      {/* In the left page margin, level with the input. */}
-      <div className="fixed top-14 left-0 z-20 flex w-14 justify-center pt-3 max-md:hidden">
-        <FluidHoverControls
-          compact
-          label={t("ui.undo")}
-          className="base-site-header-actions"
-        >
-          <Button
-            variant="ghost"
-            className={cn(textActionClass, "w-11 px-0 [&_svg]:size-5")}
-            disabled={!canUndo}
-            aria-label={t("ui.undo")}
-            title={t("ui.undo")}
-            onClick={() => {
-              setSelection(null);
-              undo();
-            }}
-          >
-            <ArrowUUpLeftIcon aria-hidden="true" />
-          </Button>
-        </FluidHoverControls>
-      </div>
     </div>
   );
 }

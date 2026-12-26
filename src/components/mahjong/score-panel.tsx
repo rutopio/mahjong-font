@@ -181,6 +181,25 @@ function ScoreDetails({
   );
 }
 
+/** The yaku and fu below the hand, where the page has the result beside the input. */
+export function ScoreBreakdown({
+  input,
+  settings,
+  ...style
+}: TileStyle & { input: string; settings: ScoreSettings }) {
+  const { t } = useTranslation();
+  const { outcome } = scoreInput(input, settings);
+  if (!outcome?.score) return null;
+  return (
+    <section
+      aria-label={`${t("score.yakuList")} / ${t("score.fuList")}`}
+      className="border-border @container -mx-4 mt-4 -mb-4 shrink-0 border-t max-lg:hidden"
+    >
+      <ScoreDetails score={outcome.score} {...style} />
+    </section>
+  );
+}
+
 function Problem({ children }: { children: React.ReactNode }) {
   return <p className="text-muted-foreground p-4 text-base">{children}</p>;
 }
@@ -239,8 +258,11 @@ export function ScorePanel({
         <ScrollArea className="flex-1" fill overscrollContain>
           <div className="flex min-h-full flex-col">
             <div className="divide-border divide-y">
+              {/* Beside the result, the details are below the hand instead. */}
               {outcome?.score && (
-                <ScoreDetails score={outcome.score} {...style} />
+                <div className="lg:hidden">
+                  <ScoreDetails score={outcome.score} {...style} />
+                </div>
               )}
 
               {(rows.length > 1 || outcome) && (

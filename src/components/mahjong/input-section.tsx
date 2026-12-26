@@ -206,7 +206,7 @@ export function InputSection({
           <Button
             type="button"
             variant="ghost"
-            className="h-9 shrink-0 px-2 text-base md:hidden"
+            className="h-9 shrink-0 px-2 text-base md:px-3"
             disabled={!canUndo}
             onClick={onUndo}
           >

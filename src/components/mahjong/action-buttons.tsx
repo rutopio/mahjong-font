@@ -135,14 +135,14 @@ export function ActionButtons({
           variant="ghost"
           className={cn(
             textActionClass,
-            "max-md:bg-primary! max-md:text-primary-foreground!"
+            "bg-primary! text-primary-foreground! hover:bg-primary/85!"
           )}
           onClick={() => {
             setDownloadRequested(true);
             setDownloadOpen(true);
           }}
         >
-          <DownloadSimpleIcon className="md:hidden" aria-hidden="true" />
+          <DownloadSimpleIcon aria-hidden="true" />
           {t("ui.saveAsImage")}
         </Button>
 
