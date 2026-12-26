@@ -25,7 +25,7 @@ import {
 import type { TileAlign } from "@/lib/render-tile-svg";
 
 const panelClass =
-  "bg-hatch focus-visible:ring-ring/50 flex flex-col outline-none focus-visible:ring-[3px] focus-visible:ring-inset lg:min-h-0 lg:flex-1";
+  "bg-hatch focus-visible:ring-ring/50 flex flex-col outline-none focus-visible:ring-[3px] focus-visible:ring-inset min-h-0 flex-1";
 
 export function HomePage() {
   const { t, ready } = useTranslation();
@@ -139,75 +139,68 @@ export function HomePage() {
       <Tabs.Root
         value={panel}
         onValueChange={(value) => setPanel(value as InputPanel)}
-        className="border-border relative flex max-h-[60%] shrink-0 flex-col border-t lg:max-h-none lg:w-1/2 lg:border-t-0 lg:border-r"
+        className="border-border relative flex h-[60%] shrink-0 flex-col border-t lg:h-auto lg:w-1/2 lg:border-t-0 lg:border-r"
       >
         <FrameDot className="-top-[4.5px] -left-1 lg:-right-[4.5px] lg:left-auto" />
         <FrameDot className="-top-[4.5px] -right-1 lg:top-auto lg:-right-[4.5px] lg:-bottom-1" />
-        {/* One scroll area when stacked; beside the result, separate panes at
-            about 1:2, where the input only grows if its content needs it. */}
-        <ScrollArea
-          // Side by side it never scrolls; the frame dots alone would give it a bar.
-          className="flex h-auto flex-col lg:flex-1 lg:[&>[data-slot=scroll-area-scrollbar]]:hidden"
-          overscrollContain
-          viewportClassName="h-auto min-h-0 lg:flex-1 lg:overflow-visible! lg:[&>*]:flex lg:[&>*]:h-full lg:[&>*]:flex-col"
-        >
-          <div className="lg:flex lg:max-h-[65%] lg:min-h-1/3 lg:shrink-0 lg:flex-col lg:overflow-y-auto lg:overscroll-contain">
-            <InputSection
-              input={input}
-              onInputChange={handleInputChange}
-              textareaRef={textareaRef}
-              onSelectionChange={(start, end) => setSelection({ start, end })}
-              panel={panel}
-              selectedOption={selectedOption}
-              onOptionChange={(value) => {
-                setSelection(null);
-                handleOptionChange(value);
-              }}
-            />
-          </div>
+        {/* The input stays put and only the pane below it scrolls. Beside the
+            result they split about 1:2; the input grows if its content needs it. */}
+        <div className="flex max-h-[65%] shrink-0 flex-col overflow-y-auto overscroll-contain lg:min-h-1/3">
+          <InputSection
+            input={input}
+            onInputChange={handleInputChange}
+            textareaRef={textareaRef}
+            onSelectionChange={(start, end) => setSelection({ start, end })}
+            panel={panel}
+            selectedOption={selectedOption}
+            onOptionChange={(value) => {
+              setSelection(null);
+              handleOptionChange(value);
+            }}
+          />
+        </div>
 
-          <div className="border-border relative border-t lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
-            <FrameDot className="-top-[4.5px] -left-1 md:hidden lg:block" />
-            <FrameDot className="-top-[4.5px] -right-[4.5px] md:hidden lg:block" />
-            <Tabs.Panel value="keyboard" className={panelClass}>
-              <ScrollArea className="flex-1" fill overscrollContain>
-                <div className="flex min-h-full p-4">
-                  <div className="m-auto w-full max-w-3xl">
-                    <TilePicker
-                      input={input}
-                      cursorStart={cursorStart}
-                      cursorEnd={cursorEnd}
-                      theme={theme}
-                      tileColor={tileColor}
-                      onSelect={(tile) =>
-                        applyKeyboardEdit(
-                          insertNotationAtSelection(input, tile, selection)
-                        )
-                      }
-                      onRemoveLast={() =>
-                        applyKeyboardEdit(
-                          removeNotationAtSelection(input, selection)
-                        )
-                      }
-                      onNewLine={() =>
-                        applyKeyboardEdit(
-                          insertNotationAtSelection(input, "\n", selection)
-                        )
-                      }
-                    />
-                  </div>
+        <div className="border-border relative flex min-h-0 flex-1 flex-col border-t">
+          <FrameDot className="-top-[4.5px] -left-1 md:hidden lg:block" />
+          <FrameDot className="-top-[4.5px] -right-[4.5px] md:hidden lg:block" />
+          <Tabs.Panel value="keyboard" className={panelClass}>
+            <ScrollArea className="flex-1" fill overscrollContain>
+              <div className="flex min-h-full p-4">
+                <div className="m-auto w-full max-w-3xl">
+                  <TilePicker
+                    input={input}
+                    cursorStart={cursorStart}
+                    cursorEnd={cursorEnd}
+                    theme={theme}
+                    tileColor={tileColor}
+                    onSelect={(tile) =>
+                      applyKeyboardEdit(
+                        insertNotationAtSelection(input, tile, selection)
+                      )
+                    }
+                    onRemoveLast={() =>
+                      applyKeyboardEdit(
+                        removeNotationAtSelection(input, selection)
+                      )
+                    }
+                    onNewLine={() =>
+                      applyKeyboardEdit(
+                        insertNotationAtSelection(input, "\n", selection)
+                      )
+                    }
+                  />
                 </div>
-              </ScrollArea>
-            </Tabs.Panel>
-            <Tabs.Panel value="notation" className={panelClass}>
-              <ScrollArea className="flex-1" overscrollContain>
-                <div className="mx-auto w-full max-w-3xl p-4">
-                  <Notations theme={theme} />
-                </div>
-              </ScrollArea>
-            </Tabs.Panel>
-          </div>
-        </ScrollArea>
+              </div>
+            </ScrollArea>
+          </Tabs.Panel>
+          <Tabs.Panel value="notation" className={panelClass}>
+            <ScrollArea className="flex-1" overscrollContain>
+              <div className="mx-auto w-full max-w-3xl p-4">
+                <Notations theme={theme} />
+              </div>
+            </ScrollArea>
+          </Tabs.Panel>
+        </div>
       </Tabs.Root>
     </div>
   );
