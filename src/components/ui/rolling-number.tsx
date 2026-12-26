@@ -74,7 +74,7 @@ export function RollingNumber({
             <span className="invisible">0</span>
             <span className="absolute inset-0 overflow-hidden">
               <span
-                className="absolute inset-x-0 top-0 block h-[1000%] transition-transform duration-600 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none"
+                className="absolute inset-x-0 top-0 block h-[1000%] transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none"
                 style={{ transform: `translateY(${-digit * 10}%)` }}
               >
                 {DIGITS.map((each) => (
