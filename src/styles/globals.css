@@ -6,6 +6,22 @@
 @import "@rutopio/ui/article.css";
 @import "./fonts.css";
 
+/* Score panes without room for every condition and the yaku and fu as well. */
+@custom-variant compact-four {
+  @media (width >= 48rem) {
+    @container ((width >= 32rem) and (height < 26.5rem)) or ((width < 32rem) and (height < 30.5rem)) {
+      @slot;
+    }
+  }
+}
+@custom-variant compact-three {
+  @media (width >= 48rem) {
+    @container ((width >= 32rem) and (height < 30.75rem)) or ((width < 32rem) and (height < 35rem)) {
+      @slot;
+    }
+  }
+}
+
 @theme inline {
   --color-frame: var(--frame);
 }

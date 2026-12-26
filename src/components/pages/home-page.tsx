@@ -25,6 +25,7 @@ import { StyleDrawer } from "@/components/mahjong/style-drawer";
 import { ThemeSelector } from "@/components/mahjong/theme-selector";
 import { TilePicker } from "@/components/mahjong/tile-picker";
 import { useMahjongState } from "@/hooks/use-mahjong-state";
+import { offsetWithBreakPoints } from "@/lib/breakable-notation";
 import {
   expandMahjongNotation,
   hasLongLine,
@@ -74,7 +75,8 @@ export function HomePage() {
   useLayoutEffect(() => {
     const caret = pendingCaretRef.current;
     if (caret !== null) {
-      textareaRef.current?.setSelectionRange(caret, caret);
+      const offset = offsetWithBreakPoints(input, caret);
+      textareaRef.current?.setSelectionRange(offset, offset);
       pendingCaretRef.current = null;
     }
   });

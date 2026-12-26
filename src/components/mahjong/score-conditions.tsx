@@ -1,11 +1,21 @@
-import { CaretDownIcon, MinusIcon, PlusIcon } from "@phosphor-icons/react";
+import {
+  CaretDownIcon,
+  CaretUpIcon,
+  MinusIcon,
+  PlusIcon,
+} from "@phosphor-icons/react";
 import { Popover } from "@rutopio/ui/popover";
 import { type ReactNode, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { TileSvg } from "@/components/mahjong/tile-svg";
 import { Checkbox } from "@/components/ui/checkbox";
-import type { allowedConditions, Conditions, Rules } from "@/lib/score";
+import {
+  type allowedConditions,
+  type Conditions,
+  DEFAULT_CONDITIONS,
+  type Rules,
+} from "@/lib/score";
 import {
   isTileInPlay,
   type Players,
@@ -161,7 +171,7 @@ function ToggleCell({
         <span
           className={cn(
             "max-w-full items-center justify-center gap-x-2.5 gap-y-0.5 text-center text-base md:gap-x-4",
-            isSquare ? "grid grid-cols-2" : "flex flex-wrap"
+            isSquare ? "grid grid-cols-2 md:gap-x-2.5" : "flex flex-wrap"
           )}
         >
           {options.map((option, index) => (
@@ -469,17 +479,33 @@ function IndicatorsCell({
   );
 }
 
+// Short panes keep the less used conditions behind a button, so that the yaku
+// and fu stay readable. The variants are in globals.css.
+const COMPACT_FOUR = {
+  extra: "compact-four:hidden",
+  toggle: "compact-four:contents",
+};
+const COMPACT_THREE = {
+  extra: "compact-three:hidden",
+  toggle: "compact-three:contents",
+};
+
 interface ScoreConditionsProps extends TileStyle {
   conditions: Conditions;
   onChange: (conditions: Conditions) => void;
   /** Which conditions the current hand permits; null without a valid hand. */
   allowed: ReturnType<typeof allowedConditions> | null;
+  /** Whether short panes show the less used conditions too. */
+  showsAll: boolean;
+  onShowAllChange: (showsAll: boolean) => void;
 }
 
 export function ScoreConditions({
   conditions,
   onChange,
   allowed,
+  showsAll,
+  onShowAllChange,
   ...style
 }: ScoreConditionsProps) {
   const { t } = useTranslation();
@@ -525,22 +551,39 @@ export function ScoreConditions({
   const chosen = (options: CheckOption[]) =>
     options.filter((option) => option.checked && !option.disabled);
 
+  const compact = isThree ? COMPACT_THREE : COMPACT_FOUR;
+  const extraClass = cn("contents", !showsAll && compact.extra);
+  const defaults = DEFAULT_CONDITIONS.rules;
+  const changed = [
+    conditions.rules.noLimit && t("score.noLimit"),
+    isThree && seatWind > 1 && `${t("score.seatWind")} ${winds[seatWind]}`,
+    conditions.roundWind > 0 &&
+      `${t("score.roundWind")} ${winds[conditions.roundWind]}`,
+    conditions.honba > 0 && `${t("score.honba")} ${conditions.honba}`,
+    conditions.riichiSticks > 0 &&
+      `${t("score.riichiSticks")} ${conditions.riichiSticks}`,
+    RULES.some((rule) => conditions.rules[rule] !== defaults[rule]) &&
+      t("score.rules"),
+  ].filter((label) => typeof label === "string");
+
   return (
     <section aria-label={t("score.conditions")} className="overflow-hidden">
       <div className="-mr-px -mb-px grid grid-cols-2 @sm:grid-cols-3 @lg:grid-cols-4">
-        <ToggleCell
-          label={t("score.scoring")}
-          options={[t("score.standard"), t("score.noLimit")]}
-          selected={conditions.rules.noLimit ? 1 : 0}
-          onSelect={() =>
-            set({
-              rules: {
-                ...conditions.rules,
-                noLimit: !conditions.rules.noLimit,
-              },
-            })
-          }
-        />
+        <div className={extraClass}>
+          <ToggleCell
+            label={t("score.scoring")}
+            options={[t("score.standard"), t("score.noLimit")]}
+            selected={conditions.rules.noLimit ? 1 : 0}
+            onSelect={() =>
+              set({
+                rules: {
+                  ...conditions.rules,
+                  noLimit: !conditions.rules.noLimit,
+                },
+              })
+            }
+          />
+        </div>
         <ToggleCell
           label={t("score.win")}
           options={[t("score.ron"), t("score.tsumo")]}
@@ -565,32 +608,36 @@ export function ScoreConditions({
           hint={t("score.openNoRiichi")}
           onSelect={(index) => set({ riichi: RIICHI[index] ?? "none" })}
         />
-        {/* East is the dealer's seat, so this and the dealer cell move together. */}
-        <ToggleCell
-          label={t("score.seatWind")}
-          showLabel
-          options={winds.slice(0, conditions.players)}
-          selected={seatWind}
-          onSelect={(wind) => set({ seatWind: wind })}
-        />
-        {/* Games run east and south, with west as overtime; never north. */}
-        <ToggleCell
-          label={t("score.roundWind")}
-          showLabel
-          options={winds.slice(0, 3)}
-          selected={conditions.roundWind}
-          onSelect={(roundWind) => set({ roundWind })}
-        />
-        <CounterCell
-          label={t("score.honba")}
-          value={conditions.honba}
-          onChange={(honba) => set({ honba })}
-        />
-        <CounterCell
-          label={t("score.riichiSticks")}
-          value={conditions.riichiSticks}
-          onChange={(riichiSticks) => set({ riichiSticks })}
-        />
+        <div className={cn("contents", isThree && extraClass)}>
+          {/* East is the dealer's seat, so this and the dealer cell move together. */}
+          <ToggleCell
+            label={t("score.seatWind")}
+            showLabel
+            options={winds.slice(0, conditions.players)}
+            selected={seatWind}
+            onSelect={(wind) => set({ seatWind: wind })}
+          />
+        </div>
+        <div className={extraClass}>
+          {/* Games run east and south, with west as overtime; never north. */}
+          <ToggleCell
+            label={t("score.roundWind")}
+            showLabel
+            options={winds.slice(0, 3)}
+            selected={conditions.roundWind}
+            onSelect={(roundWind) => set({ roundWind })}
+          />
+          <CounterCell
+            label={t("score.honba")}
+            value={conditions.honba}
+            onChange={(honba) => set({ honba })}
+          />
+          <CounterCell
+            label={t("score.riichiSticks")}
+            value={conditions.riichiSticks}
+            onChange={(riichiSticks) => set({ riichiSticks })}
+          />
+        </div>
         <ChecksCell
           label={t("score.situation")}
           value={
@@ -623,19 +670,48 @@ export function ScoreConditions({
             onChange={(kita) => set({ kita })}
           />
         )}
-        {/* Alone in its row with the extra cell, whatever the column count. */}
-        <ChecksCell
-          label={t("score.rules")}
-          isWide={isThree}
-          value={
-            isThree
-              ? chosen(rules)
-                  .map((option) => option.label)
-                  .join(" / ") || t("score.none")
-              : `${chosen(rules).length} / ${rules.length}`
-          }
-          options={rules}
-        />
+        <div className={extraClass}>
+          {/* Alone in its row with the extra cell, whatever the column count. */}
+          <ChecksCell
+            label={t("score.rules")}
+            isWide={isThree}
+            value={
+              isThree
+                ? chosen(rules)
+                    .map((option) => option.label)
+                    .join(" / ") || t("score.none")
+                : `${chosen(rules).length} / ${rules.length}`
+            }
+            options={rules}
+          />
+        </div>
+        <div className={cn("hidden", compact.toggle)}>
+          <Cell isWide={showsAll}>
+            <button
+              type="button"
+              aria-expanded={showsAll}
+              className={cn(
+                cellClass,
+                showsAll && "flex-row items-center justify-center py-1.5"
+              )}
+              onClick={() => onShowAllChange(!showsAll)}
+            >
+              {showsAll ? (
+                <span className="flex items-center gap-2 text-base font-semibold">
+                  {t("score.fewerConditions")}
+                  <CaretUpIcon className="size-3.5" aria-hidden="true" />
+                </span>
+              ) : (
+                <CellContent
+                  label={t("score.moreConditions")}
+                  // What is hidden must not change the points unnoticed.
+                  value={changed.join(" / ") || (isThree ? "+6" : "+5")}
+                  icon={<CaretDownIcon />}
+                />
+              )}
+            </button>
+          </Cell>
+        </div>
       </div>
     </section>
   );

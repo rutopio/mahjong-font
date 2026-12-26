@@ -5,6 +5,14 @@ import { runInNewContext } from "node:vm";
 import { Window } from "happy-dom";
 import { loadSource } from "./helpers/load-source.mjs";
 
+const notation = await loadSource(
+  new URL("../src/lib/mahjong-notation.ts", import.meta.url)
+);
+const breakable = await loadSource(
+  new URL("../src/lib/breakable-notation.ts", import.meta.url),
+  { imports: { "@/lib/mahjong-notation": notation } }
+);
+
 const recorder = await readFile(
   new URL("../scripts/early-input-recorder.js", import.meta.url),
   "utf8"
@@ -46,7 +54,10 @@ async function setup(t, search = "") {
   );
   const { replayEarlyInput } = await loadSource(
     new URL("../src/lib/early-input.ts", import.meta.url),
-    { globals: { document, window } }
+    {
+      globals: { document, window },
+      imports: { "@/lib/breakable-notation": breakable },
+    }
   );
   return {
     document,

@@ -3,8 +3,8 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { loadSource } from "./helpers/load-source.mjs";
 
-const source = (path) =>
-  loadSource(new URL(`../src/lib/${path}`, import.meta.url));
+const source = (path, imports) =>
+  loadSource(new URL(`../src/lib/${path}`, import.meta.url), { imports });
 
 const {
   expandMahjongNotation,
@@ -103,4 +103,26 @@ test("long lines break at gaps and suits without losing a tile", () => {
   const wrapped = wrapLongLines(grouped);
   assert.equal(hasLongLine(wrapped), false);
   assert.equal(tiles(wrapped).length, 30);
+});
+
+test("lines can only break between tiles", async () => {
+  const { addBreakPoints, offsetWithBreakPoints, removeBreakPoints } =
+    await source("breakable-notation.ts", {
+      "@/lib/mahjong-notation": { splitNotation },
+    });
+  const show = (text) => addBreakPoints(text).replaceAll("\u200b", "|");
+  for (const [plain, expected] of [
+    ["1m2m3m", "1m|2m|3m"],
+    ["123m5p*-", "1|2|3m|5p*-"],
+    ["1m 2m\n3m_4m", "1m 2m\n3m|_|4m"],
+    ["1m23", "1m|23"],
+    ["", ""],
+  ]) {
+    assert.equal(show(plain), expected);
+    assert.equal(removeBreakPoints(addBreakPoints(plain)), plain);
+  }
+  // The end of a tile stays on its own side of the break point.
+  assert.equal(offsetWithBreakPoints("1m2m", 2), 2);
+  assert.equal(offsetWithBreakPoints("1m2m", 3), 4);
+  assert.equal(offsetWithBreakPoints("1m2m", 4), 5);
 });

@@ -6,13 +6,29 @@ import {
   XIcon,
 } from "@phosphor-icons/react";
 import { Button } from "@rutopio/ui/button";
-import { type RefObject, useRef } from "react";
+import {
+  type ChangeEvent,
+  type ClipboardEvent,
+  Fragment,
+  type KeyboardEvent,
+  type RefObject,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { YakuSelector } from "@/components/mahjong/yaku-selector";
 import {
   SegmentedControl,
   SegmentedTabs,
 } from "@/components/ui/segmented-control";
+import {
+  addBreakPoints,
+  BREAK_POINT,
+  breaksAfter,
+  offsetWithBreakPoints,
+  removeBreakPoints,
+} from "@/lib/breakable-notation";
 import { splitNotation, splitUnknown } from "@/lib/mahjong-notation";
 import type { Players } from "@/lib/score-hand";
 import { cn } from "@/lib/utils";
@@ -112,6 +128,83 @@ export function InputSection({
   const textClass = cn(inputTextClass, hasBadges && badgeTrackingClass);
   const badgesRef = useRef<HTMLDivElement>(null);
 
+  // Input methods lose their place when the text changes under them, so new
+  // break points wait until they finish.
+  const [composing, setComposing] = useState<string | null>(null);
+  const fieldText = composing ?? addBreakPoints(text);
+  const pendingSelection = useRef<[number, number] | null>(null);
+  useLayoutEffect(() => {
+    const pending = pendingSelection.current;
+    pendingSelection.current = null;
+    if (!pending || composing !== null) return;
+    const [start, end] = pending.map((offset) =>
+      offsetWithBreakPoints(text, offset)
+    ) as [number, number];
+    const field = textareaRef.current;
+    if (field?.selectionStart !== start || field.selectionEnd !== end) {
+      field?.setSelectionRange(start, end);
+    }
+  });
+  const plainSelection = (field: HTMLTextAreaElement): [number, number] => [
+    removeBreakPoints(field.value.slice(0, field.selectionStart)).length,
+    removeBreakPoints(field.value.slice(0, field.selectionEnd)).length,
+  ];
+  const change = (value: string, start: number, end = start) => {
+    pendingSelection.current = [start, end];
+    onInputChange(value);
+    onSelectionChange(start, end);
+  };
+
+  const handleChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
+    const field = event.target;
+    const { isComposing, inputType } = event.nativeEvent as InputEvent;
+    setComposing(isComposing ? field.value : null);
+    const value = removeBreakPoints(field.value);
+    const [start, end] = plainSelection(field);
+    // Only a break point was deleted: delete the character beyond it instead.
+    if (value === text && inputType === "deleteContentBackward" && start > 0) {
+      change(text.slice(0, start - 1) + text.slice(start), start - 1);
+    } else if (value === text && inputType === "deleteContentForward") {
+      change(text.slice(0, start) + text.slice(start + 1), start);
+    } else {
+      change(value, start, end);
+    }
+  };
+
+  // Break points take no extra press to get past.
+  const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    const { key, shiftKey, altKey, ctrlKey, metaKey } = event;
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[key];
+    if (!step || altKey || ctrlKey || metaKey) return;
+    const field = event.currentTarget;
+    const { selectionStart, selectionEnd, selectionDirection, value } = field;
+    if (selectionStart !== selectionEnd && !shiftKey) return;
+    const isBackward = selectionDirection === "backward";
+    const focus = isBackward ? selectionStart : selectionEnd;
+    if (value[step > 0 ? focus : focus - 1] !== BREAK_POINT) return;
+    const moved = focus + step;
+    const anchor = shiftKey
+      ? isBackward
+        ? selectionEnd
+        : selectionStart
+      : moved;
+    field.setSelectionRange(
+      Math.min(anchor, moved),
+      Math.max(anchor, moved),
+      moved < anchor ? "backward" : "forward"
+    );
+  };
+
+  const handleCopy = (event: ClipboardEvent<HTMLTextAreaElement>) => {
+    const [start, end] = plainSelection(event.currentTarget);
+    if (start === end) return;
+    event.preventDefault();
+    event.clipboardData.setData("text/plain", text.slice(start, end));
+    if (event.type === "cut") {
+      change(text.slice(0, start) + text.slice(end), start);
+    }
+  };
+
   return (
     <div className="has-[textarea:focus-visible]:ring-ring/50 flex w-full flex-col ring-inset has-[textarea:focus-visible]:ring-[3px] lg:shrink-0 lg:grow">
       <div
@@ -129,7 +222,7 @@ export function InputSection({
             "invisible max-h-[calc(6lh+2rem)] overflow-hidden"
           )}
         >
-          {text || t("ui.placeholder")}
+          {fieldText || t("ui.placeholder")}
           {"\u200b"}
         </div>
         <div
@@ -141,30 +234,32 @@ export function InputSection({
             hasBadges && "-left-[0.125em]"
           )}
         >
-          {segments.map((segment, index) =>
-            segment.isTile ? (
-              <TileBadge key={segment.start} text={segment.text} />
-            ) : (
-              <span
-                key={segment.start}
-                className="relative"
-                style={{ left: hasBadges ? `${LETTER_SPACING / 2}em` : 0 }}
-              >
-                {parts[index]?.map((part, partIndex) => (
-                  <span
-                    // biome-ignore lint/suspicious/noArrayIndexKey: parts have no identity beyond their position
-                    key={partIndex}
-                    className={cn(
-                      part.isUnknown &&
-                        "text-red-600 underline decoration-wavy decoration-1 underline-offset-4"
-                    )}
-                  >
-                    {part.text}
-                  </span>
-                ))}
-              </span>
-            )
-          )}
+          {segments.map((segment, index) => (
+            <Fragment key={segment.start}>
+              {segment.isTile ? (
+                <TileBadge text={segment.text} />
+              ) : (
+                <span
+                  className="relative"
+                  style={{ left: hasBadges ? `${LETTER_SPACING / 2}em` : 0 }}
+                >
+                  {parts[index]?.map((part, partIndex) => (
+                    <span
+                      // biome-ignore lint/suspicious/noArrayIndexKey: parts have no identity beyond their position
+                      key={partIndex}
+                      className={cn(
+                        part.isUnknown &&
+                          "text-red-600 underline decoration-wavy decoration-1 underline-offset-4"
+                      )}
+                    >
+                      {part.text}
+                    </span>
+                  ))}
+                </span>
+              )}
+              {breaksAfter(segments, index) && BREAK_POINT}
+            </Fragment>
+          ))}
           {/* A final line break only takes up a line when something follows it. */}
           {"\u200b"}
         </div>
@@ -177,21 +272,22 @@ export function InputSection({
             textClass,
             "caret-foreground placeholder:text-muted-foreground selection:bg-primary/20 absolute inset-0 h-full resize-none bg-transparent text-transparent outline-none selection:text-transparent"
           )}
-          value={input}
-          onChange={(e) => {
-            onInputChange(e.target.value);
-            onSelectionChange(e.target.selectionStart, e.target.selectionEnd);
+          value={fieldText}
+          onChange={handleChange}
+          onCompositionEnd={(e) => {
+            pendingSelection.current = plainSelection(e.currentTarget);
+            setComposing(null);
           }}
+          onKeyDown={handleKeyDown}
+          onCopy={handleCopy}
+          onCut={handleCopy}
           onScroll={(e) => {
             if (badgesRef.current) {
               badgesRef.current.scrollTop = e.currentTarget.scrollTop;
             }
           }}
           onSelect={(e) =>
-            onSelectionChange(
-              e.currentTarget.selectionStart,
-              e.currentTarget.selectionEnd
-            )
+            onSelectionChange(...plainSelection(e.currentTarget))
           }
         />
         {input && (

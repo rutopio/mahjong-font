@@ -1,3 +1,8 @@
+import {
+  offsetWithBreakPoints,
+  removeBreakPoints,
+} from "@/lib/breakable-notation";
+
 // Input made on the prerendered page before React takes over. The recorder is
 // scripts/early-input-recorder.js, which the prerender step inlines.
 
@@ -50,7 +55,15 @@ async function restoreField({ field, edited, focused }: EarlyInput) {
   }
   if (focused) {
     next.focus({ preventScroll: true });
-    next.setSelectionRange(field.selectionStart, field.selectionEnd);
+    const text = removeBreakPoints(field.value);
+    const [start, end] = [field.selectionStart, field.selectionEnd].map(
+      (offset) =>
+        offsetWithBreakPoints(
+          text,
+          removeBreakPoints(field.value.slice(0, offset)).length
+        )
+    ) as [number, number];
+    next.setSelectionRange(start, end);
   }
 }
 

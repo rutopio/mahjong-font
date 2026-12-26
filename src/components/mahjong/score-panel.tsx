@@ -1,5 +1,6 @@
 import { Button } from "@rutopio/ui/button";
 import { ScrollArea } from "@rutopio/ui/scroll-area";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -102,7 +103,7 @@ function ScoreSummary({
       <p className="text-3xl font-bold wrap-anywhere tabular-nums">
         {t("score.points", { points: number(score.total) })}
       </p>
-      <div className="flex min-w-0 flex-1 basis-44 flex-col gap-0.5 text-right md:basis-52">
+      <div className="flex min-w-0 flex-1 basis-44 flex-col gap-0.5 text-right md:basis-52 lg:max-xl:basis-36">
         <p className="flex flex-wrap items-center justify-end gap-x-2 text-base font-semibold">
           <span className="text-muted-foreground text-base font-medium">
             {t(closed ? "score.closedHand" : "score.openHand")}
@@ -199,6 +200,7 @@ export function ScorePanel({
   ...style
 }: ScorePanelProps) {
   const { t } = useTranslation();
+  const [showsAllConditions, setShowsAllConditions] = useState(false);
   const { conditions } = settings;
   const { picks, rows, row, outcome, problem } = scoreInput(input, settings);
   const pick = (change: Partial<ScoreSettings>) =>
@@ -275,15 +277,16 @@ export function ScorePanel({
             <div
               className={cn(
                 "bg-background border-border bottom-0 z-10 mt-auto border-t max-md:order-first max-md:mt-0 max-md:border-b",
-                // Three players have one more row of conditions.
-                conditions.players === 3
-                  ? "[@container_(min-width:24rem)_and_(min-height:27.25rem)]:sticky [@container_(min-width:32rem)_and_(min-height:22.25rem)]:sticky"
-                  : "[@container_(min-width:24rem)_and_(min-height:22.25rem)]:sticky [@container_(min-width:32rem)_and_(min-height:18.25rem)]:sticky"
+                showsAllConditions
+                  ? "[@container_(min-width:24rem)_and_(min-height:20rem)]:md:sticky [@container_(min-width:32rem)_and_(min-height:15.75rem)]:md:sticky"
+                  : "[@container_(min-width:24rem)_and_(min-height:18rem)]:md:sticky [@container_(min-width:32rem)_and_(min-height:13.5rem)]:md:sticky"
               )}
             >
               <ScoreConditions
                 conditions={conditions}
                 onChange={(next) => pick({ conditions: next })}
+                showsAll={showsAllConditions}
+                onShowAllChange={setShowsAllConditions}
                 allowed={
                   outcome
                     ? allowedConditions(
