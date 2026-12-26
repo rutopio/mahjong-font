@@ -23,15 +23,27 @@ export function parseImageApiFormat(value: string | null): ImageApiFormat {
   return "svg";
 }
 
+const MIN_WIDTH = 16;
+const MAX_WIDTH = 4096;
+
+/** The requested width in pixels, or undefined for the natural size. */
+export function parseImageApiWidth(value: string | null): number | undefined {
+  if (!value || !/^\d{1,6}$/.test(value)) return undefined;
+  const width = Number(value);
+  return width ? Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, width)) : undefined;
+}
+
 export function readImageApiOptions(searchParams: URLSearchParams): {
   size: ExportLayout;
   format: ImageApiFormat;
   backgroundColor: string;
+  width?: number;
 } {
   return {
     size: parseImageApiSize(searchParams.get("size")),
     format: parseImageApiFormat(searchParams.get("format")),
     backgroundColor: normalizeJpgBackground(searchParams.get("bg")),
+    width: parseImageApiWidth(searchParams.get("w")),
   };
 }
 

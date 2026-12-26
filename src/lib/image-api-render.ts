@@ -33,6 +33,26 @@ function encodeJpegPixels(image: {
   }
 }
 
+/** Name the picture for screen readers and apply the requested width. */
+function finishSvg(svg: string, text: string, requestedWidth?: number): string {
+  const { width, height } = parseSvgPixelSize(svg);
+  const outputWidth = requestedWidth ?? width;
+  const outputHeight = Number(((height * outputWidth) / width).toFixed(2));
+  // Notation is ASCII; anything else could make the XML invalid.
+  const tiles = text
+    .replace(/\n+/g, " / ")
+    .replace(/[^ -~]/g, "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+  return svg.replace(
+    ` width="${width}" height="${height}">`,
+    () =>
+      ` width="${outputWidth}" height="${outputHeight}" role="img">` +
+      `<title>Mahjong tiles: ${tiles}</title>`
+  );
+}
+
 export interface ImageApiRenderInput {
   text: string;
   theme: string;
@@ -40,6 +60,8 @@ export interface ImageApiRenderInput {
   size: ExportLayout;
   format: ImageApiFormat;
   backgroundColor?: string;
+  /** Output width in pixels; the height follows. */
+  width?: number;
   data: TilesData;
   wasmModule: WebAssembly.Module | BufferSource;
 }
@@ -51,6 +73,7 @@ export async function renderImageApiResponse({
   size,
   format,
   backgroundColor,
+  width: requestedWidth,
   data,
   wasmModule,
 }: ImageApiRenderInput): Promise<{
@@ -67,14 +90,20 @@ export async function renderImageApiResponse({
   if (!svg) return null;
 
   if (format === "svg") {
-    return { body: svg, contentType: "image/svg+xml;charset=utf-8" };
+    return {
+      body: finishSvg(svg, text, requestedWidth),
+      contentType: "image/svg+xml;charset=utf-8",
+    };
   }
 
   const rasterSvg = augmentSvgForRaster(svg, size, format, backgroundColor);
   const { width, height } = parseSvgPixelSize(rasterSvg);
   let renderWidth = Math.max(
     1,
-    Math.min(width, Math.floor(Math.sqrt((MAX_RASTER_PIXELS * width) / height)))
+    Math.min(
+      requestedWidth ?? width,
+      Math.floor(Math.sqrt((MAX_RASTER_PIXELS * width) / height))
+    )
   );
   while (
     renderWidth * Math.ceil((renderWidth * height) / width) >

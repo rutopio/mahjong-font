@@ -5,10 +5,7 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import { tilesPartsPlugin } from "./scripts/tiles-parts-plugin";
-import { readImageApiOptions } from "./src/lib/image-api-params";
-import { decodeImageTilePath } from "./src/lib/image-input";
 import type { TilesData } from "./src/lib/tiles-data";
-import { decodeFromQuery } from "./src/lib/url-state";
 
 // Vite does not run Pages Functions, so mirror the Image API during development.
 // The render module imports @resvg/resvg-wasm which requires Vite's transform
@@ -31,36 +28,28 @@ function imgBadgePlugin(): Plugin {
           const url = new URL(req.url ?? "", "http://localhost");
           if (!url.pathname.startsWith("/img/")) return next();
 
-          const rawTile = url.pathname.slice("/img/".length);
-          if (!rawTile) return next();
-          const tile = decodeImageTilePath(rawTile);
-          if (tile === null) {
-            res.statusCode = 400;
-            res.end("Invalid tile path");
-            return;
-          }
-          const state = decodeFromQuery(url.search, tile);
-          const { size, format } = readImageApiOptions(url.searchParams);
+          const segment = url.pathname.slice("/img/".length);
+          if (!segment) return next();
           try {
-            const { renderImageApiResponse } = (await server.ssrLoadModule(
-              "./src/lib/image-api-render"
-            )) as typeof import("./src/lib/image-api-render");
-            const rendered = await renderImageApiResponse({
-              text: state.input,
-              theme: state.theme,
-              tileColor: state.tileColor,
-              size,
-              format,
+            const { handleImageRequest } = (await server.ssrLoadModule(
+              "./src/lib/image-api-request"
+            )) as typeof import("./src/lib/image-api-request");
+            const response = await handleImageRequest({
+              request: new Request(url, {
+                method: req.method,
+                headers: {
+                  "if-none-match": req.headers["if-none-match"] ?? "",
+                },
+              }),
+              segment,
               data,
               wasmModule,
             });
-            if (!rendered) {
-              res.statusCode = 400;
-              res.end("No tiles to render");
-              return;
-            }
-            res.setHeader("content-type", rendered.contentType);
-            res.end(rendered.body);
+            res.statusCode = response.status;
+            response.headers.forEach((value, name) => {
+              res.setHeader(name, value);
+            });
+            res.end(new Uint8Array(await response.arrayBuffer()));
           } catch {
             res.statusCode = 500;
             res.end("Image render failed");

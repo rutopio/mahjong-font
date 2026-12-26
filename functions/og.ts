@@ -61,4 +61,8 @@ export const onRequestGet: PagesFunction = async (context) => {
   return response;
 };
 
+/** Link checkers ask for the headers before the picture. */
+export const onRequestHead: PagesFunction = async (context) =>
+  new Response(null, await onRequestGet(context));
+
 export const config = { runtime: "edge" };

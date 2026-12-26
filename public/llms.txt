@@ -40,11 +40,14 @@ and is cached aggressively at the edge.
 ### Endpoint
 
 ```
-GET https://mahjong.chingru.com/img/<tile>?theme=<color|color-dots|mono>&color=<hex>&size=<default|story|square|wide>&format=<png|jpg>
+GET https://mahjong.chingru.com/img/<tile>?theme=<color|color-dots|mono>&color=<hex>&size=<default|story|square|wide>&w=<pixels>&format=<svg|png|jpg>
+GET https://mahjong.chingru.com/img/<tile>.<svg|png|jpg>
 ```
 
 Returns: `Content-Type: image/svg+xml` when `format` is omitted; `image/png` or
-`image/jpeg` when `format=png` or `format=jpg`. With `size=default` (or omitted),
+`image/jpeg` when `format=png` or `format=jpg`. A file extension on the tile
+string (`/img/1m2m3m.png`) sets the format too and wins over `format`. `HEAD`
+requests, `ETag` revalidation and cross-origin reads (CORS) are supported. With `size=default` (or omitted),
 dimensions follow the tile diagram; `story` (9:16), `square` (1:1), and `wide`
 (4:3) pad the diagram on a canvas. Returns HTTP 400 with `No tiles to render`
 when the tile string produces no tiles.
@@ -57,11 +60,13 @@ when the tile string produces no tiles.
 | `theme`   | query    | `color` \| `color-dots` \| `mono` | `color`  | `color-dots` shows red-five markers; `mono` is monochrome. |
 | `color`   | query    | string (hex)     | `AA7942` | Main tile color, six-digit hex without `#`. Applies to both color themes. |
 | `size`    | query    | `default` \| `story` \| `square` \| `wide` | `default` | Canvas aspect ratio; `default` is the diagram’s natural size. |
-| `format`  | query    | `png` \| `jpg`   | SVG      | Omit for SVG. Raster formats use white (or opaque) background like the save dialog. |
+| `w`       | query    | integer (px)     | natural size | Output width, 16 to 4096; the height follows. Rasters are capped at 4 million pixels. |
+| `format`  | query    | `svg` \| `png` \| `jpg` | `svg` | PNG is transparent; JPG is filled with `bg`. |
+| `bg`      | query    | string (hex)     | `ffffff` | JPG background, six-digit hex without `#`. |
 
 The tile path is required and limited to 512 characters. Omitted query
-parameters use their defaults. Invalid `size` or `format` values fall back to
-default behavior.
+parameters use their defaults. Invalid `size`, `w` or `format` values fall
+back to default behavior.
 
 ### Examples
 
@@ -71,6 +76,8 @@ default behavior.
   `https://mahjong.chingru.com/img/1m2m3m4p5p6p7s8s9s?theme=color&color=2D7D46`
 - Monochrome:
   `https://mahjong.chingru.com/img/1z2z3z4z5z6z7z?theme=mono`
+- PNG, 600 px wide:
+  `https://mahjong.chingru.com/img/7m7m7m2p3p4p.png?w=600`
 - Story canvas (PNG):
   `https://mahjong.chingru.com/img/7m7m7m2p3p4p?size=story&format=png`
 

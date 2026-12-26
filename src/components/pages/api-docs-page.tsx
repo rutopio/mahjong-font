@@ -57,6 +57,11 @@ const EXAMPLES: { id: string; labelKey: string; path: string }[] = [
     path: "/img/1z2z3z4z5z6z7z?theme=mono",
   },
   {
+    id: "example-width",
+    labelKey: "imgApi.exampleWidth",
+    path: "/img/1m2m3m4p5p6p.png?w=400",
+  },
+  {
     id: "example-wide-jpg",
     labelKey: "imgApi.exampleWideJpg",
     path: "/img/7m7m7m2p3p4p?size=wide&format=jpg",
@@ -96,6 +101,12 @@ const PARAMS: {
     type: ["default", "story", "square", "wide"],
     default: "default",
     descKey: "imgApi.paramSizeDesc",
+  },
+  {
+    name: "w",
+    type: ["number (px)"],
+    default: "auto",
+    descKey: "imgApi.paramWidthDesc",
   },
   {
     name: "format",
