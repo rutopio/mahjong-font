@@ -333,7 +333,7 @@ function CounterCell({
           >
             <MinusIcon aria-hidden="true" />
           </button>
-          <output className="min-w-6 text-center tabular-nums">{value}</output>
+          <output className="min-w-6 text-center">{value}</output>
           <button
             type="button"
             aria-label={t("score.increase")}

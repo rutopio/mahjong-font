@@ -108,7 +108,7 @@ function Breakdown({
     <div className="min-w-0 flex-1">
       <h2 className="border-border flex justify-between gap-4 border-b px-4 py-2 text-base font-bold">
         <span>{title}</span>
-        <span className="tabular-nums">{total}</span>
+        <span>{total}</span>
       </h2>
       <ul className="flex flex-col px-4 py-2 text-base">
         {items.map(({ key, label, value }) => (
@@ -124,7 +124,7 @@ function Breakdown({
               />
               {label}
             </span>
-            <span className="text-quiet shrink-0 tabular-nums">{value}</span>
+            <span className="text-quiet shrink-0">{value}</span>
           </li>
         ))}
       </ul>
@@ -156,7 +156,7 @@ function ScoreSummary({
     <div className="flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2.5 max-md:gap-x-3 max-md:py-1">
       <p
         className={cn(
-          "text-3xl font-bold tracking-tight wrap-anywhere tabular-nums",
+          "text-3xl font-bold tracking-tight wrap-anywhere",
           // Longer numbers would push the payment onto a line of its own.
           score.total < 10n ** 6n &&
             "md:text-4xl xl:text-[2.75rem] xl:leading-none",
@@ -289,7 +289,8 @@ export function ScorePanel({
       : t(`score.problem.${issue.type}`);
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    // Every number here changes with the hand and conditions.
+    <div className="flex min-h-0 flex-1 flex-col tabular-nums">
       {/* The points stay in view while the details and conditions scroll. */}
       <section
         aria-label={t("score.result")}
