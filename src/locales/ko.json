@@ -281,7 +281,7 @@
     },
     "pickRow": "계산할 패보 선택",
     "winningTile": "화료패",
-    "pickWinningTile": "패를 누르면 화료패로 지정됩니다.",
+    "pickWinningTile": "패를 누르면 화료패로 지정됩니다",
     "scoring": "점수 방식",
     "standard": "일반",
     "noLimit": "청천정",

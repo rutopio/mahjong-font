@@ -281,7 +281,7 @@
     },
     "pickRow": "計算する牌譜を選択",
     "winningTile": "和了牌",
-    "pickWinningTile": "牌を選ぶと、その牌が和了牌になります。",
+    "pickWinningTile": "牌を選ぶと、その牌が和了牌になります",
     "scoring": "点数方式",
     "standard": "通常",
     "noLimit": "青天井",

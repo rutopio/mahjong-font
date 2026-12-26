@@ -1,5 +1,5 @@
 import { Tabs } from "@base-ui/react/tabs";
-import { CircleNotchIcon } from "@phosphor-icons/react";
+import { CircleNotchIcon, CursorClickIcon } from "@phosphor-icons/react";
 import { Button } from "@rutopio/ui/button";
 import { FluidHoverControls } from "@rutopio/ui/fluid-hover-controls";
 import { ScrollArea } from "@rutopio/ui/scroll-area";
@@ -14,7 +14,7 @@ import {
 } from "@/components/mahjong/input-section";
 import { MahjongPreview } from "@/components/mahjong/mahjong-preview";
 import { Notations } from "@/components/mahjong/notations";
-import { ScoreBreakdown, ScorePanel } from "@/components/mahjong/score-panel";
+import { ScorePanel } from "@/components/mahjong/score-panel";
 import { StyleDrawer } from "@/components/mahjong/style-drawer";
 import { ThemeSelector } from "@/components/mahjong/theme-selector";
 import { TilePicker } from "@/components/mahjong/tile-picker";
@@ -161,7 +161,8 @@ export function HomePage() {
             targets={winningTileTargets}
           />
           {winningTileTargets.length > 0 && (
-            <p className="text-muted-foreground w-full text-base">
+            <p className="bg-muted text-muted-foreground flex items-center gap-1.5 rounded-full px-3 py-1 text-center text-sm">
+              <CursorClickIcon className="size-4 shrink-0" aria-hidden="true" />
               {t("score.pickWinningTile")}
             </p>
           )}
@@ -196,14 +197,6 @@ export function HomePage() {
             </div>
           </div>
         </div>
-        {isScoring && (
-          <ScoreBreakdown
-            input={input}
-            settings={scoreSettings}
-            theme={theme}
-            tileColor={tileColor}
-          />
-        )}
       </section>
 
       <Tabs.Root
