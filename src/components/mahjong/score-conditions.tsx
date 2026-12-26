@@ -4,7 +4,7 @@ import {
   MinusIcon,
   PlusIcon,
 } from "@phosphor-icons/react";
-import { type ReactNode, useId } from "react";
+import { type MouseEvent, type ReactNode, useId } from "react";
 import { useTranslation } from "react-i18next";
 
 import { TileSvg } from "@/components/mahjong/tile-svg";
@@ -119,9 +119,24 @@ function Cell({ isWide, children }: { isWide?: boolean; children: ReactNode }) {
   );
 }
 
+/** The choice closest to the pointer, so that presses between two count too. */
+function nearestChoice({ currentTarget, clientX, clientY }: MouseEvent) {
+  const distances = Array.from(
+    currentTarget.querySelectorAll("[data-choice]"),
+    (choice) => {
+      const { left, right, top, bottom } = choice.getBoundingClientRect();
+      return Math.hypot(
+        Math.max(left - clientX, 0, clientX - right),
+        Math.max(top - clientY, 0, clientY - bottom)
+      );
+    }
+  );
+  return distances.indexOf(Math.min(...distances));
+}
+
 /**
- * A few short choices, all shown. A press on another choice picks it; a press
- * anywhere else, or on the current one, moves to the next.
+ * A few short choices, all shown. A press switches between two; among more it
+ * picks the closest, however often it repeats. The keyboard moves to the next.
  */
 function ToggleCell({
   label,
@@ -155,17 +170,16 @@ function ToggleCell({
         aria-disabled={disabled}
         className={cn(
           cellClass,
-          "min-h-17 items-center justify-center",
+          "min-h-17 touch-manipulation items-center justify-center",
           disabled && "cursor-default hover:bg-transparent"
         )}
         onClick={(event) => {
           if (disabled) return;
-          const pressed = (event.target as Element).closest<HTMLElement>(
-            "[data-choice]"
-          );
-          const index = pressed ? Number(pressed.dataset.choice) : selected;
+          const isPointer = event.detail > 0;
           onSelect(
-            index === selected ? (selected + 1) % options.length : index
+            isPointer && options.length > 2
+              ? nearestChoice(event)
+              : (selected + 1) % options.length
           );
         }}
       >
@@ -183,7 +197,7 @@ function ToggleCell({
           {options.map((option, index) => (
             <span
               key={option}
-              data-choice={index}
+              data-choice=""
               className={cn(
                 "grid min-w-0 wrap-anywhere transition-colors max-md:py-1",
                 index === selected ? "font-bold" : "font-normal",
