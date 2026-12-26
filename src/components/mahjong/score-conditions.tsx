@@ -4,7 +4,7 @@ import {
   MinusIcon,
   PlusIcon,
 } from "@phosphor-icons/react";
-import { type MouseEvent, type ReactNode, useId } from "react";
+import { type ReactNode, useId } from "react";
 import { useTranslation } from "react-i18next";
 
 import { TileSvg } from "@/components/mahjong/tile-svg";
@@ -119,25 +119,7 @@ function Cell({ isWide, children }: { isWide?: boolean; children: ReactNode }) {
   );
 }
 
-/** The choice closest to the pointer, so that presses between two count too. */
-function nearestChoice({ currentTarget, clientX, clientY }: MouseEvent) {
-  const distances = Array.from(
-    currentTarget.querySelectorAll("[data-choice]"),
-    (choice) => {
-      const { left, right, top, bottom } = choice.getBoundingClientRect();
-      return Math.hypot(
-        Math.max(left - clientX, 0, clientX - right),
-        Math.max(top - clientY, 0, clientY - bottom)
-      );
-    }
-  );
-  return distances.indexOf(Math.min(...distances));
-}
-
-/**
- * A few short choices, all shown. A press switches between two; among more it
- * picks the closest, however often it repeats. The keyboard moves to the next.
- */
+/** A few short choices, all shown, as one button: every press moves to the next. */
 function ToggleCell({
   label,
   showLabel,
@@ -173,14 +155,8 @@ function ToggleCell({
           "min-h-17 touch-manipulation items-center justify-center",
           disabled && "cursor-default hover:bg-transparent"
         )}
-        onClick={(event) => {
-          if (disabled) return;
-          const isPointer = event.detail > 0;
-          onSelect(
-            isPointer && options.length > 2
-              ? nearestChoice(event)
-              : (selected + 1) % options.length
-          );
+        onClick={() => {
+          if (!disabled) onSelect((selected + 1) % options.length);
         }}
       >
         {showLabel && (
@@ -197,7 +173,6 @@ function ToggleCell({
           {options.map((option, index) => (
             <span
               key={option}
-              data-choice=""
               className={cn(
                 "grid min-w-0 wrap-anywhere transition-colors max-md:py-1",
                 index === selected ? "font-bold" : "font-normal",
