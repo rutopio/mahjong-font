@@ -78,7 +78,8 @@ export function HomePage() {
   const cursorStart = selection?.start ?? input.length;
   const cursorEnd = selection?.end ?? cursorStart;
 
-  // While scoring, the hand is shown with its winning tile set apart.
+  // While scoring, the hand is shown, saved and shared with its winning tile
+  // set apart.
   const isScoring = panel === "score";
   const resultText = isScoring
     ? arrangeInput(input, scoreSettings)
@@ -135,7 +136,8 @@ export function HomePage() {
               aria-hidden={!input}
             >
               <ActionButtons
-                text={expandMahjongNotation(input)}
+                text={resultText}
+                isRearranged={isScoring}
                 theme={theme}
                 tileColor={tileColor}
               />

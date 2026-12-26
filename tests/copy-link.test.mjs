@@ -49,7 +49,7 @@ test("copy link feedback waits for success, reports failure and renews expiry", 
   const { ActionButtons } = await loadSource(
     new URL("../src/components/mahjong/action-buttons.tsx", import.meta.url),
     {
-      globals: { window },
+      globals: { window, URL },
       imports: {
         react: React,
         "@rutopio/ui/use-mount-effect": { useMountEffect },
@@ -93,7 +93,9 @@ test("copy link feedback waits for success, reports failure and renews expiry", 
           downloadPng() {},
           downloadSvg() {},
         },
-        "@/lib/url-state": { encodeToQuery: () => "" },
+        "@/lib/url-state": {
+          encodeToQuery: ({ input }) => `tile=${input}`,
+        },
       },
     }
   );
@@ -126,6 +128,20 @@ test("copy link feedback waits for success, reports failure and renews expiry", 
     await React.act(async () => pending.resolve());
     assert.equal(timers.has(first), false);
     assert.equal(timers.size, 1);
+    // A hand rearranged for scoring is shared as shown, not as typed.
+    await React.act(() =>
+      root.render(
+        React.createElement(ActionButtons, {
+          text: "2m_1m",
+          theme: "colorful",
+          tileColor: "#123456",
+          isRearranged: true,
+        })
+      )
+    );
+    await React.act(() => button.click());
+    await React.act(async () => pending.resolve());
+    assert.equal(new URL(copiedUrl).search, "?tile=2m_1m");
     await React.act(() => root.unmount());
     assert.equal(timers.size, 0);
   } finally {

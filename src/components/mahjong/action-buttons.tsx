@@ -27,6 +27,7 @@ import {
   shareToThreads,
   shareToX,
 } from "@/lib/share-link";
+import { encodeToQuery } from "@/lib/url-state";
 
 const SaveImageDialog = lazy(() =>
   import("@/components/mahjong/save-image-dialog").then((m) => ({
@@ -38,12 +39,19 @@ interface ActionButtonsProps {
   text: string;
   theme: string;
   tileColor: string;
+  /** Whether `text` is laid out differently from the input in the page URL. */
+  isRearranged?: boolean;
 }
 
 const gridButtonClass =
   "h-auto flex-col gap-1.5 py-3 [&_svg:not([class*='size-'])]:size-6";
 
-export function ActionButtons({ text, theme, tileColor }: ActionButtonsProps) {
+export function ActionButtons({
+  text,
+  theme,
+  tileColor,
+  isRearranged = false,
+}: ActionButtonsProps) {
   const { t } = useTranslation();
   const [downloadOpen, setDownloadOpen] = useState(false);
   const [downloadRequested, setDownloadRequested] = useState(false);
@@ -71,10 +79,17 @@ export function ActionButtons({ text, theme, tileColor }: ActionButtonsProps) {
     </div>
   );
 
+  const shareUrl = () => {
+    if (!isRearranged) return window.location.href;
+    const url = new URL(window.location.href);
+    url.search = encodeToQuery({ input: text, theme, tileColor });
+    return url.href;
+  };
+
   const handleCopy = async () => {
-    const url = window.location.href;
+    const url = shareUrl();
     try {
-      await copyLink();
+      await copyLink(url);
       if (!mounted.current) return;
       window.clearTimeout(copyTimer.current);
       setCopied(true);
@@ -93,7 +108,7 @@ export function ActionButtons({ text, theme, tileColor }: ActionButtonsProps) {
       try {
         await navigator.share({
           title: t("ui.toolTitle"),
-          url: window.location.href,
+          url: shareUrl(),
         });
       } catch {
         // Dismissing the native share sheet should not open another dialog.
@@ -143,7 +158,7 @@ export function ActionButtons({ text, theme, tileColor }: ActionButtonsProps) {
             <Button
               variant="outline"
               className={gridButtonClass}
-              onClick={shareToFacebook}
+              onClick={() => shareToFacebook(shareUrl())}
             >
               <FacebookLogoIcon aria-hidden="true" />
               <span>Facebook</span>
@@ -151,7 +166,7 @@ export function ActionButtons({ text, theme, tileColor }: ActionButtonsProps) {
             <Button
               variant="outline"
               className={gridButtonClass}
-              onClick={shareToX}
+              onClick={() => shareToX(shareUrl())}
             >
               <XLogoIcon aria-hidden="true" />
               <span>X</span>
@@ -159,7 +174,7 @@ export function ActionButtons({ text, theme, tileColor }: ActionButtonsProps) {
             <Button
               variant="outline"
               className={gridButtonClass}
-              onClick={shareToThreads}
+              onClick={() => shareToThreads(shareUrl())}
             >
               <ThreadsLogoIcon aria-hidden="true" />
               <span>Threads</span>
