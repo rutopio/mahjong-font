@@ -329,7 +329,7 @@ export function InputSection({
       </p>
 
       <div className="flex w-full flex-wrap items-center justify-between gap-2 px-4 pt-2 pb-4 max-md:py-2">
-        <div className="flex min-w-0 items-center gap-2 max-md:w-full">
+        <div className="flex w-full min-w-0 items-center gap-2">
           <SegmentedControl
             aria-label={t("players.label")}
             earlyAction="players"
@@ -351,7 +351,7 @@ export function InputSection({
           <Button
             type="button"
             variant="ghost"
-            className="h-9 shrink-0 px-2 text-base md:px-3"
+            className="-mr-2 ml-auto h-9 shrink-0 px-2 text-base md:px-3"
             aria-keyshortcuts="Meta+Z Control+Z"
             disabled={!canUndo}
             onClick={onUndo}
