@@ -71,7 +71,7 @@ function Breakdown({
 }) {
   return (
     <div className="min-w-0 flex-1">
-      <h3 className="border-border flex justify-between gap-4 border-b px-4 py-2 text-base font-semibold">
+      <h3 className="border-border flex justify-between gap-4 border-b px-4 py-2 text-base font-bold">
         <span>{title}</span>
         <span className="tabular-nums">{total}</span>
       </h3>
