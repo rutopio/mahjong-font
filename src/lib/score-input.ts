@@ -53,7 +53,11 @@ function scoreRow(
   winningTile: TileKind | null,
   conditions: Conditions
 ) {
-  const { hands, problem } = readHand(text, conditions.players);
+  const { hands, problem } = readHand(
+    text,
+    conditions.players,
+    conditions.rules.koizumi
+  );
   return {
     problem,
     outcome: hands && scoreBestHand(hands, winningTile, conditions),
@@ -64,7 +68,7 @@ export function scoreInput(input: string, settings: ScoreSettings) {
   // Picks made for another hand do not carry over.
   const picks =
     settings.input === input ? settings : { row: 0, winningTile: null };
-  const rows = readRows(input);
+  const rows = readRows(input, settings.conditions.rules.koizumi);
   const row = Math.min(picks.row, Math.max(rows.length - 1, 0));
   return {
     picks,

@@ -18,6 +18,7 @@ import {
 } from "@/lib/score";
 import {
   isTileInPlay,
+  MAX_COPIES,
   type Players,
   type TileKind,
   tileNotation,
@@ -410,6 +411,7 @@ function IndicatorsCell({
   label,
   kinds,
   players,
+  copies,
   disabled,
   onChange,
   ...style
@@ -417,6 +419,8 @@ function IndicatorsCell({
   label: string;
   players: Players;
   kinds: TileKind[];
+  /** How many of each tile are in use; null when there is no limit. */
+  copies: number[] | null;
   disabled?: boolean;
   onChange: (kinds: TileKind[]) => void;
 }) {
@@ -466,7 +470,9 @@ function IndicatorsCell({
                 kind={kind}
                 label={tileNotation(kind)}
                 disabled={
-                  kinds.length >= MAX_INDICATORS || !isTileInPlay(kind, players)
+                  kinds.length >= MAX_INDICATORS ||
+                  !isTileInPlay(kind, players) ||
+                  (copies?.[kind] ?? 0) >= MAX_COPIES
                 }
                 onClick={() => onChange([...kinds, kind])}
                 {...style}
@@ -495,6 +501,8 @@ interface ScoreConditionsProps extends TileStyle {
   onChange: (conditions: Conditions) => void;
   /** Which conditions the current hand permits; null without a valid hand. */
   allowed: ReturnType<typeof allowedConditions> | null;
+  /** How many of each tile the hand has. */
+  handCopies: number[];
   /** Whether short panes show the less used conditions too. */
   showsAll: boolean;
   onShowAllChange: (showsAll: boolean) => void;
@@ -504,6 +512,7 @@ export function ScoreConditions({
   conditions,
   onChange,
   allowed,
+  handCopies,
   showsAll,
   onShowAllChange,
   ...style
@@ -517,6 +526,16 @@ export function ScoreConditions({
   const maxKita = allowed?.maxKita ?? 4;
   const canRiichi = allowed?.riichi ?? true;
   const hasRiichi = canRiichi && riichi !== "none";
+  const { noLimit, koizumi } = conditions.rules;
+  const copies = koizumi ? null : [...handCopies];
+  if (copies) {
+    for (const kind of [
+      ...conditions.doraIndicators,
+      ...(hasRiichi ? conditions.uraIndicators : []),
+    ]) {
+      copies[kind] = (copies[kind] ?? 0) + 1;
+    }
+  }
   const winds = WINDS.map((wind) => t(`score.wind.${wind}`));
   const situations: CheckOption[] = (
     tsumo
@@ -544,7 +563,7 @@ export function ScoreConditions({
     key: rule,
     label: t(`score.rule.${rule}`),
     checked: conditions.rules[rule],
-    disabled: conditions.rules.noLimit && LIMIT_RULES.has(rule),
+    disabled: noLimit && LIMIT_RULES.has(rule),
     onChange: (enabled) =>
       set({ rules: { ...conditions.rules, [rule]: enabled } }),
   }));
@@ -555,7 +574,7 @@ export function ScoreConditions({
   const extraClass = cn("contents", !showsAll && compact.extra);
   const defaults = DEFAULT_CONDITIONS.rules;
   const changed = [
-    conditions.rules.noLimit && t("score.noLimit"),
+    noLimit && t(koizumi ? "score.koizumi" : "score.noLimit"),
     isThree && seatWind > 1 && `${t("score.seatWind")} ${winds[seatWind]}`,
     conditions.roundWind > 0 &&
       `${t("score.roundWind")} ${winds[conditions.roundWind]}`,
@@ -572,13 +591,18 @@ export function ScoreConditions({
         <div className={extraClass}>
           <ToggleCell
             label={t("score.scoring")}
-            options={[t("score.standard"), t("score.noLimit")]}
-            selected={conditions.rules.noLimit ? 1 : 0}
-            onSelect={() =>
+            options={[
+              t("score.standard"),
+              t("score.noLimit"),
+              t("score.koizumi"),
+            ]}
+            selected={koizumi ? 2 : noLimit ? 1 : 0}
+            onSelect={(mode) =>
               set({
                 rules: {
                   ...conditions.rules,
-                  noLimit: !conditions.rules.noLimit,
+                  noLimit: mode > 0,
+                  koizumi: mode === 2,
                 },
               })
             }
@@ -651,6 +675,7 @@ export function ScoreConditions({
           players={conditions.players}
           label={t("score.doraIndicators")}
           kinds={conditions.doraIndicators}
+          copies={copies}
           onChange={(doraIndicators) => set({ doraIndicators })}
           {...style}
         />
@@ -658,6 +683,7 @@ export function ScoreConditions({
           players={conditions.players}
           label={t("score.uraIndicators")}
           kinds={conditions.uraIndicators}
+          copies={copies}
           disabled={!hasRiichi}
           onChange={(uraIndicators) => set({ uraIndicators })}
           {...style}

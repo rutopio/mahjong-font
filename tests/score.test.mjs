@@ -25,7 +25,7 @@ const EAST = 0;
 const kind = (text) => "mpsz".indexOf(text[1]) * 9 + Number(text[0]) - 1;
 
 function score(text, { win, rules, ...conditions } = {}) {
-  const reading = reader.readHand(text, conditions.players);
+  const reading = reader.readHand(text, conditions.players, rules?.koizumi);
   assert.ok(reading.hands, `${text}: ${JSON.stringify(reading.problem)}`);
   return scoreBestHand(reading.hands, win ? kind(win) : null, {
     ...DEFAULT_CONDITIONS,
@@ -254,6 +254,64 @@ test("aotenjou examples from the Japanese Wikipedia", () => {
   });
   assert.equal(payment.points, 1441151880758558800n);
   assert.equal(total, 4323455642275676400n);
+});
+
+test("koizumi rules lift the limit of four copies", () => {
+  const rules = { noLimit: true, koizumi: true };
+  // "Tenchi Sousei" of the manga: 18 white dragons with four indicators.
+  const white = "5555z 5555z 5555z 5z-555z 55z";
+  const creation = score(white, {
+    tsumo: true,
+    rinshan: true,
+    doraIndicators: Array(4).fill(kind("7z")),
+    rules,
+  });
+  assert.deepEqual(names(creation).sort(), [
+    "dora",
+    "haku",
+    "rinshan",
+    "sananko",
+    "suukantsu",
+    "tsuiso",
+  ]);
+  assert.equal(creation.score.han, 105);
+  assert.equal(creation.score.fu, 140);
+  const { total } = scorer.pay(140n << 107n, {
+    tsumo: false,
+    seatWind: 1,
+    players: 4,
+    honba: 0,
+    riichiSticks: 0,
+    rules: { tsumoLoss: true },
+  });
+  assert.equal(total, 90865195024359483499283685761351700n);
+
+  // Three triplets of one dragon are not three dragons, nor two and a pair.
+  assert.ok(!names(score("55555555566677z", { rules })).includes("daisangen"));
+  assert.ok(
+    !names(score("55555666z234m234p", { win: "2p", rules })).includes(
+      "shosangen"
+    )
+  );
+  assert.ok(
+    !names(score("11111222333z234m", { win: "2m", rules })).includes(
+      "syoushushi"
+    )
+  );
+  assert.ok(names(score("222333444z111z66z", { rules })).includes("daishushi"));
+});
+
+test("a fifth copy is reported before the hand is complete", () => {
+  const problem = (text, ...rest) => ({
+    ...reader.readHand(text, ...rest).problem,
+  });
+  assert.deepEqual(problem("11111m"), { type: "fiveOfAKind" });
+  assert.deepEqual(problem("5555p5p*"), { type: "fiveOfAKind" });
+  assert.deepEqual(problem("0880m 8m"), { type: "fiveOfAKind" });
+  assert.deepEqual(problem("11111m", 4, true), { type: "tooFew", tiles: 9 });
+  // Every line has its own four.
+  assert.deepEqual([...reader.findExtraCopies("1111m\n1111m")], []);
+  assert.deepEqual([...reader.findExtraCopies("1111m\n55555z11111m")], [0, 31]);
 });
 
 test("optional rules change yakuman and wind pairs", () => {

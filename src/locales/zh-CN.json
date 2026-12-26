@@ -14,6 +14,7 @@
     "longLine": "这一行太长，牌会变得很小",
     "wrapLines": "自动换行",
     "unknownNotation": "无法识别：{{text}}",
+    "extraCopies": "超过 4 张：{{tiles}}",
     "codeCopied": "已复制到剪贴板",
     "undo": "复原",
     "examples": "使用示例...",
@@ -68,7 +69,7 @@
     "actionsLabel": "关于页面操作",
     "intro": "Mahjong Font 是一个用牌谱文字制作麻将牌图的工具。",
     "features": "输入萬子、筒子、索子与字牌等表记，就能预览彩色或黑白牌图，并保存为图片。也可以下载具备 OpenType 功能的字体。",
-    "scoring": "也能计算点数：输入一副和了形，就会列出役种、飜数、符数与各家支付的点数，支持四人与三人麻将，以及青天井规则。",
+    "scoring": "也能计算点数：输入一副和了形，就会列出役种、飜数、符数与各家支付的点数，支持四人与三人麻将，以及青天井与小泉（ムダヅモ）规则。",
     "apiPrefix": "如果要在网页中嵌入牌图，可以使用",
     "apiLink": "Image API",
     "apiSuffix": "。",
@@ -98,6 +99,7 @@
   },
 
   "tilePicker": {
+    "usedUp": "4 张都已用完",
     "title": "点击牌面输入",
     "honors": "字牌",
     "characters": "萬子",
@@ -296,6 +298,7 @@
     "scoring": "计分方式",
     "standard": "一般",
     "noLimit": "青天井",
+    "koizumi": "小泉",
     "win": "和了方法",
     "ron": "栄和",
     "tsumo": "自摸",

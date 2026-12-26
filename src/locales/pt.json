@@ -14,6 +14,7 @@
     "longLine": "Esta linha é longa, por isso as peças ficam pequenas",
     "wrapLines": "Quebrar linha",
     "unknownNotation": "Não reconhecido: {{text}}",
+    "extraCopies": "Mais de quatro iguais: {{tiles}}",
     "codeCopied": "Copiado para a área de transferência",
     "undo": "Desfazer",
     "examples": "Exemplos...",
@@ -68,7 +69,7 @@
     "actionsLabel": "Ações da página Sobre",
     "intro": "Mahjong Font é uma ferramenta que converte cadeias de notação em diagramas de peças de mahjong.",
     "features": "Introduza notação de caracteres, círculos, bambus e honras para pré-visualizar diagramas coloridos ou a preto e branco e guardá-los como imagem. Também pode descarregar as fontes OpenType.",
-    "scoring": "Também calcula os pontos: introduza uma mão vencedora para ver os yaku, han, fu e quem paga quanto, para quatro ou três jogadores e, se quiser, com regras aotenjou.",
+    "scoring": "Também calcula os pontos: introduza uma mão vencedora para ver os yaku, han, fu e quem paga quanto, para quatro ou três jogadores e, se quiser, com regras aotenjou ou Koizumi (Mudazumo).",
     "apiPrefix": "Para incorporar diagramas de peças numa página web, utilize a ",
     "apiLink": "Image API",
     "apiSuffix": ".",
@@ -98,6 +99,7 @@
   },
 
   "tilePicker": {
+    "usedUp": "as quatro já estão em uso",
     "title": "Selecionar peças para introduzir",
     "honors": "Honoríficas",
     "characters": "Caracteres",
@@ -296,6 +298,7 @@
     "scoring": "Pontuação",
     "standard": "Padrão",
     "noLimit": "Aotenjou",
+    "koizumi": "Koizumi",
     "win": "Vitória por",
     "ron": "Ron",
     "tsumo": "Tsumo",

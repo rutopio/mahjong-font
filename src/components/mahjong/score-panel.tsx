@@ -9,7 +9,7 @@ import {
 } from "@/components/mahjong/score-conditions";
 import { TileSvg } from "@/components/mahjong/tile-svg";
 import { allowedConditions, type Score } from "@/lib/score";
-import type { HandProblem, Players } from "@/lib/score-hand";
+import { countCopies, type HandProblem, type Players } from "@/lib/score-hand";
 import { type ScoreSettings, scoreInput } from "@/lib/score-input";
 import { cn } from "@/lib/utils";
 
@@ -287,6 +287,7 @@ export function ScorePanel({
                 onChange={(next) => pick({ conditions: next })}
                 showsAll={showsAllConditions}
                 onShowAllChange={setShowsAllConditions}
+                handCopies={countCopies(rows[row] ?? "")}
                 allowed={
                   outcome
                     ? allowedConditions(

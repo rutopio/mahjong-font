@@ -32,6 +32,8 @@ interface TilePickerProps {
   cursorEnd: number;
   theme: string;
   tileColor: string;
+  /** Tiles, as in "1m", of which all four are in use. */
+  usedUp: ReadonlySet<string>;
   onSelect: (tile: string) => void;
   onRemoveLast: () => void;
   onNewLine: () => void;
@@ -43,18 +45,22 @@ function TileButton({
   theme,
   tileColor,
   disabled,
+  isUsedUp,
   onSelect,
 }: Pick<TilePickerProps, "theme" | "tileColor" | "onSelect"> & {
   tile: string;
   label: string;
   disabled?: boolean;
+  isUsedUp?: boolean;
 }) {
+  const { t } = useTranslation();
+  const hint = t("tilePicker.usedUp");
   return (
     <button
       type="button"
-      aria-label={label}
-      title={tile}
-      disabled={disabled}
+      aria-label={isUsedUp ? `${label} (${hint})` : label}
+      title={isUsedUp ? `${tile}: ${hint}` : tile}
+      disabled={disabled || isUsedUp}
       className={cn(
         CELL_CLASS,
         "disabled:bg-background p-0.5 disabled:cursor-not-allowed disabled:*:opacity-20 md:p-1.5"
@@ -142,6 +148,7 @@ export function TilePicker({
   cursorEnd,
   theme,
   tileColor,
+  usedUp,
   onSelect,
   onRemoveLast,
   onNewLine,
@@ -266,6 +273,7 @@ export function TilePicker({
                     tile={tile}
                     label={`${t(row.labelKey)} ${number} (${tile})`}
                     disabled={isMissing}
+                    isUsedUp={usedUp.has(tile)}
                     theme={theme}
                     tileColor={tileColor}
                     onSelect={onSelect}
@@ -279,6 +287,7 @@ export function TilePicker({
                   tile={`5${row.suit}*`}
                   label={`${t(row.labelKey)} ${t("tilePicker.redFive")} (5${row.suit}*)`}
                   disabled={lacksMiddleCharacters && row.suit === "m"}
+                  isUsedUp={usedUp.has(`5${row.suit}`)}
                   theme={theme}
                   tileColor={tileColor}
                   onSelect={onSelect}

@@ -342,13 +342,13 @@ test("a link carries the points settings, and undo takes changes back", async ()
     );
     const shared = latest.state.settings;
     const link = window.location.href;
-    assert.equal(param(), "tab.tsumo.double.s0.h2.k1.d1m1z.w9m.o0001011");
+    assert.equal(param(), "tab.tsumo.double.s0.h2.k1.d1m1z.w9m.o00010110");
 
     // Undo restores the settings, the remembered rules and the URL.
     await act((s) => s.undo());
     assert.equal(latest.state.settings.conditions.tsumo, false);
     assert.equal(window.localStorage.getItem("mahjong-score-rules"), "{}");
-    assert.equal(param(), "tab.o0101011");
+    assert.equal(param(), "tab.o01010110");
     assert.equal(latest.state.canUndo, false);
 
     const other = new Window({ url: link });
@@ -387,6 +387,37 @@ test("quick typing is one undo step, clearing is its own", async () => {
     await React.act(() => root.unmount());
     await window.happyDOM.abort();
   }
+});
+
+test("the koizumi mode is shared by link but not remembered", async () => {
+  const window = new Window({
+    url: "https://mahjong.chingru.com/?tile=1m&theme=color",
+  });
+  const first = await mountGenerator(window);
+  await first.act((s) =>
+    s.setScoreSettings(
+      withConditions(s.settings, {
+        rules: { ...s.settings.conditions.rules, noLimit: true, koizumi: true },
+      })
+    )
+  );
+  assert.match(window.location.search, /score=o11010111/);
+  assert.equal(window.localStorage.getItem("mahjong-score-rules"), null);
+  await React.act(() => first.root.unmount());
+
+  for (const [flags, expected] of [
+    ["11010111", true],
+    // Without the limits lifted the flag means nothing.
+    ["01010111", false],
+    ["1101011", false],
+  ]) {
+    window.history.replaceState(null, "", `/?tile=1m&score=o${flags}`);
+    const { latest, root } = await mountGenerator(window);
+    const { rules } = latest.state.settings.conditions;
+    assert.equal(rules.koizumi, expected, flags);
+    await React.act(() => root.unmount());
+  }
+  await window.happyDOM.abort();
 });
 
 test("changed rules are remembered, but a mangled link is not trusted", async () => {

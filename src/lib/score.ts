@@ -14,6 +14,11 @@ export interface Rules {
    * yaku and dora add to.
    */
   noLimit: boolean;
+  /**
+   * Koizumi, after the manga "Mudazumo Naki Kaikaku": aotenjou in which a tile
+   * can have more than four copies. Only set together with `noLimit`.
+   */
+  koizumi: boolean;
   /** Tanyao counts in an open hand. */
   openTanyao: boolean;
   /** 4 han 30 fu and 3 han 60 fu become a mangan. */
@@ -74,6 +79,7 @@ export const DEFAULT_CONDITIONS: Conditions = {
   riichiSticks: 0,
   rules: {
     noLimit: false,
+    koizumi: false,
     openTanyao: true,
     roundUpMangan: false,
     countedYakuman: true,
@@ -191,15 +197,17 @@ export function allowedConditions(
   const closed = hand.melds.every((meld) => meld.concealed);
   const riichi = closed;
   const hasRiichi = riichi && conditions.riichi !== "none";
-  const maxKita =
-    conditions.players === 3 ? 4 - (countTiles(hand)[NORTH] ?? 0) : 0;
+  const { koizumi } = conditions.rules;
+  const norths = koizumi ? 0 : (countTiles(hand)[NORTH] ?? 0);
+  const maxKita = conditions.players === 3 ? 4 - norths : 0;
   const hasKita = Math.min(conditions.kita, maxKita) > 0;
   // A north set aside is replaced from the dead wall, as a quad is.
   const rinshan =
     conditions.tsumo &&
     (hasKita || hand.melds.some((meld) => meld.type === "quad"));
   // The other three copies are in the quad being robbed.
-  const chankan = !conditions.tsumo && countTiles(hand)[winningTile] === 1;
+  const chankan =
+    !conditions.tsumo && (koizumi || countTiles(hand)[winningTile] === 1);
   const firstTurn =
     conditions.tsumo && hand.melds.length === 0 && !hasRiichi && !hasKita;
   const usesRinshan = rinshan && conditions.rinshan;
@@ -380,18 +388,23 @@ function setYaku(
   const found: Yaku[] = [];
   const sequences = sets.filter((set) => set.type === "sequence");
   const triplets = sets.filter((set) => set.type !== "sequence");
-  const hasTriplet = (kind: TileKind) =>
-    triplets.some((set) => set.kind === kind);
+  // More than one of a kind only without a limit on copies; each one counts.
+  const countTriplets = (kind: TileKind) =>
+    triplets.filter((set) => set.kind === kind).length;
+  const hasTriplet = (kind: TileKind) => countTriplets(kind) > 0;
   const hasSequence = (kind: TileKind) =>
     sequences.some((set) => set.kind === kind);
 
-  if (hasTriplet(HONORS + roundWind)) {
-    found.push(situational("round_wind", 1));
+  for (const [key, kind] of [
+    ["round_wind", HONORS + roundWind],
+    ["seat_wind", HONORS + seatWind],
+    ["haku", HAKU],
+    ["hatsu", HATSU],
+    ["chun", CHUN],
+  ] as const) {
+    const han = countTriplets(kind);
+    if (han > 0) found.push(situational(key, han));
   }
-  if (hasTriplet(HONORS + seatWind)) found.push(situational("seat_wind", 1));
-  if (hasTriplet(HAKU)) found.push(situational("haku", 1));
-  if (hasTriplet(HATSU)) found.push(situational("hatsu", 1));
-  if (hasTriplet(CHUN)) found.push(situational("chun", 1));
 
   if (
     closed &&
@@ -447,7 +460,11 @@ function setYaku(
     found.push(yaku("two_han.sankantsu", 2));
   }
   const dragons = [HAKU, HATSU, CHUN];
-  if (dragons.filter(hasTriplet).length === 2 && dragons.includes(pair)) {
+  if (
+    dragons.filter(hasTriplet).length === 2 &&
+    dragons.includes(pair) &&
+    !hasTriplet(pair)
+  ) {
     found.push(yaku("two_han.shosangen", 2));
   }
   return found;
@@ -460,17 +477,23 @@ function setYakuman(
 ): Yaku[] {
   const found: Yaku[] = [];
   const triplets = sets.filter((set) => set.type !== "sequence");
-  const winds = triplets.filter(
-    (set) => set.kind >= HONORS && set.kind < HAKU
+  const tripletKinds = [...new Set(triplets.map((set) => set.kind))];
+  const winds = tripletKinds.filter(
+    (kind) => kind >= HONORS && kind < HAKU
   ).length;
   if (triplets.filter((set) => set.concealed).length === 4) {
     found.push(yakuman("suanko", doubleYakuman && wait === "pair"));
   }
-  if (triplets.filter((set) => set.kind >= HAKU).length === 3) {
+  if (tripletKinds.filter((kind) => kind >= HAKU).length === 3) {
     found.push(yakuman("daisangen"));
   }
   if (winds === 4) found.push(yakuman("daishushi", doubleYakuman));
-  if (winds === 3 && pair >= HONORS && pair < HAKU) {
+  if (
+    winds === 3 &&
+    pair >= HONORS &&
+    pair < HAKU &&
+    !tripletKinds.includes(pair)
+  ) {
     found.push(yakuman("syoushushi"));
   }
   if (sets.filter((set) => set.type === "quad").length === 4) {

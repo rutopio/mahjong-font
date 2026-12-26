@@ -14,6 +14,7 @@
     "longLine": "Diese Zeile ist lang, daher sind die Steine klein",
     "wrapLines": "Umbrechen",
     "unknownNotation": "Nicht erkannt: {{text}}",
+    "extraCopies": "Mehr als vier gleiche: {{tiles}}",
     "codeCopied": "In die Zwischenablage kopiert",
     "undo": "Rückgängig",
     "examples": "Beispiele...",
@@ -68,7 +69,7 @@
     "actionsLabel": "Aktionen der Über-Seite",
     "intro": "Mahjong Font ist ein Werkzeug, das Notationszeichenfolgen in Mahjong-Stein-Diagramme umwandelt.",
     "features": "Gib Zeichen-, Münz-, Bambus- und Ehren-Notation ein, um ein farbiges oder schwarz-weißes Diagramm anzuzeigen und es als Bild zu speichern. Du kannst auch die OpenType-Schriften herunterladen.",
-    "scoring": "Auch Punkte lassen sich berechnen: Gib eine Gewinnhand ein, um Yaku, Han, Fu und die Zahlungen zu sehen, für vier oder drei Spieler und auf Wunsch mit Aotenjou-Regeln.",
+    "scoring": "Auch Punkte lassen sich berechnen: Gib eine Gewinnhand ein, um Yaku, Han, Fu und die Zahlungen zu sehen, für vier oder drei Spieler und auf Wunsch mit Aotenjou- oder Koizumi-Regeln.",
     "apiPrefix": "Um ein Steindiagramm in eine Webseite einzubetten, verwende die ",
     "apiLink": "Image API",
     "apiSuffix": ".",
@@ -98,6 +99,7 @@
   },
 
   "tilePicker": {
+    "usedUp": "alle vier verwendet",
     "title": "Steine auswählen",
     "honors": "Ehren",
     "characters": "Zahlen",
@@ -296,6 +298,7 @@
     "scoring": "Wertung",
     "standard": "Standard",
     "noLimit": "Aotenjou",
+    "koizumi": "Koizumi",
     "win": "Gewinn durch",
     "ron": "Ron",
     "tsumo": "Tsumo",

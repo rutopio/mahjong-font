@@ -34,7 +34,13 @@ import {
   removeNotationAtSelection,
   wrapLongLines,
 } from "@/lib/mahjong-notation";
-import { type TileKind, tileNotation } from "@/lib/score-hand";
+import {
+  countCopies,
+  findExtraCopies,
+  MAX_COPIES,
+  type TileKind,
+  tileNotation,
+} from "@/lib/score-hand";
 import { arrangeRows, forPlayers } from "@/lib/score-input";
 import { textActionClass } from "@/lib/text-action";
 import { cn } from "@/lib/utils";
@@ -125,6 +131,21 @@ export function HomePage() {
 
   const cursorStart = selection?.start ?? input.length;
   const cursorEnd = selection?.end ?? cursorStart;
+
+  // A line is one hand, and a real set of tiles has four of each.
+  const { koizumi } = scoreSettings.conditions.rules;
+  const caretLine =
+    (input
+      .slice(0, cursorStart)
+      .split(/[\r\n]/)
+      .at(-1) ?? "") + (input.slice(cursorEnd).split(/[\r\n]/)[0] ?? "");
+  const usedUp = new Set(
+    koizumi
+      ? []
+      : countCopies(caretLine).flatMap((count, kind) =>
+          count >= MAX_COPIES ? [tileNotation(kind)] : []
+        )
+  );
 
   // While scoring, the hand is shown, saved and shared with its winning tile
   // set apart.
@@ -279,6 +300,7 @@ export function HomePage() {
             onInputChange={handleInputChange}
             textareaRef={textareaRef}
             caret={cursorEnd}
+            extraCopies={koizumi ? [] : findExtraCopies(input)}
             onSelectionChange={(start, end) => setSelection({ start, end })}
             panel={panel}
             canUndo={canUndo}
@@ -318,6 +340,7 @@ export function HomePage() {
                     cursorEnd={cursorEnd}
                     theme={theme}
                     tileColor={tileColor}
+                    usedUp={usedUp}
                     onSelect={(tile) =>
                       applyKeyboardEdit(
                         insertNotationAtSelection(input, tile, selection)

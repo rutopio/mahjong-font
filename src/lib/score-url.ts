@@ -26,6 +26,7 @@ const RULE_ORDER: (keyof Rules)[] = [
   "doubleYakuman",
   "doubleWindFu",
   "tsumoLoss",
+  "koizumi",
 ];
 const FLAGS = [
   "tsumo",
@@ -70,7 +71,8 @@ export function encodeScore(
     if (settings.winningTile !== null)
       tokens.push(`w${tileNotation(settings.winningTile)}`);
   }
-  if (tokens.length === 0) return;
+  // The mode also decides what the keyboard allows, whichever tab is open.
+  if (tokens.length === 0 && !conditions.rules.noLimit) return;
 
   // Always spelled out, or the reader's own saved rules would change the points.
   tokens.push(
@@ -109,6 +111,15 @@ export function decodeScore(
 
   const players: Players = has("p3") ? 3 : 4;
   const sharedRules = read(/^o([01]+)$/) ?? "";
+  const linkedRules: Rules = {
+    ...rules,
+    ...Object.fromEntries(
+      RULE_ORDER.slice(0, sharedRules.length).map((rule, index) => [
+        rule,
+        sharedRules[index] === "1",
+      ])
+    ),
+  };
   const winningTile = readTiles(read(/^w([1-9][mpsz])$/) ?? "", players)[0];
   return {
     isScoring: has("tab"),
@@ -129,13 +140,8 @@ export function decodeScore(
         doraIndicators: readTiles(read(/^d((?:[1-9][mpsz])+)$/) ?? "", players),
         uraIndicators: readTiles(read(/^u((?:[1-9][mpsz])+)$/) ?? "", players),
         rules: {
-          ...rules,
-          ...Object.fromEntries(
-            RULE_ORDER.slice(0, sharedRules.length).map((rule, index) => [
-              rule,
-              sharedRules[index] === "1",
-            ])
-          ),
+          ...linkedRules,
+          koizumi: linkedRules.koizumi && linkedRules.noLimit,
         },
       },
     },

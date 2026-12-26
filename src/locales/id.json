@@ -14,6 +14,7 @@
     "longLine": "Baris ini panjang sehingga batunya kecil",
     "wrapLines": "Pecah baris",
     "unknownNotation": "Tidak dikenali: {{text}}",
+    "extraCopies": "Lebih dari empat yang sama: {{tiles}}",
     "codeCopied": "Disalin ke papan klip",
     "undo": "Urungkan",
     "examples": "Contoh...",
@@ -68,7 +69,7 @@
     "actionsLabel": "Tindakan halaman Tentang",
     "intro": "Mahjong Font adalah alat yang mengubah string notasi menjadi diagram batu mahjong.",
     "features": "Masukkan notasi karakter, bola, bambu, dan kehormatan untuk melihat pratinjau diagram berwarna atau hitam-putih dan menyimpannya sebagai gambar. Anda juga dapat mengunduh font OpenType.",
-    "scoring": "Alat ini juga menghitung poin: masukkan susunan menang untuk melihat yaku, han, fu, dan pembayarannya, untuk empat atau tiga pemain, termasuk aturan aotenjou.",
+    "scoring": "Alat ini juga menghitung poin: masukkan susunan menang untuk melihat yaku, han, fu, dan pembayarannya, untuk empat atau tiga pemain, termasuk aturan aotenjou dan Koizumi (Mudazumo).",
     "apiPrefix": "Untuk menyematkan diagram batu di halaman web, gunakan ",
     "apiLink": "Image API",
     "apiSuffix": ".",
@@ -98,6 +99,7 @@
   },
 
   "tilePicker": {
+    "usedUp": "keempatnya sudah dipakai",
     "title": "Pilih batu",
     "honors": "Kehormatan",
     "characters": "Karakter",
@@ -296,6 +298,7 @@
     "scoring": "Penilaian",
     "standard": "Standar",
     "noLimit": "Aotenjou",
+    "koizumi": "Koizumi",
     "win": "Menang dengan",
     "ron": "Ron",
     "tsumo": "Tsumo",

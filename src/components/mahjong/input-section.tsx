@@ -30,7 +30,7 @@ import {
   removeBreakPoints,
 } from "@/lib/breakable-notation";
 import { splitNotation, splitUnknown } from "@/lib/mahjong-notation";
-import type { Players } from "@/lib/score-hand";
+import { type Players, type TileKind, tileNotation } from "@/lib/score-hand";
 import { cn } from "@/lib/utils";
 
 export type InputPanel = "keyboard" | "notation" | "score";
@@ -83,6 +83,8 @@ interface InputSectionProps {
   onSelectionChange: (start: number, end: number) => void;
   /** Where typing continues; digits right before it may be unfinished. */
   caret: number;
+  /** Tiles that a line has more than four of. */
+  extraCopies: TileKind[];
   players: Players;
   onPlayersChange: (players: Players) => void;
   theme: string;
@@ -100,6 +102,7 @@ export function InputSection({
   textareaRef,
   onSelectionChange,
   caret,
+  extraCopies,
   players,
   onPlayersChange,
   theme,
@@ -313,8 +316,16 @@ export function InputSection({
           panel === "score" && "max-md:hidden"
         )}
       >
-        {unknown.length > 0 &&
-          t("ui.unknownNotation", { text: unknown.join(" ") })}
+        {[
+          unknown.length > 0 &&
+            t("ui.unknownNotation", { text: unknown.join(" ") }),
+          extraCopies.length > 0 &&
+            t("ui.extraCopies", {
+              tiles: extraCopies.map(tileNotation).join(" "),
+            }),
+        ]
+          .filter(Boolean)
+          .join(" / ")}
       </p>
 
       <div className="flex w-full flex-wrap items-center justify-between gap-2 px-4 pt-2 pb-4 max-md:py-2">

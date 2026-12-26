@@ -4,11 +4,11 @@ import { DEFAULT_CONDITIONS, type Rules } from "./score";
 
 const STORAGE_KEY = "mahjong-score-rules";
 
-/** Only the rules the visitor changed. Aotenjou is a mode, so it is left out. */
-export type SavedRules = Partial<Omit<Rules, "noLimit">>;
+/** Only the rules the visitor changed. The scoring mode is left out. */
+export type SavedRules = Partial<Omit<Rules, "noLimit" | "koizumi">>;
 
 const RULE_KEYS = Object.keys(DEFAULT_CONDITIONS.rules).filter(
-  (key) => key !== "noLimit"
+  (key) => key !== "noLimit" && key !== "koizumi"
 ) as (keyof SavedRules)[];
 
 export function readSavedRules(): SavedRules {

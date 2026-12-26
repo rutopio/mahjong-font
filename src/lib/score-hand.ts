@@ -81,6 +81,41 @@ function readBlocks(text: string): Token[][] {
   return blocks.filter((block) => block.length > 0);
 }
 
+/** Copies of each tile, with the two hidden ones of a concealed quad. */
+function countWritten(blocks: Token[][]): number[] {
+  const counts = new Array<number>(34).fill(0);
+  for (const { kind } of blocks.flat()) {
+    if (kind !== undefined) counts[kind] = (counts[kind] ?? 0) + 1;
+  }
+  for (const block of blocks) {
+    for (let i = 0; i + 4 <= block.length; i++) {
+      const meld = readMeld(block.slice(i, i + 4));
+      if (meld?.type === "quad" && meld.concealed) {
+        counts[meld.kind] = (counts[meld.kind] ?? 0) + 2;
+      }
+    }
+  }
+  return counts;
+}
+
+/** A real set of tiles has no more than this of each. */
+export const MAX_COPIES = 4;
+
+/** How often each tile is written, whether or not the text is a hand. */
+export const countCopies = (text: string) => countWritten(readBlocks(text));
+
+/** Tiles that a single line has more copies of than there are. */
+export function findExtraCopies(text: string): TileKind[] {
+  const extra = text
+    .split(/\r\n?|\n/)
+    .flatMap((line) =>
+      countCopies(line).flatMap((count, kind) =>
+        count > MAX_COPIES ? [kind] : []
+      )
+    );
+  return [...new Set(extra)].sort((a, b) => a - b);
+}
+
 /** Read exactly these tiles as one meld, if they are written as one. */
 function readMeld(tokens: Token[]): Meld | null {
   const kinds = tokens
@@ -195,8 +230,15 @@ export function countTiles({
   return counts;
 }
 
-/** Every plausible hand in the text: marks do not always say where a meld starts. */
-export function readHand(text: string, players: Players = 4): HandReading {
+/**
+ * Every plausible hand in the text: marks do not always say where a meld starts.
+ * `anyCopies` lifts the limit of four of each tile.
+ */
+export function readHand(
+  text: string,
+  players: Players = 4,
+  anyCopies = false
+): HandReading {
   const blocks = readBlocks(text);
   if (blocks.length === 0) return { problem: { type: "empty" } };
 
@@ -204,6 +246,10 @@ export function readHand(text: string, players: Players = 4): HandReading {
     kind !== undefined && !isTileInPlay(kind, players);
   if (blocks.flat().some(isMissing)) {
     return { problem: { type: "missingInThree" } };
+  }
+  // Said first: no further tile can mend it.
+  if (!anyCopies && countWritten(blocks).some((count) => count > MAX_COPIES)) {
+    return { problem: { type: "fiveOfAKind" } };
   }
 
   let readings: Reading[] = [NOTHING_READ];
@@ -242,8 +288,9 @@ export function readHand(text: string, players: Players = 4): HandReading {
             },
     };
   }
-  const possible = complete.filter((reading) =>
-    countTiles(reading).every((count) => count <= 4)
+  const possible = complete.filter(
+    (reading) =>
+      anyCopies || countTiles(reading).every((count) => count <= MAX_COPIES)
   );
   if (possible.length === 0) return { problem: { type: "fiveOfAKind" } };
 
@@ -286,10 +333,10 @@ export function arrangeHand(
 }
 
 /** The rows that can be scored, or the whole text when it is one hand. */
-export function readRows(text: string): string[] {
+export function readRows(text: string, anyCopies = false): string[] {
   const rows = text
     .split(/\r\n?|\n/)
     .filter((row) => readBlocks(row).length > 0);
   if (rows.length < 2) return rows;
-  return readHand(text).hands ? [text] : rows;
+  return readHand(text, 4, anyCopies).hands ? [text] : rows;
 }

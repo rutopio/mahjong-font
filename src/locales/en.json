@@ -14,6 +14,7 @@
     "longLine": "This line is long, so its tiles are small",
     "wrapLines": "Break line",
     "unknownNotation": "Not recognized: {{text}}",
+    "extraCopies": "More than four of a kind: {{tiles}}",
     "codeCopied": "Copied to clipboard",
     "undo": "Undo",
     "examples": "Examples...",
@@ -68,7 +69,7 @@
     "actionsLabel": "About page actions",
     "intro": "Mahjong Font is a tool that turns notation strings into mahjong tile diagrams.",
     "features": "Enter manzu, pinzu, souzu, and honor tile notation to preview a color or monochrome diagram and save it as an image. You can also download the OpenType fonts.",
-    "scoring": "It also calculates points: enter a winning hand to see its yaku, han, fu, and who pays what, for four or three players and with aotenjou rules if you like.",
+    "scoring": "It also calculates points: enter a winning hand to see its yaku, han, fu, and who pays what, for four or three players and with aotenjou or Koizumi (Mudazumo) rules if you like.",
     "apiPrefix": "To embed a tile diagram on a web page, use the ",
     "apiLink": "Image API",
     "apiSuffix": ".",
@@ -98,6 +99,7 @@
   },
 
   "tilePicker": {
+    "usedUp": "all four are used",
     "title": "Select tiles",
     "honors": "Honors",
     "characters": "Characters",
@@ -296,6 +298,7 @@
     "scoring": "Scoring",
     "standard": "Standard",
     "noLimit": "Aotenjou",
+    "koizumi": "Koizumi",
     "win": "Win by",
     "ron": "Ron",
     "tsumo": "Tsumo",

@@ -14,6 +14,7 @@
     "longLine": "Cette ligne est longue, les tuiles sont donc petites",
     "wrapLines": "Couper la ligne",
     "unknownNotation": "Non reconnu : {{text}}",
+    "extraCopies": "Plus de quatre identiques : {{tiles}}",
     "codeCopied": "Copié dans le presse-papiers",
     "undo": "Annuler",
     "examples": "Exemples...",
@@ -68,7 +69,7 @@
     "actionsLabel": "Actions de la page À propos",
     "intro": "Mahjong Font est un outil qui transforme des chaînes de notation en diagrammes de tuiles de mahjong.",
     "features": "Saisissez des caractères, cercles, bambous et honneurs pour afficher un diagramme en couleur ou monochrome et l'enregistrer en image. Vous pouvez aussi télécharger les polices OpenType.",
-    "scoring": "Il calcule aussi les points : saisissez une main gagnante pour voir ses yaku, han, fu et les paiements, à quatre ou trois joueurs, et avec les règles aotenjou si vous le souhaitez.",
+    "scoring": "Il calcule aussi les points : saisissez une main gagnante pour voir ses yaku, han, fu et les paiements, à quatre ou trois joueurs, et avec les règles aotenjou ou Koizumi (Mudazumo) si vous le souhaitez.",
     "apiPrefix": "Pour intégrer un diagramme dans une page web, utilisez l'",
     "apiLink": "Image API",
     "apiSuffix": ".",
@@ -98,6 +99,7 @@
   },
 
   "tilePicker": {
+    "usedUp": "les quatre sont utilisées",
     "title": "Sélectionner les tuiles",
     "honors": "Honneurs",
     "characters": "Caractères",
@@ -296,6 +298,7 @@
     "scoring": "Calcul",
     "standard": "Standard",
     "noLimit": "Aotenjou",
+    "koizumi": "Koizumi",
     "win": "Victoire par",
     "ron": "Ron",
     "tsumo": "Tsumo",
