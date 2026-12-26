@@ -164,19 +164,19 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
   },
   pt: {
     home: {
-      title: "Gerador de imagens de pedras de mahjong",
+      title: "Gerador de imagens de peças de mahjong",
       description:
-        "Crie belas imagens de pedras de mahjong com notação personalizável. Suporta temas a preto e branco e colorido.",
+        "Crie belas imagens de peças de mahjong com notação personalizável. Suporta temas a preto e branco e colorido.",
     },
     api: {
-      title: "Image API | Gerador de imagens de pedras de mahjong",
+      title: "Image API | Gerador de imagens de peças de mahjong",
       description:
-        "Insira uma notação de pedras no caminho do URL para obter uma imagem SVG incorporável. Parâmetros omitidos utilizam valores predefinidos.",
+        "Insira uma notação de peças no caminho do URL para obter uma imagem SVG incorporável. Parâmetros omitidos utilizam valores predefinidos.",
     },
     about: {
-      title: "Sobre | Gerador de imagens de pedras de mahjong",
+      title: "Sobre | Gerador de imagens de peças de mahjong",
       description:
-        "Mahjong Font cria diagramas de pedras de mahjong a cores ou a preto e branco a partir de cadeias de notação.",
+        "Mahjong Font cria diagramas de peças de mahjong a cores ou a preto e branco a partir de cadeias de notação.",
     },
   },
   nl: {
@@ -271,7 +271,7 @@ const IMAGE_ALT: Record<Lang, string> = {
   fr: "Diagramme de tuiles de mahjong, notation : ",
   de: "Mahjong-Steindiagramm, Notation: ",
   es: "Diagrama de fichas de mahjong, notación: ",
-  pt: "Diagrama de pedras de mahjong, notação: ",
+  pt: "Diagrama de peças de mahjong, notação: ",
   nl: "Mahjong-steendiagram, notatie: ",
   id: "Diagram batu mahjong, notasi: ",
   vi: "Sơ đồ quân mạt chược, ký hiệu: ",

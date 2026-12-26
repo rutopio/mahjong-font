@@ -244,6 +244,8 @@
     "tab": "点数",
     "result": "計算結果",
     "conditions": "計算条件",
+    "moreConditions": "その他の条件",
+    "fewerConditions": "条件を閉じる",
     "reset": "初期設定に戻す",
     "points": "{{points}}点",
     "han": "{{value}}飜",

@@ -244,6 +244,8 @@
     "tab": "点数",
     "result": "计算结果",
     "conditions": "计算条件",
+    "moreConditions": "更多条件",
+    "fewerConditions": "收起条件",
     "reset": "恢复默认",
     "points": "{{points}} 点",
     "han": "{{value}} 飜",

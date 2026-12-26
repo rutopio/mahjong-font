@@ -72,7 +72,7 @@ export const COLOR_PICKER_LABELS = {
     copied: "Código de color copiado",
   },
   pt: {
-    picker: "Escolher cor das pedras",
+    picker: "Escolher cor das peças",
     area: "Saturação e brilho",
     hue: "Matiz",
     eyedropper: "Conta-gotas",
