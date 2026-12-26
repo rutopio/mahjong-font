@@ -15,6 +15,7 @@ import {
   type Conditions,
   DEFAULT_CONDITIONS,
   type Rules,
+  type SituationalYaku,
 } from "@/lib/score";
 import {
   isTileInPlay,
@@ -499,8 +500,10 @@ const COMPACT_THREE = {
 interface ScoreConditionsProps extends TileStyle {
   conditions: Conditions;
   onChange: (conditions: Conditions) => void;
-  /** Which conditions the current hand permits; null without a valid hand. */
-  allowed: ReturnType<typeof allowedConditions> | null;
+  /** What the hand permits after a change; null without a valid hand. */
+  allowedWith:
+    | ((change: Partial<Conditions>) => ReturnType<typeof allowedConditions>)
+    | null;
   /** How many of each tile the hand has. */
   handCopies: number[];
   /** Whether short panes show the less used conditions too. */
@@ -511,7 +514,7 @@ interface ScoreConditionsProps extends TileStyle {
 export function ScoreConditions({
   conditions,
   onChange,
-  allowed,
+  allowedWith,
   handCopies,
   showsAll,
   onShowAllChange,
@@ -520,6 +523,7 @@ export function ScoreConditions({
   const { t } = useTranslation();
   const set = (change: Partial<Conditions>) =>
     onChange({ ...conditions, ...change });
+  const allowed = allowedWith?.({});
   const { tsumo, seatWind, riichi } = conditions;
   const isDealer = seatWind === 0;
   const isThree = conditions.players === 3;
@@ -537,26 +541,39 @@ export function ScoreConditions({
     }
   }
   const winds = WINDS.map((wind) => t(`score.wind.${wind}`));
-  const situations: CheckOption[] = (
-    tsumo
-      ? ([
-          ["ippatsu", "ippatsu"],
-          ["lastTile", "haitei"],
-          ["rinshan", "rinshan"],
-          ["firstTurn", isDealer ? "tenhou" : "chiihou"],
-        ] as const)
-      : ([
-          ["ippatsu", "ippatsu"],
-          ["lastTile", "houtei"],
-          ["chankan", "chankan"],
-        ] as const)
-  ).map(([key, yaku]) => ({
-    key,
+  // Everything is listed at once; picking one that needs another way of winning,
+  // or another seat, changes that too.
+  const situation = (
+    key: "ippatsu" | "lastTile" | "rinshan" | "chankan" | "firstTurn",
+    yaku: SituationalYaku,
+    needs: Partial<Conditions> = {}
+  ): CheckOption => ({
+    key: yaku,
     label: t(`score.yaku.${yaku}`),
-    checked: conditions[key],
-    disabled: !allowed?.[key],
-    onChange: (checked) => set({ [key]: checked }),
-  }));
+    checked:
+      conditions[key] &&
+      Boolean(allowed?.[key]) &&
+      (needs.seatWind === undefined || needs.seatWind === seatWind),
+    disabled: !allowedWith?.(needs)[key],
+    onChange: (checked) =>
+      set(checked ? { ...needs, [key]: true } : { [key]: false }),
+  });
+  const situations = [
+    situation("ippatsu", "ippatsu"),
+    situation("lastTile", tsumo ? "haitei" : "houtei"),
+    situation("rinshan", "rinshan", { tsumo: true }),
+    situation("chankan", "chankan", { tsumo: false }),
+    situation("firstTurn", "tenhou", {
+      tsumo: true,
+      riichi: "none",
+      seatWind: 0,
+    }),
+    situation("firstTurn", "chiihou", {
+      tsumo: true,
+      riichi: "none",
+      seatWind: isDealer ? 1 : seatWind,
+    }),
+  ];
   const rules: CheckOption[] = RULES.filter(
     (rule) => isThree || !THREE_PLAYER_RULES.has(rule)
   ).map((rule) => ({

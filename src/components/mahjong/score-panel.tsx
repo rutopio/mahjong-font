@@ -288,13 +288,13 @@ export function ScorePanel({
                 showsAll={showsAllConditions}
                 onShowAllChange={setShowsAllConditions}
                 handCopies={countCopies(rows[row] ?? "")}
-                allowed={
+                allowedWith={
                   outcome
-                    ? allowedConditions(
-                        outcome.hand,
-                        outcome.winningTile,
-                        conditions
-                      )
+                    ? (change) =>
+                        allowedConditions(outcome.hand, outcome.winningTile, {
+                          ...conditions,
+                          ...change,
+                        })
                     : null
                 }
                 {...style}

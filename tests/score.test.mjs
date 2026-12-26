@@ -276,15 +276,33 @@ test("koizumi rules lift the limit of four copies", () => {
   ]);
   assert.equal(creation.score.han, 105);
   assert.equal(creation.score.fu, 140);
-  const { total } = scorer.pay(140n << 107n, {
-    tsumo: false,
-    seatWind: 1,
-    players: 4,
-    honba: 0,
-    riichiSticks: 0,
-    rules: { tsumoLoss: true },
-  });
-  assert.equal(total, 90865195024359483499283685761351700n);
+  // The article's points are those of a discard: the loser pays for it all.
+  const discard = { tsumo: false, seatWind: 1, players: 4, honba: 0 };
+  assert.equal(
+    scorer.pay(140n << 107n, {
+      ...discard,
+      riichiSticks: 0,
+      rules: { tsumoLoss: true },
+    }).total,
+    90865195024359483499283685761351700n
+  );
+
+  // Every triplet of a dragon counts, as in "Hatsu Hatsu Honitsu" with six.
+  const hatsu = score("666666z123m456m99m", { rules });
+  assert.deepEqual(
+    Array.from(hatsu.score.yaku, ({ key, han }) => [
+      key.split(".").at(-1),
+      han,
+    ]),
+    [
+      ["hatsu", 2],
+      ["honiso", 3],
+    ]
+  );
+  const allGreen = names(score("66666666666666z", { tsumo: true, rules }));
+  for (const name of ["ryuiso", "tsuiso", "suanko"]) {
+    assert.ok(allGreen.includes(name), name);
+  }
 
   // Three triplets of one dragon are not three dragons, nor two and a pair.
   assert.ok(!names(score("55555555566677z", { rules })).includes("daisangen"));
@@ -299,6 +317,103 @@ test("koizumi rules lift the limit of four copies", () => {
     )
   );
   assert.ok(names(score("222333444z111z66z", { rules })).includes("daishushi"));
+});
+
+test("hands of the manga that koizumi rules come from", () => {
+  // https://ja.wikipedia.org/wiki/ムダヅモ無き改革 gives the yaku and points; the
+  // tiles are made up to match them.
+  const dora = (text) => text.split(" ").map(kind);
+  const lucky = { riichi: "riichi", ippatsu: true };
+  const dealer = { seatWind: EAST };
+  for (const [name, text, conditions, han, total] of [
+    ["Tannhäuser", "1133m4477p2266s3z_3z", {}, 2, 1600],
+    [
+      "Where are the twins",
+      "1133m4477p2266s3z_3z",
+      { ...lucky, ...dealer, doraIndicators: dora("2m") },
+      6,
+      18000,
+    ],
+    [
+      "Meistersinger",
+      "34m234p234567s88s_2m",
+      { ...lucky, uraIndicators: dora("7s 1m") },
+      9,
+      16000,
+    ],
+    ["Designer children", "1122445577889p_9p", {}, 8, 16000],
+    [
+      "Operation Greif",
+      "9p 5z-55z 7z-77z 3z-33z 4z-44z _9p",
+      { tsumo: true },
+      8,
+      16000,
+    ],
+    [
+      "Operation Panzerfaust",
+      "444m444p13s99s 4s-44s _2s",
+      { doraIndicators: dora("3s") },
+      5,
+      8000,
+    ],
+    ["Balkenkreuz, Skorzeny", "1112345678999p_2p", {}, 13, 32000],
+    ["Balkenkreuz, Rudel", "234567m345p34s77z_2s", lucky, 2, 2600],
+    [
+      "Three strikes out",
+      "333m333p333s78s99m_6s",
+      { ...lucky, doraIndicators: dora("2m") },
+      9,
+      16000,
+    ],
+    [
+      "D-Day",
+      "111333555p78p99p_9p",
+      { doraIndicators: dora("2p 7p") },
+      12,
+      24000,
+    ],
+    [
+      "Valkyrie",
+      "12346789p234m11s_5p",
+      { doraIndicators: dora("1m") },
+      3,
+      5200,
+    ],
+    ["Gungnir", "6z-666z 5555z 7z-77z 333z4z_4z", dealer, 26, 96000],
+  ]) {
+    const outcome = score(text, conditions);
+    assert.deepEqual(
+      [outcome.score?.han, Number(outcome.score?.total)],
+      [han, total],
+      `${name}: ${names(outcome)}`
+    );
+  }
+
+  // Under aotenjou.
+  const rules = { noLimit: true, koizumi: true };
+  assert.deepEqual(
+    summary(score("19m19p19s1234567z_1m", { ...dealer, rules })),
+    [13, 40, 7864400]
+  );
+  const fleet = score("2222s 4444s 6666s 9s-999s 77s", {
+    doraIndicators: dora("1s 3s 3s 5s 8s"),
+    honba: 1,
+    rules,
+  });
+  assert.deepEqual(names(fleet).sort(), [
+    "chiniso",
+    "dora",
+    "sananko",
+    "suukantsu",
+  ]);
+  // 300 of the article's points are only explained by one honba.
+  assert.deepEqual(summary(fleet), [40, 90, 1583296743997800]);
+
+  // Triple yakuman, since a pair wait on four concealed triplets is double.
+  for (const text of ["111999m111p999s1s_1s", "555666777z222m3m_3m"]) {
+    const { yakuman } = score(text, { rules: { doubleYakuman: true } }).score;
+    assert.equal(yakuman, 3, text);
+  }
 });
 
 test("a fifth copy is reported before the hand is complete", () => {
