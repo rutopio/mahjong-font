@@ -68,12 +68,15 @@ function YakuCommandList({
           {index > 0 && (
             <CommandSeparator className={scrollArea ? "mx-0" : undefined} />
           )}
-          <CommandGroup heading={t(group.labelKey)}>
+          <CommandGroup
+            heading={t(group.labelKey)}
+            className="p-2 **:[[cmdk-group-heading]]:px-3 **:[[cmdk-group-heading]]:pt-3 **:[[cmdk-group-heading]]:pb-2 **:[[cmdk-group-items]]:flex **:[[cmdk-group-items]]:flex-col **:[[cmdk-group-items]]:gap-1"
+          >
             {group.items.map((item) => (
               <CommandItem
                 key={item}
                 value={t(item)}
-                className="flex-col items-start"
+                className="flex-col items-start gap-2.5 px-3 py-3"
                 onSelect={() => onSelect(item)}
               >
                 {t(item)}
@@ -190,7 +193,7 @@ export function YakuSelector({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={triggerButton} />
       <DialogContent className="gap-0 p-0 sm:max-w-xl">
-        <DialogHeader className="px-4 pt-4">
+        <DialogHeader className="px-5 pt-5 pb-1">
           <DialogTitle>{t("ui.examples")}</DialogTitle>
           <DialogDescription className="sr-only">
             {t("ui.examples")}
