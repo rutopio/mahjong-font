@@ -297,7 +297,7 @@ export function ScorePanel({
         aria-live="polite"
         // Holds the three lines of a split payment, so that changing the
         // conditions does not move what is below.
-        className="border-border flex min-h-[97px] shrink-0 flex-col justify-center border-b"
+        className="border-border relative z-10 flex min-h-[97px] shrink-0 flex-col justify-center border-b"
       >
         {outcome?.score ? (
           <ScoreSummary
@@ -315,8 +315,9 @@ export function ScorePanel({
         )}
       </section>
 
-      {/* Pulled up a pixel so two lines never stack under the points. */}
-      <div className="@container [container-type:size] -mt-px flex min-h-0 flex-1 flex-col">
+      {/* Pulled up a pixel, under the line of the points, so that two lines
+          never stack there. */}
+      <div className="@container [container-type:size] isolate -mt-px flex min-h-0 flex-1 flex-col">
         <ScrollArea className="flex-1" fill overscrollContain>
           <div className="flex min-h-full flex-col">
             <div className="divide-border flex flex-1 flex-col divide-y">

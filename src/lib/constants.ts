@@ -247,9 +247,9 @@ export type NotationItem =
   | {
       type: "badges-wrapped";
       titleKey: string;
-      descriptionKey1: string;
+      /** With `{{tiles}}` where the badges go. */
+      descriptionKey: string;
       badges: string[];
-      descriptionKey2: string;
     }
   | { type: "description"; titleKey: string; descriptionKey: string };
 
@@ -286,9 +286,8 @@ export const notationItems: NotationItem[] = [
   {
     type: "badges-wrapped",
     titleKey: "notation.an-kan",
-    descriptionKey1: "notation.explainOfAnKan1",
+    descriptionKey: "notation.explainOfAnKan",
     badges: ["0m", "0p", "0s", "0z"],
-    descriptionKey2: "notation.explainOfAnKan2",
   },
   {
     type: "description",

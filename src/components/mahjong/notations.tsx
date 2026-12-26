@@ -7,12 +7,16 @@ import {
   TableHeader,
   TableRow,
 } from "@rutopio/ui/table";
+import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { TileSvg } from "@/components/mahjong/tile-svg";
 import type { NotationItem } from "@/lib/constants";
 import { notationExamples, notationItems } from "@/lib/constants";
 import { expandMahjongNotation } from "@/lib/mahjong-notation";
 import { cn } from "@/lib/utils";
+
+/** Marks where the badges go in a translated sentence. */
+const SLOT = "\u0000";
 
 function NotationBadge({ children }: { children: React.ReactNode }) {
   return (
@@ -22,13 +26,7 @@ function NotationBadge({ children }: { children: React.ReactNode }) {
   );
 }
 
-function NotationContent({
-  item,
-  t,
-}: {
-  item: NotationItem;
-  t: (key: string) => string;
-}) {
+function NotationContent({ item, t }: { item: NotationItem; t: TFunction }) {
   switch (item.type) {
     case "range":
       return (
@@ -49,18 +47,23 @@ function NotationContent({
           ))}
         </>
       );
-    case "badges-wrapped":
+    case "badges-wrapped": {
+      const [before, after] = t(item.descriptionKey, { tiles: SLOT }).split(
+        SLOT
+      );
       return (
         <>
-          {t(item.descriptionKey1)}{" "}
-          {item.badges.map((badge) => (
+          {before}
+          {item.badges.map((badge, index) => (
             <span key={badge}>
-              <NotationBadge>{badge}</NotationBadge>{" "}
+              {index > 0 && " "}
+              <NotationBadge>{badge}</NotationBadge>
             </span>
           ))}
-          {t(item.descriptionKey2)}
+          {after}
         </>
       );
+    }
     case "description":
       return <>{t(item.descriptionKey)}</>;
   }
