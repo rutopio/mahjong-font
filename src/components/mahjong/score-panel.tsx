@@ -114,7 +114,7 @@ function ScoreSummary({
             </span>
           )}
           {score.limit !== "none" && (
-            <span className="bg-secondary text-secondary-foreground rounded-md px-2 py-0.5">
+            <span className="bg-secondary text-secondary-foreground -my-0.5 rounded-md px-2 py-0.5">
               {score.yakuman > 1
                 ? t("score.multipleYakuman", { times: score.yakuman })
                 : t(`score.limit.${score.limit}`)}
@@ -235,7 +235,9 @@ export function ScorePanel({
       <section
         aria-label={t("score.result")}
         aria-live="polite"
-        className="border-border shrink-0 border-b"
+        // Holds two lines, or a third for long payments where the pane is narrow,
+        // so that changing the rules does not move what is below.
+        className="border-border flex min-h-[77px] shrink-0 flex-col justify-center border-b lg:max-xl:min-h-[98px]"
       >
         {outcome?.score ? (
           <ScoreSummary
