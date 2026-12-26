@@ -8,6 +8,7 @@ import {
   type TileStyle,
 } from "@/components/mahjong/score-conditions";
 import { TileSvg } from "@/components/mahjong/tile-svg";
+import { RollingNumber } from "@/components/ui/rolling-number";
 import { allowedConditions, type Score } from "@/lib/score";
 import {
   countCopies,
@@ -18,11 +19,34 @@ import {
 import { type ScoreSettings, scoreInput } from "@/lib/score-input";
 import { cn } from "@/lib/utils";
 
-function useNumberFormat() {
-  const { i18n } = useTranslation();
-  const format = new Intl.NumberFormat(i18n.language);
-  return (value: number | bigint) => format.format(value);
+const SLOT = "\uFFFC";
+
+/** A translated phrase around one number, which rolls when it changes. */
+function NumberPhrase({
+  phrase,
+  value,
+}: {
+  phrase: string;
+  value: number | bigint;
+}) {
+  const { t, i18n } = useTranslation();
+  // The phrases name their number either way.
+  const [before, after] = t(phrase, { points: SLOT, value: SLOT }).split(SLOT);
+  return (
+    <>
+      {before}
+      <RollingNumber value={value} locale={i18n.language} />
+      {after}
+    </>
+  );
 }
+
+const Han = ({ value }: { value: number }) => (
+  <NumberPhrase phrase="score.han" value={value} />
+);
+const Fu = ({ value }: { value: number }) => (
+  <NumberPhrase phrase="score.fu" value={value} />
+);
 
 function Payment({
   score,
@@ -33,34 +57,35 @@ function Payment({
   deposits: number;
   players: Players;
 }) {
-  const { t } = useTranslation();
-  const number = useNumberFormat();
   const { payment } = score;
   const lines =
     payment.type === "ron"
-      ? [t("score.payRon", { points: number(payment.points) })]
+      ? [{ phrase: "score.payRon", value: payment.points }]
       : payment.type === "all"
-        ? [t("score.payAll", { points: number(payment.points) })]
+        ? [{ phrase: "score.payAll", value: payment.points }]
         : [
-            t("score.payDealer", { points: number(payment.dealer) }),
-            t(players === 3 ? "score.payOther" : "score.payOthers", {
-              points: number(payment.others),
-            }),
+            { phrase: "score.payDealer", value: payment.dealer },
+            {
+              phrase: players === 3 ? "score.payOther" : "score.payOthers",
+              value: payment.others,
+            },
           ];
-  if (deposits > 0) {
-    lines.push(
-      `${lines.pop()} + ${t("score.deposits", { points: number(deposits) })}`
-    );
-  }
-  return lines.map((line) => (
+  return lines.map((line, index) => (
     <p
-      key={line}
+      // biome-ignore lint/suspicious/noArrayIndexKey: the number of a line rolls on when who pays changes
+      key={index}
       className={cn(
         "text-base wrap-anywhere text-neutral-500",
         isHuge(score) && "max-md:text-sm"
       )}
     >
-      {line}
+      <NumberPhrase {...line} />
+      {deposits > 0 && index === lines.length - 1 && (
+        <>
+          {" + "}
+          <NumberPhrase phrase="score.deposits" value={deposits} />
+        </>
+      )}
     </p>
   ));
 }
@@ -71,8 +96,8 @@ function Breakdown({
   items,
 }: {
   title: string;
-  total: string;
-  items: { key: string; label: React.ReactNode; value: string }[];
+  total: React.ReactNode;
+  items: { key: string; label: React.ReactNode; value: React.ReactNode }[];
 }) {
   return (
     <div className="min-w-0 flex-1">
@@ -112,9 +137,6 @@ function ScoreSummary({
   players: Players;
 }) {
   const { t } = useTranslation();
-  const number = useNumberFormat();
-  const han = (value: number) => t("score.han", { value });
-  const fu = (value: number) => t("score.fu", { value });
   const isYakuman = countsAsYakuman(score);
 
   return (
@@ -128,7 +150,7 @@ function ScoreSummary({
           isHuge(score) && "max-md:text-lg max-md:leading-6"
         )}
       >
-        {t("score.points", { points: number(score.total) })}
+        <NumberPhrase phrase="score.points" value={score.total} />
       </p>
       <div className="flex min-w-0 flex-1 basis-44 flex-col gap-0.5 text-right md:basis-52 lg:max-xl:basis-36">
         <p className="flex flex-wrap items-center justify-end gap-x-2 text-base font-semibold">
@@ -137,7 +159,7 @@ function ScoreSummary({
           </span>
           {!isYakuman && (
             <span>
-              {han(score.han)} {fu(score.fu)}
+              <Han value={score.han} /> <Fu value={score.fu} />
             </span>
           )}
           {score.limit !== "none" && (
@@ -159,9 +181,7 @@ function ScoreDetails({
   theme,
   tileColor,
 }: TileStyle & { score: Score }) {
-  const { t } = useTranslation();
-  const han = (value: number) => t("score.han", { value });
-  const fu = (value: number) => t("score.fu", { value });
+  const { t, i18n } = useTranslation();
   const isYakuman = countsAsYakuman(score);
   const rawFu = score.fuItems.reduce((sum, item) => sum + item.fu, 0);
 
@@ -169,21 +189,33 @@ function ScoreDetails({
     <div className="divide-border flex flex-col divide-y @lg:flex-1 @lg:flex-row @lg:divide-x @lg:divide-y-0">
       <Breakdown
         title={t("score.yakuList")}
-        total={isYakuman ? "" : han(score.han)}
+        total={!isYakuman && <Han value={score.han} />}
         items={score.yaku.map((item) => ({
           key: item.key,
           label: t(item.key),
-          value: !isYakuman
-            ? han(item.han)
-            : item.han > 13
-              ? t("score.multipleYakuman", { times: item.han / 13 })
-              : t("score.limit.yakuman"),
+          value: !isYakuman ? (
+            <Han value={item.han} />
+          ) : item.han > 13 ? (
+            t("score.multipleYakuman", { times: item.han / 13 })
+          ) : (
+            t("score.limit.yakuman")
+          ),
         }))}
       />
       {!isYakuman && (
         <Breakdown
           title={t("score.fuList")}
-          total={rawFu === score.fu ? fu(rawFu) : `${rawFu} → ${fu(score.fu)}`}
+          total={
+            <>
+              {rawFu !== score.fu && (
+                <>
+                  <RollingNumber value={rawFu} locale={i18n.language} />
+                  {" → "}
+                </>
+              )}
+              <Fu value={score.fu} />
+            </>
+          }
           items={score.fuItems.map((item, index) => ({
             key: `${item.type}-${item.tiles ?? ""}-${index}`,
             label: (
@@ -200,7 +232,7 @@ function ScoreDetails({
                 )}
               </>
             ),
-            value: fu(item.fu),
+            value: <Fu value={item.fu} />,
           }))}
         />
       )}
