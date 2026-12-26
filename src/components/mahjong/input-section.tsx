@@ -1,11 +1,49 @@
 import { XIcon } from "@phosphor-icons/react";
 import { Button } from "@rutopio/ui/button";
-import type { RefObject } from "react";
+import { type RefObject, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { YakuSelector } from "@/components/mahjong/yaku-selector";
 import { SegmentedTabs } from "@/components/ui/segmented-control";
+import { splitNotation } from "@/lib/mahjong-notation";
+import { cn } from "@/lib/utils";
 
 export type InputPanel = "keyboard" | "notation";
+
+// A textarea cannot space tiles apart, so its own text is transparent and a copy
+// behind it draws the characters and badges. Both must lay out text identically:
+// the letter spacing makes the room, and the copy only shifts characters with
+// `left`, which leaves line breaks and the caret alone.
+const inputTextClass =
+  "w-full p-4 pr-14 font-mono text-lg leading-7 tracking-[0.25em] whitespace-pre-wrap break-words [scrollbar-gutter:stable] lg:text-2xl lg:leading-9";
+
+/** All in em; LETTER_SPACING matches the tracking above. */
+const LETTER_SPACING = 0.25;
+const BADGE_GAP = 0.26;
+const BADGE_PADDING = 0.12;
+
+function TileBadge({ text }: { text: string }) {
+  const chars = [...text];
+  const middle = (chars.length - 1) / 2;
+  const free = chars.length * LETTER_SPACING - BADGE_GAP - BADGE_PADDING * 2;
+  const spacing = middle > 0 ? Math.max(0, free / (chars.length - 1)) : 0;
+  return (
+    <span className="bg-secondary rounded-lg box-decoration-clone shadow-[inset_0_0_0_0.13em_var(--background),inset_0_0_0_calc(0.13em+1px)_var(--border)]">
+      {chars.map((char, index) => (
+        <span
+          // biome-ignore lint/suspicious/noArrayIndexKey: characters have no identity beyond their position
+          key={index}
+          className="relative"
+          style={{
+            // Half the letter spacing centres each character in its own slot.
+            left: `${LETTER_SPACING / 2 + (middle - index) * (LETTER_SPACING - spacing)}em`,
+          }}
+        >
+          {char}
+        </span>
+      ))}
+    </span>
+  );
+}
 
 interface InputSectionProps {
   input: string;
@@ -27,20 +65,64 @@ export function InputSection({
   panel,
 }: InputSectionProps) {
   const { t } = useTranslation();
+  const text = input.replace(/\r\n?/g, "\n");
+  const badgesRef = useRef<HTMLDivElement>(null);
 
   return (
     <div className="has-[textarea:focus-visible]:ring-ring/50 @container flex w-full flex-col ring-inset has-[textarea:focus-visible]:ring-[3px] lg:shrink-0 lg:grow">
       <div className="relative flex w-full lg:grow">
+        {/* Gives the pane the height of the wrapped text, up to six lines. */}
+        <div
+          aria-hidden="true"
+          className={cn(
+            inputTextClass,
+            "invisible max-h-[calc(6lh+2rem)] overflow-hidden"
+          )}
+        >
+          {text || t("ui.placeholder")}
+          {"\u200b"}
+        </div>
+        <div
+          ref={badgesRef}
+          aria-hidden="true"
+          className={cn(
+            inputTextClass,
+            "pointer-events-none absolute inset-y-0 -left-[0.125em] overflow-hidden select-none forced-colors:hidden"
+          )}
+        >
+          {splitNotation(text).map((segment) =>
+            segment.isTile ? (
+              <TileBadge key={segment.start} text={segment.text} />
+            ) : (
+              <span
+                key={segment.start}
+                className="relative"
+                style={{ left: `${LETTER_SPACING / 2}em` }}
+              >
+                {segment.text}
+              </span>
+            )
+          )}
+          {/* A final line break only takes up a line when something follows it. */}
+          {"\u200b"}
+        </div>
         <textarea
           ref={textareaRef}
           placeholder={t("ui.placeholder")}
           aria-label={t("ui.placeholder")}
-          rows={Math.min(6, input.split(/\r\n?|\n/).length)}
-          className="min-h-12 w-full resize-none bg-transparent p-4 pr-14 font-mono text-lg leading-7 outline-none lg:text-2xl lg:leading-9"
+          className={cn(
+            inputTextClass,
+            "caret-foreground placeholder:text-muted-foreground selection:bg-primary/20 absolute inset-0 h-full resize-none bg-transparent text-transparent outline-none selection:text-transparent"
+          )}
           value={input}
           onChange={(e) => {
             onInputChange(e.target.value);
             onSelectionChange(e.target.selectionStart, e.target.selectionEnd);
+          }}
+          onScroll={(e) => {
+            if (badgesRef.current) {
+              badgesRef.current.scrollTop = e.currentTarget.scrollTop;
+            }
           }}
           onSelect={(e) =>
             onSelectionChange(
