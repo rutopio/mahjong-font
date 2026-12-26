@@ -7,17 +7,17 @@ import { cn } from "@/lib/utils";
 
 const NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 const MODIFIABLE_TILE_AT_END = /(?:0[mpsz]|[1-9][mps]|[1-7]z|5[mps]\*)$/i;
-// On phones the six rows share the height of the pane.
+// On phones the five rows share the height of the pane.
 // Cells have no border: the 1px gaps of the table show through as its lines.
 const CELL_CLASS =
-  "bg-background hover:bg-accent active:bg-foreground/10 *:transition-transform *:duration-150 *:ease-out active:*:scale-[0.96] active:duration-0 focus-visible:ring-ring/50 flex h-[clamp(2.5rem,(100cqh-6px)/6,3.75rem)] min-w-0 items-center justify-center transition-colors duration-150 outline-none focus-visible:ring-[3px] focus-visible:ring-inset md:h-16";
+  "bg-background hover:bg-accent active:bg-foreground/10 *:transition-transform *:duration-150 *:ease-out active:*:scale-[0.96] active:duration-0 focus-visible:ring-ring/50 flex h-[clamp(2.5rem,(100cqh-4px)/5,3.75rem)] min-w-0 items-center justify-center transition-colors duration-150 outline-none focus-visible:ring-[3px] focus-visible:ring-inset md:h-16";
 const CONTROL_CELL_CLASS = cn(
   CELL_CLASS,
-  "text-foreground disabled:bg-background flex-col gap-1.5 disabled:cursor-not-allowed disabled:*:opacity-40 max-md:gap-1"
+  "text-foreground disabled:bg-background flex-col gap-1.5 disabled:cursor-not-allowed disabled:*:opacity-40 max-md:gap-0.5"
 );
 const ROW_CLASS = "grid w-full grid-cols-10 gap-px";
 const CONTROL_LABEL_CLASS =
-  "text-center text-[11px] leading-tight wrap-anywhere lg:max-xl:text-xs xl:text-sm";
+  "text-center text-[11px] leading-tight wrap-anywhere max-md:text-[9px] max-md:leading-none max-md:tracking-tight max-[22rem]:text-[8px] lg:max-xl:text-xs xl:text-sm";
 const ROWS = [
   { labelKey: "tilePicker.honors", suit: "z", count: 7 },
   { labelKey: "tilePicker.characters", suit: "m", count: 9 },
@@ -106,7 +106,10 @@ function NotationButton({
       className={CONTROL_CELL_CLASS}
       onClick={() => onSelect(token)}
     >
-      <span aria-hidden="true" className="font-mono text-lg leading-none">
+      <span
+        aria-hidden="true"
+        className="font-mono text-lg leading-none max-md:text-sm max-md:leading-none"
+      >
         {symbol}
       </span>
       <span className={CONTROL_LABEL_CLASS}>{shortLabel}</span>
@@ -164,6 +167,7 @@ export function TilePicker({
 
   const fuuroButton = (
     <NotationButton
+      key="fuuro"
       token="-"
       symbol="−"
       label={t("tilePicker.fuuro")}
@@ -201,14 +205,18 @@ export function TilePicker({
         onSelect={onSelect}
       />
       <ActionButton
-        icon={<BackspaceIcon className="size-5" aria-hidden="true" />}
+        icon={
+          <BackspaceIcon className="size-5 max-md:size-4" aria-hidden="true" />
+        }
         label={t("tilePicker.removeLast")}
         shortLabel={t("tilePicker.removeLastShort")}
         disabled={cursorStart === 0 && cursorEnd === 0}
         onClick={onRemoveLast}
       />
       <ActionButton
-        icon={<KeyReturnIcon className="size-5" aria-hidden="true" />}
+        icon={
+          <KeyReturnIcon className="size-5 max-md:size-4" aria-hidden="true" />
+        }
         label={t("tilePicker.newLine")}
         shortLabel={t("tilePicker.newLine")}
         disabled={!input}
@@ -227,12 +235,7 @@ export function TilePicker({
             aria-label={t(row.labelKey)}
             className="min-w-0 border-0 p-0"
           >
-            <div
-              className={cn(
-                ROW_CLASS,
-                row.suit === "z" && "max-md:grid-cols-8"
-              )}
-            >
+            <div className={ROW_CLASS}>
               {NUMBERS.map((number) => {
                 if (row.suit === "z" && number === 8) {
                   return (
@@ -247,11 +250,7 @@ export function TilePicker({
                   );
                 }
                 if (row.suit === "z" && number === 9) {
-                  return (
-                    <div key="fuuro" className="contents max-md:hidden">
-                      {fuuroButton}
-                    </div>
-                  );
+                  return fuuroButton;
                 }
                 if (number > row.count) {
                   return (
@@ -282,7 +281,7 @@ export function TilePicker({
                 );
               })}
               {row.suit === "z" ? (
-                <div className="contents max-md:hidden">{kakanButton}</div>
+                kakanButton
               ) : (
                 <TileButton
                   tile={`5${row.suit}*`}
@@ -301,7 +300,7 @@ export function TilePicker({
           aria-label={t("notation.dice")}
           className="min-w-0 border-0 p-0"
         >
-          <div className={cn(ROW_CLASS, "max-md:grid-cols-6")}>
+          <div className={ROW_CLASS}>
             {NUMBERS.slice(0, 6).map((number) => {
               const tile = `${number}.`;
               return (
@@ -315,17 +314,9 @@ export function TilePicker({
                 />
               );
             })}
-            <div className="contents max-md:hidden">{editControls}</div>
-          </div>
-        </fieldset>
-        {/* Phones keep every editing key in one row that stays in reach. */}
-        <div className="bg-hairline sticky bottom-0 md:hidden">
-          <div className="grid w-full grid-cols-6 gap-px">
-            {fuuroButton}
-            {kakanButton}
             {editControls}
           </div>
-        </div>
+        </fieldset>
       </div>
     </section>
   );
