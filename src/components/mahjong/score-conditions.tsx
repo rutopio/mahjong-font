@@ -627,6 +627,16 @@ export function ScoreConditions({
           hint={t("score.openNoRiichi")}
           onSelect={(index) => set({ riichi: RIICHI[index] ?? "none" })}
         />
+        <div className={extraClass}>
+          {/* Games run east and south, with west as overtime; never north. */}
+          <ToggleCell
+            label={t("score.roundWind")}
+            showLabel
+            options={winds.slice(0, 3)}
+            selected={conditions.roundWind}
+            onSelect={(roundWind) => set({ roundWind })}
+          />
+        </div>
         <div className={cn("contents", isThree && extraClass)}>
           {/* East is the dealer's seat, so this and the dealer cell move together. */}
           <ToggleCell
@@ -638,14 +648,6 @@ export function ScoreConditions({
           />
         </div>
         <div className={extraClass}>
-          {/* Games run east and south, with west as overtime; never north. */}
-          <ToggleCell
-            label={t("score.roundWind")}
-            showLabel
-            options={winds.slice(0, 3)}
-            selected={conditions.roundWind}
-            onSelect={(roundWind) => set({ roundWind })}
-          />
           <CounterCell
             label={t("score.honba")}
             value={conditions.honba}
