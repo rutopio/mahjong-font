@@ -9,6 +9,7 @@
     "toolTitle": "麻雀牌図作成ツール",
     "placeholder": "改行すると牌譜を複数行で表示できます...",
     "clearInput": "入力をすべて消去",
+    "undo": "元に戻す",
     "examples": "使用例...",
     "previewAlign": "プレビューの配置",
     "alignLeft": "左揃え",

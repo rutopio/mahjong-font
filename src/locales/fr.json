@@ -9,6 +9,7 @@
     "toolTitle": "Générateur d'images de tuiles de mahjong",
     "placeholder": "Ajoutez des sauts de ligne pour afficher plusieurs rangées de tuiles...",
     "clearInput": "Tout effacer",
+    "undo": "Annuler",
     "examples": "Exemples...",
     "previewAlign": "Alignement de l'aperçu",
     "alignLeft": "Aligner à gauche",

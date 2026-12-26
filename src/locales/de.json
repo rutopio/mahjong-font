@@ -9,6 +9,7 @@
     "toolTitle": "Mahjong-Stein-Bildgenerator",
     "placeholder": "Mit Zeilenumbrüchen mehrere Steinreihen anzeigen...",
     "clearInput": "Alles löschen",
+    "undo": "Rückgängig",
     "examples": "Beispiele...",
     "previewAlign": "Ausrichtung der Vorschau",
     "alignLeft": "Linksbündig",

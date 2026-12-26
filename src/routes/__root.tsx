@@ -105,7 +105,7 @@ function RootComponent() {
   if (entryPage !== null && entryPage !== page) setEntryPage(null);
   return (
     <I18nProvider>
-      <div className="bg-frame relative flex h-dvh flex-col md:px-12 md:pb-12">
+      <div className="bg-frame relative flex h-dvh flex-col md:px-14 md:pb-14">
         <a
           href="#main-content"
           className="focus:bg-background focus:outline-ring sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:px-3 focus:py-2 focus:outline-2"

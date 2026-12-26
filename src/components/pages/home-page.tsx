@@ -1,5 +1,5 @@
 import { Tabs } from "@base-ui/react/tabs";
-import { CircleNotchIcon } from "@phosphor-icons/react";
+import { ArrowUUpLeftIcon, CircleNotchIcon } from "@phosphor-icons/react";
 import { Button } from "@rutopio/ui/button";
 import { FluidHoverControls } from "@rutopio/ui/fluid-hover-controls";
 import { ScrollArea } from "@rutopio/ui/scroll-area";
@@ -26,11 +26,7 @@ import {
   removeNotationAtSelection,
 } from "@/lib/mahjong-notation";
 import type { TileAlign } from "@/lib/render-tile-svg";
-import {
-  arrangeInput,
-  forPlayers,
-  INITIAL_SCORE_SETTINGS,
-} from "@/lib/score-input";
+import { arrangeInput, forPlayers } from "@/lib/score-input";
 import { textActionClass } from "@/lib/text-action";
 import { cn } from "@/lib/utils";
 
@@ -42,9 +38,18 @@ export function HomePage() {
   const {
     input,
     setInput,
+    typeInput,
+    undo,
+    canUndo,
     selectedOption,
     players,
     setPlayers,
+    panel,
+    setPanel,
+    settings,
+    setScoreSettings,
+    resetScore,
+    scoreParam,
     theme,
     setTheme,
     setRedIndicator,
@@ -52,9 +57,7 @@ export function HomePage() {
     setTileColor,
     handleOptionChange,
   } = useMahjongState();
-  const [panel, setPanel] = useState<InputPanel>("keyboard");
-  const [savedSettings, setScoreSettings] = useState(INITIAL_SCORE_SETTINGS);
-  const scoreSettings = forPlayers(savedSettings, players);
+  const scoreSettings = forPlayers(settings, players);
   const [align, setAlign] = useState<TileAlign>("left");
   const [selection, setSelection] = useState<NotationSelection | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -82,7 +85,7 @@ export function HomePage() {
 
   const handleInputChange = (value: string) => {
     setSelection(null);
-    setInput(value);
+    typeInput(value);
   };
 
   const cursorStart = selection?.start ?? input.length;
@@ -91,7 +94,6 @@ export function HomePage() {
   // While scoring, the hand is shown, saved and shared with its winning tile
   // set apart.
   const isScoring = panel === "score";
-  const resetScore = () => setScoreSettings(INITIAL_SCORE_SETTINGS);
   const resultText = isScoring
     ? arrangeInput(input, scoreSettings)
     : expandMahjongNotation(input);
@@ -139,20 +141,22 @@ export function HomePage() {
             align={align}
           />
 
-          <div className="flex w-full flex-wrap items-center gap-2">
-            {/* Always render to reserve layout space so the centered column does not
-              shift when the buttons appear; hide it until there is input. */}
-            <div
-              className={input ? undefined : "invisible"}
-              aria-hidden={!input}
-            >
-              <ActionButtons
-                text={resultText}
-                isRearranged={isScoring}
-                theme={theme}
-                tileColor={tileColor}
-              />
-            </div>
+          {/* In the bottom page margin; without one, below the preview, where it
+              keeps its space while hidden so that the preview does not shift. */}
+          <div
+            className={cn(
+              "flex w-full items-center md:fixed md:right-14 md:bottom-0 md:z-20 md:h-14 md:w-auto md:px-2",
+              !input && "invisible"
+            )}
+            aria-hidden={!input}
+          >
+            <ActionButtons
+              text={resultText}
+              isRearranged={isScoring}
+              scoreParam={scoreParam}
+              theme={theme}
+              tileColor={tileColor}
+            />
           </div>
         </div>
       </section>
@@ -242,7 +246,7 @@ export function HomePage() {
 
       {/* In the bottom page margin; without one, the panel has its own button. */}
       {isScoring && (
-        <div className="fixed bottom-0 left-12 z-20 flex h-12 items-center px-2 max-md:hidden">
+        <div className="fixed bottom-0 left-14 z-20 flex h-14 items-center px-2 max-md:hidden lg:right-1/2 lg:left-auto">
           <FluidHoverControls
             compact
             label={t("score.conditions")}
@@ -258,6 +262,29 @@ export function HomePage() {
           </FluidHoverControls>
         </div>
       )}
+
+      {/* In the left page margin, level with the input. */}
+      <div className="fixed top-14 left-0 z-20 flex w-14 justify-center pt-3 max-md:hidden">
+        <FluidHoverControls
+          compact
+          label={t("ui.undo")}
+          className="base-site-header-actions"
+        >
+          <Button
+            variant="ghost"
+            className={cn(textActionClass, "w-11 px-0 [&_svg]:size-5")}
+            disabled={!canUndo}
+            aria-label={t("ui.undo")}
+            title={t("ui.undo")}
+            onClick={() => {
+              setSelection(null);
+              undo();
+            }}
+          >
+            <ArrowUUpLeftIcon aria-hidden="true" />
+          </Button>
+        </FluidHoverControls>
+      </div>
     </div>
   );
 }

@@ -9,6 +9,7 @@
     "toolTitle": "Gerador de imagens de pedras de mahjong",
     "placeholder": "Use quebras de linha para mostrar várias filas de peças...",
     "clearInput": "Limpar tudo",
+    "undo": "Desfazer",
     "examples": "Exemplos...",
     "previewAlign": "Alinhamento da pré-visualização",
     "alignLeft": "Alinhar à esquerda",

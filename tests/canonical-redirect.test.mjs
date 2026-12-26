@@ -27,6 +27,8 @@ const unusedExports = [
   "isValidImageTile",
   "decodeFromQuery",
   "encodeToQuery",
+  "encodePageQuery",
+  "readScoreParam",
   "HREFLANG",
   "imageAltFor",
   "localeForPath",

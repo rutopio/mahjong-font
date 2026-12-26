@@ -51,3 +51,17 @@ export function decodeFromQuery(
 
   return { input: input ?? DEFAULT_INPUT, theme: resolvedTheme, tileColor };
 }
+
+const SCORE_VALUE = /^[\w.]{1,200}$/;
+
+/** The points settings of a generator link, still encoded. */
+export function readScoreParam(search: string): string | undefined {
+  const value = new URLSearchParams(search).get("score");
+  return value && SCORE_VALUE.test(value) ? value : undefined;
+}
+
+/** The query of a generator page; images leave the points out. */
+export function encodePageQuery(state: MahjongUrlState, score?: string) {
+  const query = encodeToQuery(state);
+  return score ? `${query}&score=${score}` : query;
+}

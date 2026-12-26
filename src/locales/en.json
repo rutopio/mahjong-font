@@ -9,6 +9,7 @@
     "toolTitle": "Mahjong Tile Image Generator",
     "placeholder": "Add line breaks to display multiple rows of tiles...",
     "clearInput": "Clear all input",
+    "undo": "Undo",
     "examples": "Examples...",
     "previewAlign": "Preview alignment",
     "alignLeft": "Align left",

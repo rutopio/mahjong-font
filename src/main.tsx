@@ -10,14 +10,19 @@ import {
   resolveRoute,
 } from "../functions/seo-meta";
 import { App, createAppRouter } from "./app";
-import { getInitialState } from "./hooks/use-mahjong-state";
+import { getInitialState, scoreParamOf } from "./hooks/use-mahjong-state";
 import { replayEarlyInput, whenInputSettles } from "./lib/early-input";
 import { loadLanguage } from "./lib/i18n";
 import { isValidImageTile } from "./lib/image-input";
 import { localeByCode, localeForPath, stripLocale } from "./lib/locale";
 import { expandMahjongNotation } from "./lib/mahjong-notation";
 import { loadTilesData } from "./lib/tiles-data";
-import { decodeFromQuery, encodeToQuery } from "./lib/url-state";
+import {
+  decodeFromQuery,
+  encodePageQuery,
+  encodeToQuery,
+  readScoreParam,
+} from "./lib/url-state";
 
 const { pathname } = window.location;
 const entryState =
@@ -28,7 +33,7 @@ if (entryState) {
   window.history.replaceState(
     window.history.state,
     "",
-    `${pathname}?${encodeToQuery(entryState)}${window.location.hash}`
+    `${pathname}?${encodePageQuery(entryState, scoreParamOf(entryState))}${window.location.hash}`
   );
 }
 
@@ -50,7 +55,7 @@ function syncMetadata(pathname: string) {
   const imageAlt = imageAltFor(route.lang, imageState.input);
   const pageUrl =
     route.page === "home" && window.location.search
-      ? `${canonical}?${encodeToQuery(state)}`
+      ? `${canonical}?${encodePageQuery(state, readScoreParam(window.location.search))}`
       : canonical;
   const setContent = (selector: string, value: string) => {
     document

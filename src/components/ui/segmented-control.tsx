@@ -1,5 +1,7 @@
 import { Tabs } from "@base-ui/react/tabs";
-import { type ReactNode, useId } from "react";
+import { FluidHoverHighlight } from "@rutopio/ui/fluid-hover-highlight";
+import { useFluidHover } from "@rutopio/ui/use-fluid-hover";
+import { type ReactNode, useId, useLayoutEffect, useRef } from "react";
 
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { cn } from "@/lib/utils";
@@ -34,12 +36,16 @@ const itemClass =
 function Thumb<T extends string>({
   options,
   value,
-}: Pick<SegmentedProps<T>, "options" | "value">) {
+  className,
+}: Pick<SegmentedProps<T>, "options" | "value"> & { className?: string }) {
   const index = options.findIndex((option) => option.value === value);
   return (
     <span
       aria-hidden="true"
-      className="bg-background group-has-focus-visible/segmented:ring-ring/50 absolute inset-y-0 left-0 rounded-md shadow-sm transition-[translate] duration-200 ease-out group-has-focus-visible/segmented:ring-[3px] motion-reduce:transition-none"
+      className={cn(
+        "bg-background group-has-focus-visible/segmented:ring-ring/50 absolute inset-y-0 left-0 rounded-md shadow-sm transition-[translate] duration-200 ease-out group-has-focus-visible/segmented:ring-[3px] motion-reduce:transition-none",
+        className
+      )}
       style={{
         width: `${100 / options.length}%`,
         translate: `${index * 100}%`,
@@ -90,7 +96,10 @@ export function SegmentedControl<T extends string>({
   );
 }
 
-/** Switches panels; render inside a `Tabs.Root` controlled by the same value. */
+/**
+ * Switches panels; render inside a `Tabs.Root` controlled by the same value.
+ * On large screens it sits in the page margin and looks like the navbar there.
+ */
 export function SegmentedTabs<T extends string>({
   "aria-label": ariaLabel,
   options,
@@ -98,10 +107,37 @@ export function SegmentedTabs<T extends string>({
   earlyAction,
   itemClassName,
 }: SegmentedProps<T>) {
+  const listRef = useRef<HTMLDivElement>(null);
+  const hover = useFluidHover(listRef, {
+    axis: "x",
+    nearest: true,
+    gapClick: false,
+  });
+  const { registerItem } = hover;
+  const count = options.length;
+  useLayoutEffect(() => {
+    const tabs = listRef.current?.querySelectorAll<HTMLElement>("[role=tab]");
+    for (let index = 0; index < count; index++) {
+      registerItem(index, tabs?.[index] ?? null);
+    }
+    return () => {
+      for (let index = 0; index < count; index++) registerItem(index, null);
+    };
+  }, [count, registerItem]);
+
   return (
-    <div className={trackClass}>
-      <Tabs.List aria-label={ariaLabel} className={listClass}>
-        <Thumb options={options} value={value} />
+    <div className={cn(trackClass, "lg:bg-transparent lg:p-0")}>
+      <Tabs.List
+        ref={listRef}
+        aria-label={ariaLabel}
+        className={cn(listClass, "lg:auto-cols-auto lg:gap-2")}
+        {...hover.handlers}
+      >
+        <Thumb className="lg:hidden" options={options} value={value} />
+        <FluidHoverHighlight
+          className="rounded-lg max-lg:hidden"
+          hover={hover}
+        />
         {options.map((option) => (
           <Tabs.Tab
             key={option.value}
@@ -109,7 +145,12 @@ export function SegmentedTabs<T extends string>({
             data-early-action={earlyAction && `${earlyAction}-${option.value}`}
             aria-label={option.icon ? option.label : undefined}
             title={option.icon ? option.label : undefined}
-            className={cn(itemClass, itemClassName)}
+            className={cn(
+              itemClass,
+              // Translucent, so the sliding highlight still shows on the current tab.
+              "lg:text-foreground lg:data-active:bg-foreground/6 lg:focus-visible:outline-ring lg:rounded-lg lg:focus-visible:outline-2",
+              itemClassName
+            )}
           >
             {option.icon ?? option.label}
           </Tabs.Tab>

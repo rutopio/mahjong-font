@@ -17,7 +17,6 @@ import { openShareWindow, usePageShare } from "@rutopio/ui/page-share";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { textActionClass } from "@/lib/text-action";
-import { cn } from "@/lib/utils";
 
 export function ApiShareButton() {
   const { t } = useTranslation();
@@ -29,11 +28,7 @@ export function ApiShareButton() {
 
   return (
     <>
-      <Button
-        variant="ghost"
-        className={cn(textActionClass, "max-md:h-9")}
-        onClick={share}
-      >
+      <Button variant="ghost" className={textActionClass} onClick={share}>
         {t("share.share")}
       </Button>
 

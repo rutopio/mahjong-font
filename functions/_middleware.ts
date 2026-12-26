@@ -2,7 +2,12 @@
 
 import { isValidImageTile } from "../src/lib/image-input";
 import { OG_HEIGHT, OG_WIDTH } from "../src/lib/render-og-image";
-import { decodeFromQuery, encodeToQuery } from "../src/lib/url-state";
+import {
+  decodeFromQuery,
+  encodePageQuery,
+  encodeToQuery,
+  readScoreParam,
+} from "../src/lib/url-state";
 import {
   HREFLANG,
   imageAltFor,
@@ -87,7 +92,7 @@ export const onRequest: PagesFunction = async ({ request, next }) => {
   const isContentPage = route.page !== "home";
 
   const state = decodeFromQuery(isContentPage ? "" : url.search);
-  const query = encodeToQuery(state);
+  const query = encodePageQuery(state, readScoreParam(url.search));
   const imageState = isValidImageTile(state.input)
     ? state
     : decodeFromQuery("");

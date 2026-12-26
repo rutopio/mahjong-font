@@ -1,11 +1,24 @@
 import { useMountEffect } from "@rutopio/ui/use-mount-effect";
 import { useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
+import type { InputPanel } from "@/components/mahjong/input-section";
 import { yakuExamples } from "@/lib/constants";
 import { expandMahjongNotation } from "@/lib/mahjong-notation";
+import {
+  readSavedRules,
+  type SavedRules,
+  withChangedRules,
+  writeSavedRules,
+} from "@/lib/saved-rules";
 import type { Players } from "@/lib/score-hand";
-import { decodeFromQuery, encodeToQuery } from "@/lib/url-state";
+import { INITIAL_SCORE_SETTINGS, type ScoreSettings } from "@/lib/score-input";
+import { decodeScore, encodeScore } from "@/lib/score-url";
+import {
+  decodeFromQuery,
+  encodePageQuery,
+  readScoreParam,
+} from "@/lib/url-state";
 
 const findMatchingOption = (inputValue: string, players: Players): string => {
   for (const [key, value] of Object.entries(yakuExamples[players].values)) {
@@ -26,30 +39,75 @@ function readRedIndicatorPreference() {
   }
 }
 
-export const getInitialState = () => {
-  if (typeof window === "undefined") return decodeFromQuery("");
-  const initial = decodeFromQuery(window.location.search);
-  if (new URLSearchParams(window.location.search).has("theme")) return initial;
+/** What undo brings back; colors and tabs are quick to change by hand. */
+interface Snapshot {
+  input: string;
+  players: Players;
+  settings: ScoreSettings;
+  savedRules: SavedRules;
+}
+
+interface GeneratorState extends Snapshot {
+  theme: string;
+  tileColor: string;
+  panel: InputPanel;
+}
+
+const MAX_UNDO = 100;
+/** Typing without a longer pause is undone in one go. */
+const TYPING_PAUSE_MS = 1000;
+
+function readTiles(search: string) {
+  const initial = decodeFromQuery(search);
+  if (new URLSearchParams(search).has("theme")) return initial;
   return readRedIndicatorPreference()
     ? { ...initial, theme: "colorful-dots" }
     : initial;
-};
+}
 
-// A shared URL's explicit theme takes priority over the saved preference.
+export function getInitialState(): GeneratorState {
+  const isBrowser = typeof window !== "undefined";
+  const search = isBrowser ? window.location.search : "";
+  const tiles = isBrowser ? readTiles(search) : decodeFromQuery("");
+  const savedRules = isBrowser ? readSavedRules() : {};
+  const { isScoring, players, settings } = decodeScore(
+    readScoreParam(search) ?? "",
+    tiles.input,
+    { ...INITIAL_SCORE_SETTINGS.conditions.rules, ...savedRules }
+  );
+  return {
+    ...tiles,
+    players,
+    settings,
+    savedRules,
+    panel: isScoring ? "score" : "keyboard",
+  };
+}
+
+export const scoreParamOf = ({
+  panel,
+  players,
+  settings,
+  input,
+}: GeneratorState) =>
+  encodeScore({ isScoring: panel === "score", players, settings }, input);
+
+// A shared URL's explicit theme and rules take priority over saved preferences.
 export function useMahjongState() {
   const navigate = useNavigate();
   const [state, setState] = useState(getInitialState);
-  const { input, theme, tileColor } = state;
+  const { input, theme, tileColor, players, settings, panel } = state;
+  const [past, setPast] = useState<Snapshot[]>([]);
+  const lastTyped = useRef(0);
   const [redIndicatorEnabled, setRedIndicatorEnabled] = useState(
     () =>
       theme === "colorful-dots" ||
       (theme === "monochrome" && readRedIndicatorPreference())
   );
-  const [players, setPlayersState] = useState<Players>(4);
   const selectedOption = findMatchingOption(input, players);
 
-  const syncUrl = (next: typeof state) => {
-    const encoded = encodeToQuery(next);
+  const syncUrl = (next: GeneratorState) => {
+    const encoded = encodePageQuery(next, scoreParamOf(next));
     const current = window.location.search.slice(1);
     if (current !== encoded) {
       const url = `${window.location.pathname}?${encoded}${window.location.hash}`;
@@ -57,19 +115,53 @@ export function useMahjongState() {
     }
   };
 
-  const update = (next: typeof state) => {
+  const update = (change: Partial<GeneratorState>) => {
+    const next = { ...state, ...change };
     setState(next);
     syncUrl(next);
+    if (next.savedRules !== state.savedRules) writeSavedRules(next.savedRules);
+  };
+
+  /** An update that undo can take back. */
+  const edit = (change: Partial<Snapshot>, isTyping = false) => {
+    const now = Date.now();
+    const continues = isTyping && now - lastTyped.current < TYPING_PAUSE_MS;
+    lastTyped.current = isTyping ? now : 0;
+    if (!continues) {
+      const { savedRules } = state;
+      setPast([
+        ...past.slice(1 - MAX_UNDO),
+        { input, players, settings, savedRules },
+      ]);
+    }
+    update(change);
+  };
+
+  const undo = () => {
+    const previous = past.at(-1);
+    if (!previous) return;
+    lastTyped.current = 0;
+    setPast(past.slice(0, -1));
+    // Show the points when nothing else changes, or undo would seem to do nothing.
+    const isScoreOnly =
+      previous.input === input && previous.players === players;
+    update({ ...previous, panel: isScoreOnly ? "score" : panel });
   };
 
   useMountEffect(() => {
     syncUrl(state);
   });
 
-  const setInput = (value: string) => update({ ...state, input: value });
+  const setInput = (value: string) => {
+    if (value !== input) edit({ input: value });
+  };
+  const typeInput = (value: string) => {
+    // Clearing or replacing much at once is a step of its own.
+    const isTyping = value !== "" && Math.abs(value.length - input.length) <= 2;
+    if (value !== input) edit({ input: value }, isTyping);
+  };
   const setTheme = (value: string) =>
     update({
-      ...state,
       theme:
         value === "colorful" && redIndicatorEnabled ? "colorful-dots" : value,
     });
@@ -80,33 +172,57 @@ export function useMahjongState() {
     } catch {
       // The switch still works when browser storage is unavailable.
     }
-    update({ ...state, theme: enabled ? "colorful-dots" : "colorful" });
+    update({ theme: enabled ? "colorful-dots" : "colorful" });
   };
-  const setTileColor = (value: string) =>
-    update({ ...state, tileColor: value });
+  const setTileColor = (value: string) => update({ tileColor: value });
+  const setPanel = (value: InputPanel) => update({ panel: value });
 
-  const showExample = (key: string, count: Players) => {
+  const setScoreSettings = (next: ScoreSettings) =>
+    edit({
+      settings: next,
+      savedRules: withChangedRules(
+        state.savedRules,
+        settings.conditions.rules,
+        next.conditions.rules
+      ),
+    });
+  const resetScore = () =>
+    edit({ settings: INITIAL_SCORE_SETTINGS, savedRules: {} });
+
+  const exampleInput = (key: string, count: Players) => {
     const example = yakuExamples[count].values[key];
-    if (example !== undefined) setInput(expandMahjongNotation(example));
+    return example === undefined ? input : expandMahjongNotation(example);
   };
-  const handleOptionChange = (value: string) => showExample(value, players);
+  const handleOptionChange = (value: string) =>
+    setInput(exampleInput(value, players));
   /** An example becomes its counterpart; a hand of the user's own stays. */
   const setPlayers = (next: Players) => {
-    setPlayersState(next);
-    if (!selectedOption) return;
-    const { values } = yakuExamples[next];
-    showExample(
-      selectedOption in values ? selectedOption : "yaku.one_han.tanyao",
-      next
-    );
+    if (next === players) return;
+    const counterpart =
+      selectedOption in yakuExamples[next].values
+        ? selectedOption
+        : "yaku.one_han.tanyao";
+    edit({
+      players: next,
+      input: selectedOption ? exampleInput(counterpart, next) : input,
+    });
   };
 
   return {
     input,
     setInput,
+    typeInput,
+    undo,
+    canUndo: past.length > 0,
     selectedOption,
     players,
     setPlayers,
+    panel,
+    setPanel,
+    settings,
+    setScoreSettings,
+    resetScore,
+    scoreParam: scoreParamOf(state),
     theme,
     setTheme,
     setRedIndicator,

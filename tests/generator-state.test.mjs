@@ -5,6 +5,38 @@ import { Window } from "happy-dom";
 import * as React from "react";
 import { loadSource } from "./helpers/load-source.mjs";
 
+const libSource = (path, imports, globals) =>
+  loadSource(new URL(`../src/lib/${path}`, import.meta.url), {
+    imports,
+    globals,
+  });
+
+async function scoreModules(window) {
+  const notation = await libSource("mahjong-notation.ts");
+  const hand = await libSource("score-hand.ts", {
+    "./mahjong-notation": notation,
+  });
+  const score = await libSource("score.ts", { "./score-hand": hand });
+  const input = await libSource("score-input.ts", {
+    "./mahjong-notation": notation,
+    "./score": score,
+    "./score-hand": hand,
+  });
+  return {
+    "@/lib/saved-rules": await libSource(
+      "saved-rules.ts",
+      { "./score": score },
+      { window }
+    ),
+    "@/lib/score-input": input,
+    "@/lib/score-url": await libSource("score-url.ts", {
+      "./score": score,
+      "./score-hand": hand,
+      "./score-input": input,
+    }),
+  };
+}
+
 function Probe({ useValue, publish }) {
   publish(useValue());
   return null;
@@ -44,6 +76,7 @@ test("a first visit without a query string syncs the default state into the URL"
         "@/lib/constants": constants,
         "@/lib/mahjong-notation": notation,
         "@/lib/url-state": urlState,
+        ...(await scoreModules(window)),
       },
     }
   );
@@ -103,6 +136,7 @@ test("clearing the generator updates its URL and an explicit empty value round-t
         "@/lib/constants": constants,
         "@/lib/mahjong-notation": notation,
         "@/lib/url-state": urlState,
+        ...(await scoreModules(window)),
       },
     }
   );
@@ -177,6 +211,7 @@ test("red indicator preference persists while explicit URL themes take priority"
         "@/lib/constants": constants,
         "@/lib/mahjong-notation": notation,
         "@/lib/url-state": urlState,
+        ...(await scoreModules(window)),
       },
     }
   );
@@ -227,4 +262,178 @@ test("red indicator preference persists while explicit URL themes take priority"
   } finally {
     await window.happyDOM.abort();
   }
+});
+
+async function mountGenerator(window) {
+  Object.assign(globalThis, {
+    window,
+    document: window.document,
+    IS_REACT_ACT_ENVIRONMENT: true,
+  });
+  const { createRoot } = await import("react-dom/client");
+  const constants = await libSource("constants.ts");
+  const { useMahjongState } = await loadSource(
+    new URL("../src/hooks/use-mahjong-state.ts", import.meta.url),
+    {
+      globals: { window },
+      imports: {
+        react: React,
+        "@rutopio/ui/use-mount-effect": { useMountEffect },
+        "@tanstack/react-router": {
+          useNavigate:
+            () =>
+            ({ href }) =>
+              window.history.replaceState(null, "", href),
+        },
+        "@/lib/constants": constants,
+        "@/lib/mahjong-notation": await libSource("mahjong-notation.ts"),
+        "@/lib/url-state": await libSource("url-state.ts", {
+          "./constants": constants,
+        }),
+        ...(await scoreModules(window)),
+      },
+    }
+  );
+  const root = createRoot(document.createElement("div"));
+  const latest = {};
+  await React.act(() =>
+    root.render(
+      React.createElement(Probe, {
+        useValue: useMahjongState,
+        publish: (state) => {
+          latest.state = state;
+        },
+      })
+    )
+  );
+  return { root, latest, act: (run) => React.act(() => run(latest.state)) };
+}
+
+const withConditions = (settings, change) => ({
+  ...settings,
+  conditions: { ...settings.conditions, ...change },
+});
+
+test("a link carries the points settings, and undo takes changes back", async () => {
+  const window = new Window({
+    url: "https://mahjong.chingru.com/?tile=1m9m&theme=color",
+  });
+  const { root, latest, act } = await mountGenerator(window);
+  const param = () => new URLSearchParams(window.location.search).get("score");
+  try {
+    assert.equal(param(), null);
+    await act((s) => s.setPanel("score"));
+    await act((s) =>
+      s.setScoreSettings({
+        input: "1m9m",
+        row: 0,
+        winningTile: 8,
+        conditions: {
+          ...s.settings.conditions,
+          tsumo: true,
+          riichi: "double",
+          seatWind: 0,
+          honba: 2,
+          riichiSticks: 1,
+          doraIndicators: [0, 27],
+          rules: { ...s.settings.conditions.rules, openTanyao: false },
+        },
+      })
+    );
+    const shared = latest.state.settings;
+    const link = window.location.href;
+    assert.equal(param(), "tab.tsumo.double.s0.h2.k1.d1m1z.w9m.o0001011");
+
+    // Undo restores the settings, the remembered rules and the URL.
+    await act((s) => s.undo());
+    assert.equal(latest.state.settings.conditions.tsumo, false);
+    assert.equal(window.localStorage.getItem("mahjong-score-rules"), "{}");
+    assert.equal(param(), "tab.o0101011");
+    assert.equal(latest.state.canUndo, false);
+
+    const other = new Window({ url: link });
+    const copy = await mountGenerator(other);
+    assert.deepEqual(
+      structuredClone(copy.latest.state.settings),
+      structuredClone(shared)
+    );
+    assert.equal(copy.latest.state.panel, "score");
+    // Rules from someone else's link are not remembered.
+    assert.equal(other.localStorage.getItem("mahjong-score-rules"), null);
+    await React.act(() => copy.root.unmount());
+    await other.happyDOM.abort();
+  } finally {
+    await React.act(() => root.unmount());
+    await window.happyDOM.abort();
+  }
+});
+
+test("quick typing is one undo step, clearing is its own", async () => {
+  const window = new Window({
+    url: "https://mahjong.chingru.com/?tile=&theme=color",
+  });
+  const { root, latest, act } = await mountGenerator(window);
+  try {
+    for (const value of ["1", "1m", "1m2", "1m2m", ""])
+      await act((s) => s.typeInput(value));
+    await act((s) => s.undo());
+    assert.equal(latest.state.input, "1m2m");
+    await act((s) => s.setPlayers(3));
+    await act((s) => s.undo());
+    assert.equal(latest.state.players, 4);
+    await act((s) => s.undo());
+    assert.equal(latest.state.input, "");
+  } finally {
+    await React.act(() => root.unmount());
+    await window.happyDOM.abort();
+  }
+});
+
+test("changed rules are remembered, but a mangled link is not trusted", async () => {
+  const window = new Window({
+    url: "https://mahjong.chingru.com/?tile=1m&theme=color",
+  });
+  const first = await mountGenerator(window);
+  await first.act((s) =>
+    s.setScoreSettings(
+      withConditions(s.settings, {
+        rules: {
+          ...s.settings.conditions.rules,
+          roundUpMangan: true,
+          noLimit: true,
+        },
+      })
+    )
+  );
+  assert.equal(
+    window.localStorage.getItem("mahjong-score-rules"),
+    '{"roundUpMangan":true}'
+  );
+  await React.act(() => first.root.unmount());
+
+  window.history.replaceState(
+    null,
+    "",
+    "/?tile=1m&theme=color&score=p3.s9.n99.d5m9z1m.h100.wxx.zzz"
+  );
+  const second = await mountGenerator(window);
+  const { players, settings } = second.latest.state;
+  const { conditions } = settings;
+  assert.equal(players, 3);
+  assert.equal(conditions.rules.roundUpMangan, true);
+  assert.equal(conditions.rules.noLimit, false);
+  assert.equal(conditions.seatWind, 2);
+  assert.equal(conditions.kita, 4);
+  assert.equal(conditions.honba, 0);
+  assert.deepEqual([...conditions.doraIndicators], [0]);
+  assert.equal(settings.winningTile, null);
+
+  await second.act((s) => s.resetScore());
+  assert.equal(
+    second.latest.state.settings.conditions.rules.roundUpMangan,
+    false
+  );
+  assert.equal(window.localStorage.getItem("mahjong-score-rules"), "{}");
+  await React.act(() => second.root.unmount());
+  await window.happyDOM.abort();
 });

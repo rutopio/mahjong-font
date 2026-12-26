@@ -67,6 +67,11 @@ test("copy link feedback waits for success, reports failure and renews expiry", 
           ].map((name) => [name, Empty])
         ),
         "@rutopio/ui/button": { Button },
+        "@rutopio/ui/fluid-hover-controls": {
+          FluidHoverControls: Box,
+        },
+        "@/lib/text-action": { textActionClass: "" },
+        "@/lib/utils": { cn: () => "" },
         "@rutopio/ui/dialog": Object.fromEntries(
           [
             "Dialog",
@@ -94,7 +99,7 @@ test("copy link feedback waits for success, reports failure and renews expiry", 
           downloadSvg() {},
         },
         "@/lib/url-state": {
-          encodeToQuery: ({ input }) => `tile=${input}`,
+          encodePageQuery: ({ input }, score) => `tile=${input}&score=${score}`,
         },
       },
     }
@@ -136,12 +141,13 @@ test("copy link feedback waits for success, reports failure and renews expiry", 
           theme: "colorful",
           tileColor: "#123456",
           isRearranged: true,
+          scoreParam: "tab.w1m",
         })
       )
     );
     await React.act(() => button.click());
     await React.act(async () => pending.resolve());
-    assert.equal(new URL(copiedUrl).search, "?tile=2m_1m");
+    assert.equal(new URL(copiedUrl).search, "?tile=2m_1m&score=tab.w1m");
     await React.act(() => root.unmount());
     assert.equal(timers.size, 0);
   } finally {

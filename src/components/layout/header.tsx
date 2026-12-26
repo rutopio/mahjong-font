@@ -50,7 +50,7 @@ const GITHUB_LABEL: Record<Locale, string> = {
 
 // Slim bar in the top page margin; the shared header's own top space is removed.
 const barClass =
-  "font-heading border-border relative z-20 h-12 shrink-0 border-b px-2 md:border-b-0 [&>nav]:h-full [&>nav]:pt-0 sm:[&>nav]:pt-0";
+  "font-heading border-border relative z-20 h-12 shrink-0 md:h-14 border-b px-2 md:border-b-0 [&>nav]:h-full [&>nav]:pt-0 sm:[&>nav]:pt-0";
 
 export function Header() {
   const { t } = useTranslation();
@@ -202,7 +202,7 @@ export function Header() {
                 className={cn(
                   props.className,
                   // Translucent, so the sliding highlight still shows on the current page.
-                  "md:aria-[current=page]:bg-foreground/6 md:h-7 md:px-2.5 md:text-sm"
+                  "md:aria-[current=page]:bg-foreground/6 md:h-9 md:px-3 md:text-base"
                 )}
               >
                 {props.children}
@@ -265,7 +265,11 @@ export function Header() {
 
           <LanguageToggle
             // As much space around the icon as around the text buttons.
-            className={isNarrowViewport ? undefined : "h-7 w-9 rounded-lg"}
+            className={
+              isNarrowViewport
+                ? undefined
+                : "h-9 w-11 rounded-lg [&_svg]:size-5"
+            }
             label={t("ui.language")}
             current={language}
             options={languages.map((lang) => ({

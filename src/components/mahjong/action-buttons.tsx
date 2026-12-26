@@ -15,6 +15,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@rutopio/ui/dialog";
+import { FluidHoverControls } from "@rutopio/ui/fluid-hover-controls";
 import { useMountEffect } from "@rutopio/ui/use-mount-effect";
 import { lazy, Suspense, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -27,7 +28,9 @@ import {
   shareToThreads,
   shareToX,
 } from "@/lib/share-link";
-import { encodeToQuery } from "@/lib/url-state";
+import { textActionClass } from "@/lib/text-action";
+import { encodePageQuery } from "@/lib/url-state";
+import { cn } from "@/lib/utils";
 
 const SaveImageDialog = lazy(() =>
   import("@/components/mahjong/save-image-dialog").then((m) => ({
@@ -41,6 +44,8 @@ interface ActionButtonsProps {
   tileColor: string;
   /** Whether `text` is laid out differently from the input in the page URL. */
   isRearranged?: boolean;
+  /** The points settings to share along with a rearranged hand. */
+  scoreParam?: string;
 }
 
 const gridButtonClass =
@@ -51,6 +56,7 @@ export function ActionButtons({
   theme,
   tileColor,
   isRearranged = false,
+  scoreParam,
 }: ActionButtonsProps) {
   const { t } = useTranslation();
   const [downloadOpen, setDownloadOpen] = useState(false);
@@ -82,7 +88,7 @@ export function ActionButtons({
   const shareUrl = () => {
     if (!isRearranged) return window.location.href;
     const url = new URL(window.location.href);
-    url.search = encodeToQuery({ input: text, theme, tileColor });
+    url.search = encodePageQuery({ input: text, theme, tileColor }, scoreParam);
     return url.href;
   };
 
@@ -119,21 +125,39 @@ export function ActionButtons({
   };
 
   return (
-    <div className="flex flex-wrap items-center justify-center gap-2">
-      <Button
-        onClick={() => {
-          setDownloadRequested(true);
-          setDownloadOpen(true);
-        }}
+    <>
+      <FluidHoverControls
+        compact
+        label={`${t("ui.saveAsImage")} / ${t("share.share")}`}
+        className="base-site-header-actions"
       >
-        <DownloadSimpleIcon aria-hidden="true" />
-        {t("ui.saveAsImage")}
-      </Button>
+        <Button
+          variant="ghost"
+          className={cn(
+            textActionClass,
+            "max-md:bg-primary! max-md:text-primary-foreground!"
+          )}
+          onClick={() => {
+            setDownloadRequested(true);
+            setDownloadOpen(true);
+          }}
+        >
+          <DownloadSimpleIcon className="md:hidden" aria-hidden="true" />
+          {t("ui.saveAsImage")}
+        </Button>
 
-      <Button variant="outline" className="bg-white" onClick={handleShareClick}>
-        <ShareNetworkIcon aria-hidden="true" />
-        {t("share.share")}
-      </Button>
+        <Button
+          variant="ghost"
+          className={cn(
+            textActionClass,
+            "max-md:border-border max-md:bg-background max-md:shadow-xs"
+          )}
+          onClick={handleShareClick}
+        >
+          <ShareNetworkIcon className="md:hidden" aria-hidden="true" />
+          {t("share.share")}
+        </Button>
+      </FluidHoverControls>
 
       {downloadRequested && (
         <Suspense>
@@ -194,6 +218,6 @@ export function ActionButtons({
           </div>
         </DialogContent>
       </Dialog>
-    </div>
+    </>
   );
 }

@@ -9,6 +9,7 @@
     "toolTitle": "Generador de imágenes de fichas de mahjong",
     "placeholder": "Añade saltos de línea para mostrar varias filas de fichas...",
     "clearInput": "Borrar todo",
+    "undo": "Deshacer",
     "examples": "Ejemplos...",
     "previewAlign": "Alineación de la vista previa",
     "alignLeft": "Alinear a la izquierda",

@@ -18,7 +18,10 @@ export type InputPanel = "keyboard" | "notation" | "score";
 // the letter spacing makes the room, and the copy only shifts characters with
 // `left`, which leaves line breaks and the caret alone.
 const inputTextClass =
-  "w-full p-4 pr-14 font-mono text-lg leading-7 tracking-[0.25em] whitespace-pre-wrap break-words [scrollbar-gutter:stable] lg:text-2xl lg:leading-9";
+  "w-full p-4 pr-14 font-mono text-lg leading-7 whitespace-pre-wrap break-words [scrollbar-gutter:stable] lg:text-2xl lg:leading-9";
+
+/** Room for the gaps between badges; plain text keeps its normal spacing. */
+const badgeTrackingClass = "tracking-[0.25em]";
 
 /** All in em; LETTER_SPACING matches the tracking above. */
 const LETTER_SPACING = 0.25;
@@ -78,16 +81,19 @@ export function InputSection({
 }: InputSectionProps) {
   const { t } = useTranslation();
   const text = input.replace(/\r\n?/g, "\n");
+  const segments = splitNotation(text);
+  const hasBadges = segments.some((segment) => segment.isTile);
+  const textClass = cn(inputTextClass, hasBadges && badgeTrackingClass);
   const badgesRef = useRef<HTMLDivElement>(null);
 
   return (
-    <div className="has-[textarea:focus-visible]:ring-ring/50 @container flex w-full flex-col ring-inset has-[textarea:focus-visible]:ring-[3px] lg:shrink-0 lg:grow">
+    <div className="has-[textarea:focus-visible]:ring-ring/50 flex w-full flex-col ring-inset has-[textarea:focus-visible]:ring-[3px] lg:shrink-0 lg:grow">
       <div className="relative flex w-full lg:grow">
         {/* Gives the pane the height of the wrapped text, up to six lines. */}
         <div
           aria-hidden="true"
           className={cn(
-            inputTextClass,
+            textClass,
             "invisible max-h-[calc(6lh+2rem)] overflow-hidden"
           )}
         >
@@ -98,18 +104,19 @@ export function InputSection({
           ref={badgesRef}
           aria-hidden="true"
           className={cn(
-            inputTextClass,
-            "pointer-events-none absolute inset-y-0 -left-[0.125em] overflow-hidden select-none forced-colors:hidden"
+            textClass,
+            "pointer-events-none absolute inset-y-0 left-0 overflow-hidden select-none forced-colors:hidden",
+            hasBadges && "-left-[0.125em]"
           )}
         >
-          {splitNotation(text).map((segment) =>
+          {segments.map((segment) =>
             segment.isTile ? (
               <TileBadge key={segment.start} text={segment.text} />
             ) : (
               <span
                 key={segment.start}
                 className="relative"
-                style={{ left: `${LETTER_SPACING / 2}em` }}
+                style={{ left: hasBadges ? `${LETTER_SPACING / 2}em` : 0 }}
               >
                 {segment.text}
               </span>
@@ -123,7 +130,7 @@ export function InputSection({
           placeholder={t("ui.placeholder")}
           aria-label={t("ui.placeholder")}
           className={cn(
-            inputTextClass,
+            textClass,
             "caret-foreground placeholder:text-muted-foreground selection:bg-primary/20 absolute inset-0 h-full resize-none bg-transparent text-transparent outline-none selection:text-transparent"
           )}
           value={input}
@@ -179,17 +186,20 @@ export function InputSection({
             onOptionChange={onOptionChange}
           />
         </div>
-        <SegmentedTabs
-          aria-label={`${t("ui.keyboard")} / ${t("notation.notation")} / ${t("score.tab")}`}
-          earlyAction="tab"
-          itemClassName="px-2 sm:px-3"
-          options={[
-            { value: "keyboard", label: t("ui.keyboard") },
-            { value: "notation", label: t("notation.notation") },
-            { value: "score", label: t("score.tab") },
-          ]}
-          value={panel}
-        />
+        {/* Beside the result, the tabs sit in the bottom page margin. */}
+        <div className="lg:fixed lg:bottom-0 lg:left-14 lg:z-20 lg:flex lg:h-14 lg:items-center lg:px-2">
+          <SegmentedTabs
+            aria-label={`${t("ui.keyboard")} / ${t("notation.notation")} / ${t("score.tab")}`}
+            earlyAction="tab"
+            itemClassName="px-2 sm:px-3"
+            options={[
+              { value: "keyboard", label: t("ui.keyboard") },
+              { value: "notation", label: t("notation.notation") },
+              { value: "score", label: t("score.tab") },
+            ]}
+            value={panel}
+          />
+        </div>
       </div>
     </div>
   );

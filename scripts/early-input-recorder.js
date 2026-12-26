@@ -8,6 +8,7 @@
     let custom = [...defaults].some(
       ([key, value]) => params.has(key) && params.get(key) !== value
     );
+    custom ||= params.has("score");
     try {
       custom ||=
         !params.has("theme") &&

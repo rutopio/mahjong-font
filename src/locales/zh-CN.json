@@ -9,6 +9,7 @@
     "toolTitle": "麻雀牌图制作工具",
     "placeholder": "可以换行来显示多行的牌谱...",
     "clearInput": "清除所有输入",
+    "undo": "复原",
     "examples": "使用示例...",
     "previewAlign": "预览对齐方式",
     "alignLeft": "靠左",
