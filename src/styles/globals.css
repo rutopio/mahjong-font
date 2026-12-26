@@ -43,6 +43,14 @@
   /* The content panel scrolls, so the page itself needs no scrollbar gutter. */
   html {
     scrollbar-gutter: auto;
+    overscroll-behavior-y: none;
+  }
+
+  /* Touch screens keep the bounce and pull to refresh. */
+  @media (any-pointer: coarse) {
+    html {
+      overscroll-behavior-y: auto;
+    }
   }
 
   html,
