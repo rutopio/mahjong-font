@@ -105,10 +105,20 @@ function Breakdown({
         <span>{title}</span>
         <span className="tabular-nums">{total}</span>
       </h3>
-      <ul className="flex flex-col gap-1.5 px-4 py-2.5 text-base">
+      <ul className="flex flex-col px-4 py-2 text-base">
         {items.map(({ key, label, value }) => (
-          <li key={key} className="flex items-center justify-between gap-4">
-            <span className="flex min-w-0 items-center gap-2">{label}</span>
+          // As tall as a row with tiles, so that all rows are evenly spaced.
+          <li
+            key={key}
+            className="flex min-h-7 items-center justify-between gap-4"
+          >
+            <span className="flex min-w-0 items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="size-1 shrink-0 rounded-full bg-neutral-400"
+              />
+              {label}
+            </span>
             <span className="shrink-0 text-neutral-500 tabular-nums">
               {value}
             </span>
@@ -227,7 +237,7 @@ function ScoreDetails({
                     theme={theme}
                     tileColor={tileColor}
                     ariaLabel={item.tiles}
-                    className="shrink-0 [&>svg]:h-6 [&>svg]:w-auto"
+                    className="shrink-0 [&>svg]:h-5.5 [&>svg]:w-auto"
                   />
                 )}
               </>
