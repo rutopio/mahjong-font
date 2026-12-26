@@ -64,12 +64,12 @@ function Breakdown({
   items: { key: string; label: React.ReactNode; value: string }[];
 }) {
   return (
-    <div className="min-w-0 flex-1 p-4">
-      <h3 className="mb-2 flex justify-between gap-4 text-base font-semibold">
+    <div className="min-w-0 flex-1">
+      <h3 className="border-border flex justify-between gap-4 border-b px-4 py-2 text-base font-semibold">
         <span>{title}</span>
         <span className="tabular-nums">{total}</span>
       </h3>
-      <ul className="flex flex-col gap-1.5 text-base">
+      <ul className="flex flex-col gap-1.5 px-4 py-2.5 text-base">
         {items.map(({ key, label, value }) => (
           <li key={key} className="flex items-center justify-between gap-4">
             <span className="flex min-w-0 items-center gap-2">{label}</span>
