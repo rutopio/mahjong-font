@@ -21,6 +21,7 @@ import { ScrollArea } from "@rutopio/ui/scroll-area";
 import { useIsNarrowViewport } from "@rutopio/ui/use-is-narrow-viewport";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { TileSvg } from "@/components/mahjong/tile-svg";
 import {
   Command,
   CommandEmpty,
@@ -30,29 +31,39 @@ import {
   CommandList,
   CommandSeparator,
 } from "@/components/ui/command";
-import { yakuGroups } from "@/lib/constants";
+import { yakuExamples } from "@/lib/constants";
+import { expandMahjongNotation } from "@/lib/mahjong-notation";
+import type { Players } from "@/lib/score-hand";
 import { cn } from "@/lib/utils";
 
 const PARENTHETICAL_SUFFIX_RE = /\s*\(.*\)$/;
 
+interface TileStyle {
+  theme: string;
+  tileColor: string;
+}
+
 function YakuCommandList({
-  selectedOption,
+  players,
+  theme,
+  tileColor,
   onSelect,
   commandClassName,
   listClassName,
   scrollArea = false,
-}: {
-  selectedOption: string;
+}: TileStyle & {
+  players: Players;
   onSelect: (item: string) => void;
   commandClassName?: string;
   listClassName?: string;
   scrollArea?: boolean;
 }) {
   const { t } = useTranslation();
+  const examples = yakuExamples[players];
   const list = (
     <CommandList className={listClassName} scrollable={!scrollArea}>
       <CommandEmpty>{t("ui.examples")}</CommandEmpty>
-      {yakuGroups.map((group, index) => (
+      {examples.groups.map((group, index) => (
         <div key={group.labelKey}>
           {index > 0 && (
             <CommandSeparator className={scrollArea ? "mx-0" : undefined} />
@@ -62,10 +73,16 @@ function YakuCommandList({
               <CommandItem
                 key={item}
                 value={t(item)}
-                data-checked={selectedOption === item}
+                className="flex-col items-start"
                 onSelect={() => onSelect(item)}
               >
                 {t(item)}
+                <TileSvg
+                  text={expandMahjongNotation(examples.values[item] ?? "")}
+                  theme={theme}
+                  tileColor={tileColor}
+                  className="w-full [&>svg]:h-auto [&>svg]:max-h-8 [&>svg]:w-auto [&>svg]:max-w-full"
+                />
               </CommandItem>
             ))}
           </CommandGroup>
@@ -92,12 +109,16 @@ function YakuCommandList({
   );
 }
 
-interface YakuSelectorProps {
+interface YakuSelectorProps extends TileStyle {
+  players: Players;
   selectedOption: string;
   onOptionChange: (value: string) => void;
 }
 
 export function YakuSelector({
+  players,
+  theme,
+  tileColor,
   selectedOption,
   onOptionChange,
 }: YakuSelectorProps) {
@@ -106,7 +127,7 @@ export function YakuSelector({
   const [open, setOpen] = useState(false);
 
   const selectedLabel = selectedOption
-    ? yakuGroups.flatMap((g) => g.items).includes(selectedOption)
+    ? selectedOption in yakuExamples[players].values
       ? t(selectedOption).replace(PARENTHETICAL_SUFFIX_RE, "")
       : undefined
     : undefined;
@@ -143,7 +164,9 @@ export function YakuSelector({
             </DrawerHeader>
             <div className="overflow-auto p-2">
               <YakuCommandList
-                selectedOption={selectedOption}
+                players={players}
+                theme={theme}
+                tileColor={tileColor}
                 commandClassName="bg-background"
                 listClassName="max-h-none"
                 onSelect={(item) => {
@@ -174,7 +197,9 @@ export function YakuSelector({
           </DialogDescription>
         </DialogHeader>
         <YakuCommandList
-          selectedOption={selectedOption}
+          players={players}
+          theme={theme}
+          tileColor={tileColor}
           scrollArea
           onSelect={(item) => {
             onOptionChange(item);

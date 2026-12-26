@@ -226,10 +226,16 @@
     "dice-examples": "Dobbelstenen"
   },
 
+  "players": {
+    "label": "Aantal spelers",
+    "four": "4P",
+    "three": "3P"
+  },
   "score": {
     "tab": "Punten",
     "result": "Resultaat",
     "conditions": "Voorwaarden",
+    "reset": "Standaard herstellen",
     "points": "{{points}} punten",
     "han": "{{value}} han",
     "fu": "{{value}} fu",
@@ -240,6 +246,7 @@
     "payRon": "De speler die weglegde betaalt {{points}}",
     "payAll": "Elke speler betaalt {{points}}",
     "paySplit": "De deler betaalt {{dealer}}, de anderen elk {{others}}",
+    "paySplitThree": "De deler betaalt {{dealer}}, de andere speler {{others}}",
     "deposits": "{{points}} aan riichi-stokjes",
     "multipleYakuman": "{{times}}× yakuman",
     "limit": {
@@ -265,6 +272,8 @@
       "tooFew": "Ontbrekende stenen: {{tiles}} (een vierling telt als 3)",
       "tooMany": "Stenen te veel: {{tiles}} (een vierling telt als 3)",
       "fiveOfAKind": "Er zijn meer dan vier dezelfde stenen.",
+      "missingInThree": "Mahjong met drie spelers gebruikt geen 2 tot en met 8 karakters (2m–8m).",
+      "chii": "Chii is niet toegestaan bij mahjong met drie spelers.",
       "notWinning": "Dit is nog geen winnende hand.",
       "noYaku": "Deze hand heeft geen yaku en kan niet winnen. Hieronder kun je voorwaarden zoals riichi toevoegen."
     },
@@ -295,7 +304,6 @@
     "situation": "Situatie",
     "doraIndicators": "Dora-indicatoren",
     "uraIndicators": "Ura-dora-indicatoren",
-    "addTile": "Toevoegen",
     "removeTile": "{{tile}} verwijderen",
     "decrease": "Verlagen",
     "increase": "Verhogen",
@@ -305,7 +313,8 @@
       "roundUpMangan": "Afronden naar mangan",
       "countedYakuman": "Getelde yakuman",
       "doubleYakuman": "Dubbele yakuman",
-      "doubleWindFu": "Dubbelwindpaar: 4 fu"
+      "doubleWindFu": "Dubbelwindpaar: 4 fu",
+      "tsumoLoss": "Tsumo-verlies"
     },
     "yaku": {
       "menzen_tsumo": "Menzen tsumo (Gesloten zelf getrokken)",
@@ -325,7 +334,8 @@
       "chiihou": "Chiihou (Zegen van de aarde)",
       "dora": "Dora",
       "aka_dora": "Aka-dora",
-      "ura_dora": "Ura-dora"
+      "ura_dora": "Ura-dora",
+      "kita": "Noord-dora"
     }
   }
 }

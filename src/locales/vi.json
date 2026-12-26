@@ -226,10 +226,16 @@
     "dice-examples": "Xúc xắc"
   },
 
+  "players": {
+    "label": "Số người chơi",
+    "four": "4P",
+    "three": "3P"
+  },
   "score": {
     "tab": "Điểm",
     "result": "Kết quả",
     "conditions": "Điều kiện",
+    "reset": "Khôi phục mặc định",
     "points": "{{points}} điểm",
     "han": "{{value}} han",
     "fu": "{{value}} fu",
@@ -240,6 +246,7 @@
     "payRon": "Người đánh ra trả {{points}}",
     "payAll": "Mỗi người trả {{points}}",
     "paySplit": "Nhà cái trả {{dealer}}, mỗi người còn lại trả {{others}}",
+    "paySplitThree": "Nhà cái trả {{dealer}}, người còn lại trả {{others}}",
     "deposits": "{{points}} từ que riichi",
     "multipleYakuman": "{{times}}× yakuman",
     "limit": {
@@ -265,6 +272,8 @@
       "tooFew": "Còn thiếu {{tiles}} quân. (bộ bốn tính là 3)",
       "tooMany": "Thừa {{tiles}} quân. (bộ bốn tính là 3)",
       "fiveOfAKind": "Có hơn bốn quân giống nhau.",
+      "missingInThree": "Mạt chược ba người không dùng quân 2 đến 8 vạn (2m–8m).",
+      "chii": "Mạt chược ba người không được chii.",
       "notWinning": "Đây chưa phải là bài ù.",
       "noYaku": "Bài này không có yaku nên không thể ù. Bạn có thể thêm điều kiện như riichi ở bên dưới."
     },
@@ -295,7 +304,6 @@
     "situation": "Tình huống",
     "doraIndicators": "Quân chỉ dora",
     "uraIndicators": "Quân chỉ ura-dora",
-    "addTile": "Thêm",
     "removeTile": "Xóa {{tile}}",
     "decrease": "Giảm",
     "increase": "Tăng",
@@ -305,7 +313,8 @@
       "roundUpMangan": "Làm tròn lên mangan",
       "countedYakuman": "Yakuman tính han",
       "doubleYakuman": "Yakuman kép",
-      "doubleWindFu": "Đôi gió kép: 4 fu"
+      "doubleWindFu": "Đôi gió kép: 4 fu",
+      "tsumoLoss": "Hụt điểm tsumo"
     },
     "yaku": {
       "menzen_tsumo": "Menzen tsumo (Bài kín tự bốc)",
@@ -325,7 +334,8 @@
       "chiihou": "Chiihou (Địa hòa)",
       "dora": "Dora",
       "aka_dora": "Aka-dora",
-      "ura_dora": "Ura-dora"
+      "ura_dora": "Ura-dora",
+      "kita": "Dora Bắc"
     }
   }
 }

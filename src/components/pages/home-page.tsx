@@ -1,5 +1,7 @@
 import { Tabs } from "@base-ui/react/tabs";
 import { CircleNotchIcon } from "@phosphor-icons/react";
+import { Button } from "@rutopio/ui/button";
+import { FluidHoverControls } from "@rutopio/ui/fluid-hover-controls";
 import { ScrollArea } from "@rutopio/ui/scroll-area";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -24,7 +26,12 @@ import {
   removeNotationAtSelection,
 } from "@/lib/mahjong-notation";
 import type { TileAlign } from "@/lib/render-tile-svg";
-import { arrangeInput, INITIAL_SCORE_SETTINGS } from "@/lib/score-input";
+import {
+  arrangeInput,
+  forPlayers,
+  INITIAL_SCORE_SETTINGS,
+} from "@/lib/score-input";
+import { textActionClass } from "@/lib/text-action";
 import { cn } from "@/lib/utils";
 
 const panelClass =
@@ -36,6 +43,8 @@ export function HomePage() {
     input,
     setInput,
     selectedOption,
+    players,
+    setPlayers,
     theme,
     setTheme,
     setRedIndicator,
@@ -44,7 +53,8 @@ export function HomePage() {
     handleOptionChange,
   } = useMahjongState();
   const [panel, setPanel] = useState<InputPanel>("keyboard");
-  const [scoreSettings, setScoreSettings] = useState(INITIAL_SCORE_SETTINGS);
+  const [savedSettings, setScoreSettings] = useState(INITIAL_SCORE_SETTINGS);
+  const scoreSettings = forPlayers(savedSettings, players);
   const [align, setAlign] = useState<TileAlign>("left");
   const [selection, setSelection] = useState<NotationSelection | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -81,6 +91,7 @@ export function HomePage() {
   // While scoring, the hand is shown, saved and shared with its winning tile
   // set apart.
   const isScoring = panel === "score";
+  const resetScore = () => setScoreSettings(INITIAL_SCORE_SETTINGS);
   const resultText = isScoring
     ? arrangeInput(input, scoreSettings)
     : expandMahjongNotation(input);
@@ -154,14 +165,21 @@ export function HomePage() {
         <FrameDot className="-top-[4.5px] -left-1 lg:-right-[4.5px] lg:left-auto" />
         <FrameDot className="-top-[4.5px] -right-1 lg:top-auto lg:-right-[4.5px] lg:-bottom-1" />
         {/* The input stays put and only the pane below it scrolls. Beside the
-            result they split about 1:2; the input grows if its content needs it. */}
-        <div className="flex max-h-[65%] shrink-0 flex-col overflow-y-auto overscroll-contain lg:min-h-1/3">
+            result they split about 1:3; the input grows if its content needs it. */}
+        <div className="flex max-h-[65%] shrink-0 flex-col overflow-y-auto overscroll-contain lg:min-h-1/4">
           <InputSection
             input={input}
             onInputChange={handleInputChange}
             textareaRef={textareaRef}
             onSelectionChange={(start, end) => setSelection({ start, end })}
             panel={panel}
+            theme={theme}
+            tileColor={tileColor}
+            players={players}
+            onPlayersChange={(next) => {
+              setSelection(null);
+              setPlayers(next);
+            }}
             selectedOption={selectedOption}
             onOptionChange={(value) => {
               setSelection(null);
@@ -178,6 +196,7 @@ export function HomePage() {
               <div className="flex min-h-full p-4">
                 <div className="m-auto w-full max-w-3xl">
                   <TilePicker
+                    players={players}
                     input={input}
                     cursorStart={cursorStart}
                     cursorEnd={cursorEnd}
@@ -213,12 +232,32 @@ export function HomePage() {
               input={input}
               settings={scoreSettings}
               onSettingsChange={setScoreSettings}
+              onReset={resetScore}
               theme={theme}
               tileColor={tileColor}
             />
           </Tabs.Panel>
         </div>
       </Tabs.Root>
+
+      {/* In the bottom page margin; without one, the panel has its own button. */}
+      {isScoring && (
+        <div className="fixed bottom-0 left-12 z-20 flex h-12 items-center px-2 max-md:hidden">
+          <FluidHoverControls
+            compact
+            label={t("score.conditions")}
+            className="base-site-header-actions"
+          >
+            <Button
+              variant="ghost"
+              className={textActionClass}
+              onClick={resetScore}
+            >
+              {t("score.reset")}
+            </Button>
+          </FluidHoverControls>
+        </div>
+      )}
     </div>
   );
 }

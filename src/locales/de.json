@@ -226,10 +226,16 @@
     "dice-examples": "Würfel"
   },
 
+  "players": {
+    "label": "Spielerzahl",
+    "four": "4P",
+    "three": "3P"
+  },
   "score": {
     "tab": "Punkte",
     "result": "Ergebnis",
     "conditions": "Bedingungen",
+    "reset": "Zurücksetzen",
     "points": "{{points}} Punkte",
     "han": "{{value}} Han",
     "fu": "{{value}} Fu",
@@ -240,6 +246,7 @@
     "payRon": "Der Abwerfer zahlt {{points}}",
     "payAll": "Jeder zahlt {{points}}",
     "paySplit": "Der Geber zahlt {{dealer}}, die anderen je {{others}}",
+    "paySplitThree": "Der Geber zahlt {{dealer}}, der andere Spieler {{others}}",
     "deposits": "{{points}} aus Riichi-Stäben",
     "multipleYakuman": "{{times}}× Yakuman",
     "limit": {
@@ -265,6 +272,8 @@
       "tooFew": "Fehlende Steine: {{tiles}} (ein Vierling zählt als 3)",
       "tooMany": "Überzählige Steine: {{tiles}} (ein Vierling zählt als 3)",
       "fiveOfAKind": "Es gibt mehr als vier gleiche Steine.",
+      "missingInThree": "Beim Drei-Spieler-Mahjong gibt es keine 2 bis 8 Zahlen (2m–8m).",
+      "chii": "Beim Drei-Spieler-Mahjong ist Chii nicht erlaubt.",
       "notWinning": "Das ist noch keine Gewinnhand.",
       "noYaku": "Diese Hand hat kein Yaku und kann nicht gewinnen. Unten kannst du Bedingungen wie Riichi hinzufügen."
     },
@@ -295,7 +304,6 @@
     "situation": "Situation",
     "doraIndicators": "Dora-Anzeiger",
     "uraIndicators": "Ura-Dora-Anzeiger",
-    "addTile": "Hinzufügen",
     "removeTile": "{{tile}} entfernen",
     "decrease": "Verringern",
     "increase": "Erhöhen",
@@ -305,7 +313,8 @@
       "roundUpMangan": "Auf Mangan aufrunden",
       "countedYakuman": "Gezähltes Yakuman",
       "doubleYakuman": "Doppeltes Yakuman",
-      "doubleWindFu": "Doppelwind-Paar: 4 Fu"
+      "doubleWindFu": "Doppelwind-Paar: 4 Fu",
+      "tsumoLoss": "Tsumo-Verlust"
     },
     "yaku": {
       "menzen_tsumo": "Menzen tsumo (Geschlossen selbst gezogen)",
@@ -325,7 +334,8 @@
       "chiihou": "Chiihou (Segen der Erde)",
       "dora": "Dora",
       "aka_dora": "Aka-Dora",
-      "ura_dora": "Ura-Dora"
+      "ura_dora": "Ura-Dora",
+      "kita": "Nordziegel-Dora"
     }
   }
 }

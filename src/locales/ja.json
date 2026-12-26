@@ -226,12 +226,18 @@
     "dice-examples": "サイコロ"
   },
 
+  "players": {
+    "label": "対局人数",
+    "four": "四人",
+    "three": "三人"
+  },
   "score": {
     "tab": "点数",
     "result": "計算結果",
     "conditions": "計算条件",
+    "reset": "初期設定に戻す",
     "points": "{{points}}点",
-    "han": "{{value}}翻",
+    "han": "{{value}}飜",
     "fu": "{{value}}符",
     "closedHand": "門前",
     "openHand": "副露あり",
@@ -240,6 +246,7 @@
     "payRon": "放銃者が {{points}}点を支払い",
     "payAll": "各家が {{points}}点を支払い",
     "paySplit": "親が {{dealer}}点、子が各 {{others}}点を支払い",
+    "paySplitThree": "親が {{dealer}}点、子が {{others}}点を支払い",
     "deposits": "供託 {{points}}点",
     "multipleYakuman": "{{times}}倍役満",
     "limit": {
@@ -265,6 +272,8 @@
       "tooFew": "あと {{tiles}}枚足りません。（槓子は3枚と数えます）",
       "tooMany": "{{tiles}}枚多いです。（槓子は3枚と数えます）",
       "fiveOfAKind": "同じ牌が5枚以上あります。",
+      "missingInThree": "三人麻雀では二萬〜八萬を使いません。",
+      "chii": "三人麻雀ではチーできません。",
       "notWinning": "まだ和了形ではありません。",
       "noYaku": "役がないため和了できません。下で立直などの条件を追加できます。"
     },
@@ -295,7 +304,6 @@
     "situation": "状況役",
     "doraIndicators": "ドラ表示牌",
     "uraIndicators": "裏ドラ表示牌",
-    "addTile": "追加",
     "removeTile": "{{tile}} を削除",
     "decrease": "減らす",
     "increase": "増やす",
@@ -305,7 +313,8 @@
       "roundUpMangan": "切り上げ満貫",
       "countedYakuman": "数え役満",
       "doubleYakuman": "ダブル役満",
-      "doubleWindFu": "連風牌の雀頭は4符"
+      "doubleWindFu": "連風牌の雀頭は4符",
+      "tsumoLoss": "ツモ損"
     },
     "yaku": {
       "menzen_tsumo": "門前清自摸和",
@@ -325,7 +334,8 @@
       "chiihou": "地和",
       "dora": "ドラ",
       "aka_dora": "赤ドラ",
-      "ura_dora": "裏ドラ"
+      "ura_dora": "裏ドラ",
+      "kita": "抜きドラ"
     }
   }
 }

@@ -1,6 +1,12 @@
-// Riichi scoring for four players. Red fives count, and different yakuman add up.
+// Riichi scoring for four or three players. Red fives count, and different yakuman add up.
 
-import { countTiles, type Hand, type Meld, type TileKind } from "./score-hand";
+import {
+  countTiles,
+  type Hand,
+  type Meld,
+  type Players,
+  type TileKind,
+} from "./score-hand";
 
 export interface Rules {
   /**
@@ -18,9 +24,15 @@ export interface Rules {
   doubleYakuman: boolean;
   /** A pair of the wind that is both round and seat is 4 fu, not 2. */
   doubleWindFu: boolean;
+  /**
+   * Three players: a self-draw simply lacks the share of the missing north
+   * player. Otherwise the two who pay split that share.
+   */
+  tsumoLoss: boolean;
 }
 
 export interface Conditions {
+  players: Players;
   tsumo: boolean;
   /** 0 east, 1 south, 2 west, 3 north. */
   roundWind: number;
@@ -36,6 +48,8 @@ export interface Conditions {
   firstTurn: boolean;
   doraIndicators: TileKind[];
   uraIndicators: TileKind[];
+  /** North tiles set aside as dora, three players only. */
+  kita: number;
   honba: number;
   /** Riichi deposits on the table, 1000 points each. */
   riichiSticks: number;
@@ -43,6 +57,7 @@ export interface Conditions {
 }
 
 export const DEFAULT_CONDITIONS: Conditions = {
+  players: 4,
   tsumo: false,
   roundWind: 0,
   seatWind: 1,
@@ -54,6 +69,7 @@ export const DEFAULT_CONDITIONS: Conditions = {
   firstTurn: false,
   doraIndicators: [],
   uraIndicators: [],
+  kita: 0,
   honba: 0,
   riichiSticks: 0,
   rules: {
@@ -63,6 +79,7 @@ export const DEFAULT_CONDITIONS: Conditions = {
     countedYakuman: true,
     doubleYakuman: false,
     doubleWindFu: true,
+    tsumoLoss: true,
   },
 };
 
@@ -84,7 +101,8 @@ export type SituationalYaku =
   | "chiihou"
   | "dora"
   | "aka_dora"
-  | "ura_dora";
+  | "ura_dora"
+  | "kita";
 
 export interface Yaku {
   /** i18n key. */
@@ -151,6 +169,7 @@ interface Shape {
 type Wait = "open" | "closed" | "edge" | "pair" | "triplets";
 
 const HONORS = 27;
+const NORTH = 30;
 const HAKU = 31;
 const HATSU = 32;
 const CHUN = 33;
@@ -172,15 +191,22 @@ export function allowedConditions(
   const closed = hand.melds.every((meld) => meld.concealed);
   const riichi = closed;
   const hasRiichi = riichi && conditions.riichi !== "none";
+  const maxKita =
+    conditions.players === 3 ? 4 - (countTiles(hand)[NORTH] ?? 0) : 0;
+  const hasKita = Math.min(conditions.kita, maxKita) > 0;
+  // A north set aside is replaced from the dead wall, as a quad is.
   const rinshan =
-    conditions.tsumo && hand.melds.some((meld) => meld.type === "quad");
+    conditions.tsumo &&
+    (hasKita || hand.melds.some((meld) => meld.type === "quad"));
   // The other three copies are in the quad being robbed.
   const chankan = !conditions.tsumo && countTiles(hand)[winningTile] === 1;
-  const firstTurn = conditions.tsumo && hand.melds.length === 0 && !hasRiichi;
+  const firstTurn =
+    conditions.tsumo && hand.melds.length === 0 && !hasRiichi && !hasKita;
   const usesRinshan = rinshan && conditions.rinshan;
   return {
     riichi,
-    // A quad ends ippatsu.
+    maxKita,
+    // A quad or a north set aside ends ippatsu.
     ippatsu: hasRiichi && !usesRinshan,
     rinshan,
     chankan,
@@ -201,6 +227,7 @@ function applyAllowed(
   const allowed = allowedConditions(hand, winningTile, conditions);
   return {
     ...conditions,
+    kita: Math.min(conditions.kita, allowed.maxKita),
     riichi: allowed.riichi ? conditions.riichi : "none",
     ippatsu: allowed.ippatsu && conditions.ippatsu,
     rinshan: allowed.rinshan && conditions.rinshan,
@@ -211,7 +238,12 @@ function applyAllowed(
   };
 }
 
-export function doraFromIndicator(indicator: TileKind): TileKind {
+export function doraFromIndicator(
+  indicator: TileKind,
+  players: Players = 4
+): TileKind {
+  // Without 2m to 8m, 9m follows 1m.
+  if (players === 3 && indicator === 0) return 8;
   if (indicator >= HAKU) return HAKU + ((indicator - HAKU + 1) % 3);
   if (indicator >= HONORS) return HONORS + ((indicator - HONORS + 1) % 4);
   return indicator - number(indicator) + ((number(indicator) + 1) % 9);
@@ -523,27 +555,35 @@ export function pay(
     seatWind,
     honba,
     riichiSticks,
-  }: Pick<Conditions, "tsumo" | "seatWind" | "honba" | "riichiSticks">
+    players,
+    rules,
+  }: Pick<
+    Conditions,
+    "tsumo" | "seatWind" | "honba" | "riichiSticks" | "players"
+  > & { rules: Pick<Rules, "tsumoLoss"> }
 ): { payment: Payment; total: bigint } {
   const isDealer = seatWind === 0;
   const deposits = BigInt(riichiSticks) * 1000n;
-  const share = (times: bigint, bonus: bigint) =>
-    ((base * times + 99n) / 100n) * 100n + BigInt(honba) * bonus;
+  // In halves, since two players may split the share of a third.
+  const share = (halves: bigint, bonus: bigint) =>
+    ((base * halves + 199n) / 200n) * 100n + BigInt(honba) * bonus;
+  const isThree = players === 3;
   if (!tsumo) {
-    const points = share(isDealer ? 6n : 4n, 300n);
+    const points = share(isDealer ? 12n : 8n, isThree ? 200n : 300n);
     return { payment: { type: "ron", points }, total: points + deposits };
   }
-  const double = share(2n, 100n);
+  const splitsNorth = isThree && !rules.tsumoLoss;
+  const double = share(4n + (splitsNorth ? (isDealer ? 2n : 1n) : 0n), 100n);
   if (isDealer) {
     return {
       payment: { type: "all", points: double },
-      total: double * 3n + deposits,
+      total: double * BigInt(players - 1) + deposits,
     };
   }
-  const single = share(1n, 100n);
+  const single = share(splitsNorth ? 3n : 2n, 100n);
   return {
     payment: { type: "split", dealer: double, others: single },
-    total: double + single * 2n + deposits,
+    total: double + single * BigInt(players - 2) + deposits,
   };
 }
 
@@ -675,13 +715,14 @@ export function scoreHand(
       ]
     : [];
   const countDora = (indicators: TileKind[]) =>
-    indicators.reduce(
-      (sum, indicator) => sum + (counts[doraFromIndicator(indicator)] ?? 0),
-      0
-    );
+    indicators.reduce((sum, indicator) => {
+      const dora = doraFromIndicator(indicator, conditions.players);
+      return sum + (counts[dora] ?? 0) + (dora === NORTH ? conditions.kita : 0);
+    }, 0);
   const bonus = [
     situational("dora", countDora(conditions.doraIndicators)),
     situational("aka_dora", hand.redFives),
+    situational("kita", conditions.kita),
     situational("ura_dora", countDora(conditions.uraIndicators)),
   ].filter((item) => item.han > 0);
 

@@ -226,10 +226,16 @@
     "dice-examples": "Dadu"
   },
 
+  "players": {
+    "label": "Jumlah pemain",
+    "four": "4P",
+    "three": "3P"
+  },
   "score": {
     "tab": "Poin",
     "result": "Hasil",
     "conditions": "Kondisi",
+    "reset": "Atur ulang",
     "points": "{{points}} poin",
     "han": "{{value}} han",
     "fu": "{{value}} fu",
@@ -240,6 +246,7 @@
     "payRon": "Pembuang membayar {{points}}",
     "payAll": "Setiap pemain membayar {{points}}",
     "paySplit": "Bandar membayar {{dealer}}, yang lain masing-masing {{others}}",
+    "paySplitThree": "Bandar membayar {{dealer}}, pemain lainnya {{others}}",
     "deposits": "{{points}} dari tongkat riichi",
     "multipleYakuman": "{{times}}× yakuman",
     "limit": {
@@ -265,6 +272,8 @@
       "tooFew": "Ubin kurang: {{tiles}} (kuad dihitung 3)",
       "tooMany": "Ubin berlebih: {{tiles}} (kuad dihitung 3)",
       "fiveOfAKind": "Ada lebih dari empat ubin yang sama.",
+      "missingInThree": "Mahjong tiga pemain tidak memakai 2 sampai 8 karakter (2m–8m).",
+      "chii": "Chii tidak diperbolehkan dalam mahjong tiga pemain.",
       "notWinning": "Ini belum menjadi tangan menang.",
       "noYaku": "Tangan ini tidak punya yaku sehingga tidak bisa menang. Anda bisa menambahkan kondisi seperti riichi di bawah."
     },
@@ -295,7 +304,6 @@
     "situation": "Situasi",
     "doraIndicators": "Indikator dora",
     "uraIndicators": "Indikator ura-dora",
-    "addTile": "Tambah",
     "removeTile": "Hapus {{tile}}",
     "decrease": "Kurangi",
     "increase": "Tambahkan",
@@ -305,7 +313,8 @@
       "roundUpMangan": "Bulatkan ke mangan",
       "countedYakuman": "Yakuman terhitung",
       "doubleYakuman": "Yakuman ganda",
-      "doubleWindFu": "Pasangan angin ganda: 4 fu"
+      "doubleWindFu": "Pasangan angin ganda: 4 fu",
+      "tsumoLoss": "Rugi tsumo"
     },
     "yaku": {
       "menzen_tsumo": "Menzen tsumo (Tertutup, ambil sendiri)",
@@ -325,7 +334,8 @@
       "chiihou": "Chiihou (Berkah bumi)",
       "dora": "Dora",
       "aka_dora": "Aka-dora",
-      "ura_dora": "Ura-dora"
+      "ura_dora": "Ura-dora",
+      "kita": "Dora utara"
     }
   }
 }

@@ -18,14 +18,14 @@ const { arrangeInput, INITIAL_SCORE_SETTINGS } = await source(
     "./score-hand": reader,
   }
 );
-const { optionValues } = await source("constants.ts");
+const { yakuExamples } = await source("constants.ts");
 const { DEFAULT_CONDITIONS, scoreBestHand } = scorer;
 
 const EAST = 0;
 const kind = (text) => "mpsz".indexOf(text[1]) * 9 + Number(text[0]) - 1;
 
 function score(text, { win, rules, ...conditions } = {}) {
-  const reading = reader.readHand(text);
+  const reading = reader.readHand(text, conditions.players);
   assert.ok(reading.hands, `${text}: ${JSON.stringify(reading.problem)}`);
   return scoreBestHand(reading.hands, win ? kind(win) : null, {
     ...DEFAULT_CONDITIONS,
@@ -43,13 +43,17 @@ const names = (outcome) =>
   Array.from(outcome.score?.yaku ?? [], ({ key }) => key.split(".").at(-1));
 
 test("every example hand of the site scores the yaku it is listed under", () => {
-  for (const [key, text] of Object.entries(optionValues)) {
-    const name = key.split(".").at(-1);
-    if (name === "dice") continue;
-    const outcome = score(text);
-    assert.ok(outcome.score, `${key}: ${outcome.problem}`);
-    assert.ok(names(outcome).includes(name), `${key}: ${names(outcome)}`);
+  for (const players of [4, 3]) {
+    for (const [key, text] of Object.entries(yakuExamples[players].values)) {
+      const name = key.split(".").at(-1);
+      if (name === "dice") continue;
+      const outcome = score(text, { players });
+      const label = `${players} players, ${key}`;
+      assert.ok(outcome.score, `${label}: ${outcome.problem}`);
+      assert.ok(names(outcome).includes(name), `${label}: ${names(outcome)}`);
+    }
   }
+  assert.ok(!("yaku.two_han.sanshoku_doujun" in yakuExamples[3].values));
 });
 
 test("han, fu and points of known hands", () => {
@@ -88,7 +92,12 @@ test("han, fu and points of known hands", () => {
 
 test("payments split by who wins and how", () => {
   const { pay } = scorer;
-  const plain = { honba: 0, riichiSticks: 0 };
+  const plain = {
+    players: 4,
+    honba: 0,
+    riichiSticks: 0,
+    rules: { tsumoLoss: true },
+  };
   const payment = (base, conditions) => ({
     ...pay(base, { ...plain, ...conditions }).payment,
   });
@@ -238,8 +247,10 @@ test("aotenjou examples from the Japanese Wikipedia", () => {
   const { payment, total } = scorer.pay(40n << 54n, {
     tsumo: true,
     seatWind: EAST,
+    players: 4,
     honba: 0,
     riichiSticks: 0,
+    rules: { tsumoLoss: true },
   });
   assert.equal(payment.points, 1441151880758558800n);
   assert.equal(total, 4323455642275676400n);
@@ -364,4 +375,65 @@ test("the preview sets the winning tile apart from the rest of the hand", () => 
     arrange(`${row}\n${row}`, "5m", 1),
     expand("1112345678999m_2m\n1112234678999m_5m")
   );
+});
+
+test("three players: payments with and without the north share", () => {
+  // Yakuman table of https://ja.wikipedia.org/wiki/三人麻雀
+  const total = (tsumoLoss, conditions, base = 8000n) => {
+    const { payment, total: sum } = scorer.pay(base, {
+      players: 3,
+      honba: 0,
+      riichiSticks: 0,
+      rules: { tsumoLoss },
+      ...conditions,
+    });
+    return [payment.dealer ?? payment.points, payment.others, sum].map((n) =>
+      n === undefined ? null : Number(n)
+    );
+  };
+  const child = { tsumo: true, seatWind: 1 };
+  const dealer = { tsumo: true, seatWind: EAST };
+  assert.deepEqual(total(true, dealer), [16000, null, 32000]);
+  assert.deepEqual(total(true, child), [16000, 8000, 24000]);
+  assert.deepEqual(total(false, dealer), [24000, null, 48000]);
+  assert.deepEqual(total(false, child), [20000, 12000, 32000]);
+  const ron = { tsumo: false, seatWind: 1 };
+  assert.deepEqual(total(true, ron), [32000, null, 32000]);
+  // Each honba is 100 from everyone who pays, 200 from a discarder.
+  assert.deepEqual(total(true, { ...ron, honba: 2 }), [32400, null, 32400]);
+  assert.deepEqual(total(true, { ...child, honba: 2 }), [16200, 8200, 24400]);
+});
+
+test("three players: tiles, calls, dora and norths set aside", () => {
+  const read = (text) => ({ ...reader.readHand(text, 3).problem });
+  assert.deepEqual(read("777m234888p4568s_8s"), { type: "missingInThree" });
+  assert.deepEqual(read("234p66345s567p11z 2s-34s"), {
+    type: "tooMany",
+    tiles: 2,
+  });
+  assert.deepEqual(read("66345s567888p 2p-34p"), { type: "chii" });
+
+  const { doraFromIndicator } = scorer;
+  assert.equal(doraFromIndicator(kind("1m"), 3), kind("9m"));
+  assert.equal(doraFromIndicator(kind("9m"), 3), kind("1m"));
+  assert.equal(doraFromIndicator(kind("1m"), 4), kind("2m"));
+
+  const pinfu = "456789p345678s99p";
+  const base = { players: 3, win: "8s", riichi: "riichi" };
+  const han = (conditions, text = pinfu) =>
+    score(text, { ...base, ...conditions }).score.han;
+  assert.equal(han({}), 2);
+  assert.equal(han({ kita: 2 }), 4);
+  // Each is worth another when west is the indicator.
+  assert.equal(han({ kita: 2, doraIndicators: [kind("3z")] }), 6);
+  assert.equal(han({ kita: 2, players: 4 }), 2);
+  // Only the norths that are not in the hand can be set aside.
+  assert.equal(han({ kita: 4 }, "456789p345s444z99p"), 2);
+  // Drawing the replacement tile allows rinshan, but no longer chiihou.
+  const drawn = { players: 3, win: "8s", tsumo: true, rinshan: true };
+  assert.ok(!names(score(pinfu, drawn)).includes("rinshan"));
+  assert.ok(names(score(pinfu, { ...drawn, kita: 1 })).includes("rinshan"));
+  const first = { players: 3, tsumo: true, firstTurn: true };
+  assert.ok(names(score(pinfu, first)).includes("chiihou"));
+  assert.ok(!names(score(pinfu, { ...first, kita: 1 })).includes("chiihou"));
 });

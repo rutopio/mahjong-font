@@ -2,12 +2,13 @@ import { useMountEffect } from "@rutopio/ui/use-mount-effect";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 
-import { optionValues } from "@/lib/constants";
+import { yakuExamples } from "@/lib/constants";
 import { expandMahjongNotation } from "@/lib/mahjong-notation";
+import type { Players } from "@/lib/score-hand";
 import { decodeFromQuery, encodeToQuery } from "@/lib/url-state";
 
-const findMatchingOption = (inputValue: string): string => {
-  for (const [key, value] of Object.entries(optionValues)) {
+const findMatchingOption = (inputValue: string, players: Players): string => {
+  for (const [key, value] of Object.entries(yakuExamples[players].values)) {
     if (value === inputValue || expandMahjongNotation(value) === inputValue) {
       return key;
     }
@@ -44,7 +45,8 @@ export function useMahjongState() {
       theme === "colorful-dots" ||
       (theme === "monochrome" && readRedIndicatorPreference())
   );
-  const selectedOption = findMatchingOption(input);
+  const [players, setPlayersState] = useState<Players>(4);
+  const selectedOption = findMatchingOption(input, players);
 
   const syncUrl = (next: typeof state) => {
     const encoded = encodeToQuery(next);
@@ -83,17 +85,28 @@ export function useMahjongState() {
   const setTileColor = (value: string) =>
     update({ ...state, tileColor: value });
 
-  const handleOptionChange = (value: string) => {
-    const option = optionValues[value as keyof typeof optionValues];
-    if (option === undefined) return;
-    const transformedValue = expandMahjongNotation(option);
-    setInput(transformedValue);
+  const showExample = (key: string, count: Players) => {
+    const example = yakuExamples[count].values[key];
+    if (example !== undefined) setInput(expandMahjongNotation(example));
+  };
+  const handleOptionChange = (value: string) => showExample(value, players);
+  /** An example becomes its counterpart; a hand of the user's own stays. */
+  const setPlayers = (next: Players) => {
+    setPlayersState(next);
+    if (!selectedOption) return;
+    const { values } = yakuExamples[next];
+    showExample(
+      selectedOption in values ? selectedOption : "yaku.one_han.tanyao",
+      next
+    );
   };
 
   return {
     input,
     setInput,
     selectedOption,
+    players,
+    setPlayers,
     theme,
     setTheme,
     setRedIndicator,

@@ -1,13 +1,17 @@
-import { MinusIcon, PlusIcon } from "@phosphor-icons/react";
+import { CaretDownIcon, MinusIcon, PlusIcon } from "@phosphor-icons/react";
 import { Popover } from "@rutopio/ui/popover";
-import { type ReactNode, useId, useState } from "react";
+import { type ReactNode, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { TileSvg } from "@/components/mahjong/tile-svg";
 import { Checkbox } from "@/components/ui/checkbox";
-import { SegmentedControl } from "@/components/ui/segmented-control";
 import type { allowedConditions, Conditions, Rules } from "@/lib/score";
-import { type TileKind, tileNotation } from "@/lib/score-hand";
+import {
+  isTileInPlay,
+  type Players,
+  type TileKind,
+  tileNotation,
+} from "@/lib/score-hand";
 import { cn } from "@/lib/utils";
 
 const TILE_KINDS = Array.from({ length: 34 }, (_, kind) => kind);
@@ -15,13 +19,18 @@ const TILE_KINDS = Array.from({ length: 34 }, (_, kind) => kind);
 const MAX_INDICATORS = 5;
 const MAX_COUNTER = 99;
 const WINDS = ["east", "south", "west", "north"] as const;
+const RIICHI = ["none", "riichi", "double"] as const;
 const RULES = [
   "openTanyao",
   "roundUpMangan",
   "countedYakuman",
   "doubleYakuman",
   "doubleWindFu",
+  "tsumoLoss",
 ] as const satisfies readonly (keyof Rules)[];
+
+/** Three players only. */
+const THREE_PLAYER_RULES: ReadonlySet<keyof Rules> = new Set(["tsumoLoss"]);
 
 /** These only move the ceilings. */
 const LIMIT_RULES: ReadonlySet<keyof Rules> = new Set([
@@ -41,22 +50,229 @@ export interface TileStyle {
   tileColor: string;
 }
 
-function Field({ label, children }: { label: string; children: ReactNode }) {
+const cellClass = cn(
+  "hover:bg-accent flex size-full min-w-0 flex-col gap-0.5 px-4 py-2.5 text-left transition-colors focus-visible:ring-inset disabled:pointer-events-none",
+  focusClass
+);
+
+function CellContent({
+  label,
+  value,
+  icon,
+  disabled,
+}: {
+  label: string;
+  value: ReactNode;
+  icon?: ReactNode;
+  disabled?: boolean;
+}) {
   return (
-    <fieldset
-      aria-label={label}
-      className="flex min-w-0 flex-col gap-1.5 px-4 py-2.5 @lg:flex-row @lg:items-center @lg:gap-4"
-    >
-      <span
-        aria-hidden="true"
-        className="text-muted-foreground shrink-0 text-base font-medium @lg:w-32"
-      >
+    <>
+      <span className="text-muted-foreground text-base font-medium text-pretty">
         {label}
       </span>
-      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
-        {children}
+      <span
+        className={cn(
+          "mt-auto flex min-h-6 w-full items-center justify-between gap-2 text-base font-semibold",
+          disabled && "text-muted-foreground/60"
+        )}
+      >
+        <span className="min-w-0 wrap-anywhere">{value}</span>
+        <span
+          aria-hidden="true"
+          className="text-muted-foreground shrink-0 [&>svg]:size-3.5"
+        >
+          {icon}
+        </span>
+      </span>
+    </>
+  );
+}
+
+/** Its right and bottom lines are the grid's; the outermost ones are clipped. */
+function Cell({ isWide, children }: { isWide?: boolean; children: ReactNode }) {
+  return (
+    <div
+      className={cn(
+        "border-border relative min-w-0 border-r border-b",
+        isWide && "col-span-full"
+      )}
+    >
+      {children}
+    </div>
+  );
+}
+
+/**
+ * A few short choices, all shown. A press on another choice picks it; a press
+ * anywhere else, or on the current one, moves to the next.
+ */
+function ToggleCell({
+  label,
+  showLabel,
+  options,
+  selected,
+  disabled,
+  hint,
+  onSelect,
+}: {
+  label: string;
+  /** For choices that do not say by themselves what they are about. */
+  showLabel?: boolean;
+  options: readonly string[];
+  selected: number;
+  disabled?: boolean;
+  /** Why it is disabled. */
+  hint?: string;
+  onSelect: (index: number) => void;
+}) {
+  // Four longer words read better as two pairs than as three and one.
+  const isSquare =
+    options.length === 4 && options.some((option) => option.length > 2);
+  const name = `${label}: ${options[selected]}`;
+  return (
+    <Cell>
+      <button
+        type="button"
+        aria-label={disabled && hint ? `${name} (${hint})` : name}
+        title={disabled && hint ? hint : label}
+        aria-disabled={disabled}
+        className={cn(
+          cellClass,
+          "min-h-17 items-center justify-center",
+          disabled && "cursor-default hover:bg-transparent"
+        )}
+        onClick={(event) => {
+          if (disabled) return;
+          const pressed = (event.target as Element).closest<HTMLElement>(
+            "[data-choice]"
+          );
+          const index = pressed ? Number(pressed.dataset.choice) : selected;
+          onSelect(
+            index === selected ? (selected + 1) % options.length : index
+          );
+        }}
+      >
+        {showLabel && (
+          <span className="text-muted-foreground text-center text-base font-medium text-pretty">
+            {label}
+          </span>
+        )}
+        <span
+          className={cn(
+            "max-w-full items-center justify-center gap-x-4 gap-y-0.5 text-center text-base",
+            isSquare ? "grid grid-cols-2" : "flex flex-wrap"
+          )}
+        >
+          {options.map((option, index) => (
+            <span
+              key={option}
+              data-choice={index}
+              className={cn(
+                "grid min-w-0 wrap-anywhere transition-colors",
+                index === selected ? "font-bold" : "font-normal",
+                (index !== selected || disabled) && "text-neutral-500",
+                disabled && "opacity-60"
+              )}
+            >
+              <span className="[grid-area:1/1]">{option}</span>
+              {/* Holds the bold width, so switching moves nothing. */}
+              <span
+                aria-hidden="true"
+                className="invisible font-bold [grid-area:1/1]"
+              >
+                {option}
+              </span>
+            </span>
+          ))}
+        </span>
+      </button>
+    </Cell>
+  );
+}
+
+/** More than two choices, kept in a popover. */
+function PopoverCell({
+  label,
+  value,
+  disabled,
+  hint,
+  isWide,
+  children,
+}: {
+  label: string;
+  value: ReactNode;
+  disabled?: boolean;
+  /** Why it is disabled. */
+  hint?: string;
+  isWide?: boolean;
+  children: (close: () => void) => ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  if (disabled) {
+    return (
+      <Cell isWide={isWide}>
+        <div className={cn(cellClass, "hover:bg-transparent")} title={hint}>
+          <CellContent label={label} value={value} disabled />
+          {hint && <span className="sr-only">{hint}</span>}
+        </div>
+      </Cell>
+    );
+  }
+  const close = () => {
+    setOpen(false);
+    ref.current?.querySelector("button")?.focus({ preventScroll: true });
+  };
+  return (
+    <Cell isWide={isWide}>
+      <div ref={ref} className="size-full">
+        <Popover
+          open={open}
+          onOpenChange={setOpen}
+          label={label}
+          unstyledTrigger
+          triggerClassName={cn(cellClass, "aria-expanded:bg-accent")}
+          trigger={
+            <CellContent label={label} value={value} icon={<CaretDownIcon />} />
+          }
+        >
+          {children(close)}
+        </Popover>
       </div>
-    </fieldset>
+    </Cell>
+  );
+}
+
+interface CheckOption {
+  key: string;
+  label: string;
+  checked: boolean;
+  disabled?: boolean;
+  onChange: (checked: boolean) => void;
+}
+
+function ChecksCell({
+  label,
+  value,
+  options,
+  isWide,
+}: {
+  label: string;
+  value: string;
+  options: CheckOption[];
+  isWide?: boolean;
+}) {
+  return (
+    <PopoverCell label={label} value={value} isWide={isWide}>
+      {() => (
+        <div className="flex flex-col px-2 py-1">
+          {options.map(({ key, ...option }) => (
+            <Option key={key} {...option} />
+          ))}
+        </div>
+      )}
+    </PopoverCell>
   );
 }
 
@@ -65,15 +281,10 @@ function Option({
   checked,
   disabled,
   onChange,
-}: {
-  label: string;
-  checked: boolean;
-  disabled?: boolean;
-  onChange: (checked: boolean) => void;
-}) {
+}: Omit<CheckOption, "key">) {
   const id = useId();
   return (
-    <div className="flex items-center gap-2 py-1 pr-2">
+    <div className="flex items-center gap-2 py-1.5">
       <Checkbox
         id={id}
         checked={checked && !disabled}
@@ -93,40 +304,56 @@ function Option({
   );
 }
 
-function Counter({
+function CounterCell({
   label,
   value,
+  max = MAX_COUNTER,
   onChange,
 }: {
   label: string;
   value: number;
+  max?: number;
   onChange: (value: number) => void;
 }) {
   const { t } = useTranslation();
   return (
-    <div className="border-input bg-background inline-flex h-9 items-center rounded-lg border">
-      <button
-        type="button"
-        aria-label={`${label}: ${t("score.decrease")}`}
-        disabled={value === 0}
-        className={stepClass}
-        onClick={() => onChange(value - 1)}
+    <Cell>
+      <fieldset
+        aria-label={label}
+        className="flex size-full min-w-0 flex-col gap-0.5 px-4 py-2.5"
       >
-        <MinusIcon aria-hidden="true" />
-      </button>
-      <output className="min-w-8 text-center font-semibold tabular-nums">
-        {value}
-      </output>
-      <button
-        type="button"
-        aria-label={`${label}: ${t("score.increase")}`}
-        disabled={value === MAX_COUNTER}
-        className={stepClass}
-        onClick={() => onChange(value + 1)}
-      >
-        <PlusIcon aria-hidden="true" />
-      </button>
-    </div>
+        <span
+          aria-hidden="true"
+          className="text-muted-foreground text-base font-medium text-pretty"
+        >
+          {label}
+        </span>
+        <div className="mt-auto flex h-6 items-center justify-between gap-2 text-base font-semibold">
+          <output className="tabular-nums">{value}</output>
+          {/* Taller than the row, but without making the cell any taller. */}
+          <div className="-mr-2 flex">
+            <button
+              type="button"
+              aria-label={t("score.decrease")}
+              disabled={value === 0}
+              className={stepClass}
+              onClick={() => onChange(value - 1)}
+            >
+              <MinusIcon aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              aria-label={t("score.increase")}
+              disabled={value >= max}
+              className={stepClass}
+              onClick={() => onChange(value + 1)}
+            >
+              <PlusIcon aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </fieldset>
+    </Cell>
   );
 }
 
@@ -134,6 +361,7 @@ export function TileButton({
   kind,
   label,
   pressed,
+  disabled,
   onClick,
   theme,
   tileColor,
@@ -141,6 +369,7 @@ export function TileButton({
   kind: TileKind;
   label: string;
   pressed?: boolean;
+  disabled?: boolean;
   onClick: () => void;
 }) {
   return (
@@ -148,9 +377,10 @@ export function TileButton({
       type="button"
       aria-label={label}
       aria-pressed={pressed}
+      disabled={disabled}
       title={label}
       className={cn(
-        "hover:bg-accent flex h-10 w-8 items-center justify-center rounded-md p-1 transition-colors",
+        "hover:bg-accent flex h-10 w-8 items-center justify-center rounded-md p-1 transition-colors disabled:pointer-events-none disabled:opacity-40",
         pressed && "bg-accent ring-foreground ring-2 ring-inset",
         focusClass
       )}
@@ -166,64 +396,76 @@ export function TileButton({
   );
 }
 
-function Indicators({
+function IndicatorsCell({
   label,
   kinds,
+  players,
+  disabled,
   onChange,
   ...style
 }: TileStyle & {
   label: string;
+  players: Players;
   kinds: TileKind[];
+  disabled?: boolean;
   onChange: (kinds: TileKind[]) => void;
 }) {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
+  const isEmpty = kinds.length === 0 || disabled;
   return (
-    <>
-      {kinds.map((kind, index) => (
-        <TileButton
-          // biome-ignore lint/suspicious/noArrayIndexKey: the same tile can repeat
-          key={index}
-          kind={kind}
-          label={t("score.removeTile", { tile: tileNotation(kind) })}
-          onClick={() => onChange(kinds.filter((_, i) => i !== index))}
-          {...style}
-        />
-      ))}
-      {kinds.length < MAX_INDICATORS && (
-        <Popover
-          open={open}
-          onOpenChange={setOpen}
-          label={label}
-          unstyledTrigger
-          triggerClassName={cn(
-            "border-input bg-background hover:bg-accent inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-base font-semibold transition-colors",
-            focusClass
-          )}
-          trigger={
-            <>
-              <PlusIcon aria-hidden="true" />
-              {t("score.addTile")}
-            </>
-          }
-        >
+    <PopoverCell
+      label={label}
+      disabled={disabled}
+      value={
+        isEmpty ? (
+          t("score.none")
+        ) : (
+          <TileSvg
+            text={kinds.map(tileNotation).join("")}
+            ariaLabel={kinds.map(tileNotation).join(" ")}
+            className="[&>svg]:h-auto [&>svg]:max-h-6 [&>svg]:w-auto [&>svg]:max-w-full"
+            {...style}
+          />
+        )
+      }
+    >
+      {() => (
+        <div className="flex flex-col gap-2">
+          {/* Press a chosen tile to take it out again. */}
+          <div className="border-border flex min-h-12 items-center gap-0.5 border-b pb-2">
+            {kinds.length === 0 && (
+              <span className="text-muted-foreground px-2 text-base">
+                {t("score.none")}
+              </span>
+            )}
+            {kinds.map((kind, index) => (
+              <TileButton
+                // biome-ignore lint/suspicious/noArrayIndexKey: the same tile can repeat
+                key={index}
+                kind={kind}
+                label={t("score.removeTile", { tile: tileNotation(kind) })}
+                onClick={() => onChange(kinds.filter((_, i) => i !== index))}
+                {...style}
+              />
+            ))}
+          </div>
           <div className="grid grid-cols-9 gap-0.5">
             {TILE_KINDS.map((kind) => (
               <TileButton
                 key={kind}
                 kind={kind}
                 label={tileNotation(kind)}
-                onClick={() => {
-                  onChange([...kinds, kind]);
-                  setOpen(false);
-                }}
+                disabled={
+                  kinds.length >= MAX_INDICATORS || !isTileInPlay(kind, players)
+                }
+                onClick={() => onChange([...kinds, kind])}
                 {...style}
               />
             ))}
           </div>
-        </Popover>
+        </div>
       )}
-    </>
+    </PopoverCell>
   );
 }
 
@@ -245,193 +487,156 @@ export function ScoreConditions({
     onChange({ ...conditions, ...change });
   const { tsumo, seatWind, riichi } = conditions;
   const isDealer = seatWind === 0;
+  const isThree = conditions.players === 3;
+  const maxKita = allowed?.maxKita ?? 4;
   const canRiichi = allowed?.riichi ?? true;
   const hasRiichi = canRiichi && riichi !== "none";
-  const windOptions = WINDS.map((wind, index) => ({
-    value: String(index),
-    label: t(`score.wind.${wind}`),
+  const winds = WINDS.map((wind) => t(`score.wind.${wind}`));
+  const situations: CheckOption[] = (
+    tsumo
+      ? ([
+          ["ippatsu", "ippatsu"],
+          ["lastTile", "haitei"],
+          ["rinshan", "rinshan"],
+          ["firstTurn", isDealer ? "tenhou" : "chiihou"],
+        ] as const)
+      : ([
+          ["ippatsu", "ippatsu"],
+          ["lastTile", "houtei"],
+          ["chankan", "chankan"],
+        ] as const)
+  ).map(([key, yaku]) => ({
+    key,
+    label: t(`score.yaku.${yaku}`),
+    checked: conditions[key],
+    disabled: !allowed?.[key],
+    onChange: (checked) => set({ [key]: checked }),
   }));
+  const rules: CheckOption[] = RULES.filter(
+    (rule) => isThree || !THREE_PLAYER_RULES.has(rule)
+  ).map((rule) => ({
+    key: rule,
+    label: t(`score.rule.${rule}`),
+    checked: conditions.rules[rule],
+    disabled: conditions.rules.noLimit && LIMIT_RULES.has(rule),
+    onChange: (enabled) =>
+      set({ rules: { ...conditions.rules, [rule]: enabled } }),
+  }));
+  const chosen = (options: CheckOption[]) =>
+    options.filter((option) => option.checked && !option.disabled);
 
   return (
-    <section
-      aria-label={t("score.conditions")}
-      className="divide-border divide-y"
-    >
-      <Field label={t("score.scoring")}>
-        <SegmentedControl
-          aria-label={t("score.scoring")}
-          options={[
-            { value: "standard", label: t("score.standard") },
-            { value: "noLimit", label: t("score.noLimit") },
-          ]}
-          value={conditions.rules.noLimit ? "noLimit" : "standard"}
-          onValueChange={(value) =>
+    <section aria-label={t("score.conditions")} className="overflow-hidden">
+      <div className="-mr-px -mb-px grid grid-cols-2 @sm:grid-cols-3 @lg:grid-cols-4">
+        <ToggleCell
+          label={t("score.scoring")}
+          options={[t("score.standard"), t("score.noLimit")]}
+          selected={conditions.rules.noLimit ? 1 : 0}
+          onSelect={() =>
             set({
-              rules: { ...conditions.rules, noLimit: value === "noLimit" },
+              rules: {
+                ...conditions.rules,
+                noLimit: !conditions.rules.noLimit,
+              },
             })
           }
         />
-      </Field>
-
-      <Field label={t("score.win")}>
-        <SegmentedControl
-          aria-label={t("score.win")}
+        <ToggleCell
+          label={t("score.win")}
+          options={[t("score.ron"), t("score.tsumo")]}
+          selected={tsumo ? 1 : 0}
+          onSelect={() => set({ tsumo: !tsumo })}
+        />
+        <ToggleCell
+          label={t("score.seat")}
+          options={[t("score.dealer"), t("score.nonDealer")]}
+          selected={isDealer ? 0 : 1}
+          onSelect={() => set({ seatWind: isDealer ? 1 : 0 })}
+        />
+        <ToggleCell
+          label={t("score.yaku.riichi")}
           options={[
-            { value: "ron", label: t("score.ron") },
-            { value: "tsumo", label: t("score.tsumo") },
+            t("score.none"),
+            t("score.yaku.riichi"),
+            t("score.doubleRiichi"),
           ]}
-          value={tsumo ? "tsumo" : "ron"}
-          onValueChange={(value) => set({ tsumo: value === "tsumo" })}
+          selected={canRiichi ? RIICHI.indexOf(riichi) : 0}
+          disabled={!canRiichi}
+          hint={t("score.openNoRiichi")}
+          onSelect={(index) => set({ riichi: RIICHI[index] ?? "none" })}
         />
-      </Field>
-
-      <Field label={t("score.roundWind")}>
-        <SegmentedControl
-          aria-label={t("score.roundWind")}
-          options={windOptions}
-          itemClassName="px-2 @lg:px-3"
-          value={String(conditions.roundWind)}
-          onValueChange={(value) => set({ roundWind: Number(value) })}
+        {/* East is the dealer's seat, so this and the dealer cell move together. */}
+        <ToggleCell
+          label={t("score.seatWind")}
+          showLabel
+          options={winds.slice(0, conditions.players)}
+          selected={seatWind}
+          onSelect={(wind) => set({ seatWind: wind })}
         />
-      </Field>
-
-      <Field label={t("score.seat")}>
-        <SegmentedControl
-          aria-label={t("score.seat")}
-          options={[
-            { value: "dealer", label: t("score.dealer") },
-            { value: "nonDealer", label: t("score.nonDealer") },
-          ]}
-          value={isDealer ? "dealer" : "nonDealer"}
-          onValueChange={(value) =>
-            set({ seatWind: value === "dealer" ? 0 : seatWind || 1 })
-          }
+        {/* Games run east and south, with west as overtime; never north. */}
+        <ToggleCell
+          label={t("score.roundWind")}
+          showLabel
+          options={winds.slice(0, 3)}
+          selected={conditions.roundWind}
+          onSelect={(roundWind) => set({ roundWind })}
         />
-        {/* The dealer always sits east. */}
-        {!isDealer && (
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              aria-hidden="true"
-              className="text-muted-foreground text-base font-medium"
-            >
-              {t("score.seatWind")}
-            </span>
-            <SegmentedControl
-              aria-label={t("score.seatWind")}
-              options={windOptions.slice(1)}
-              itemClassName="px-2 @lg:px-3"
-              value={String(seatWind)}
-              onValueChange={(value) => set({ seatWind: Number(value) })}
-            />
-          </div>
-        )}
-      </Field>
-
-      <Field label={t("score.honba")}>
-        <Counter
+        <CounterCell
           label={t("score.honba")}
           value={conditions.honba}
           onChange={(honba) => set({ honba })}
         />
-      </Field>
-
-      <Field label={t("score.riichiSticks")}>
-        <Counter
+        <CounterCell
           label={t("score.riichiSticks")}
           value={conditions.riichiSticks}
           onChange={(riichiSticks) => set({ riichiSticks })}
         />
-      </Field>
-
-      <Field label={t("score.yaku.riichi")}>
-        {canRiichi ? (
-          <SegmentedControl
-            aria-label={t("score.yaku.riichi")}
-            options={[
-              { value: "none", label: t("score.none") },
-              { value: "riichi", label: t("score.yaku.riichi") },
-              { value: "double", label: t("score.doubleRiichi") },
-            ]}
-            value={riichi}
-            onValueChange={(value) => set({ riichi: value })}
-          />
-        ) : (
-          <span className="text-muted-foreground text-base">
-            {t("score.openNoRiichi")}
-          </span>
-        )}
-      </Field>
-
-      <Field label={t("score.situation")}>
-        <Option
-          label={t("score.yaku.ippatsu")}
-          checked={conditions.ippatsu}
-          disabled={!allowed?.ippatsu}
-          onChange={(ippatsu) => set({ ippatsu })}
+        <ChecksCell
+          label={t("score.situation")}
+          value={
+            chosen(situations)
+              .map((option) => option.label)
+              .join(" / ") || t("score.none")
+          }
+          options={situations}
         />
-        <Option
-          label={t(tsumo ? "score.yaku.haitei" : "score.yaku.houtei")}
-          checked={conditions.lastTile}
-          disabled={!allowed?.lastTile}
-          onChange={(lastTile) => set({ lastTile })}
-        />
-        {tsumo ? (
-          <>
-            <Option
-              label={t("score.yaku.rinshan")}
-              checked={conditions.rinshan}
-              disabled={!allowed?.rinshan}
-              onChange={(rinshan) => set({ rinshan })}
-            />
-            <Option
-              label={t(isDealer ? "score.yaku.tenhou" : "score.yaku.chiihou")}
-              checked={conditions.firstTurn}
-              disabled={!allowed?.firstTurn}
-              onChange={(firstTurn) => set({ firstTurn })}
-            />
-          </>
-        ) : (
-          <Option
-            label={t("score.yaku.chankan")}
-            checked={conditions.chankan}
-            disabled={!allowed?.chankan}
-            onChange={(chankan) => set({ chankan })}
-          />
-        )}
-      </Field>
-
-      <Field label={t("score.doraIndicators")}>
-        <Indicators
+        <IndicatorsCell
+          players={conditions.players}
           label={t("score.doraIndicators")}
           kinds={conditions.doraIndicators}
           onChange={(doraIndicators) => set({ doraIndicators })}
           {...style}
         />
-      </Field>
-      {hasRiichi && (
-        <Field label={t("score.uraIndicators")}>
-          <Indicators
-            label={t("score.uraIndicators")}
-            kinds={conditions.uraIndicators}
-            onChange={(uraIndicators) => set({ uraIndicators })}
-            {...style}
+        <IndicatorsCell
+          players={conditions.players}
+          label={t("score.uraIndicators")}
+          kinds={conditions.uraIndicators}
+          disabled={!hasRiichi}
+          onChange={(uraIndicators) => set({ uraIndicators })}
+          {...style}
+        />
+        {isThree && (
+          <CounterCell
+            label={t("score.yaku.kita")}
+            value={Math.min(conditions.kita, maxKita)}
+            max={maxKita}
+            onChange={(kita) => set({ kita })}
           />
-        </Field>
-      )}
-
-      <Field label={t("score.rules")}>
-        {RULES.map((rule) => (
-          <Option
-            key={rule}
-            label={t(`score.rule.${rule}`)}
-            checked={conditions.rules[rule]}
-            disabled={conditions.rules.noLimit && LIMIT_RULES.has(rule)}
-            onChange={(enabled) =>
-              set({ rules: { ...conditions.rules, [rule]: enabled } })
-            }
-          />
-        ))}
-      </Field>
+        )}
+        {/* Alone in its row with the extra cell, whatever the column count. */}
+        <ChecksCell
+          label={t("score.rules")}
+          isWide={isThree}
+          value={
+            isThree
+              ? chosen(rules)
+                  .map((option) => option.label)
+                  .join(" / ") || t("score.none")
+              : `${chosen(rules).length} / ${rules.length}`
+          }
+          options={rules}
+        />
+      </div>
     </section>
   );
 }

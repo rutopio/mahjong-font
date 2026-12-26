@@ -1,3 +1,5 @@
+import type { Players } from "./score-hand";
+
 const GITHUB_PROFILE_URL = "https://github.com/rutopio";
 
 export const GITHUB_REPO_URL = `${GITHUB_PROFILE_URL}/mahjong-font`;
@@ -49,28 +51,77 @@ export const fontDownloads: FontDownload[] = [
 // Han and name form the translation key: yaku.<han>.<name>.
 const yakuSource: {
   han: string;
-  items: { name: string; notation: string }[];
+  items: {
+    name: string;
+    notation: string;
+    /** For three players, without 2m to 8m or chii; null when impossible. */
+    three?: string | null;
+  }[];
 }[] = [
   {
     han: "one_han",
     items: [
-      { name: "tanyao", notation: "777m234888p4568s_8s" },
-      { name: "ipeiko", notation: "334455s55m5m*123p3z_3z" },
-      { name: "pinfu", notation: "45678p123s34599m_9p" },
+      {
+        name: "tanyao",
+        notation: "777m234888p4568s_8s",
+        three: "234555p3456788s_8s",
+      },
+      {
+        name: "ipeiko",
+        notation: "334455s55m5m*123p3z_3z",
+        three: "334455s55p5p*123p3z_3z",
+      },
+      {
+        name: "pinfu",
+        notation: "45678p123s34599m_9p",
+        three: "45678p123345s99m_9p",
+      },
     ],
   },
   {
     han: "two_han",
     items: [
-      { name: "sanshoku_doujun", notation: "7z123m123p123s678m_7z" },
-      { name: "sanshoku_douko", notation: "666m666p66s789s99m_6s" },
-      { name: "sankantsu", notation: "567s99m_0880m 222p-2p= 3s-333s" },
-      { name: "shosangen", notation: "77666555z678s88m_8m" },
-      { name: "ikki_tsuukan", notation: "234m123456789s7z_7z" },
-      { name: "chanta", notation: "99123m123999p77z_9m" },
-      { name: "toitoi", notation: "444m222s7z_4z4z-4z 99m-9m_7z" },
+      {
+        name: "sanshoku_doujun",
+        notation: "7z123m123p123s678m_7z",
+        three: null,
+      },
+      {
+        name: "sanshoku_douko",
+        notation: "666m666p66s789s99m_6s",
+        three: "111m111p11789s99p_1s",
+      },
+      {
+        name: "sankantsu",
+        notation: "567s99m_0880m 222p-2p= 3s-333s",
+        three: "567s99m_0110m 222p-2p= 3s-333s",
+      },
+      {
+        name: "shosangen",
+        notation: "77666555z678s88m_8m",
+        three: "77666555z678s99m_9m",
+      },
+      {
+        name: "ikki_tsuukan",
+        notation: "234m123456789s7z_7z",
+        three: "234p123456789s7z_7z",
+      },
+      {
+        name: "chanta",
+        notation: "99123m123999p77z_9m",
+        three: "99m123s123999p77z_9m",
+      },
+      {
+        name: "toitoi",
+        notation: "444m222s7z_4z4z-4z 99m-9m_7z",
+        three: "444p222s7z_4z4z-4z 99m-9m_7z",
+      },
       { name: "sananko", notation: "111m111p444p34s11z_5s*" },
-      { name: "chitoi", notation: "11m44m88m99m44p22s4z_4z" },
+      {
+        name: "chitoi",
+        notation: "11m44m88m99m44p22s4z_4z",
+        three: "11m99m44p88p22s66s4z_4z",
+      },
       { name: "honro", notation: "666z222z999s1m_1p-11p_1m" },
     ],
   },
@@ -84,16 +135,34 @@ const yakuSource: {
   },
   {
     han: "six_han",
-    items: [{ name: "chiniso", notation: "2344466777999m_1m" }],
+    items: [
+      {
+        name: "chiniso",
+        notation: "2344466777999m_1m",
+        three: "2344466777999p_1p",
+      },
+    ],
   },
   {
     han: "yakuman",
     items: [
       { name: "kokushi", notation: "19m19p19s1234567z_1m" },
-      { name: "chulen", notation: "1112345678999m_2m" },
+      {
+        name: "chulen",
+        notation: "1112345678999m_2m",
+        three: "1112345678999p_2p",
+      },
       { name: "suanko", notation: "111m111p444p333s1z_1z" },
-      { name: "suukantsu", notation: "44s_2m-22m2m 222p2p- 22s2s-2s 555z5z-" },
-      { name: "daisangen", notation: "555666777z678s5m_5m*" },
+      {
+        name: "suukantsu",
+        notation: "44s_2m-22m2m 222p2p- 22s2s-2s 555z5z-",
+        three: "44s_9m-99m9m 222p2p- 22s2s-2s 555z5z-",
+      },
+      {
+        name: "daisangen",
+        notation: "555666777z678s5m_5m*",
+        three: "555666777z678s5p_5p*",
+      },
       { name: "daishushi", notation: "11122233344z22s_4z" },
       { name: "syoushushi", notation: "1112223344z333s_3z" },
       { name: "tsuiso", notation: "1133344477755z_5z" },
@@ -107,22 +176,31 @@ const yakuSource: {
   },
 ];
 
-export const optionValues: Record<string, string> = Object.fromEntries(
-  yakuSource.flatMap((group) =>
-    group.items.map((item) => [`yaku.${group.han}.${item.name}`, item.notation])
-  )
-);
-
 interface YakuGroup {
   /** i18n key for the group label (e.g., "groups.one_han"). */
   labelKey: string;
   items: string[];
 }
 
-export const yakuGroups: YakuGroup[] = yakuSource.map((group) => ({
-  labelKey: `groups.${group.han}`,
-  items: group.items.map((item) => `yaku.${group.han}.${item.name}`),
-}));
+function buildExamples(players: Players) {
+  const groups: YakuGroup[] = [];
+  const values: Record<string, string> = {};
+  for (const { han, items } of yakuSource) {
+    const group: YakuGroup = { labelKey: `groups.${han}`, items: [] };
+    for (const { name, notation, three = notation } of items) {
+      const value = players === 3 ? three : notation;
+      if (value === null) continue;
+      const key = `yaku.${han}.${name}`;
+      group.items.push(key);
+      values[key] = value;
+    }
+    groups.push(group);
+  }
+  return { groups, values };
+}
+
+/** Example hands: how the menu groups them and the notation of each. */
+export const yakuExamples = { 4: buildExamples(4), 3: buildExamples(3) };
 
 interface ThemeOption {
   value: string;

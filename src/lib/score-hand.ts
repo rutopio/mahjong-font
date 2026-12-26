@@ -2,6 +2,8 @@
 
 import { expandMahjongNotation, splitNotation } from "./mahjong-notation";
 
+export type Players = 3 | 4;
+
 /** 0-8 characters, 9-17 dots, 18-26 bamboo, 27-33 winds then dragons. */
 export type TileKind = number;
 
@@ -26,7 +28,10 @@ export type HandProblem =
   | { type: "empty" }
   | { type: "melds" }
   | { type: "tooFew" | "tooMany"; tiles: number }
-  | { type: "fiveOfAKind" };
+  | { type: "fiveOfAKind" }
+  /** Three-player games have no 2m to 8m, and no chii. */
+  | { type: "missingInThree" }
+  | { type: "chii" };
 
 export type HandReading =
   | { hands: Hand[]; problem?: undefined }
@@ -36,6 +41,10 @@ const HAND_SIZE = 14;
 const SUITS = "mpsz";
 /** Enough for any real hand; stops pathological input from exploding. */
 const MAX_READINGS = 200;
+
+/** 2m to 8m are left out of three-player games. */
+export const isTileInPlay = (kind: TileKind, players: Players) =>
+  players === 4 || kind < 1 || kind > 7;
 
 export function tileNotation(kind: TileKind): string {
   return `${(kind % 9) + 1}${SUITS[Math.floor(kind / 9)]}`;
@@ -187,9 +196,15 @@ export function countTiles({
 }
 
 /** Every plausible hand in the text: marks do not always say where a meld starts. */
-export function readHand(text: string): HandReading {
+export function readHand(text: string, players: Players = 4): HandReading {
   const blocks = readBlocks(text);
   if (blocks.length === 0) return { problem: { type: "empty" } };
+
+  const isMissing = ({ kind }: Token) =>
+    kind !== undefined && !isTileInPlay(kind, players);
+  if (blocks.flat().some(isMissing)) {
+    return { problem: { type: "missingInThree" } };
+  }
 
   let readings: Reading[] = [NOTHING_READ];
   for (const block of blocks) {
@@ -232,8 +247,14 @@ export function readHand(text: string): HandReading {
   );
   if (possible.length === 0) return { problem: { type: "fiveOfAKind" } };
 
+  const allowed = possible.filter(
+    ({ melds }) =>
+      players === 4 || melds.every((meld) => meld.type !== "sequence")
+  );
+  if (allowed.length === 0) return { problem: { type: "chii" } };
+
   const redFives = blocks.flat().filter((token) => token.red).length;
-  return { hands: possible.map((reading) => ({ ...reading, redFives })) };
+  return { hands: allowed.map((reading) => ({ ...reading, redFives })) };
 }
 
 /**

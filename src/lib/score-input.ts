@@ -2,7 +2,14 @@
 
 import { expandMahjongNotation } from "./mahjong-notation";
 import { type Conditions, DEFAULT_CONDITIONS, scoreBestHand } from "./score";
-import { arrangeHand, readHand, readRows, type TileKind } from "./score-hand";
+import {
+  arrangeHand,
+  isTileInPlay,
+  type Players,
+  readHand,
+  readRows,
+  type TileKind,
+} from "./score-hand";
 
 export interface ScoreSettings {
   conditions: Conditions;
@@ -20,12 +27,33 @@ export const INITIAL_SCORE_SETTINGS: ScoreSettings = {
   winningTile: null,
 };
 
+/** The settings as they apply to this many players. */
+export function forPlayers(
+  settings: ScoreSettings,
+  players: Players
+): ScoreSettings {
+  const { conditions } = settings;
+  const inPlay = (kind: TileKind) => isTileInPlay(kind, players);
+  return {
+    ...settings,
+    conditions: {
+      ...conditions,
+      players,
+      // Nobody sits north of a three-player table.
+      seatWind: Math.min(conditions.seatWind, players - 1),
+      kita: players === 3 ? conditions.kita : 0,
+      doraIndicators: conditions.doraIndicators.filter(inPlay),
+      uraIndicators: conditions.uraIndicators.filter(inPlay),
+    },
+  };
+}
+
 function scoreRow(
   text: string,
   winningTile: TileKind | null,
   conditions: Conditions
 ) {
-  const { hands, problem } = readHand(text);
+  const { hands, problem } = readHand(text, conditions.players);
   return {
     problem,
     outcome: hands && scoreBestHand(hands, winningTile, conditions),

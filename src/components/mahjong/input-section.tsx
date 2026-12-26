@@ -3,8 +3,12 @@ import { Button } from "@rutopio/ui/button";
 import { type RefObject, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { YakuSelector } from "@/components/mahjong/yaku-selector";
-import { SegmentedTabs } from "@/components/ui/segmented-control";
+import {
+  SegmentedControl,
+  SegmentedTabs,
+} from "@/components/ui/segmented-control";
 import { splitNotation } from "@/lib/mahjong-notation";
+import type { Players } from "@/lib/score-hand";
 import { cn } from "@/lib/utils";
 
 export type InputPanel = "keyboard" | "notation" | "score";
@@ -50,6 +54,10 @@ interface InputSectionProps {
   onInputChange: (value: string) => void;
   textareaRef: RefObject<HTMLTextAreaElement | null>;
   onSelectionChange: (start: number, end: number) => void;
+  players: Players;
+  onPlayersChange: (players: Players) => void;
+  theme: string;
+  tileColor: string;
   selectedOption: string;
   onOptionChange: (value: string) => void;
   panel: InputPanel;
@@ -60,6 +68,10 @@ export function InputSection({
   onInputChange,
   textareaRef,
   onSelectionChange,
+  players,
+  onPlayersChange,
+  theme,
+  tileColor,
   selectedOption,
   onOptionChange,
   panel,
@@ -147,10 +159,26 @@ export function InputSection({
       </div>
 
       <div className="flex w-full flex-wrap items-center justify-between gap-2 px-4 pt-2 pb-4">
-        <YakuSelector
-          selectedOption={selectedOption}
-          onOptionChange={onOptionChange}
-        />
+        <div className="flex items-center gap-2">
+          <SegmentedControl
+            aria-label={t("players.label")}
+            earlyAction="players"
+            itemClassName="px-2 sm:px-3"
+            options={[
+              { value: "4", label: t("players.four") },
+              { value: "3", label: t("players.three") },
+            ]}
+            value={players === 3 ? "3" : "4"}
+            onValueChange={(value) => onPlayersChange(value === "3" ? 3 : 4)}
+          />
+          <YakuSelector
+            players={players}
+            theme={theme}
+            tileColor={tileColor}
+            selectedOption={selectedOption}
+            onOptionChange={onOptionChange}
+          />
+        </div>
         <SegmentedTabs
           aria-label={`${t("ui.keyboard")} / ${t("notation.notation")} / ${t("score.tab")}`}
           earlyAction="tab"

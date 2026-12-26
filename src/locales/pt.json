@@ -226,10 +226,16 @@
     "dice-examples": "Dados"
   },
 
+  "players": {
+    "label": "Número de jogadores",
+    "four": "4J",
+    "three": "3J"
+  },
   "score": {
     "tab": "Pontos",
     "result": "Resultado",
     "conditions": "Condições",
+    "reset": "Restaurar padrões",
     "points": "{{points}} pontos",
     "han": "{{value}} han",
     "fu": "{{value}} fu",
@@ -240,6 +246,7 @@
     "payRon": "Quem descartou paga {{points}}",
     "payAll": "Cada jogador paga {{points}}",
     "paySplit": "O dealer paga {{dealer}} e os outros {{others}} cada",
+    "paySplitThree": "O dealer paga {{dealer}} e o outro jogador {{others}}",
     "deposits": "{{points}} em palitos de riichi",
     "multipleYakuman": "{{times}}× yakuman",
     "limit": {
@@ -265,6 +272,8 @@
       "tooFew": "Pedras em falta: {{tiles}} (uma quadra conta como 3)",
       "tooMany": "Pedras a mais: {{tiles}} (uma quadra conta como 3)",
       "fiveOfAKind": "Há mais de quatro pedras iguais.",
+      "missingInThree": "O mahjong de três jogadores não usa do 2 ao 8 de caracteres (2m–8m).",
+      "chii": "O chii não é permitido no mahjong de três jogadores.",
       "notWinning": "Ainda não é uma mão vencedora.",
       "noYaku": "Esta mão não tem yaku e não pode vencer. Pode adicionar condições como riichi abaixo."
     },
@@ -295,7 +304,6 @@
     "situation": "Situação",
     "doraIndicators": "Indicadores de dora",
     "uraIndicators": "Indicadores de ura-dora",
-    "addTile": "Adicionar",
     "removeTile": "Remover {{tile}}",
     "decrease": "Diminuir",
     "increase": "Aumentar",
@@ -305,7 +313,8 @@
       "roundUpMangan": "Arredondar para mangan",
       "countedYakuman": "Yakuman contado",
       "doubleYakuman": "Yakuman duplo",
-      "doubleWindFu": "Par de vento duplo: 4 fu"
+      "doubleWindFu": "Par de vento duplo: 4 fu",
+      "tsumoLoss": "Perda no tsumo"
     },
     "yaku": {
       "menzen_tsumo": "Menzen tsumo (Mão fechada comprada)",
@@ -325,7 +334,8 @@
       "chiihou": "Chiihou (Bênção da terra)",
       "dora": "Dora",
       "aka_dora": "Aka-dora",
-      "ura_dora": "Ura-dora"
+      "ura_dora": "Ura-dora",
+      "kita": "Dora do norte"
     }
   }
 }

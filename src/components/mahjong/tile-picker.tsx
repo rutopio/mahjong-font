@@ -2,6 +2,7 @@ import { BackspaceIcon, KeyReturnIcon } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
 
 import { TileSvg } from "@/components/mahjong/tile-svg";
+import type { Players } from "@/lib/score-hand";
 import { cn } from "@/lib/utils";
 
 const NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
@@ -22,6 +23,7 @@ const ROWS = [
 ] as const;
 
 interface TilePickerProps {
+  players: Players;
   input: string;
   cursorStart: number;
   cursorEnd: number;
@@ -37,17 +39,23 @@ function TileButton({
   label,
   theme,
   tileColor,
+  disabled,
   onSelect,
 }: Pick<TilePickerProps, "theme" | "tileColor" | "onSelect"> & {
   tile: string;
   label: string;
+  disabled?: boolean;
 }) {
   return (
     <button
       type="button"
       aria-label={label}
       title={tile}
-      className={cn(CELL_CLASS, "p-1.5")}
+      disabled={disabled}
+      className={cn(
+        CELL_CLASS,
+        "disabled:bg-background p-1.5 disabled:cursor-not-allowed disabled:*:opacity-20"
+      )}
       onClick={() => onSelect(tile)}
     >
       <TileSvg
@@ -125,6 +133,7 @@ function ActionButton({
 }
 
 export function TilePicker({
+  players,
   input,
   cursorStart,
   cursorEnd,
@@ -138,6 +147,8 @@ export function TilePicker({
   const lastTile = input
     .slice(0, cursorStart)
     .match(MODIFIABLE_TILE_AT_END)?.[0];
+  // Three-player games are played without 2m to 8m.
+  const lacksMiddleCharacters = players === 3;
   const canMarkFuuro = Boolean(lastTile);
   const canMarkKakan = Boolean(lastTile && !lastTile.startsWith("0"));
 
@@ -187,11 +198,17 @@ export function TilePicker({
                   );
                 }
                 const tile = `${number}${row.suit}`;
+                const isMissing =
+                  lacksMiddleCharacters &&
+                  row.suit === "m" &&
+                  number > 1 &&
+                  number < 9;
                 return (
                   <TileButton
                     key={tile}
                     tile={tile}
                     label={`${t(row.labelKey)} ${number} (${tile})`}
+                    disabled={isMissing}
                     theme={theme}
                     tileColor={tileColor}
                     onSelect={onSelect}
@@ -211,6 +228,7 @@ export function TilePicker({
                 <TileButton
                   tile={`5${row.suit}*`}
                   label={`${t(row.labelKey)} ${t("tilePicker.redFive")} (5${row.suit}*)`}
+                  disabled={lacksMiddleCharacters && row.suit === "m"}
                   theme={theme}
                   tileColor={tileColor}
                   onSelect={onSelect}

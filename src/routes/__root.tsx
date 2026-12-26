@@ -24,7 +24,7 @@ const TanStackRouterDevtools = import.meta.env.DEV
         default: m.TanStackRouterDevtools,
       }))
     )
-  : () => null;
+  : (_: { toggleButtonProps: { style: React.CSSProperties } }) => null;
 
 const SKIP_LABEL = {
   ja: "メインコンテンツへ移動",
@@ -147,7 +147,10 @@ function RootComponent() {
         </div>
       )}
       <Suspense>
-        <TanStackRouterDevtools />
+        {/* Clear of the text buttons in the bottom margin. */}
+        <TanStackRouterDevtools
+          toggleButtonProps={{ style: { left: "50%" } }}
+        />
       </Suspense>
     </I18nProvider>
   );

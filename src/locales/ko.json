@@ -226,10 +226,16 @@
     "dice-examples": "주사위"
   },
 
+  "players": {
+    "label": "대국 인원",
+    "four": "4인",
+    "three": "3인"
+  },
   "score": {
     "tab": "점수",
     "result": "계산 결과",
     "conditions": "계산 조건",
+    "reset": "기본값으로 되돌리기",
     "points": "{{points}}점",
     "han": "{{value}}판",
     "fu": "{{value}}부",
@@ -240,6 +246,7 @@
     "payRon": "방총자가 {{points}}점 지불",
     "payAll": "각자 {{points}}점 지불",
     "paySplit": "오야가 {{dealer}}점, 자가 각각 {{others}}점 지불",
+    "paySplitThree": "오야가 {{dealer}}점, 자가 {{others}}점 지불",
     "deposits": "공탁 {{points}}점",
     "multipleYakuman": "{{times}}배 역만",
     "limit": {
@@ -265,6 +272,8 @@
       "tooFew": "패가 {{tiles}}장 부족합니다. (깡쯔는 3장으로 계산)",
       "tooMany": "패가 {{tiles}}장 많습니다. (깡쯔는 3장으로 계산)",
       "fiveOfAKind": "같은 패가 4장을 넘습니다.",
+      "missingInThree": "3인 마작에서는 2만~8만을 사용하지 않습니다.",
+      "chii": "3인 마작에서는 치를 할 수 없습니다.",
       "notWinning": "아직 화료 형태가 아닙니다.",
       "noYaku": "역이 없어 화료할 수 없습니다. 아래에서 리치 등의 조건을 추가할 수 있습니다."
     },
@@ -295,7 +304,6 @@
     "situation": "상황역",
     "doraIndicators": "도라 표시패",
     "uraIndicators": "뒷도라 표시패",
-    "addTile": "추가",
     "removeTile": "{{tile}} 삭제",
     "decrease": "줄이기",
     "increase": "늘리기",
@@ -305,7 +313,8 @@
       "roundUpMangan": "절상만관",
       "countedYakuman": "헤아림 역만",
       "doubleYakuman": "더블 역만",
-      "doubleWindFu": "연풍패 머리 4부"
+      "doubleWindFu": "연풍패 머리 4부",
+      "tsumoLoss": "쯔모손"
     },
     "yaku": {
       "menzen_tsumo": "멘젠쯔모(門前清自摸和)",
@@ -325,7 +334,8 @@
       "chiihou": "지화(地和)",
       "dora": "도라",
       "aka_dora": "적도라",
-      "ura_dora": "뒷도라"
+      "ura_dora": "뒷도라",
+      "kita": "북 도라"
     }
   }
 }

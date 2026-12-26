@@ -1,3 +1,4 @@
+import { Button } from "@rutopio/ui/button";
 import { ScrollArea } from "@rutopio/ui/scroll-area";
 import { useTranslation } from "react-i18next";
 
@@ -8,7 +9,7 @@ import {
 } from "@/components/mahjong/score-conditions";
 import { TileSvg } from "@/components/mahjong/tile-svg";
 import { allowedConditions, type Score } from "@/lib/score";
-import { type HandProblem, tileNotation } from "@/lib/score-hand";
+import { type HandProblem, type Players, tileNotation } from "@/lib/score-hand";
 import { type ScoreSettings, scoreInput } from "@/lib/score-input";
 import { cn } from "@/lib/utils";
 
@@ -18,7 +19,15 @@ function useNumberFormat() {
   return (value: number | bigint) => format.format(value);
 }
 
-function Payment({ score, deposits }: { score: Score; deposits: number }) {
+function Payment({
+  score,
+  deposits,
+  players,
+}: {
+  score: Score;
+  deposits: number;
+  players: Players;
+}) {
   const { t } = useTranslation();
   const number = useNumberFormat();
   const { payment } = score;
@@ -27,7 +36,7 @@ function Payment({ score, deposits }: { score: Score; deposits: number }) {
       ? t("score.payRon", { points: number(payment.points) })
       : payment.type === "all"
         ? t("score.payAll", { points: number(payment.points) })
-        : t("score.paySplit", {
+        : t(players === 3 ? "score.paySplitThree" : "score.paySplit", {
             dealer: number(payment.dealer),
             others: number(payment.others),
           });
@@ -76,10 +85,12 @@ function ScoreSummary({
   score,
   closed,
   deposits,
+  players,
 }: {
   score: Score;
   closed: boolean;
   deposits: number;
+  players: Players;
 }) {
   const { t } = useTranslation();
   const number = useNumberFormat();
@@ -93,7 +104,7 @@ function ScoreSummary({
         <p className="text-3xl font-bold wrap-anywhere tabular-nums">
           {t("score.points", { points: number(score.total) })}
         </p>
-        <Payment score={score} deposits={deposits} />
+        <Payment score={score} deposits={deposits} players={players} />
       </div>
       <p className="flex flex-wrap items-center gap-2 text-base font-semibold">
         <span className="text-muted-foreground text-base font-medium">
@@ -178,12 +189,14 @@ interface ScorePanelProps extends TileStyle {
   input: string;
   settings: ScoreSettings;
   onSettingsChange: (settings: ScoreSettings) => void;
+  onReset: () => void;
 }
 
 export function ScorePanel({
   input,
   settings,
   onSettingsChange,
+  onReset,
   ...style
 }: ScorePanelProps) {
   const { t } = useTranslation();
@@ -198,7 +211,7 @@ export function ScorePanel({
       : t(`score.problem.${issue.type}`);
 
   return (
-    <div className="@container flex min-h-0 flex-1 flex-col">
+    <div className="@container [container-type:size] flex min-h-0 flex-1 flex-col">
       {/* The points stay in view while the details and conditions scroll. */}
       <section
         aria-label={t("score.result")}
@@ -210,6 +223,7 @@ export function ScorePanel({
             score={outcome.score}
             closed={outcome.hand.melds.every((meld) => meld.concealed)}
             deposits={conditions.riichiSticks * 1000}
+            players={conditions.players}
           />
         ) : (
           <Problem>
@@ -220,77 +234,104 @@ export function ScorePanel({
         )}
       </section>
 
-      <ScrollArea className="flex-1" overscrollContain>
-        <div className="divide-border flex flex-col divide-y">
-          {outcome?.score && <ScoreDetails score={outcome.score} {...style} />}
+      {/* Pulled up a pixel so two lines never stack under the points. */}
+      <ScrollArea className="-mt-px flex-1" fill overscrollContain>
+        <div className="flex min-h-full flex-col">
+          <div className="divide-border divide-y">
+            {outcome?.score && (
+              <ScoreDetails score={outcome.score} {...style} />
+            )}
 
-          {(rows.length > 1 || outcome) && (
-            <section
-              aria-label={t("score.winningTile")}
-              className="divide-border divide-y"
-            >
-              {rows.length > 1 && (
-                <div className="flex flex-col gap-2 p-4">
-                  <h3 className="text-muted-foreground text-base font-medium">
-                    {t("score.pickRow")}
-                  </h3>
-                  <div className="flex flex-col gap-1">
-                    {rows.map((text, index) => (
-                      <button
-                        // biome-ignore lint/suspicious/noArrayIndexKey: rows can repeat
-                        key={index}
-                        type="button"
-                        aria-pressed={index === row}
-                        className={cn(
-                          "hover:bg-accent focus-visible:ring-ring/50 truncate rounded-md px-3 py-1.5 text-left font-mono text-base transition-colors outline-none focus-visible:ring-[3px]",
-                          index === row && "bg-accent font-semibold"
-                        )}
-                        onClick={() => pick({ row: index, winningTile: null })}
-                      >
-                        {index + 1}. {text}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-              {outcome && (
-                <div className="flex flex-col gap-2 p-4">
-                  <h3 className="text-muted-foreground text-base font-medium">
-                    {t("score.winningTile")}
-                  </h3>
-                  <div className="flex flex-wrap gap-0.5">
-                    {[...new Set(outcome.hand.concealed)]
-                      .sort((a, b) => a - b)
-                      .map((kind) => (
-                        <TileButton
-                          key={kind}
-                          kind={kind}
-                          label={tileNotation(kind)}
-                          pressed={kind === outcome.winningTile}
-                          onClick={() => pick({ winningTile: kind })}
-                          {...style}
-                        />
+            {(rows.length > 1 || outcome) && (
+              <section
+                aria-label={t("score.winningTile")}
+                className="divide-border divide-y"
+              >
+                {rows.length > 1 && (
+                  <div className="flex flex-col gap-2 p-4">
+                    <h3 className="text-muted-foreground text-base font-medium">
+                      {t("score.pickRow")}
+                    </h3>
+                    <div className="flex flex-col gap-1">
+                      {rows.map((text, index) => (
+                        <button
+                          // biome-ignore lint/suspicious/noArrayIndexKey: rows can repeat
+                          key={index}
+                          type="button"
+                          aria-pressed={index === row}
+                          className={cn(
+                            "hover:bg-accent focus-visible:ring-ring/50 truncate rounded-md px-3 py-1.5 text-left font-mono text-base transition-colors outline-none focus-visible:ring-[3px]",
+                            index === row && "bg-accent font-semibold"
+                          )}
+                          onClick={() =>
+                            pick({ row: index, winningTile: null })
+                          }
+                        >
+                          {index + 1}. {text}
+                        </button>
                       ))}
+                    </div>
                   </div>
-                </div>
-              )}
-            </section>
-          )}
+                )}
+                {outcome && (
+                  <div className="flex flex-col gap-2 p-4">
+                    <h3 className="text-muted-foreground text-base font-medium">
+                      {t("score.winningTile")}
+                    </h3>
+                    <div className="flex flex-wrap gap-0.5">
+                      {[...new Set(outcome.hand.concealed)]
+                        .sort((a, b) => a - b)
+                        .map((kind) => (
+                          <TileButton
+                            key={kind}
+                            kind={kind}
+                            label={tileNotation(kind)}
+                            pressed={kind === outcome.winningTile}
+                            onClick={() => pick({ winningTile: kind })}
+                            {...style}
+                          />
+                        ))}
+                    </div>
+                  </div>
+                )}
+              </section>
+            )}
+          </div>
 
-          <ScoreConditions
-            conditions={conditions}
-            onChange={(next) => pick({ conditions: next })}
-            allowed={
-              outcome
-                ? allowedConditions(
-                    outcome.hand,
-                    outcome.winningTile,
-                    conditions
-                  )
-                : null
-            }
-            {...style}
-          />
+          {/* Pinned to the bottom where that leaves room for the details. */}
+          <div
+            className={cn(
+              "bg-background border-border bottom-0 z-10 mt-auto border-t",
+              // Three players have one more row of conditions.
+              conditions.players === 3
+                ? "[@container_(min-width:24rem)_and_(min-height:32rem)]:sticky [@container_(min-width:32rem)_and_(min-height:27rem)]:sticky"
+                : "[@container_(min-width:24rem)_and_(min-height:27rem)]:sticky [@container_(min-width:32rem)_and_(min-height:23rem)]:sticky"
+            )}
+          >
+            <ScoreConditions
+              conditions={conditions}
+              onChange={(next) => pick({ conditions: next })}
+              allowed={
+                outcome
+                  ? allowedConditions(
+                      outcome.hand,
+                      outcome.winningTile,
+                      conditions
+                    )
+                  : null
+              }
+              {...style}
+            />
+            <div className="border-border border-t p-4 md:hidden">
+              <Button
+                variant="outline"
+                className="h-10 w-full text-base font-semibold"
+                onClick={onReset}
+              >
+                {t("score.reset")}
+              </Button>
+            </div>
+          </div>
         </div>
       </ScrollArea>
     </div>

@@ -226,10 +226,16 @@
     "dice-examples": "Dés"
   },
 
+  "players": {
+    "label": "Nombre de joueurs",
+    "four": "4J",
+    "three": "3J"
+  },
   "score": {
     "tab": "Points",
     "result": "Résultat",
     "conditions": "Conditions",
+    "reset": "Réinitialiser",
     "points": "{{points}} points",
     "han": "{{value}} han",
     "fu": "{{value}} fu",
@@ -240,6 +246,7 @@
     "payRon": "Le joueur qui a écarté paie {{points}}",
     "payAll": "Chaque joueur paie {{points}}",
     "paySplit": "Le donneur paie {{dealer}}, les autres {{others}} chacun",
+    "paySplitThree": "Le donneur paie {{dealer}}, l’autre joueur {{others}}",
     "deposits": "{{points}} en bâtons de riichi",
     "multipleYakuman": "{{times}}× yakuman",
     "limit": {
@@ -265,6 +272,8 @@
       "tooFew": "Tuiles manquantes : {{tiles}} (un carré compte pour 3)",
       "tooMany": "Tuiles en trop : {{tiles}} (un carré compte pour 3)",
       "fiveOfAKind": "Il y a plus de quatre tuiles identiques.",
+      "missingInThree": "Le mahjong à trois n’utilise pas les 2 à 8 de caractères (2m–8m).",
+      "chii": "Le chii est interdit au mahjong à trois.",
       "notWinning": "Ce n’est pas encore une main gagnante.",
       "noYaku": "Cette main n’a pas de yaku et ne peut pas gagner. Vous pouvez ajouter des conditions comme le riichi ci-dessous."
     },
@@ -295,7 +304,6 @@
     "situation": "Situation",
     "doraIndicators": "Indicateurs de dora",
     "uraIndicators": "Indicateurs d’ura-dora",
-    "addTile": "Ajouter",
     "removeTile": "Retirer {{tile}}",
     "decrease": "Diminuer",
     "increase": "Augmenter",
@@ -305,7 +313,8 @@
       "roundUpMangan": "Arrondir au mangan",
       "countedYakuman": "Yakuman compté",
       "doubleYakuman": "Double yakuman",
-      "doubleWindFu": "Paire de double vent : 4 fu"
+      "doubleWindFu": "Paire de double vent : 4 fu",
+      "tsumoLoss": "Perte au tsumo"
     },
     "yaku": {
       "menzen_tsumo": "Menzen tsumo (Main fermée piochée)",
@@ -325,7 +334,8 @@
       "chiihou": "Chiihou (Bénédiction de la terre)",
       "dora": "Dora",
       "aka_dora": "Aka-dora",
-      "ura_dora": "Ura-dora"
+      "ura_dora": "Ura-dora",
+      "kita": "Dora nord"
     }
   }
 }

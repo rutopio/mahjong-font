@@ -226,10 +226,16 @@
     "dice-examples": "Dice"
   },
 
+  "players": {
+    "label": "Number of players",
+    "four": "4P",
+    "three": "3P"
+  },
   "score": {
     "tab": "Points",
     "result": "Result",
     "conditions": "Conditions",
+    "reset": "Reset to defaults",
     "points": "{{points}} points",
     "han": "{{value}} han",
     "fu": "{{value}} fu",
@@ -240,6 +246,7 @@
     "payRon": "The discarder pays {{points}}",
     "payAll": "Each player pays {{points}}",
     "paySplit": "Dealer pays {{dealer}}, others pay {{others}} each",
+    "paySplitThree": "Dealer pays {{dealer}}, the other player pays {{others}}",
     "deposits": "{{points}} in riichi sticks",
     "multipleYakuman": "{{times}}× yakuman",
     "limit": {
@@ -265,6 +272,8 @@
       "tooFew": "Missing tiles: {{tiles}} (a quad counts as 3)",
       "tooMany": "Extra tiles: {{tiles}} (a quad counts as 3)",
       "fiveOfAKind": "There are more than four of the same tile.",
+      "missingInThree": "Three-player mahjong has no 2 to 8 of characters (2m–8m).",
+      "chii": "Chii is not allowed in three-player mahjong.",
       "notWinning": "This is not a winning hand yet.",
       "noYaku": "This hand has no yaku, so it cannot win. You can add conditions such as riichi below."
     },
@@ -295,7 +304,6 @@
     "situation": "Situation",
     "doraIndicators": "Dora indicators",
     "uraIndicators": "Ura-dora indicators",
-    "addTile": "Add",
     "removeTile": "Remove {{tile}}",
     "decrease": "Decrease",
     "increase": "Increase",
@@ -305,7 +313,8 @@
       "roundUpMangan": "Round up to mangan",
       "countedYakuman": "Counted yakuman",
       "doubleYakuman": "Double yakuman",
-      "doubleWindFu": "Double-wind pair: 4 fu"
+      "doubleWindFu": "Double-wind pair: 4 fu",
+      "tsumoLoss": "Tsumo loss"
     },
     "yaku": {
       "menzen_tsumo": "Menzen tsumo (Fully concealed)",
@@ -325,7 +334,8 @@
       "chiihou": "Chiihou (Blessing of earth)",
       "dora": "Dora",
       "aka_dora": "Aka-dora",
-      "ura_dora": "Ura-dora"
+      "ura_dora": "Ura-dora",
+      "kita": "North dora"
     }
   }
 }
