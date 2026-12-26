@@ -57,7 +57,7 @@ const LIMIT_RULES: ReadonlySet<keyof Rules> = new Set([
 const focusClass =
   "focus-visible:ring-ring/50 outline-none focus-visible:ring-[3px]";
 const stepClass = cn(
-  "hover:bg-accent flex size-8 items-center justify-center rounded-md transition-colors disabled:pointer-events-none disabled:opacity-40",
+  "hover:bg-accent active:bg-foreground/10 flex size-8 items-center justify-center rounded-md transition-colors active:duration-0 disabled:pointer-events-none disabled:opacity-40",
   focusClass
 );
 
@@ -67,7 +67,7 @@ export interface TileStyle {
 }
 
 const cellClass = cn(
-  "hover:bg-accent flex size-full min-w-0 flex-col gap-0.5 px-4 py-2.5 text-left transition-colors focus-visible:ring-inset disabled:pointer-events-none",
+  "hover:bg-accent active:bg-foreground/10 flex size-full min-w-0 flex-col gap-0.5 px-4 py-2.5 text-left transition-colors focus-visible:ring-inset active:duration-0 disabled:pointer-events-none",
   focusClass
 );
 
@@ -152,7 +152,7 @@ function ToggleCell({
         aria-disabled={disabled}
         className={cn(
           cellClass,
-          "min-h-17 touch-manipulation items-center justify-center",
+          "min-h-17 items-center justify-center",
           disabled && "cursor-default hover:bg-transparent"
         )}
         onClick={() => {
@@ -372,7 +372,7 @@ export function TileButton({
       disabled={disabled}
       title={label}
       className={cn(
-        "hover:bg-accent flex h-10 w-8 items-center justify-center rounded-md p-1 transition-colors disabled:pointer-events-none disabled:opacity-40",
+        "hover:bg-accent active:bg-foreground/10 flex h-10 w-8 items-center justify-center rounded-md p-1 transition-colors active:duration-0 disabled:pointer-events-none disabled:opacity-40",
         pressed && "bg-accent ring-foreground ring-2 ring-inset",
         focusClass
       )}

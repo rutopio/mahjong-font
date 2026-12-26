@@ -10,7 +10,7 @@ const MODIFIABLE_TILE_AT_END = /(?:0[mpsz]|[1-9][mps]|[1-7]z|5[mps]\*)$/i;
 // On phones the six rows share the height of the pane.
 // Cells have no border: the 1px gaps of the table show through as its lines.
 const CELL_CLASS =
-  "bg-background hover:bg-accent focus-visible:ring-ring/50 flex h-[clamp(2.5rem,(100cqh-6px)/6,3.75rem)] min-w-0 items-center justify-center transition-colors duration-150 outline-none focus-visible:ring-[3px] focus-visible:ring-inset md:h-16";
+  "bg-background hover:bg-accent active:bg-foreground/10 *:transition-transform *:duration-150 *:ease-out active:*:scale-[0.96] active:duration-0 focus-visible:ring-ring/50 flex h-[clamp(2.5rem,(100cqh-6px)/6,3.75rem)] min-w-0 items-center justify-center transition-colors duration-150 outline-none focus-visible:ring-[3px] focus-visible:ring-inset md:h-16";
 const CONTROL_CELL_CLASS = cn(
   CELL_CLASS,
   "text-foreground disabled:bg-background flex-col gap-1.5 disabled:cursor-not-allowed disabled:*:opacity-40 max-md:gap-1"
