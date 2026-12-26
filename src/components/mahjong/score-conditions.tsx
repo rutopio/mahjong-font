@@ -84,7 +84,7 @@ function CellContent({
 }) {
   return (
     <>
-      <span className="w-full text-center text-sm font-medium text-pretty text-neutral-500">
+      <span className="text-quiet w-full text-center text-sm font-medium text-pretty">
         {label}
       </span>
       <span
@@ -160,7 +160,7 @@ function ToggleCell({
         }}
       >
         {showLabel && (
-          <span className="text-center text-sm font-medium text-pretty text-neutral-500">
+          <span className="text-quiet text-center text-sm font-medium text-pretty">
             {label}
           </span>
         )}
@@ -176,7 +176,7 @@ function ToggleCell({
               className={cn(
                 "grid min-w-0 wrap-anywhere transition-colors max-md:py-1",
                 index === selected ? "font-bold" : "font-normal",
-                (index !== selected || disabled) && "text-neutral-500",
+                (index !== selected || disabled) && "text-quiet",
                 disabled && "opacity-60"
               )}
             >
@@ -318,7 +318,7 @@ function CounterCell({
       >
         <span
           aria-hidden="true"
-          className="text-center text-sm font-medium text-pretty text-neutral-500"
+          className="text-quiet text-center text-sm font-medium text-pretty"
         >
           {label}
         </span>

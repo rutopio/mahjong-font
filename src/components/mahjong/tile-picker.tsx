@@ -17,7 +17,7 @@ const CONTROL_CELL_CLASS = cn(
 );
 const ROW_CLASS = "grid w-full grid-cols-10 gap-px";
 const CONTROL_LABEL_CLASS =
-  "text-center text-xs leading-none wrap-anywhere max-md:text-[11px]";
+  "text-center text-[11px] leading-tight wrap-anywhere lg:max-xl:text-xs xl:text-sm";
 const ROWS = [
   { labelKey: "tilePicker.honors", suit: "z", count: 7 },
   { labelKey: "tilePicker.characters", suit: "m", count: 9 },

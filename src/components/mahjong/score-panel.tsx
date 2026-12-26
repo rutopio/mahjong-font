@@ -31,12 +31,15 @@ function NumberPhrase({
 }) {
   const { t, i18n } = useTranslation();
   // The phrases name their number either way.
-  const [before, after] = t(phrase, { points: SLOT, value: SLOT }).split(SLOT);
+  const [before, after = ""] = t(phrase, { points: SLOT, value: SLOT }).split(
+    SLOT
+  );
   return (
     <>
       {before}
       <RollingNumber value={value} locale={i18n.language} />
-      {after}
+      {/* The unit stays on the line of its number. */}
+      {after.replace(/^ /, "\u00A0")}
     </>
   );
 }
@@ -75,7 +78,7 @@ function Payment({
       // biome-ignore lint/suspicious/noArrayIndexKey: the number of a line rolls on when who pays changes
       key={index}
       className={cn(
-        "text-base wrap-anywhere text-neutral-500",
+        "text-quiet text-base wrap-anywhere",
         isHuge(score) && "max-md:text-sm"
       )}
     >
@@ -119,9 +122,7 @@ function Breakdown({
               />
               {label}
             </span>
-            <span className="shrink-0 text-neutral-500 tabular-nums">
-              {value}
-            </span>
+            <span className="text-quiet shrink-0 tabular-nums">{value}</span>
           </li>
         ))}
       </ul>
@@ -164,7 +165,7 @@ function ScoreSummary({
       </p>
       <div className="flex min-w-0 flex-1 basis-44 flex-col gap-0.5 text-right md:basis-52 lg:max-xl:basis-36">
         <p className="flex flex-wrap items-center justify-end gap-x-2 text-base font-semibold">
-          <span className="text-base font-medium text-neutral-500">
+          <span className="text-quiet text-base font-medium">
             {t(closed ? "score.closedHand" : "score.openHand")}
           </span>
           {!isYakuman && (

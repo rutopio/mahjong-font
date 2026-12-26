@@ -89,7 +89,8 @@ function AnimatedOutlet({ animate }: { animate: boolean }) {
         className={
           isHome
             ? "flex min-h-0 w-full min-w-0 flex-1 flex-col"
-            : "mx-auto flex w-full max-w-2xl min-w-0 flex-auto flex-col max-md:pb-16"
+            : // Text keeps a readable measure; tables and code use the full width.
+              "mx-auto flex w-full max-w-2xl min-w-0 flex-auto flex-col max-md:pb-16 [&_.base-article_:is(p,li)]:max-w-[34rem] [&_h1]:text-2xl [&_h1]:leading-snug [&_h1]:tracking-tight [&_h2]:text-lg"
         }
       >
         <Outlet />

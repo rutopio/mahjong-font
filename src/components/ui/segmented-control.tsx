@@ -52,7 +52,7 @@ export function SegmentedControl<T extends string>({
           data-early-action={earlyAction && `${earlyAction}-${option.value}`}
           htmlFor={`${id}-${option.value}`}
           className={cn(
-            "hover:text-foreground data-active:text-foreground has-focus-visible:ring-ring/50 grid h-full cursor-pointer items-center justify-items-center rounded-lg px-2 text-base whitespace-nowrap text-neutral-500 transition-colors select-none has-focus-visible:ring-[3px] data-active:font-bold",
+            "hover:text-foreground data-active:text-foreground has-focus-visible:ring-ring/50 text-quiet grid h-full cursor-pointer items-center justify-items-center rounded-lg px-2 text-base whitespace-nowrap transition-colors select-none has-focus-visible:ring-[3px] data-active:font-bold",
             itemClassName
           )}
         >
