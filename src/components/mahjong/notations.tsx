@@ -15,7 +15,11 @@ import { expandMahjongNotation } from "@/lib/mahjong-notation";
 import { cn } from "@/lib/utils";
 
 function NotationBadge({ children }: { children: React.ReactNode }) {
-  return <Badge variant="outline">{children}</Badge>;
+  return (
+    <Badge variant="outline" className="h-6 text-base">
+      {children}
+    </Badge>
+  );
 }
 
 function NotationContent({
@@ -65,8 +69,8 @@ function NotationContent({
 export function Notations({ theme }: { theme: string }) {
   const { t } = useTranslation();
   return (
-    <div className="@container flex flex-col gap-4">
-      <div className="bg-background rounded-md border">
+    <div className="divide-border @container flex flex-col divide-y [&_:is(td,th):first-child]:pl-4 [&_:is(td,th):last-child]:pr-4">
+      <div>
         <div className="hidden @lg:block">
           <Table>
             <TableHeader>
@@ -120,7 +124,7 @@ export function Notations({ theme }: { theme: string }) {
           ))}
         </div>
       </div>
-      <div className="bg-background rounded-md border">
+      <div>
         <Table className="table-fixed">
           <colgroup>
             <col className="w-[27%]" />

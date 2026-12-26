@@ -23,9 +23,10 @@ import {
   removeNotationAtSelection,
 } from "@/lib/mahjong-notation";
 import type { TileAlign } from "@/lib/render-tile-svg";
+import { cn } from "@/lib/utils";
 
 const panelClass =
-  "bg-hatch focus-visible:ring-ring/50 flex flex-col outline-none focus-visible:ring-[3px] focus-visible:ring-inset min-h-0 flex-1";
+  "focus-visible:ring-ring/50 flex flex-col outline-none focus-visible:ring-[3px] focus-visible:ring-inset min-h-0 flex-1";
 
 export function HomePage() {
   const { t, ready } = useTranslation();
@@ -163,7 +164,7 @@ export function HomePage() {
         <div className="border-border relative flex min-h-0 flex-1 flex-col border-t">
           <FrameDot className="-top-[4.5px] -left-1 md:hidden lg:block" />
           <FrameDot className="-top-[4.5px] -right-[4.5px] md:hidden lg:block" />
-          <Tabs.Panel value="keyboard" className={panelClass}>
+          <Tabs.Panel value="keyboard" className={cn("bg-hatch", panelClass)}>
             <ScrollArea className="flex-1" fill overscrollContain>
               <div className="flex min-h-full p-4">
                 <div className="m-auto w-full max-w-3xl">
@@ -195,9 +196,7 @@ export function HomePage() {
           </Tabs.Panel>
           <Tabs.Panel value="notation" className={panelClass}>
             <ScrollArea className="flex-1" overscrollContain>
-              <div className="mx-auto w-full max-w-3xl p-4">
-                <Notations theme={theme} />
-              </div>
+              <Notations theme={theme} />
             </ScrollArea>
           </Tabs.Panel>
         </div>
