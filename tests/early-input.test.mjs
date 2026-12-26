@@ -18,8 +18,11 @@ const recorder = await readFile(
   "utf8"
 );
 
-async function setup(t, search = "") {
-  const window = new Window();
+async function setup(t, search = "", lastPage) {
+  const window = new Window({ url: "https://mahjong.chingru.com/" });
+  if (lastPage) {
+    window.localStorage.setItem("mahjong-last-page", JSON.stringify(lastPage));
+  }
   t.after(() => window.close());
   const { document } = window;
   document.body.innerHTML =
@@ -116,4 +119,19 @@ test("custom links offer explicit retry on module failure and recover after a sl
   await replayEarlyInput();
   assert.equal(document.documentElement.hasAttribute("data-restoring"), false);
   assert.equal(failure.isConnected, false);
+});
+
+test("a bare address hides the default page when another one comes back", async (t) => {
+  const isHidden = async (search, lastPage) => {
+    const { document } = await setup(t, search, lastPage);
+    return document.documentElement.hasAttribute("data-restoring");
+  };
+  const query = "tile=1m&theme=color";
+  assert.equal(await isHidden(""), false);
+  assert.equal(await isHidden("", { query, panel: "keyboard" }), false);
+  assert.equal(await isHidden("", { query, panel: "notation" }), true);
+  assert.equal(await isHidden(`?${query}`, { query, panel: "notation" }), true);
+  const other = { query: "tile=2m&theme=color", panel: "notation" };
+  assert.equal(await isHidden("", other), true);
+  assert.equal(await isHidden(`?${query}`, other), false);
 });

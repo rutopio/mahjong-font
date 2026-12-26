@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 
 import type { InputPanel } from "@/components/mahjong/input-section";
 import { yakuExamples } from "@/lib/constants";
+import { readLastPage, rememberPage } from "@/lib/last-page";
 import { expandMahjongNotation } from "@/lib/mahjong-notation";
 import {
   readSavedRules,
@@ -17,6 +18,7 @@ import { decodeScore, encodeScore } from "@/lib/score-url";
 import {
   decodeFromQuery,
   encodePageQuery,
+  hasPageState,
   readScoreParam,
 } from "@/lib/url-state";
 
@@ -68,6 +70,18 @@ function readTiles(search: string) {
 export function getInitialState(): GeneratorState {
   const isBrowser = typeof window !== "undefined";
   const search = isBrowser ? window.location.search : "";
+  const last = isBrowser ? readLastPage() : undefined;
+  // A link shows what it says; only a bare address continues where it was left.
+  if (last && !hasPageState(search)) return readState(last.query, last.panel);
+  // The tab of a reloaded page; links only ever say to open the points.
+  return readState(
+    search,
+    last && last.query === search.slice(1) ? last.panel : undefined
+  );
+}
+
+function readState(search: string, panel?: InputPanel): GeneratorState {
+  const isBrowser = typeof window !== "undefined";
   const tiles = isBrowser ? readTiles(search) : decodeFromQuery("");
   const savedRules = isBrowser ? readSavedRules() : {};
   const { isScoring, players, settings } = decodeScore(
@@ -80,7 +94,7 @@ export function getInitialState(): GeneratorState {
     players,
     settings,
     savedRules,
-    panel: isScoring ? "score" : "keyboard",
+    panel: panel ?? (isScoring ? "score" : "keyboard"),
   };
 }
 
@@ -114,8 +128,9 @@ export function useMahjongState() {
     savedRules: state.savedRules,
   };
 
-  const syncUrl = (next: GeneratorState) => {
+  const syncUrl = (next: GeneratorState, isEdit = true) => {
     const encoded = encodePageQuery(next, scoreParamOf(next));
+    rememberPage({ query: encoded, panel: next.panel }, isEdit);
     if (window.location.search.slice(1) !== encoded) {
       const url = `${window.location.pathname}?${encoded}${window.location.hash}`;
       void navigate({ href: url, replace: true, resetScroll: false });
@@ -164,7 +179,7 @@ export function useMahjongState() {
   };
 
   useMountEffect(() => {
-    syncUrl(state);
+    syncUrl(state, false);
   });
 
   const setInput = (value: string) => {

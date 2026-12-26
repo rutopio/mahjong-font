@@ -60,6 +60,12 @@ export function readScoreParam(search: string): string | undefined {
   return value && SCORE_VALUE.test(value) ? value : undefined;
 }
 
+/** Whether a query says anything about the generator. */
+export function hasPageState(search: string) {
+  const params = new URLSearchParams(search);
+  return ["tile", "theme", "color", "score"].some((key) => params.has(key));
+}
+
 /** The query of a generator page; images leave the points out. */
 export function encodePageQuery(state: MahjongUrlState, score?: string) {
   const query = encodeToQuery(state);

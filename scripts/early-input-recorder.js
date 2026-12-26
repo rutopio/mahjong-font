@@ -3,12 +3,26 @@
   // The prerendered generator shows the default tiles. When the URL or a saved
   // preference asks for something else, keep it hidden instead of flashing it.
   if (__IS_HOME__) {
-    const params = new URLSearchParams(location.search);
+    let params = new URLSearchParams(location.search);
+    let isElsewhere = false;
+    try {
+      // Mirrors src/lib/last-page.ts.
+      const last = JSON.parse(localStorage.getItem("mahjong-last-page"));
+      const isBare = !["tile", "theme", "color", "score"].some((key) =>
+        params.has(key)
+      );
+      if (last && (isBare || last.query === location.search.slice(1))) {
+        params = new URLSearchParams(last.query);
+        isElsewhere = last.panel !== "keyboard";
+      }
+    } catch {
+      // Storage is unavailable, so there is no page to come back to.
+    }
     const defaults = new URLSearchParams("__DEFAULT_QUERY__");
     let custom = [...defaults].some(
       ([key, value]) => params.has(key) && params.get(key) !== value
     );
-    custom ||= params.has("score");
+    custom ||= isElsewhere || params.has("score");
     try {
       custom ||=
         !params.has("theme") &&

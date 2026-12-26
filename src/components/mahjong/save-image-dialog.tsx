@@ -16,15 +16,14 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import {
   readExportFormat,
   readExportLayout,
+  readJpgBackground,
   writeExportFormat,
   writeExportLayout,
+  writeJpgBackground,
 } from "@/lib/export-preferences";
 import { appendImageApiOptions } from "@/lib/image-api-params";
 import { encodeImageTilePath } from "@/lib/image-input";
-import {
-  DEFAULT_JPG_BACKGROUND,
-  JPG_BACKGROUND_PRESETS,
-} from "@/lib/jpg-background";
+import { JPG_BACKGROUND_PRESETS } from "@/lib/jpg-background";
 import {
   buildExportSvg,
   copyExport,
@@ -206,9 +205,7 @@ export function SaveImageDialog({
   const layoutHintId = useId();
   const [format, setFormat] = useState<ExportFormat>(readExportFormat);
   const [layout, setLayout] = useState<ExportLayout>(readExportLayout);
-  const [backgroundColor, setBackgroundColor] = useState(
-    DEFAULT_JPG_BACKGROUND
-  );
+  const [backgroundColor, setBackgroundColor] = useState(readJpgBackground);
 
   const filename = text || "mahjong";
   const exportOpts = { text, theme, tileColor, filename, backgroundColor };
@@ -356,7 +353,10 @@ export function SaveImageDialog({
             <div className="border-input flex h-9 shrink-0 items-center rounded-md border px-0.5">
               <ColorPicker
                 color={backgroundColor}
-                onColorChange={setBackgroundColor}
+                onColorChange={(color) => {
+                  setBackgroundColor(color);
+                  writeJpgBackground(color);
+                }}
                 presetColors={JPG_BACKGROUND_PRESETS}
                 label={t("ui.exportBackground")}
               />

@@ -29,6 +29,7 @@ async function scoreModules(window) {
       { window }
     ),
     "@/lib/score-input": input,
+    "@/lib/last-page": await libSource("last-page.ts", {}, { window }),
     "@/lib/score-url": await libSource("score-url.ts", {
       "./score": score,
       "./score-hand": hand,
@@ -312,6 +313,48 @@ async function mountGenerator(window) {
 const withConditions = (settings, change) => ({
   ...settings,
   conditions: { ...settings.conditions, ...change },
+});
+
+test("a bare address continues where the generator was left", async () => {
+  const origin = "https://mahjong.chingru.com/";
+  const window = new Window({ url: `${origin}?tile=1m9m&theme=mono` });
+  const saved = () => window.localStorage.getItem("mahjong-last-page");
+  /** Loads the app anew, as another visit to the address would. */
+  const visit = async (url, run) => {
+    window.happyDOM.setURL(url);
+    const { root, latest, act } = await mountGenerator(window);
+    await run?.(act);
+    const { input, panel, players, theme } = latest.state;
+    await React.act(() => root.unmount());
+    return { input, panel, players, theme, href: window.location.href };
+  };
+  try {
+    // A link that is only looked at is not remembered.
+    await visit(window.location.href);
+    assert.equal(saved(), null);
+
+    const left = await visit(window.location.href, async (act) => {
+      await act((s) => s.setInput("5z5z"));
+      await act((s) => s.setPlayers(3));
+      await act((s) => s.setPanel("notation"));
+    });
+    assert.equal(left.panel, "notation");
+    assert.deepEqual(await visit(origin), left);
+    assert.deepEqual(await visit(left.href), left);
+
+    // Someone else's link still shows what it says.
+    const link = await visit(`${origin}?tile=3p&theme=color`);
+    assert.deepEqual(
+      [link.input, link.panel, link.players, link.theme],
+      ["3p", "keyboard", 4, "colorful"]
+    );
+    assert.deepEqual(await visit(origin), left);
+
+    window.localStorage.setItem("mahjong-last-page", '{"query":1}');
+    assert.equal((await visit(origin)).panel, "keyboard");
+  } finally {
+    await window.happyDOM.abort();
+  }
 });
 
 test("a link carries the points settings, and undo takes changes back", async () => {
