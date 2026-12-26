@@ -1,5 +1,5 @@
 // The points settings as one compact, readable URL value, such as
-// "tab.tsumo.riichi.s0.d1m5p.o011011".
+// "tab.ron.riichi.s1.d1m5p.o011011".
 
 import { DEFAULT_CONDITIONS, type Rules } from "./score";
 import {
@@ -29,7 +29,6 @@ const RULE_ORDER: (keyof Rules)[] = [
   "koizumi",
 ];
 const FLAGS = [
-  "tsumo",
   "ippatsu",
   "lastTile",
   "rinshan",
@@ -54,6 +53,7 @@ export function encodeScore(
 
   if (isScoring) tokens.push("tab");
   if (players === 3) tokens.push("p3");
+  if (!conditions.tsumo) tokens.push("ron");
   for (const flag of FLAGS) if (conditions[flag]) tokens.push(flag);
   if (conditions.riichi !== "none") tokens.push(conditions.riichi);
   add("r", conditions.roundWind, DEFAULT_CONDITIONS.roundWind);
@@ -130,6 +130,7 @@ export function decodeScore(
       winningTile: winningTile ?? null,
       conditions: {
         ...INITIAL_SCORE_SETTINGS.conditions,
+        tsumo: !has("ron"),
         ...Object.fromEntries(FLAGS.map((flag) => [flag, has(flag)])),
         riichi: has("double") ? "double" : has("riichi") ? "riichi" : "none",
         roundWind: count("r", 2, DEFAULT_CONDITIONS.roundWind),

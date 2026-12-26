@@ -373,9 +373,9 @@ test("a link carries the points settings, and undo takes changes back", async ()
         winningTile: 8,
         conditions: {
           ...s.settings.conditions,
-          tsumo: true,
+          tsumo: false,
           riichi: "double",
-          seatWind: 0,
+          seatWind: 1,
           honba: 2,
           riichiSticks: 1,
           doraIndicators: [0, 27],
@@ -385,11 +385,11 @@ test("a link carries the points settings, and undo takes changes back", async ()
     );
     const shared = latest.state.settings;
     const link = window.location.href;
-    assert.equal(param(), "tab.tsumo.double.s0.h2.k1.d1m1z.w9m.o00010110");
+    assert.equal(param(), "tab.ron.double.s1.h2.k1.d1m1z.w9m.o00010110");
 
     // Undo restores the settings, the remembered rules and the URL.
     await act((s) => s.undo());
-    assert.equal(latest.state.settings.conditions.tsumo, false);
+    assert.equal(latest.state.settings.conditions.tsumo, true);
     assert.equal(window.localStorage.getItem("mahjong-score-rules"), "{}");
     assert.equal(param(), "tab.o01010110");
     assert.equal(latest.state.canUndo, false);

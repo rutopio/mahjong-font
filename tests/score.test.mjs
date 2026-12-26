@@ -29,6 +29,9 @@ function score(text, { win, rules, ...conditions } = {}) {
   assert.ok(reading.hands, `${text}: ${JSON.stringify(reading.problem)}`);
   return scoreBestHand(reading.hands, win ? kind(win) : null, {
     ...DEFAULT_CONDITIONS,
+    // Hands below are won off a non-dealer discard unless they say otherwise.
+    tsumo: false,
+    seatWind: 1,
     ...conditions,
     rules: { ...DEFAULT_CONDITIONS.rules, ...rules },
   });

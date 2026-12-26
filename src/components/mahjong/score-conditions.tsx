@@ -605,8 +605,8 @@ export function ScoreConditions({
         </div>
         <ToggleCell
           label={t("score.win")}
-          options={[t("score.ron"), t("score.tsumo")]}
-          selected={tsumo ? 1 : 0}
+          options={[t("score.tsumo"), t("score.ron")]}
+          selected={tsumo ? 0 : 1}
           onSelect={() => set({ tsumo: !tsumo })}
         />
         <ToggleCell

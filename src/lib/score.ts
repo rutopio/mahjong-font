@@ -63,9 +63,9 @@ export interface Conditions {
 
 export const DEFAULT_CONDITIONS: Conditions = {
   players: 4,
-  tsumo: false,
+  tsumo: true,
   roundWind: 0,
-  seatWind: 1,
+  seatWind: 0,
   riichi: "none",
   ippatsu: false,
   lastTile: false,
