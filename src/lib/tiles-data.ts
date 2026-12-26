@@ -89,9 +89,16 @@ function loadPart(part: TilesPart): Promise<void> {
 
 const requests = new Map<string, Promise<TilesData>>();
 
+// React reads these fields, so `use` returns at once instead of suspending.
+const ready = Object.assign(Promise.resolve(data), {
+  status: "fulfilled",
+  value: data,
+});
+
 /** Stable per set of parts, so a suspended component can wait on it. */
 export function loadTilesData(theme: string, text: string): Promise<TilesData> {
   const parts = tilesPartsFor(theme, text);
+  if (parts.every((part) => loaded.has(part))) return ready;
   const key = parts.join();
   let request = requests.get(key);
   if (!request) {

@@ -37,7 +37,7 @@ function TileSvgContent({
   limitTileHeight,
   targets,
 }: TileSvgProps) {
-  const data = readTilesData(theme, text) ?? use(loadTilesData(theme, text));
+  const data = use(loadTilesData(theme, text));
   const content = buildTilesContent({ text, theme, tileColor, data });
   const svg = content ? renderTilesSvgContent(content) : "";
   const previewStyle =
