@@ -26,6 +26,8 @@
   --color-frame: var(--frame);
   --color-hairline: var(--hairline);
   --color-quiet: var(--quiet);
+  --font-mono:
+    "Paper Mono", "Paper Mono Fallback", ui-monospace, monospace;
 }
 
 @utility bg-hatch {

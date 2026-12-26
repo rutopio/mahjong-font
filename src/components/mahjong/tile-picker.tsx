@@ -219,7 +219,8 @@ export function TilePicker({
 
   return (
     <section aria-label={t("tilePicker.title")} className="flex w-full">
-      <div className="border-border bg-hairline flex w-full flex-col gap-px md:overflow-hidden md:rounded-md md:border md:shadow-xs">
+      {/* Its full height from the start, as the rows arrive one by one. */}
+      <div className="border-border bg-hairline flex w-full flex-col gap-px md:min-h-[calc(20rem+6px)] md:overflow-hidden md:rounded-md md:border md:shadow-xs">
         {ROWS.map((row) => (
           <fieldset
             key={row.suit}

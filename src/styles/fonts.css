@@ -26,3 +26,16 @@
   font-style: normal;
   font-display: swap;
 }
+
+/* System fonts with the metrics of Paper Mono, so that text does not move when
+   it arrives. */
+@font-face {
+  font-family: "Paper Mono Fallback";
+  src:
+    local("Menlo"), local("Courier New"), local("DejaVu Sans Mono"),
+    local("Roboto Mono"), local("Droid Sans Mono");
+  size-adjust: 100.6%;
+  ascent-override: 95.4%;
+  descent-override: 23.9%;
+  line-gap-override: 0%;
+}

@@ -25,9 +25,11 @@ const SLOT = "\uFFFC";
 function NumberPhrase({
   phrase,
   value,
+  unitClassName,
 }: {
   phrase: string;
   value: number | bigint;
+  unitClassName?: string;
 }) {
   const { t, i18n } = useTranslation();
   // The phrases name their number either way.
@@ -39,7 +41,7 @@ function NumberPhrase({
       {before}
       <RollingNumber value={value} locale={i18n.language} />
       {/* The unit stays on the line of its number. */}
-      {after.replace(/^ /, "\u00A0")}
+      <span className={unitClassName}>{after.replace(/^ /, "\u00A0")}</span>
     </>
   );
 }
@@ -151,7 +153,7 @@ function ScoreSummary({
   const isYakuman = countsAsYakuman(score);
 
   return (
-    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2.5 max-md:gap-x-3">
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2.5 max-md:gap-x-3 max-md:py-1">
       <p
         className={cn(
           "text-3xl font-bold tracking-tight wrap-anywhere tabular-nums",
@@ -161,7 +163,12 @@ function ScoreSummary({
           isHuge(score) && "max-md:text-lg max-md:leading-6"
         )}
       >
-        <NumberPhrase phrase="score.points" value={score.total} />
+        <NumberPhrase
+          phrase="score.points"
+          value={score.total}
+          // Leaves room for the payment beside it in narrow panes.
+          unitClassName="text-base tracking-normal max-md:font-semibold md:max-lg:text-[length:inherit] xl:text-[length:inherit]"
+        />
       </p>
       <div className="flex min-w-0 flex-1 basis-44 flex-col gap-0.5 text-right md:basis-52 lg:max-xl:basis-36">
         <p className="flex flex-wrap items-center justify-end gap-x-2 text-base font-semibold">

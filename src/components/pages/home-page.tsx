@@ -267,8 +267,15 @@ export function HomePage() {
               </Button>
             </div>
           )}
-          {winningTileTargets.length > 0 && (
-            <p className="bg-foreground/4 text-quiet flex items-center gap-1.5 rounded-full px-3 py-1 text-center text-sm">
+          {/* Keeps its space on the other tabs, so that the hand stays put. */}
+          {input && (isScoring || !hasLongLine(input)) && (
+            <p
+              aria-hidden={winningTileTargets.length === 0}
+              className={cn(
+                "bg-foreground/4 text-quiet flex items-center gap-1.5 rounded-full px-3 py-1 text-center text-sm",
+                winningTileTargets.length === 0 && "invisible max-md:hidden"
+              )}
+            >
               <CursorClickIcon className="size-4 shrink-0" aria-hidden="true" />
               {t("score.pickWinningTile")}
             </p>
