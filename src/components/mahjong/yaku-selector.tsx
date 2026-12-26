@@ -189,7 +189,7 @@ export function YakuSelector({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={triggerButton} />
-      <DialogContent className="gap-0 p-0">
+      <DialogContent className="gap-0 p-0 sm:max-w-xl">
         <DialogHeader className="px-4 pt-4">
           <DialogTitle>{t("ui.examples")}</DialogTitle>
           <DialogDescription className="sr-only">
