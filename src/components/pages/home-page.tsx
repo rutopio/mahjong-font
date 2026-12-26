@@ -51,6 +51,9 @@ import { cn } from "@/lib/utils";
 const panelClass =
   "focus-visible:ring-ring/50 flex flex-col outline-none focus-visible:ring-[3px] focus-visible:ring-inset min-h-0 flex-1";
 
+// Everything ruled inside these panes uses the quieter line.
+const quietPanelClass = cn(panelClass, "[--border:var(--hairline)]");
+
 /** Languages whose names for the tile styles are short. */
 const SHORT_NAMES: ReadonlySet<Locale> = new Set([
   "en",
@@ -226,7 +229,7 @@ export function HomePage() {
 
       <section
         aria-label={t("ui.mahjongPreview")}
-        className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto overscroll-contain p-4 max-md:py-3"
+        className="bg-table flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto overscroll-contain p-4 max-md:py-3"
       >
         <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center gap-4 max-md:gap-3">
           {input ? (
@@ -265,7 +268,7 @@ export function HomePage() {
             </div>
           )}
           {winningTileTargets.length > 0 && (
-            <p className="bg-muted text-muted-foreground flex items-center gap-1.5 rounded-full px-3 py-1 text-center text-sm">
+            <p className="bg-foreground/4 flex items-center gap-1.5 rounded-full px-3 py-1 text-center text-sm text-neutral-500">
               <CursorClickIcon className="size-4 shrink-0" aria-hidden="true" />
               {t("score.pickWinningTile")}
             </p>
@@ -382,12 +385,12 @@ export function HomePage() {
               </div>
             </ScrollArea>
           </Tabs.Panel>
-          <Tabs.Panel value="notation" className={panelClass}>
+          <Tabs.Panel value="notation" className={quietPanelClass}>
             <ScrollArea className="flex-1" overscrollContain>
               <Notations theme={theme} />
             </ScrollArea>
           </Tabs.Panel>
-          <Tabs.Panel value="score" className={panelClass}>
+          <Tabs.Panel value="score" className={quietPanelClass}>
             <ScorePanel
               input={input}
               settings={scoreSettings}

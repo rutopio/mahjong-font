@@ -273,7 +273,7 @@ export function InputSection({
           aria-describedby="input-unknown"
           className={cn(
             textClass,
-            "caret-foreground placeholder:text-muted-foreground selection:bg-primary/20 absolute inset-0 h-full resize-none bg-transparent text-transparent outline-none selection:text-transparent"
+            "caret-foreground selection:bg-primary/20 absolute inset-0 h-full resize-none bg-transparent text-transparent outline-none selection:text-transparent placeholder:text-neutral-500"
           )}
           value={fieldText}
           onChange={handleChange}
@@ -332,8 +332,8 @@ export function InputSection({
         <div className="flex w-full min-w-0 items-center gap-2">
           <SegmentedControl
             aria-label={t("players.label")}
+            className="-ml-2"
             earlyAction="players"
-            itemClassName="px-2 sm:px-3"
             options={[
               { value: "4", label: t("players.four") },
               { value: "3", label: t("players.three") },
@@ -393,7 +393,6 @@ export function InputSection({
                 ),
               },
             ]}
-            value={panel}
           />
         </div>
       </div>

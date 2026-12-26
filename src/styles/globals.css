@@ -24,19 +24,37 @@
 
 @theme inline {
   --color-frame: var(--frame);
+  --color-hairline: var(--hairline);
 }
 
 @utility bg-hatch {
   background-image: repeating-linear-gradient(
     45deg,
-    color-mix(in oklab, var(--border) 60%, transparent) 0 1px,
+    color-mix(in oklab, var(--border) 32%, transparent) 0 1px,
     transparent 1px 5px
   );
+}
+
+/* The surface under the preview: lit in the middle, a touch darker around it. */
+@utility bg-table {
+  background-image: radial-gradient(
+    ellipse 70% 60% at 50% 46%,
+    oklch(0.998 0 0),
+    oklch(0.98 0 0)
+  );
+}
+
+/* Tiles lying on that surface. */
+@utility tile-shadow {
+  filter: drop-shadow(0 1px 1px oklch(0 0 0 / 10%))
+    drop-shadow(0 8px 10px oklch(0 0 0 / 9%));
 }
 
 @layer base {
   :root {
     --frame: var(--muted);
+    /* Lines inside a pane, quieter than the ones around it. */
+    --hairline: oklch(0.955 0 0);
     color-scheme: light;
   }
 

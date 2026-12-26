@@ -1,7 +1,9 @@
 import { lazy, Suspense, useState } from "react";
 import { COLOR_PICKER_LABELS } from "@/components/mahjong/color-picker-labels";
+import { Swatch, swatchButtonClass } from "@/components/mahjong/swatch";
 import { useLang } from "@/hooks/use-lang";
 import { isTouchDevice } from "@/lib/is-touch-device";
+import { cn } from "@/lib/utils";
 
 const ColorPickerPopover = lazy(() =>
   import("@/components/mahjong/color-picker-popover").then((m) => ({
@@ -27,10 +29,8 @@ export function ColorPicker(props: ColorPickerProps) {
   // Prefer the OS picker on touch devices to avoid popover drag and dismissal conflicts.
   if (isTouchDevice()) {
     return (
-      <label
-        className="relative inline-flex size-7.5 overflow-hidden rounded-md outline-none focus-within:ring focus-within:ring-offset-2"
-        style={{ backgroundColor: color }}
-      >
+      <label className={cn(swatchButtonClass, "relative overflow-hidden")}>
+        <Swatch color={color} />
         <input
           type="color"
           aria-label={pickerLabel}
@@ -48,10 +48,11 @@ export function ColorPicker(props: ColorPickerProps) {
       aria-label={pickerLabel}
       aria-haspopup="dialog"
       aria-expanded={false}
-      className="size-7.5 rounded-md p-0 outline-none focus:ring focus:ring-offset-2"
-      style={{ backgroundColor: color }}
+      className={swatchButtonClass}
       onClick={() => setRequested(true)}
-    />
+    >
+      <Swatch color={color} />
+    </button>
   );
   if (!requested) return swatch;
   return (

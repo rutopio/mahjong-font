@@ -219,7 +219,7 @@ export function TilePicker({
 
   return (
     <section aria-label={t("tilePicker.title")} className="flex w-full">
-      <div className="border-border bg-border flex w-full flex-col gap-px md:overflow-hidden md:rounded-md md:border md:shadow-xs">
+      <div className="border-border bg-hairline flex w-full flex-col gap-px md:overflow-hidden md:rounded-md md:border md:shadow-xs">
         {ROWS.map((row) => (
           <fieldset
             key={row.suit}
@@ -318,7 +318,7 @@ export function TilePicker({
           </div>
         </fieldset>
         {/* Phones keep every editing key in one row that stays in reach. */}
-        <div className="bg-border sticky bottom-0 md:hidden">
+        <div className="bg-hairline sticky bottom-0 md:hidden">
           <div className="grid w-full grid-cols-6 gap-px">
             {fuuroButton}
             {kakanButton}

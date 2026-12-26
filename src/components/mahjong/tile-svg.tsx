@@ -4,6 +4,7 @@ import { DEFAULT_TILE_COLOR } from "@/lib/constants";
 import {
   buildTilesContent,
   renderTilesSvgContent,
+  type TilesContent,
 } from "@/lib/render-tile-svg";
 import { loadTilesData, readTilesData } from "@/lib/tiles-data";
 
@@ -28,6 +29,16 @@ interface TileSvgProps {
   targets?: readonly TileTarget[];
 }
 
+const drawFaces = (rows: TilesContent["boxes"]) =>
+  rows
+    .flat()
+    .filter(({ width, height }) => width > 0 && height > 0)
+    .map(
+      ({ x, y, width, height }) =>
+        `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="60" fill="#fff"/>`
+    )
+    .join("");
+
 function TileSvgContent({
   text,
   theme,
@@ -38,7 +49,13 @@ function TileSvgContent({
   targets,
 }: TileSvgProps) {
   const data = use(loadTilesData(theme, text));
-  const content = buildTilesContent({ text, theme, tileColor, data });
+  const built = buildTilesContent({ text, theme, tileColor, data });
+  // Monochrome tiles are outlines only; the preview gives them a white face, so
+  // that they lie on its surface like the others. Images stay transparent.
+  const content =
+    built && limitTileHeight && theme === "monochrome"
+      ? { ...built, inner: drawFaces(built.boxes) + built.inner }
+      : built;
   const svg = content ? renderTilesSvgContent(content) : "";
   const previewStyle =
     limitTileHeight && content && content.maxRowHeight > 0

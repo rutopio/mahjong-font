@@ -12,6 +12,7 @@ import {
 } from "react-aria-components";
 import { toast } from "sonner";
 import { COLOR_PICKER_LABELS } from "@/components/mahjong/color-picker-labels";
+import { Swatch, swatchButtonClass } from "@/components/mahjong/swatch";
 import {
   ColorArea,
   ColorField,
@@ -97,9 +98,10 @@ export function ColorPickerPopover({
       <PopoverTrigger
         autoFocus
         aria-label={pickerLabel}
-        className="size-7.5 rounded-md p-0 outline-none focus:ring focus:ring-offset-2"
-        style={{ backgroundColor: color }}
-      />
+        className={swatchButtonClass}
+      >
+        <Swatch color={color} />
+      </PopoverTrigger>
       <PopoverContent aria-label={pickerLabel} className="w-auto">
         <ColorPicker value={colorValue} onChange={handleColorChange}>
           <div

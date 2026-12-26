@@ -73,7 +73,8 @@ export function StyleDrawer({
           )}
           <SegmentedControl
             aria-label={t("ui.theme")}
-            className="flex w-full *:w-full"
+            className="h-10 w-full"
+            itemClassName="flex-1"
             onValueChange={onThemeChange}
             options={themeOptions.map(({ value, labelKey }) => ({
               value,

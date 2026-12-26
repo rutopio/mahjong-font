@@ -43,7 +43,6 @@ export function ThemeSelector({
     <div className="contents">
       <SegmentedControl
         aria-label={t("ui.theme")}
-        className="bg-foreground/6"
         earlyAction="theme"
         onValueChange={onThemeChange}
         options={themeOptions.map(({ value, labelKey }) => ({
@@ -57,10 +56,9 @@ export function ThemeSelector({
       </div>
       <div
         className={cn(
-          "border-input bg-background focus-within:ring-ring/50 data-[active=true]:border-primary/50 relative flex h-7.5 items-center gap-2 rounded-md border px-2.5 shadow-xs focus-within:ring-[3px]",
+          "has-focus-visible:ring-ring/50 relative flex h-9 items-center gap-2 rounded-lg px-2 has-focus-visible:ring-[3px]",
           fadeClass
         )}
-        data-active={redIndicator}
       >
         <Checkbox
           data-early-action="red-indicator"
@@ -72,7 +70,7 @@ export function ThemeSelector({
         <label
           data-early-action="red-label"
           htmlFor={`${id}-red-indicator`}
-          className="text-foreground cursor-pointer text-sm font-medium whitespace-nowrap"
+          className="text-foreground cursor-pointer text-base whitespace-nowrap"
         >
           {t("ui.showRedIndicator")}
         </label>

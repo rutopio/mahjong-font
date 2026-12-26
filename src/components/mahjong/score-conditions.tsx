@@ -84,7 +84,7 @@ function CellContent({
 }) {
   return (
     <>
-      <span className="text-muted-foreground w-full text-center text-base font-medium text-pretty">
+      <span className="w-full text-center text-sm font-medium text-pretty text-neutral-500">
         {label}
       </span>
       <span
@@ -160,7 +160,7 @@ function ToggleCell({
         }}
       >
         {showLabel && (
-          <span className="text-muted-foreground text-center text-base font-medium text-pretty">
+          <span className="text-center text-sm font-medium text-pretty text-neutral-500">
             {label}
           </span>
         )}
@@ -318,7 +318,7 @@ function CounterCell({
       >
         <span
           aria-hidden="true"
-          className="text-muted-foreground text-center text-base font-medium text-pretty"
+          className="text-center text-sm font-medium text-pretty text-neutral-500"
         >
           {label}
         </span>

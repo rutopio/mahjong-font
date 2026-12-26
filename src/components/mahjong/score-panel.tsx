@@ -56,7 +56,7 @@ function Payment({
     <p
       key={line}
       className={cn(
-        "text-muted-foreground text-base wrap-anywhere",
+        "text-base wrap-anywhere text-neutral-500",
         isHuge(score) && "max-md:text-sm"
       )}
     >
@@ -84,7 +84,7 @@ function Breakdown({
         {items.map(({ key, label, value }) => (
           <li key={key} className="flex items-center justify-between gap-4">
             <span className="flex min-w-0 items-center gap-2">{label}</span>
-            <span className="text-muted-foreground shrink-0 tabular-nums">
+            <span className="shrink-0 text-neutral-500 tabular-nums">
               {value}
             </span>
           </li>
@@ -121,7 +121,10 @@ function ScoreSummary({
     <div className="flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2.5 max-md:gap-x-3">
       <p
         className={cn(
-          "text-3xl font-bold wrap-anywhere tabular-nums",
+          "text-3xl font-bold tracking-tight wrap-anywhere tabular-nums",
+          // Longer numbers would push the payment onto a line of its own.
+          score.total < 10n ** 6n &&
+            "md:text-4xl xl:text-[2.75rem] xl:leading-none",
           isHuge(score) && "max-md:text-lg max-md:leading-6"
         )}
       >
@@ -129,7 +132,7 @@ function ScoreSummary({
       </p>
       <div className="flex min-w-0 flex-1 basis-44 flex-col gap-0.5 text-right md:basis-52 lg:max-xl:basis-36">
         <p className="flex flex-wrap items-center justify-end gap-x-2 text-base font-semibold">
-          <span className="text-muted-foreground text-base font-medium">
+          <span className="text-base font-medium text-neutral-500">
             {t(closed ? "score.closedHand" : "score.openHand")}
           </span>
           {!isYakuman && (
