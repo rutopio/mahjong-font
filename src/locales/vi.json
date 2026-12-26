@@ -260,8 +260,9 @@
     "fuList": "Fu",
     "payRon": "Người đánh ra trả {{points}}",
     "payAll": "Mỗi người trả {{points}}",
-    "paySplit": "Nhà cái trả {{dealer}}, mỗi người còn lại trả {{others}}",
-    "paySplitThree": "Nhà cái trả {{dealer}}, người còn lại trả {{others}}",
+    "payDealer": "Nhà cái trả {{points}}",
+    "payOthers": "Mỗi người còn lại trả {{points}}",
+    "payOther": "Người còn lại trả {{points}}",
     "deposits": "{{points}} từ que riichi",
     "multipleYakuman": "{{times}}× yakuman",
     "limit": {

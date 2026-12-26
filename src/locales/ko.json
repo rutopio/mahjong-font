@@ -260,8 +260,9 @@
     "fuList": "부수",
     "payRon": "방총자가 {{points}}점 지불",
     "payAll": "각자 {{points}}점 지불",
-    "paySplit": "친가 {{dealer}}점, 자가 각각 {{others}}점 지불",
-    "paySplitThree": "친가 {{dealer}}점, 자가 {{others}}점 지불",
+    "payDealer": "친가 {{points}}점 지불",
+    "payOthers": "자가 각각 {{points}}점 지불",
+    "payOther": "자가 {{points}}점 지불",
     "deposits": "공탁 {{points}}점",
     "multipleYakuman": "{{times}}배 역만",
     "limit": {

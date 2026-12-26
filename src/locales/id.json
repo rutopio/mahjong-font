@@ -260,8 +260,9 @@
     "fuList": "Fu",
     "payRon": "Pembuang membayar {{points}}",
     "payAll": "Setiap pemain membayar {{points}}",
-    "paySplit": "Bandar membayar {{dealer}}, yang lain masing-masing {{others}}",
-    "paySplitThree": "Bandar membayar {{dealer}}, pemain lainnya {{others}}",
+    "payDealer": "Bandar membayar {{points}}",
+    "payOthers": "Yang lain masing-masing {{points}}",
+    "payOther": "Pemain lainnya membayar {{points}}",
     "deposits": "{{points}} dari tongkat riichi",
     "multipleYakuman": "{{times}}× yakuman",
     "limit": {

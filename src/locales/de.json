@@ -260,8 +260,9 @@
     "fuList": "Fu",
     "payRon": "Abwerfer zahlt {{points}}",
     "payAll": "Jeder zahlt {{points}}",
-    "paySplit": "Der Geber zahlt {{dealer}}, die anderen je {{others}}",
-    "paySplitThree": "Der Geber zahlt {{dealer}}, der andere Spieler {{others}}",
+    "payDealer": "Der Geber zahlt {{points}}",
+    "payOthers": "Die anderen zahlen je {{points}}",
+    "payOther": "Der andere Spieler zahlt {{points}}",
     "deposits": "{{points}} aus Riichi-Stäben",
     "multipleYakuman": "{{times}}× Yakuman",
     "limit": {

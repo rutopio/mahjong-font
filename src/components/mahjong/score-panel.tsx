@@ -31,27 +31,33 @@ function Payment({
   const { t } = useTranslation();
   const number = useNumberFormat();
   const { payment } = score;
-  const paid =
+  const lines =
     payment.type === "ron"
-      ? t("score.payRon", { points: number(payment.points) })
+      ? [t("score.payRon", { points: number(payment.points) })]
       : payment.type === "all"
-        ? t("score.payAll", { points: number(payment.points) })
-        : t(players === 3 ? "score.paySplitThree" : "score.paySplit", {
-            dealer: number(payment.dealer),
-            others: number(payment.others),
-          });
-  return (
+        ? [t("score.payAll", { points: number(payment.points) })]
+        : [
+            t("score.payDealer", { points: number(payment.dealer) }),
+            t(players === 3 ? "score.payOther" : "score.payOthers", {
+              points: number(payment.others),
+            }),
+          ];
+  if (deposits > 0) {
+    lines.push(
+      `${lines.pop()} + ${t("score.deposits", { points: number(deposits) })}`
+    );
+  }
+  return lines.map((line) => (
     <p
+      key={line}
       className={cn(
         "text-muted-foreground text-base wrap-anywhere",
         isHuge(score) && "max-md:text-sm"
       )}
     >
-      {paid}
-      {deposits > 0 &&
-        ` + ${t("score.deposits", { points: number(deposits) })}`}
+      {line}
     </p>
-  );
+  ));
 }
 
 function Breakdown({
@@ -107,7 +113,7 @@ function ScoreSummary({
   const isYakuman = countsAsYakuman(score);
 
   return (
-    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 p-4 max-md:gap-x-3 max-md:py-3">
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2.5 max-md:gap-x-3">
       <p
         className={cn(
           "text-3xl font-bold wrap-anywhere tabular-nums",
@@ -230,9 +236,9 @@ export function ScorePanel({
       <section
         aria-label={t("score.result")}
         aria-live="polite"
-        // Holds two lines, or a third for long payments where the pane is narrow,
-        // so that changing the rules does not move what is below.
-        className="border-border flex min-h-[77px] shrink-0 flex-col justify-center border-b lg:max-xl:min-h-[98px]"
+        // Holds the three lines of a split payment, so that changing the
+        // conditions does not move what is below.
+        className="border-border flex min-h-[97px] shrink-0 flex-col justify-center border-b"
       >
         {outcome?.score ? (
           <ScoreSummary

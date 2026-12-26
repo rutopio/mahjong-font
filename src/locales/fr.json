@@ -260,8 +260,9 @@
     "fuList": "Fu",
     "payRon": "L’écarteur paie {{points}}",
     "payAll": "Chaque joueur paie {{points}}",
-    "paySplit": "Est paie {{dealer}}, les autres {{others}} chacun",
-    "paySplitThree": "Est paie {{dealer}}, l’autre joueur {{others}}",
+    "payDealer": "Est paie {{points}}",
+    "payOthers": "Les autres paient {{points}} chacun",
+    "payOther": "L’autre joueur paie {{points}}",
     "deposits": "{{points}} en bâtons de riichi",
     "multipleYakuman": "{{times}}× yakuman",
     "limit": {

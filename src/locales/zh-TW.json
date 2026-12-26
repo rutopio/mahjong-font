@@ -260,8 +260,9 @@
     "fuList": "符",
     "payRon": "放銃者支付 {{points}} 點",
     "payAll": "各家支付 {{points}} 點",
-    "paySplit": "親支付 {{dealer}} 點，子各支付 {{others}} 點",
-    "paySplitThree": "親支付 {{dealer}} 點，子支付 {{others}} 點",
+    "payDealer": "親支付 {{points}} 點",
+    "payOthers": "子各支付 {{points}} 點",
+    "payOther": "子支付 {{points}} 點",
     "deposits": "供託 {{points}} 點",
     "multipleYakuman": "{{times}} 倍役満",
     "limit": {

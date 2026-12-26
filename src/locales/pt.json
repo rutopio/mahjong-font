@@ -260,8 +260,9 @@
     "fuList": "Fu",
     "payRon": "Quem descartou paga {{points}}",
     "payAll": "Cada jogador paga {{points}}",
-    "paySplit": "O dealer paga {{dealer}} e os outros {{others}} cada",
-    "paySplitThree": "O dealer paga {{dealer}} e o outro jogador {{others}}",
+    "payDealer": "O dealer paga {{points}}",
+    "payOthers": "Os outros pagam {{points}} cada",
+    "payOther": "O outro jogador paga {{points}}",
     "deposits": "{{points}} em palitos de riichi",
     "multipleYakuman": "{{times}}× yakuman",
     "limit": {

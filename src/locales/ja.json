@@ -260,8 +260,9 @@
     "fuList": "符",
     "payRon": "放銃者が {{points}}点を支払い",
     "payAll": "各家が {{points}}点を支払い",
-    "paySplit": "親が {{dealer}}点、子が各 {{others}}点を支払い",
-    "paySplitThree": "親が {{dealer}}点、子が {{others}}点を支払い",
+    "payDealer": "親が {{points}}点を支払い",
+    "payOthers": "子が各 {{points}}点を支払い",
+    "payOther": "子が {{points}}点を支払い",
     "deposits": "供託 {{points}}点",
     "multipleYakuman": "{{times}}倍役満",
     "limit": {

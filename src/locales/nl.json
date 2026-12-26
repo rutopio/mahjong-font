@@ -260,8 +260,9 @@
     "fuList": "Fu",
     "payRon": "Weglegger betaalt {{points}}",
     "payAll": "Elke speler betaalt {{points}}",
-    "paySplit": "De deler betaalt {{dealer}}, de anderen elk {{others}}",
-    "paySplitThree": "De deler betaalt {{dealer}}, de andere speler {{others}}",
+    "payDealer": "De deler betaalt {{points}}",
+    "payOthers": "De anderen betalen elk {{points}}",
+    "payOther": "De andere speler betaalt {{points}}",
     "deposits": "{{points}} aan riichi-stokjes",
     "multipleYakuman": "{{times}}× yakuman",
     "limit": {

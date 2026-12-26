@@ -260,8 +260,9 @@
     "fuList": "Fu",
     "payRon": "The discarder pays {{points}}",
     "payAll": "Each player pays {{points}}",
-    "paySplit": "Dealer pays {{dealer}}, others pay {{others}} each",
-    "paySplitThree": "Dealer pays {{dealer}}, the other player pays {{others}}",
+    "payDealer": "Dealer pays {{points}}",
+    "payOthers": "Others pay {{points}} each",
+    "payOther": "The other player pays {{points}}",
     "deposits": "{{points}} in riichi sticks",
     "multipleYakuman": "{{times}}× yakuman",
     "limit": {
