@@ -104,6 +104,12 @@ export const MAX_COPIES = 4;
 /** How often each tile is written, whether or not the text is a hand. */
 export const countCopies = (text: string) => countWritten(readBlocks(text));
 
+/** Whether any tile is called, even while the text is not a hand yet. */
+export const hasCalls = (text: string) =>
+  readBlocks(text).some((block) =>
+    block.some((token) => token.called || token.added)
+  );
+
 /** Tiles that a single line has more copies of than there are. */
 export function findExtraCopies(text: string): TileKind[] {
   const extra = text

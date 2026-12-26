@@ -319,6 +319,7 @@
     "none": "なし",
     "doubleRiichi": "ダブル立直",
     "openNoRiichi": "副露があるため立直できません",
+    "needsRiichi": "立直が必要",
     "situation": "状況役",
     "doraIndicators": "ドラ表示牌",
     "uraIndicators": "裏ドラ表示牌",

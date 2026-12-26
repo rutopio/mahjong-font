@@ -90,7 +90,7 @@ function CellContent({
       <span
         className={cn(
           "relative mt-auto flex min-h-6 w-full items-center justify-center px-5 text-center text-base font-semibold",
-          disabled && "text-muted-foreground/60"
+          disabled && "text-muted-foreground/60 px-0"
         )}
       >
         <span className="min-w-0 wrap-anywhere">{value}</span>
@@ -394,6 +394,8 @@ function IndicatorsCell({
   players,
   copies,
   disabled,
+  reason,
+  hint,
   onChange,
   ...style
 }: TileStyle & {
@@ -403,16 +405,24 @@ function IndicatorsCell({
   /** How many of each tile are in use; null when there is no limit. */
   copies: number[] | null;
   disabled?: boolean;
+  /** Why it is disabled, in the place of the tiles. */
+  reason?: string;
+  /** The same in full. */
+  hint?: string;
   onChange: (kinds: TileKind[]) => void;
 }) {
   const { t } = useTranslation();
-  const isEmpty = kinds.length === 0 || disabled;
   return (
     <PopoverCell
       label={label}
       disabled={disabled}
+      hint={hint}
       value={
-        isEmpty ? (
+        disabled ? (
+          <span className="text-muted-foreground font-normal text-balance">
+            {reason}
+          </span>
+        ) : kinds.length === 0 ? (
           t("score.none")
         ) : (
           <TileSvg
@@ -484,6 +494,8 @@ interface ScoreConditionsProps extends TileStyle {
     | null;
   /** How many of each tile the hand has. */
   handCopies: number[];
+  /** Whether it has called tiles, valid or not. */
+  isOpen: boolean;
   /** Whether short panes show the less used conditions too. */
   showsAll: boolean;
   onShowAllChange: (showsAll: boolean) => void;
@@ -494,6 +506,7 @@ export function ScoreConditions({
   onChange,
   allowedWith,
   handCopies,
+  isOpen,
   showsAll,
   onShowAllChange,
   ...style
@@ -506,7 +519,7 @@ export function ScoreConditions({
   const isDealer = seatWind === 0;
   const isThree = conditions.players === 3;
   const maxKita = allowed?.maxKita ?? 4;
-  const canRiichi = allowed?.riichi ?? true;
+  const canRiichi = !isOpen;
   const hasRiichi = canRiichi && riichi !== "none";
   const { noLimit, koizumi } = conditions.rules;
   const copies = koizumi ? null : [...handCopies];
@@ -682,6 +695,8 @@ export function ScoreConditions({
           kinds={conditions.uraIndicators}
           copies={copies}
           disabled={!hasRiichi}
+          reason={t(canRiichi ? "score.needsRiichi" : "score.openHand")}
+          hint={canRiichi ? undefined : t("score.openNoRiichi")}
           onChange={(uraIndicators) => set({ uraIndicators })}
           {...style}
         />

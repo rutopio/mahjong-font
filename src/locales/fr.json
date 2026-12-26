@@ -319,6 +319,7 @@
     "none": "Aucun",
     "doubleRiichi": "Double",
     "openNoRiichi": "Impossible avec une main ouverte",
+    "needsRiichi": "Riichi requis",
     "situation": "Situation",
     "doraIndicators": "Indicateurs de dora",
     "uraIndicators": "Indicateurs d’ura-dora",

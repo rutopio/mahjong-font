@@ -519,6 +519,15 @@ test("rows are separate hands unless they only make one together", () => {
   assert.deepEqual(rows(split), [split]);
 });
 
+test("called tiles rule riichi out before the hand is complete", () => {
+  for (const text of ["777s-", "5z5z5z-5z5z5z", "1m1m-1m1m=", "78p6-s 777s-"]) {
+    assert.equal(reader.hasCalls(text), true, text);
+  }
+  for (const text of ["", "777s", "0z5z5z0z 123m", "5555z 5*m"]) {
+    assert.equal(reader.hasCalls(text), false, text);
+  }
+});
+
 test("the preview sets the winning tile apart from the rest of the hand", () => {
   const arrange = (input, win, row = 0) =>
     arrangeInput(input, {
