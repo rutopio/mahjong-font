@@ -296,7 +296,7 @@ function Option({
 }: Omit<CheckOption, "key">) {
   const id = useId();
   return (
-    <div className="flex items-center gap-2 py-1.5">
+    <div className="flex items-center gap-2 max-md:gap-3 md:py-1.5">
       <Checkbox
         id={id}
         checked={checked && !disabled}
@@ -306,7 +306,7 @@ function Option({
       <label
         htmlFor={id}
         className={cn(
-          "text-base font-medium",
+          "text-base font-medium max-md:grow max-md:py-2.5",
           disabled ? "text-muted-foreground/60" : "cursor-pointer"
         )}
       >

@@ -41,7 +41,12 @@ function Payment({
             others: number(payment.others),
           });
   return (
-    <p className="text-muted-foreground text-base wrap-anywhere">
+    <p
+      className={cn(
+        "text-muted-foreground text-base wrap-anywhere",
+        isHuge(score) && "max-md:text-sm"
+      )}
+    >
       {paid}
       {deposits > 0 &&
         ` + ${t("score.deposits", { points: number(deposits) })}`}
@@ -78,6 +83,9 @@ function Breakdown({
   );
 }
 
+/** Without a ceiling points can run to dozens of digits, too many for phones. */
+const isHuge = (score: Score) => score.total >= 10n ** 12n;
+
 /** Without a ceiling a yakuman is counted in han and fu like any other hand. */
 const countsAsYakuman = (score: Score) => score.fu === 0;
 
@@ -100,7 +108,12 @@ function ScoreSummary({
 
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-2 p-4 max-md:gap-x-3 max-md:py-3">
-      <p className="text-3xl font-bold wrap-anywhere tabular-nums">
+      <p
+        className={cn(
+          "text-3xl font-bold wrap-anywhere tabular-nums",
+          isHuge(score) && "max-md:text-lg max-md:leading-6"
+        )}
+      >
         {t("score.points", { points: number(score.total) })}
       </p>
       <div className="flex min-w-0 flex-1 basis-44 flex-col gap-0.5 text-right md:basis-52 lg:max-xl:basis-36">
