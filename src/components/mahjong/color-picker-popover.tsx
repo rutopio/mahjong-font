@@ -8,9 +8,6 @@ import {
   Input as AriaInput,
   Label as AriaLabel,
   ColorPickerStateContext,
-  Dialog,
-  DialogTrigger,
-  Popover,
   parseColor,
 } from "react-aria-components";
 import { toast } from "sonner";
@@ -26,6 +23,11 @@ import {
   ColorThumb,
   SliderTrack,
 } from "@/components/ui/color";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { useLang } from "@/hooks/use-lang";
 import { PRESET_COLORS } from "@/lib/constants";
 
@@ -85,95 +87,87 @@ export function ColorPickerPopover({
   };
 
   return (
-    <DialogTrigger isOpen={open} onOpenChange={setOpen}>
-      <AriaButton
+    <Popover
+      open={open}
+      onOpenChange={(next) => {
+        // A color drag may end outside the popover; keep it open.
+        if (next || !isDraggingRef.current) setOpen(next);
+      }}
+    >
+      <PopoverTrigger
         autoFocus
         aria-label={pickerLabel}
         className="size-7.5 rounded-md p-0 outline-none focus:ring focus:ring-offset-2"
         style={{ backgroundColor: color }}
-      >
-        <ColorSwatch />
-      </AriaButton>
-      <Popover
-        placement="bottom"
-        // A color drag may end outside the popover; keep it open.
-        shouldCloseOnInteractOutside={() => !isDraggingRef.current}
-      >
-        <Dialog
-          className="relative flex flex-col gap-4 rounded-lg border bg-white p-4 shadow-lg outline-none"
-          aria-label={pickerLabel}
-        >
-          <ColorPicker value={colorValue} onChange={handleColorChange}>
-            <div
-              onPointerDown={() => {
-                isDraggingRef.current = true;
+      />
+      <PopoverContent aria-label={pickerLabel} className="w-auto">
+        <ColorPicker value={colorValue} onChange={handleColorChange}>
+          <div
+            onPointerDown={() => {
+              isDraggingRef.current = true;
+              // Wherever it ends, and after the click that follows.
+              const end = () =>
+                setTimeout(() => {
+                  isDraggingRef.current = false;
+                });
+              window.addEventListener("pointerup", end, { once: true });
+              window.addEventListener("pointercancel", end, { once: true });
+            }}
+          >
+            <ColorArea
+              aria-label={labels.area}
+              colorSpace="hsb"
+              xChannel="saturation"
+              yChannel="brightness"
+              className="h-48 w-full rounded-b-none border-b-0"
+            >
+              <ColorThumb className="z-50" />
+            </ColorArea>
+            <ColorSlider aria-label={labels.hue} colorSpace="hsb" channel="hue">
+              <SliderTrack className="w-full rounded-t-none border-t-0">
+                <ColorThumb className="top-1/2" />
+              </SliderTrack>
+            </ColorSlider>
+          </div>
+
+          <ColorField className="flex w-full gap-2">
+            <AriaLabel className="sr-only">{labels.hex}</AriaLabel>
+            <AriaInput
+              className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-9 w-full rounded-md border bg-transparent px-2.5 py-1 font-mono text-sm shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px]"
+              placeholder="Hex"
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.currentTarget.blur();
+                }
               }}
-              onPointerUp={() => {
-                isDraggingRef.current = false;
-              }}
-              onPointerCancel={() => {
-                isDraggingRef.current = false;
+            />
+            <Button
+              className="size-9"
+              variant="ghost"
+              aria-label={labels.copy}
+              onClick={() => {
+                navigator.clipboard.writeText(colorValue.toString("hex"));
+                toast.success(labels.copied, {
+                  description: `${colorValue.toString("hex")}`,
+                });
               }}
             >
-              <ColorArea
-                aria-label={labels.area}
-                colorSpace="hsb"
-                xChannel="saturation"
-                yChannel="brightness"
-                className="h-48 w-full rounded-b-none border-b-0"
-              >
-                <ColorThumb className="z-50" />
-              </ColorArea>
-              <ColorSlider
-                aria-label={labels.hue}
-                colorSpace="hsb"
-                channel="hue"
-              >
-                <SliderTrack className="w-full rounded-t-none border-t-0">
-                  <ColorThumb className="top-1/2" />
-                </SliderTrack>
-              </ColorSlider>
-            </div>
+              <CopyIcon aria-hidden="true" />
+            </Button>
+          </ColorField>
 
-            <ColorField className="flex w-full gap-2">
-              <AriaLabel className="sr-only">{labels.hex}</AriaLabel>
-              <AriaInput
-                className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-9 w-full rounded-md border bg-transparent px-2.5 py-1 font-mono text-sm shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px]"
-                placeholder="Hex"
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    e.currentTarget.blur();
-                  }
-                }}
-              />
-              <Button
-                className="size-9"
-                variant="ghost"
-                aria-label={labels.copy}
-                onClick={() => {
-                  navigator.clipboard.writeText(colorValue.toString("hex"));
-                  toast.success(labels.copied, {
-                    description: `${colorValue.toString("hex")}`,
-                  });
-                }}
-              >
-                <CopyIcon aria-hidden="true" />
-              </Button>
-            </ColorField>
-
-            <div className="grid grid-cols-6 gap-2">
-              <EyeDropperButton />
-              {presetColors.map((presetColor) => (
-                <ColorSwatchPicker key={presetColor}>
-                  <ColorSwatchPickerItem color={presetColor}>
-                    <ColorSwatch className="size-full" />
-                  </ColorSwatchPickerItem>
-                </ColorSwatchPicker>
-              ))}
-            </div>
-          </ColorPicker>
-        </Dialog>
-      </Popover>
-    </DialogTrigger>
+          <div className="grid grid-cols-6 gap-2">
+            <EyeDropperButton />
+            {presetColors.map((presetColor) => (
+              <ColorSwatchPicker key={presetColor}>
+                <ColorSwatchPickerItem color={presetColor}>
+                  <ColorSwatch className="size-full" />
+                </ColorSwatchPickerItem>
+              </ColorSwatchPicker>
+            ))}
+          </div>
+        </ColorPicker>
+      </PopoverContent>
+    </Popover>
   );
 }

@@ -4,12 +4,16 @@ import {
   MinusIcon,
   PlusIcon,
 } from "@phosphor-icons/react";
-import { Popover } from "@rutopio/ui/popover";
-import { type ReactNode, useId, useRef, useState } from "react";
+import { type ReactNode, useId } from "react";
 import { useTranslation } from "react-i18next";
 
 import { TileSvg } from "@/components/mahjong/tile-svg";
 import { Checkbox } from "@/components/ui/checkbox";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import {
   type allowedConditions,
   type Conditions,
@@ -218,10 +222,8 @@ function PopoverCell({
   /** Why it is disabled. */
   hint?: string;
   isWide?: boolean;
-  children: (close: () => void) => ReactNode;
+  children: ReactNode;
 }) {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
   if (disabled) {
     return (
       <Cell isWide={isWide}>
@@ -232,26 +234,19 @@ function PopoverCell({
       </Cell>
     );
   }
-  const close = () => {
-    setOpen(false);
-    ref.current?.querySelector("button")?.focus({ preventScroll: true });
-  };
   return (
     <Cell isWide={isWide}>
-      <div ref={ref} className="size-full">
-        <Popover
-          open={open}
-          onOpenChange={setOpen}
-          label={label}
-          unstyledTrigger
-          triggerClassName={cn(cellClass, "aria-expanded:bg-accent")}
-          trigger={
-            <CellContent label={label} value={value} icon={<CaretDownIcon />} />
-          }
+      <Popover>
+        <PopoverTrigger className={cn(cellClass, "aria-expanded:bg-accent")}>
+          <CellContent label={label} value={value} icon={<CaretDownIcon />} />
+        </PopoverTrigger>
+        <PopoverContent
+          aria-label={label}
+          className="max-h-(--available-height) w-auto max-w-(--available-width) overflow-y-auto overscroll-contain"
         >
-          {children(close)}
-        </Popover>
-      </div>
+          {children}
+        </PopoverContent>
+      </Popover>
     </Cell>
   );
 }
@@ -277,13 +272,11 @@ function ChecksCell({
 }) {
   return (
     <PopoverCell label={label} value={value} isWide={isWide}>
-      {() => (
-        <div className="flex flex-col px-2 py-1">
-          {options.map(({ key, ...option }) => (
-            <Option key={key} {...option} />
-          ))}
-        </div>
-      )}
+      <div className="flex flex-col">
+        {options.map(({ key, ...option }) => (
+          <Option key={key} {...option} />
+        ))}
+      </div>
     </PopoverCell>
   );
 }
@@ -444,44 +437,42 @@ function IndicatorsCell({
         )
       }
     >
-      {() => (
-        <div className="flex flex-col gap-2">
-          {/* Press a chosen tile to take it out again. */}
-          <div className="border-border flex min-h-12 items-center gap-0.5 border-b pb-2">
-            {kinds.length === 0 && (
-              <span className="text-muted-foreground px-2 text-base">
-                {t("score.none")}
-              </span>
-            )}
-            {kinds.map((kind, index) => (
-              <TileButton
-                // biome-ignore lint/suspicious/noArrayIndexKey: the same tile can repeat
-                key={index}
-                kind={kind}
-                label={t("score.removeTile", { tile: tileNotation(kind) })}
-                onClick={() => onChange(kinds.filter((_, i) => i !== index))}
-                {...style}
-              />
-            ))}
-          </div>
-          <div className="grid grid-cols-9 gap-0.5">
-            {TILE_KINDS.map((kind) => (
-              <TileButton
-                key={kind}
-                kind={kind}
-                label={tileNotation(kind)}
-                disabled={
-                  kinds.length >= MAX_INDICATORS ||
-                  !isTileInPlay(kind, players) ||
-                  (copies?.[kind] ?? 0) >= MAX_COPIES
-                }
-                onClick={() => onChange([...kinds, kind])}
-                {...style}
-              />
-            ))}
-          </div>
+      <div className="flex flex-col gap-2">
+        {/* Press a chosen tile to take it out again. */}
+        <div className="border-border flex min-h-12 items-center gap-0.5 border-b pb-2">
+          {kinds.length === 0 && (
+            <span className="text-muted-foreground px-2 text-base">
+              {t("score.none")}
+            </span>
+          )}
+          {kinds.map((kind, index) => (
+            <TileButton
+              // biome-ignore lint/suspicious/noArrayIndexKey: the same tile can repeat
+              key={index}
+              kind={kind}
+              label={t("score.removeTile", { tile: tileNotation(kind) })}
+              onClick={() => onChange(kinds.filter((_, i) => i !== index))}
+              {...style}
+            />
+          ))}
         </div>
-      )}
+        <div className="grid grid-cols-9 gap-0.5">
+          {TILE_KINDS.map((kind) => (
+            <TileButton
+              key={kind}
+              kind={kind}
+              label={tileNotation(kind)}
+              disabled={
+                kinds.length >= MAX_INDICATORS ||
+                !isTileInPlay(kind, players) ||
+                (copies?.[kind] ?? 0) >= MAX_COPIES
+              }
+              onClick={() => onChange([...kinds, kind])}
+              {...style}
+            />
+          ))}
+        </div>
+      </div>
     </PopoverCell>
   );
 }
