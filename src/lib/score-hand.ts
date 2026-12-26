@@ -260,8 +260,12 @@ export function readHand(text: string, players: Players = 4): HandReading {
 /**
  * Lay a hand out the way it is held: sorted loose tiles, melds, then the
  * winning tile set apart. Suits keep the order they were written in.
+ * `loose` are the sorted tiles, which come first in the text.
  */
-export function arrangeHand(hand: Hand, winningTile: TileKind): string {
+export function arrangeHand(
+  hand: Hand,
+  winningTile: TileKind
+): { text: string; loose: TileKind[] } {
   const winner = hand.concealed.lastIndexOf(winningTile);
   const suitOf = (kind: TileKind) => Math.floor(kind / 9);
   const suits = [...new Set(hand.concealed.map(suitOf))];
@@ -272,11 +276,13 @@ export function arrangeHand(hand: Hand, winningTile: TileKind): string {
       (a, b) =>
         suits.indexOf(suitOf(a.kind)) - suits.indexOf(suitOf(b.kind)) ||
         a.kind - b.kind
-    )
-    .map(({ index }) => hand.written.concealed[index])
-    .join("");
-  const held = [loose, ...hand.written.melds].join(" ");
-  return winner < 0 ? held : `${held}_${hand.written.concealed[winner]}`;
+    );
+  const text = [
+    loose.map(({ index }) => hand.written.concealed[index]).join(""),
+    ...hand.written.melds,
+    ...(winner < 0 ? [] : [hand.written.concealed[winner]]),
+  ].join(" ");
+  return { text, loose: loose.map(({ kind }) => kind) };
 }
 
 /** The rows that can be scored, or the whole text when it is one hand. */

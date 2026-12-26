@@ -25,7 +25,8 @@ import {
   type NotationSelection,
   removeNotationAtSelection,
 } from "@/lib/mahjong-notation";
-import { arrangeInput, forPlayers } from "@/lib/score-input";
+import { type TileKind, tileNotation } from "@/lib/score-hand";
+import { arrangeRows, forPlayers } from "@/lib/score-input";
 import { textActionClass } from "@/lib/text-action";
 import { cn } from "@/lib/utils";
 
@@ -92,9 +93,31 @@ export function HomePage() {
   // While scoring, the hand is shown, saved and shared with its winning tile
   // set apart.
   const isScoring = panel === "score";
+  const arrangedRows = isScoring ? arrangeRows(input, scoreSettings) : [];
   const resultText = isScoring
-    ? arrangeInput(input, scoreSettings)
+    ? arrangedRows.map(({ text }) => text).join("\n")
     : expandMahjongNotation(input);
+  // Pressing a loose tile of a complete hand makes it the winning tile.
+  const winningTileTargets = arrangedRows.flatMap(({ hand }, line) => {
+    if (!hand) return [];
+    const target = (kind: TileKind, glyph: number, pressed: boolean) => ({
+      line,
+      glyph,
+      pressed,
+      label: `${t("score.winningTile")}: ${tileNotation(kind)}`,
+      onPress: () =>
+        setScoreSettings({
+          ...scoreSettings,
+          input,
+          row: line,
+          winningTile: kind,
+        }),
+    });
+    return [
+      ...hand.loose.map((kind, glyph) => target(kind, glyph, false)),
+      target(hand.winningTile, -1, true),
+    ];
+  });
 
   if (!ready) {
     return (
@@ -135,7 +158,13 @@ export function HomePage() {
             text={resultText}
             theme={theme}
             tileColor={tileColor}
+            targets={winningTileTargets}
           />
+          {winningTileTargets.length > 0 && (
+            <p className="text-muted-foreground w-full text-base">
+              {t("score.pickWinningTile")}
+            </p>
+          )}
 
           {/* In the bottom page margin; without one, below the preview, where it
               keeps its space while hidden so that the preview does not shift. */}

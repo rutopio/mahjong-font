@@ -281,6 +281,7 @@
     },
     "pickRow": "Escolha a linha a calcular",
     "winningTile": "Pedra vencedora",
+    "pickWinningTile": "Clique numa pedra para a escolher como pedra vencedora.",
     "scoring": "Pontuação",
     "standard": "Padrão",
     "noLimit": "Aotenjou",

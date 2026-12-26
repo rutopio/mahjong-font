@@ -281,6 +281,7 @@
     },
     "pickRow": "选择要计算的牌谱",
     "winningTile": "和了牌",
+    "pickWinningTile": "点击牌即可设为和了牌。",
     "scoring": "计分方式",
     "standard": "一般",
     "noLimit": "青天井",

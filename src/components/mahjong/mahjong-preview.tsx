@@ -1,17 +1,19 @@
 import { useTranslation } from "react-i18next";
 
-import { TileSvg } from "@/components/mahjong/tile-svg";
+import { TileSvg, type TileTarget } from "@/components/mahjong/tile-svg";
 
 interface MahjongPreviewProps {
   text: string;
   theme: string;
   tileColor: string;
+  targets?: readonly TileTarget[];
 }
 
 export function MahjongPreview({
   text,
   theme,
   tileColor,
+  targets,
 }: MahjongPreviewProps) {
   const { t } = useTranslation();
 
@@ -23,6 +25,7 @@ export function MahjongPreview({
         theme={theme}
         tileColor={tileColor}
         limitTileHeight
+        targets={targets}
         ariaLabel={
           text ? `${t("ui.mahjongPreview")}: ${text}` : t("ui.mahjongPreview")
         }

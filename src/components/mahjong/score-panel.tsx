@@ -4,12 +4,11 @@ import { useTranslation } from "react-i18next";
 
 import {
   ScoreConditions,
-  TileButton,
   type TileStyle,
 } from "@/components/mahjong/score-conditions";
 import { TileSvg } from "@/components/mahjong/tile-svg";
 import { allowedConditions, type Score } from "@/lib/score";
-import { type HandProblem, type Players, tileNotation } from "@/lib/score-hand";
+import type { HandProblem, Players } from "@/lib/score-hand";
 import { type ScoreSettings, scoreInput } from "@/lib/score-input";
 import { cn } from "@/lib/utils";
 
@@ -193,7 +192,8 @@ export function ScoreBreakdown({
   return (
     <section
       aria-label={`${t("score.yakuList")} / ${t("score.fuList")}`}
-      className="border-border @container -mx-4 mt-4 -mb-4 shrink-0 border-t max-lg:hidden"
+      // Room for most hands, so the tiles above stay put when one is pressed.
+      className="border-border @container -mx-4 mt-4 -mb-4 shrink-0 border-t max-lg:hidden xl:min-h-58"
     >
       <ScoreDetails score={outcome.score} {...style} />
     </section>
@@ -267,59 +267,29 @@ export function ScorePanel({
                 </div>
               )}
 
-              {(rows.length > 1 || outcome) && (
-                <section
-                  aria-label={t("score.winningTile")}
-                  className="divide-border divide-y"
-                >
-                  {rows.length > 1 && (
-                    <div className="flex flex-col gap-2 p-4">
-                      <h3 className="text-muted-foreground text-base font-medium">
-                        {t("score.pickRow")}
-                      </h3>
-                      <div className="flex flex-col gap-1">
-                        {rows.map((text, index) => (
-                          <button
-                            // biome-ignore lint/suspicious/noArrayIndexKey: rows can repeat
-                            key={index}
-                            type="button"
-                            aria-pressed={index === row}
-                            className={cn(
-                              "hover:bg-accent focus-visible:ring-ring/50 truncate rounded-md px-3 py-1.5 text-left font-mono text-base transition-colors outline-none focus-visible:ring-[3px]",
-                              index === row && "bg-accent font-semibold"
-                            )}
-                            onClick={() =>
-                              pick({ row: index, winningTile: null })
-                            }
-                          >
-                            {index + 1}. {text}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                  {outcome && (
-                    <div className="flex flex-col gap-2 p-4">
-                      <h3 className="text-muted-foreground text-base font-medium">
-                        {t("score.winningTile")}
-                      </h3>
-                      <div className="flex flex-wrap gap-0.5">
-                        {[...new Set(outcome.hand.concealed)]
-                          .sort((a, b) => a - b)
-                          .map((kind) => (
-                            <TileButton
-                              key={kind}
-                              kind={kind}
-                              label={tileNotation(kind)}
-                              pressed={kind === outcome.winningTile}
-                              onClick={() => pick({ winningTile: kind })}
-                              {...style}
-                            />
-                          ))}
-                      </div>
-                    </div>
-                  )}
-                </section>
+              {rows.length > 1 && (
+                <div className="flex flex-col gap-2 p-4">
+                  <h3 className="text-muted-foreground text-base font-medium">
+                    {t("score.pickRow")}
+                  </h3>
+                  <div className="flex flex-col gap-1">
+                    {rows.map((text, index) => (
+                      <button
+                        // biome-ignore lint/suspicious/noArrayIndexKey: rows can repeat
+                        key={index}
+                        type="button"
+                        aria-pressed={index === row}
+                        className={cn(
+                          "hover:bg-accent focus-visible:ring-ring/50 truncate rounded-md px-3 py-1.5 text-left font-mono text-base transition-colors outline-none focus-visible:ring-[3px]",
+                          index === row && "bg-accent font-semibold"
+                        )}
+                        onClick={() => pick({ row: index, winningTile: null })}
+                      >
+                        {index + 1}. {text}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               )}
             </div>
 

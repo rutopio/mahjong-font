@@ -281,6 +281,7 @@
     },
     "pickRow": "Elige la fila que quieres calcular",
     "winningTile": "Ficha ganadora",
+    "pickWinningTile": "Pulsa una ficha para elegirla como ficha ganadora.",
     "scoring": "Puntuación",
     "standard": "Estándar",
     "noLimit": "Aotenjou",

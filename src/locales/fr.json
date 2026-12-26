@@ -281,6 +281,7 @@
     },
     "pickRow": "Choisir la ligne à calculer",
     "winningTile": "Tuile gagnante",
+    "pickWinningTile": "Cliquez sur une tuile pour en faire la tuile gagnante.",
     "scoring": "Calcul",
     "standard": "Standard",
     "noLimit": "Aotenjou",

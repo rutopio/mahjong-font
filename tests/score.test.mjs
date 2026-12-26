@@ -356,14 +356,14 @@ test("the preview sets the winning tile apart from the rest of the hand", () => 
       [...digits].map((digit) => digit + suit).join("")
     );
   for (const [input, win, expected] of [
-    ["123m 456p 789s 111z 22z", null, "123m456p789s1112z_2z"],
-    ["1112345678999m_2m", null, "1112345678999m_2m"],
+    ["123m 456p 789s 111z 22z", null, "123m456p789s1112z 2z"],
+    ["1112345678999m_2m", null, "1112345678999m 2m"],
     // The old winning tile goes back into the hand.
-    ["1112345678999m_2m", "5m", "1112234678999m_5m"],
-    ["777m234888p4568s_8s", "7m", "77m234888p45688s_7m"],
+    ["1112345678999m_2m", "5m", "1112234678999m 5m"],
+    ["777m234888p4568s_8s", "7m", "77m234888p45688s 7m"],
     // Red fives and melds stay as they were written.
-    ["234m66345s* 567p 2p-34p", "2m", "34m345s*66s567p 2p-34p_2m"],
-    ["0110z 0220z 0330z 0440z 6z_6z", null, "6z 0110z 0220z 0330z 0440z_6z"],
+    ["234m66345s* 567p 2p-34p", "2m", "34m345s*66s567p 2p-34p 2m"],
+    ["0110z 0220z 0330z 0440z 6z_6z", null, "6z 0110z 0220z 0330z 0440z 6z"],
     // Incomplete hands are shown as typed.
     ["123m 45p", null, "123m 45p"],
   ]) {
@@ -373,7 +373,7 @@ test("the preview sets the winning tile apart from the rest of the hand", () => 
   const row = "1112345678999m_2m";
   assert.equal(
     arrange(`${row}\n${row}`, "5m", 1),
-    expand("1112345678999m_2m\n1112234678999m_5m")
+    expand("1112345678999m 2m\n1112234678999m 5m")
   );
 });
 

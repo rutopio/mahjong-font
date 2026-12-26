@@ -37,6 +37,14 @@ interface RenderOptions {
   data: TilesData;
 }
 
+/** Where a glyph is drawn, in the units of the viewBox. */
+export interface GlyphBox {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
 /** Tile content as a positioned <g>, plus its total box size in font units. */
 export interface TilesContent {
   /** The `<g>` group with all tiles, already flipped to y-down svg space. */
@@ -45,6 +53,8 @@ export interface TilesContent {
   height: number;
   /** Tallest row's visible glyph height, excluding the image padding. */
   maxRowHeight: number;
+  /** The glyphs of every line, gaps included. */
+  boxes: GlyphBox[][];
 }
 
 export function buildTilesContent({
@@ -75,6 +85,7 @@ export function buildTilesContent({
 
   const rows: {
     groups: string;
+    glyphs: { x: number; bounds: readonly number[] }[];
     minX: number;
     maxX: number;
     minY: number;
@@ -91,6 +102,7 @@ export function buildTilesContent({
     let maxY = -Infinity;
     let overlap = 0;
     const groups: string[] = [];
+    const placed: { x: number; bounds: readonly number[] }[] = [];
 
     for (const name of glyphs) {
       const advance = advances[name] ?? DEFAULT_ADVANCE;
@@ -111,6 +123,7 @@ export function buildTilesContent({
         if (d) paths += `<path d="${d}" fill="#000"/>`;
       }
 
+      placed.push({ x, bounds: [bxMin, byMin, bxMax, byMax] });
       groups.push(`<g transform="translate(${x} 0)">${paths}</g>`);
 
       minX = Math.min(minX, x + bxMin);
@@ -122,7 +135,15 @@ export function buildTilesContent({
       }
       x += advance;
     }
-    rows.push({ groups: groups.join(""), minX, maxX, minY, maxY, overlap });
+    rows.push({
+      groups: groups.join(""),
+      glyphs: placed,
+      minX,
+      maxX,
+      minY,
+      maxY,
+      overlap,
+    });
   }
 
   const fallbackRowHeight = Math.max(
@@ -135,17 +156,30 @@ export function buildTilesContent({
   // Keep padding around the image; tile outlines overlap between adjacent rows.
   let y = MARGIN;
   let previousOverlap = 0;
+  const boxes: GlyphBox[][] = [];
   const inner = rows
     .map((row) => {
       if (!row.groups) {
         y += fallbackRowHeight;
         previousOverlap = 0;
+        boxes.push([]);
         return "";
       }
       // Tile outlines extend past their horizontal advances; match that overlap vertically.
       y -= Math.min(previousOverlap, row.overlap);
       const x = MARGIN - row.minX;
       const group = `<g transform="translate(${x} ${y + row.maxY}) scale(1 -1)">${row.groups}</g>`;
+      const baseline = y + row.maxY;
+      boxes.push(
+        row.glyphs.map(
+          ({ x: left, bounds: [x0 = 0, y0 = 0, x1 = 0, y1 = 0] }) => ({
+            x: x + left + x0,
+            y: baseline - y1,
+            width: x1 - x0,
+            height: y1 - y0,
+          })
+        )
+      );
       y += row.maxY - row.minY;
       previousOverlap = row.overlap;
       return group;
@@ -153,7 +187,7 @@ export function buildTilesContent({
     .join("");
   const height = y + MARGIN;
 
-  return { inner, width, height, maxRowHeight: fallbackRowHeight };
+  return { inner, width, height, maxRowHeight: fallbackRowHeight, boxes };
 }
 
 export function renderTilesSvgContent(content: TilesContent): string {

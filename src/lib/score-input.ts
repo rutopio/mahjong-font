@@ -74,20 +74,34 @@ export function scoreInput(input: string, settings: ScoreSettings) {
   };
 }
 
-/** The input with every complete hand laid out around its winning tile. */
-export function arrangeInput(input: string, settings: ScoreSettings): string {
+interface ArrangedRow {
+  text: string;
+  /** What the row's tiles are; undefined unless it is a complete hand. */
+  hand?: { loose: TileKind[]; winningTile: TileKind };
+}
+
+/** The rows with every complete hand laid out around its winning tile. */
+export function arrangeRows(
+  input: string,
+  settings: ScoreSettings
+): ArrangedRow[] {
   const { rows, row, picks } = scoreInput(input, settings);
-  if (rows.length === 0) return expandMahjongNotation(input);
-  return rows
-    .map((text, index) => {
-      const { outcome } = scoreRow(
-        text,
-        index === row ? picks.winningTile : null,
-        settings.conditions
-      );
-      return outcome
-        ? arrangeHand(outcome.hand, outcome.winningTile)
-        : expandMahjongNotation(text);
-    })
+  if (rows.length === 0) return [{ text: expandMahjongNotation(input) }];
+  return rows.map((written, index) => {
+    const { outcome } = scoreRow(
+      written,
+      index === row ? picks.winningTile : null,
+      settings.conditions
+    );
+    if (!outcome) return { text: expandMahjongNotation(written) };
+    const { hand, winningTile } = outcome;
+    const { text, loose } = arrangeHand(hand, winningTile);
+    return { text, hand: { loose, winningTile } };
+  });
+}
+
+export function arrangeInput(input: string, settings: ScoreSettings): string {
+  return arrangeRows(input, settings)
+    .map(({ text }) => text)
     .join("\n");
 }
