@@ -83,23 +83,6 @@ test("SVG rows share a left edge and empty rows retain vertical space", async ()
   });
   assert.equal(adjacent.height, 222);
   assert.match(adjacent.inner, /translate\(16 186\)/);
-
-  // The preview can move shorter rows; the widest row and the size stay put.
-  for (const [align, x] of [
-    ["center", 66],
-    ["right", 116],
-  ]) {
-    const aligned = buildTilesContent({
-      text: "1m2m\n2m",
-      theme: "colorful",
-      tileColor: "#ffffff",
-      data,
-      align,
-    });
-    assert.equal(aligned.width, adjacent.width);
-    assert.ok(aligned.inner.includes("translate(16 96)"));
-    assert.ok(aligned.inner.includes(`translate(${x} 186)`));
-  }
 });
 
 test("small gaps advance half a tile and large gaps advance a full tile", async () => {

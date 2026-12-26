@@ -8,7 +8,6 @@ import { useTranslation } from "react-i18next";
 
 import { FrameDot } from "@/components/layout/frame";
 import { ActionButtons } from "@/components/mahjong/action-buttons";
-import { AlignSelector } from "@/components/mahjong/align-selector";
 import {
   type InputPanel,
   InputSection,
@@ -25,7 +24,6 @@ import {
   type NotationSelection,
   removeNotationAtSelection,
 } from "@/lib/mahjong-notation";
-import type { TileAlign } from "@/lib/render-tile-svg";
 import { arrangeInput, forPlayers } from "@/lib/score-input";
 import { textActionClass } from "@/lib/text-action";
 import { cn } from "@/lib/utils";
@@ -58,7 +56,6 @@ export function HomePage() {
     handleOptionChange,
   } = useMahjongState();
   const scoreSettings = forPlayers(settings, players);
-  const [align, setAlign] = useState<TileAlign>("left");
   const [selection, setSelection] = useState<NotationSelection | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const pendingCaretRef = useRef<number | null>(null);
@@ -124,7 +121,6 @@ export function HomePage() {
       >
         <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center gap-4">
           <div className="flex w-full flex-wrap items-center gap-2">
-            <AlignSelector align={align} onAlignChange={setAlign} />
             <ThemeSelector
               theme={theme}
               onThemeChange={setTheme}
@@ -138,7 +134,6 @@ export function HomePage() {
             text={resultText}
             theme={theme}
             tileColor={tileColor}
-            align={align}
           />
 
           {/* In the bottom page margin; without one, below the preview, where it

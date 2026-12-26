@@ -1,16 +1,14 @@
 import { Tabs } from "@base-ui/react/tabs";
 import { FluidHoverHighlight } from "@rutopio/ui/fluid-hover-highlight";
 import { useFluidHover } from "@rutopio/ui/use-fluid-hover";
-import { type ReactNode, useId, useLayoutEffect, useRef } from "react";
+import { useId, useLayoutEffect, useRef } from "react";
 
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { cn } from "@/lib/utils";
 
 interface SegmentedOption<T extends string> {
   value: T;
-  /** Visible text, or the accessible name and tooltip when `icon` is set. */
   label: string;
-  icon?: ReactNode;
 }
 
 interface SegmentedProps<T extends string> {
@@ -79,12 +77,10 @@ export function SegmentedControl<T extends string>({
             data-active={value === option.value ? "" : undefined}
             data-early-action={earlyAction && `${earlyAction}-${option.value}`}
             htmlFor={`${id}-${option.value}`}
-            title={option.icon ? option.label : undefined}
             className={cn(itemClass, itemClassName)}
           >
-            {option.icon ?? option.label}
+            {option.label}
             <RadioGroupItem
-              aria-label={option.icon ? option.label : undefined}
               className="sr-only"
               id={`${id}-${option.value}`}
               value={option.value}
@@ -143,8 +139,6 @@ export function SegmentedTabs<T extends string>({
             key={option.value}
             value={option.value}
             data-early-action={earlyAction && `${earlyAction}-${option.value}`}
-            aria-label={option.icon ? option.label : undefined}
-            title={option.icon ? option.label : undefined}
             className={cn(
               itemClass,
               // Translucent, so the sliding highlight still shows on the current tab.
@@ -152,7 +146,7 @@ export function SegmentedTabs<T extends string>({
               itemClassName
             )}
           >
-            {option.icon ?? option.label}
+            {option.label}
           </Tabs.Tab>
         ))}
       </Tabs.List>
