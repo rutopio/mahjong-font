@@ -12,6 +12,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { ColorPicker } from "@/components/mahjong/color-picker";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import {
   readExportFormat,
   readExportLayout,
@@ -201,7 +202,6 @@ export function SaveImageDialog({
   tileColor,
 }: SaveImageDialogProps) {
   const { t } = useTranslation();
-  const formatId = useId();
   const layoutId = useId();
   const layoutHintId = useId();
   const [format, setFormat] = useState<ExportFormat>(readExportFormat);
@@ -345,33 +345,13 @@ export function SaveImageDialog({
         </p>
 
         <div className="flex shrink-0 flex-wrap gap-2">
-          <div className="bg-muted inline-flex h-9 shrink-0 rounded-lg p-[3px]">
-            <RadioGroup
-              aria-label={t("ui.exportFormat")}
-              className="group after:bg-background has-focus-visible:after:ring-ring/50 relative inline-grid grid-cols-3 items-center gap-0 text-sm font-semibold after:absolute after:inset-y-0 after:w-1/3 after:rounded-md after:shadow-sm after:transition-[translate] after:duration-200 after:ease-out has-focus-visible:after:ring-[3px] data-[state=jpg]:after:translate-x-full data-[state=svg]:after:translate-x-[200%] motion-reduce:after:transition-none"
-              data-state={format}
-              onValueChange={(value) =>
-                handleFormatChange(value as ExportFormat)
-              }
-              value={format}
-            >
-              {FORMATS.map((option) => (
-                <label
-                  key={option}
-                  htmlFor={`${formatId}-${option}`}
-                  className="text-muted-foreground data-active:text-foreground relative z-10 inline-flex h-full min-w-11 items-center justify-center px-2.5 whitespace-nowrap uppercase transition-colors select-none"
-                  data-active={format === option ? "" : undefined}
-                >
-                  {option}
-                  <RadioGroupItem
-                    className="sr-only"
-                    id={`${formatId}-${option}`}
-                    value={option}
-                  />
-                </label>
-              ))}
-            </RadioGroup>
-          </div>
+          <SegmentedControl
+            aria-label={t("ui.exportFormat")}
+            itemClassName="min-w-11 px-2.5 text-sm uppercase"
+            onValueChange={handleFormatChange}
+            options={FORMATS.map((value) => ({ value, label: value }))}
+            value={format}
+          />
           {format === "jpg" && (
             <div className="border-input flex h-9 shrink-0 items-center rounded-md border px-0.5">
               <ColorPicker

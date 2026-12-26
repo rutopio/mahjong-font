@@ -9,377 +9,125 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as LocaleRouteRouteImport } from './routes/$locale/route'
-import { Route as LocaleIndexRouteImport } from './routes/$locale/index'
-import { Route as AboutIndexRouteImport } from './routes/about/index'
-import { Route as ApiIndexRouteImport } from './routes/api/index'
-import { Route as EnIndexRouteImport } from './routes/en/index'
-import { Route as Zh_cnIndexRouteImport } from './routes/zh_cn/index'
-import { Route as Zh_twIndexRouteImport } from './routes/zh_tw/index'
-import { Route as LocaleAboutIndexRouteImport } from './routes/$locale/about/index'
-import { Route as LocaleApiIndexRouteImport } from './routes/$locale/api/index'
-import { Route as EnAboutIndexRouteImport } from './routes/en/about/index'
-import { Route as EnApiIndexRouteImport } from './routes/en/api/index'
-import { Route as Zh_cnAboutIndexRouteImport } from './routes/zh_cn/about/index'
-import { Route as Zh_cnApiIndexRouteImport } from './routes/zh_cn/api/index'
-import { Route as Zh_twAboutIndexRouteImport } from './routes/zh_tw/about/index'
-import { Route as Zh_twApiIndexRouteImport } from './routes/zh_tw/api/index'
+import { Route as Char123LocaleChar125RouteRouteImport } from './routes/{-$locale}/route'
+import { Route as Char123LocaleChar125IndexRouteImport } from './routes/{-$locale}/index'
+import { Route as Char123LocaleChar125AboutIndexRouteImport } from './routes/{-$locale}/about/index'
+import { Route as Char123LocaleChar125ApiIndexRouteImport } from './routes/{-$locale}/api/index'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LocaleRouteRoute = LocaleRouteRouteImport.update({
-  id: '/$locale',
-  path: '/$locale',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LocaleIndexRoute = LocaleIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => LocaleRouteRoute,
-} as any)
-const AboutIndexRoute = AboutIndexRouteImport.update({
-  id: '/about/',
-  path: '/about/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiIndexRoute = ApiIndexRouteImport.update({
-  id: '/api/',
-  path: '/api/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EnIndexRoute = EnIndexRouteImport.update({
-  id: '/en/',
-  path: '/en/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Zh_cnIndexRoute = Zh_cnIndexRouteImport.update({
-  id: '/zh_cn/',
-  path: '/zh_cn/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Zh_twIndexRoute = Zh_twIndexRouteImport.update({
-  id: '/zh_tw/',
-  path: '/zh_tw/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LocaleAboutIndexRoute = LocaleAboutIndexRouteImport.update({
-  id: '/about/',
-  path: '/about/',
-  getParentRoute: () => LocaleRouteRoute,
-} as any)
-const LocaleApiIndexRoute = LocaleApiIndexRouteImport.update({
-  id: '/api/',
-  path: '/api/',
-  getParentRoute: () => LocaleRouteRoute,
-} as any)
-const EnAboutIndexRoute = EnAboutIndexRouteImport.update({
-  id: '/en/about/',
-  path: '/en/about/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EnApiIndexRoute = EnApiIndexRouteImport.update({
-  id: '/en/api/',
-  path: '/en/api/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Zh_cnAboutIndexRoute = Zh_cnAboutIndexRouteImport.update({
-  id: '/zh_cn/about/',
-  path: '/zh_cn/about/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Zh_cnApiIndexRoute = Zh_cnApiIndexRouteImport.update({
-  id: '/zh_cn/api/',
-  path: '/zh_cn/api/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Zh_twAboutIndexRoute = Zh_twAboutIndexRouteImport.update({
-  id: '/zh_tw/about/',
-  path: '/zh_tw/about/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Zh_twApiIndexRoute = Zh_twApiIndexRouteImport.update({
-  id: '/zh_tw/api/',
-  path: '/zh_tw/api/',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const Char123LocaleChar125RouteRoute =
+  Char123LocaleChar125RouteRouteImport.update({
+    id: '/{-$locale}',
+    path: '/{-$locale}',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char123LocaleChar125IndexRoute =
+  Char123LocaleChar125IndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
+const Char123LocaleChar125AboutIndexRoute =
+  Char123LocaleChar125AboutIndexRouteImport.update({
+    id: '/about/',
+    path: '/about/',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
+const Char123LocaleChar125ApiIndexRoute =
+  Char123LocaleChar125ApiIndexRouteImport.update({
+    id: '/api/',
+    path: '/api/',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/$locale': typeof LocaleRouteRouteWithChildren
-  '/$locale/': typeof LocaleIndexRoute
-  '/about/': typeof AboutIndexRoute
-  '/api/': typeof ApiIndexRoute
-  '/en/': typeof EnIndexRoute
-  '/zh_cn/': typeof Zh_cnIndexRoute
-  '/zh_tw/': typeof Zh_twIndexRoute
-  '/$locale/about/': typeof LocaleAboutIndexRoute
-  '/$locale/api/': typeof LocaleApiIndexRoute
-  '/en/about/': typeof EnAboutIndexRoute
-  '/en/api/': typeof EnApiIndexRoute
-  '/zh_cn/about/': typeof Zh_cnAboutIndexRoute
-  '/zh_cn/api/': typeof Zh_cnApiIndexRoute
-  '/zh_tw/about/': typeof Zh_twAboutIndexRoute
-  '/zh_tw/api/': typeof Zh_twApiIndexRoute
+  '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
+  '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
+  '/{-$locale}/about/': typeof Char123LocaleChar125AboutIndexRoute
+  '/{-$locale}/api/': typeof Char123LocaleChar125ApiIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/$locale': typeof LocaleIndexRoute
-  '/about': typeof AboutIndexRoute
-  '/api': typeof ApiIndexRoute
-  '/en': typeof EnIndexRoute
-  '/zh_cn': typeof Zh_cnIndexRoute
-  '/zh_tw': typeof Zh_twIndexRoute
-  '/$locale/about': typeof LocaleAboutIndexRoute
-  '/$locale/api': typeof LocaleApiIndexRoute
-  '/en/about': typeof EnAboutIndexRoute
-  '/en/api': typeof EnApiIndexRoute
-  '/zh_cn/about': typeof Zh_cnAboutIndexRoute
-  '/zh_cn/api': typeof Zh_cnApiIndexRoute
-  '/zh_tw/about': typeof Zh_twAboutIndexRoute
-  '/zh_tw/api': typeof Zh_twApiIndexRoute
+  '/{-$locale}': typeof Char123LocaleChar125IndexRoute
+  '/{-$locale}/about': typeof Char123LocaleChar125AboutIndexRoute
+  '/{-$locale}/api': typeof Char123LocaleChar125ApiIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/$locale': typeof LocaleRouteRouteWithChildren
-  '/$locale/': typeof LocaleIndexRoute
-  '/about/': typeof AboutIndexRoute
-  '/api/': typeof ApiIndexRoute
-  '/en/': typeof EnIndexRoute
-  '/zh_cn/': typeof Zh_cnIndexRoute
-  '/zh_tw/': typeof Zh_twIndexRoute
-  '/$locale/about/': typeof LocaleAboutIndexRoute
-  '/$locale/api/': typeof LocaleApiIndexRoute
-  '/en/about/': typeof EnAboutIndexRoute
-  '/en/api/': typeof EnApiIndexRoute
-  '/zh_cn/about/': typeof Zh_cnAboutIndexRoute
-  '/zh_cn/api/': typeof Zh_cnApiIndexRoute
-  '/zh_tw/about/': typeof Zh_twAboutIndexRoute
-  '/zh_tw/api/': typeof Zh_twApiIndexRoute
+  '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
+  '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
+  '/{-$locale}/about/': typeof Char123LocaleChar125AboutIndexRoute
+  '/{-$locale}/api/': typeof Char123LocaleChar125ApiIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
-    | '/$locale'
-    | '/$locale/'
-    | '/about/'
-    | '/api/'
-    | '/en/'
-    | '/zh_cn/'
-    | '/zh_tw/'
-    | '/$locale/about/'
-    | '/$locale/api/'
-    | '/en/about/'
-    | '/en/api/'
-    | '/zh_cn/about/'
-    | '/zh_cn/api/'
-    | '/zh_tw/about/'
-    | '/zh_tw/api/'
+    '/{-$locale}' | '/{-$locale}/' | '/{-$locale}/about/' | '/{-$locale}/api/'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/$locale'
-    | '/about'
-    | '/api'
-    | '/en'
-    | '/zh_cn'
-    | '/zh_tw'
-    | '/$locale/about'
-    | '/$locale/api'
-    | '/en/about'
-    | '/en/api'
-    | '/zh_cn/about'
-    | '/zh_cn/api'
-    | '/zh_tw/about'
-    | '/zh_tw/api'
+  to: '/{-$locale}' | '/{-$locale}/about' | '/{-$locale}/api'
   id:
     | '__root__'
-    | '/'
-    | '/$locale'
-    | '/$locale/'
-    | '/about/'
-    | '/api/'
-    | '/en/'
-    | '/zh_cn/'
-    | '/zh_tw/'
-    | '/$locale/about/'
-    | '/$locale/api/'
-    | '/en/about/'
-    | '/en/api/'
-    | '/zh_cn/about/'
-    | '/zh_cn/api/'
-    | '/zh_tw/about/'
-    | '/zh_tw/api/'
+    | '/{-$locale}'
+    | '/{-$locale}/'
+    | '/{-$locale}/about/'
+    | '/{-$locale}/api/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  LocaleRouteRoute: typeof LocaleRouteRouteWithChildren
-  AboutIndexRoute: typeof AboutIndexRoute
-  ApiIndexRoute: typeof ApiIndexRoute
-  EnIndexRoute: typeof EnIndexRoute
-  Zh_cnIndexRoute: typeof Zh_cnIndexRoute
-  Zh_twIndexRoute: typeof Zh_twIndexRoute
-  EnAboutIndexRoute: typeof EnAboutIndexRoute
-  EnApiIndexRoute: typeof EnApiIndexRoute
-  Zh_cnAboutIndexRoute: typeof Zh_cnAboutIndexRoute
-  Zh_cnApiIndexRoute: typeof Zh_cnApiIndexRoute
-  Zh_twAboutIndexRoute: typeof Zh_twAboutIndexRoute
-  Zh_twApiIndexRoute: typeof Zh_twApiIndexRoute
+  Char123LocaleChar125RouteRoute: typeof Char123LocaleChar125RouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/{-$locale}': {
+      id: '/{-$locale}'
+      path: '/{-$locale}'
+      fullPath: '/{-$locale}'
+      preLoaderRoute: typeof Char123LocaleChar125RouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/{-$locale}/': {
+      id: '/{-$locale}/'
       path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/{-$locale}/'
+      preLoaderRoute: typeof Char123LocaleChar125IndexRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
     }
-    '/$locale': {
-      id: '/$locale'
-      path: '/$locale'
-      fullPath: '/$locale'
-      preLoaderRoute: typeof LocaleRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/$locale/': {
-      id: '/$locale/'
-      path: '/'
-      fullPath: '/$locale/'
-      preLoaderRoute: typeof LocaleIndexRouteImport
-      parentRoute: typeof LocaleRouteRoute
-    }
-    '/about/': {
-      id: '/about/'
+    '/{-$locale}/about/': {
+      id: '/{-$locale}/about/'
       path: '/about'
-      fullPath: '/about/'
-      preLoaderRoute: typeof AboutIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/{-$locale}/about/'
+      preLoaderRoute: typeof Char123LocaleChar125AboutIndexRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
     }
-    '/api/': {
-      id: '/api/'
+    '/{-$locale}/api/': {
+      id: '/{-$locale}/api/'
       path: '/api'
-      fullPath: '/api/'
-      preLoaderRoute: typeof ApiIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/en/': {
-      id: '/en/'
-      path: '/en'
-      fullPath: '/en/'
-      preLoaderRoute: typeof EnIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/zh_cn/': {
-      id: '/zh_cn/'
-      path: '/zh_cn'
-      fullPath: '/zh_cn/'
-      preLoaderRoute: typeof Zh_cnIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/zh_tw/': {
-      id: '/zh_tw/'
-      path: '/zh_tw'
-      fullPath: '/zh_tw/'
-      preLoaderRoute: typeof Zh_twIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/$locale/about/': {
-      id: '/$locale/about/'
-      path: '/about'
-      fullPath: '/$locale/about/'
-      preLoaderRoute: typeof LocaleAboutIndexRouteImport
-      parentRoute: typeof LocaleRouteRoute
-    }
-    '/$locale/api/': {
-      id: '/$locale/api/'
-      path: '/api'
-      fullPath: '/$locale/api/'
-      preLoaderRoute: typeof LocaleApiIndexRouteImport
-      parentRoute: typeof LocaleRouteRoute
-    }
-    '/en/about/': {
-      id: '/en/about/'
-      path: '/en/about'
-      fullPath: '/en/about/'
-      preLoaderRoute: typeof EnAboutIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/en/api/': {
-      id: '/en/api/'
-      path: '/en/api'
-      fullPath: '/en/api/'
-      preLoaderRoute: typeof EnApiIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/zh_cn/about/': {
-      id: '/zh_cn/about/'
-      path: '/zh_cn/about'
-      fullPath: '/zh_cn/about/'
-      preLoaderRoute: typeof Zh_cnAboutIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/zh_cn/api/': {
-      id: '/zh_cn/api/'
-      path: '/zh_cn/api'
-      fullPath: '/zh_cn/api/'
-      preLoaderRoute: typeof Zh_cnApiIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/zh_tw/about/': {
-      id: '/zh_tw/about/'
-      path: '/zh_tw/about'
-      fullPath: '/zh_tw/about/'
-      preLoaderRoute: typeof Zh_twAboutIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/zh_tw/api/': {
-      id: '/zh_tw/api/'
-      path: '/zh_tw/api'
-      fullPath: '/zh_tw/api/'
-      preLoaderRoute: typeof Zh_twApiIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/{-$locale}/api/'
+      preLoaderRoute: typeof Char123LocaleChar125ApiIndexRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
     }
   }
 }
 
-interface LocaleRouteRouteChildren {
-  LocaleIndexRoute: typeof LocaleIndexRoute
-  LocaleAboutIndexRoute: typeof LocaleAboutIndexRoute
-  LocaleApiIndexRoute: typeof LocaleApiIndexRoute
+interface Char123LocaleChar125RouteRouteChildren {
+  Char123LocaleChar125IndexRoute: typeof Char123LocaleChar125IndexRoute
+  Char123LocaleChar125AboutIndexRoute: typeof Char123LocaleChar125AboutIndexRoute
+  Char123LocaleChar125ApiIndexRoute: typeof Char123LocaleChar125ApiIndexRoute
 }
 
-const LocaleRouteRouteChildren: LocaleRouteRouteChildren = {
-  LocaleIndexRoute: LocaleIndexRoute,
-  LocaleAboutIndexRoute: LocaleAboutIndexRoute,
-  LocaleApiIndexRoute: LocaleApiIndexRoute,
-}
+const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChildren =
+  {
+    Char123LocaleChar125IndexRoute: Char123LocaleChar125IndexRoute,
+    Char123LocaleChar125AboutIndexRoute: Char123LocaleChar125AboutIndexRoute,
+    Char123LocaleChar125ApiIndexRoute: Char123LocaleChar125ApiIndexRoute,
+  }
 
-const LocaleRouteRouteWithChildren = LocaleRouteRoute._addFileChildren(
-  LocaleRouteRouteChildren,
-)
+const Char123LocaleChar125RouteRouteWithChildren =
+  Char123LocaleChar125RouteRoute._addFileChildren(
+    Char123LocaleChar125RouteRouteChildren,
+  )
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  LocaleRouteRoute: LocaleRouteRouteWithChildren,
-  AboutIndexRoute: AboutIndexRoute,
-  ApiIndexRoute: ApiIndexRoute,
-  EnIndexRoute: EnIndexRoute,
-  Zh_cnIndexRoute: Zh_cnIndexRoute,
-  Zh_twIndexRoute: Zh_twIndexRoute,
-  EnAboutIndexRoute: EnAboutIndexRoute,
-  EnApiIndexRoute: EnApiIndexRoute,
-  Zh_cnAboutIndexRoute: Zh_cnAboutIndexRoute,
-  Zh_cnApiIndexRoute: Zh_cnApiIndexRoute,
-  Zh_twAboutIndexRoute: Zh_twAboutIndexRoute,
-  Zh_twApiIndexRoute: Zh_twApiIndexRoute,
+  Char123LocaleChar125RouteRoute: Char123LocaleChar125RouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

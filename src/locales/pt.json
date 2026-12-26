@@ -10,15 +10,15 @@
     "placeholder": "Use quebras de linha para mostrar várias filas de peças...",
     "clearInput": "Limpar tudo",
     "examples": "Exemplos...",
+    "previewAlign": "Alinhamento da pré-visualização",
+    "alignLeft": "Alinhar à esquerda",
+    "alignCenter": "Centralizar",
+    "alignRight": "Alinhar à direita",
     "theme": "Tema",
-    "switchToDark": "Alternar para modo escuro",
-    "switchToLight": "Alternar para modo claro",
     "monochrome": "Preto e branco",
     "colorful": "Colorido",
     "showRedIndicator": "Mostrar indicadores de cincos vermelhos",
-    "showKeyboard": "Mostrar teclado",
-    "hideKeyboard": "Ocultar teclado",
-    "howToUse": "Notação",
+    "keyboard": "Teclado",
     "dice": "Dados",
     "saveAsImage": "Guardar como imagem",
     "savePng": "Guardar como PNG",
@@ -72,7 +72,6 @@
 
   "apiActions": {
     "label": "Ações da página API",
-    "outline": "Índice",
     "scrollToTop": "Voltar ao topo",
     "currentUrl": "URL atual"
   },

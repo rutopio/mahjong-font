@@ -5,9 +5,8 @@ import {
   type RouterHistory,
   RouterProvider,
 } from "@tanstack/react-router";
-import { ThemeProvider } from "next-themes";
 import { StrictMode } from "react";
-import { MAIN_SCROLL_ID } from "./lib/main-scroll";
+import { MAIN_SCROLL_SELECTOR } from "./lib/main-scroll";
 import { routeTree } from "./routeTree.gen";
 
 export function createAppRouter(history?: RouterHistory) {
@@ -15,7 +14,7 @@ export function createAppRouter(history?: RouterHistory) {
     routeTree,
     history,
     scrollRestoration: true,
-    scrollToTopSelectors: [`#${MAIN_SCROLL_ID}`],
+    scrollToTopSelectors: [MAIN_SCROLL_SELECTOR],
     stringifySearch: (search) =>
       defaultStringifySearch(search).replaceAll("%7E", "~"),
   });
@@ -46,14 +45,7 @@ export function App({
 }) {
   return (
     <StrictMode>
-      <ThemeProvider
-        attribute="class"
-        defaultTheme="light"
-        enableSystem={false}
-        disableTransitionOnChange
-      >
-        <RouterProvider router={router} />
-      </ThemeProvider>
+      <RouterProvider router={router} />
       {onReady && <Ready onReady={onReady} />}
     </StrictMode>
   );

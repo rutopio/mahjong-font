@@ -10,15 +10,15 @@
     "placeholder": "改行すると牌譜を複数行で表示できます...",
     "clearInput": "入力をすべて消去",
     "examples": "使用例...",
+    "previewAlign": "プレビューの配置",
+    "alignLeft": "左揃え",
+    "alignCenter": "中央揃え",
+    "alignRight": "右揃え",
     "theme": "テーマ",
-    "switchToDark": "ダークモードに切り替える",
-    "switchToLight": "ライトモードに切り替える",
     "monochrome": "白黒",
     "colorful": "彩色",
     "showRedIndicator": "赤牌の目印を表示",
-    "showKeyboard": "キーボードを表示",
-    "hideKeyboard": "キーボードを非表示",
-    "howToUse": "表記法",
+    "keyboard": "キーボード",
     "dice": "サイコロ",
     "saveAsImage": "画像として保存",
     "savePng": "PNG として保存",
@@ -72,7 +72,6 @@
 
   "apiActions": {
     "label": "API ページの操作",
-    "outline": "目次",
     "scrollToTop": "ページの先頭へ",
     "currentUrl": "現在の URL"
   },

@@ -1,7 +1,6 @@
 import {
   FacebookLogoIcon,
   LinkIcon,
-  ShareNetworkIcon,
   ThreadsLogoIcon,
   XLogoIcon,
 } from "@phosphor-icons/react";
@@ -17,12 +16,10 @@ import { Input } from "@rutopio/ui/input";
 import { openShareWindow, usePageShare } from "@rutopio/ui/page-share";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import { textActionClass } from "@/lib/text-action";
+import { cn } from "@/lib/utils";
 
-export function ApiShareButton({
-  size = "icon",
-}: {
-  size?: "icon" | "icon-lg";
-}) {
+export function ApiShareButton() {
   const { t } = useTranslation();
   const { open, setOpen, shareUrl, targets, copy, share } = usePageShare({
     onCopied: (url) =>
@@ -33,12 +30,11 @@ export function ApiShareButton({
   return (
     <>
       <Button
-        variant="outline"
-        size={size}
-        aria-label={t("share.share")}
+        variant="ghost"
+        className={cn(textActionClass, "max-md:h-9")}
         onClick={share}
       >
-        <ShareNetworkIcon aria-hidden="true" />
+        {t("share.share")}
       </Button>
 
       <Dialog open={open} onOpenChange={setOpen}>

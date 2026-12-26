@@ -20,11 +20,11 @@ import { useIsNarrowViewport } from "@rutopio/ui/use-is-narrow-viewport";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ThemeToggle } from "@/components/navigation/theme-toggle";
 import { useLang } from "@/hooks/use-lang";
 import { fontDownloads, GITHUB_REPO_URL, languages } from "@/lib/constants";
 import { loadLanguage } from "@/lib/i18n";
 import { type Locale, stripLocale, withLocale } from "@/lib/locale";
+import { textActionClass } from "@/lib/text-action";
 import { cn } from "@/lib/utils";
 
 const TRAILING_SLASH_RE = /\/$/;
@@ -47,9 +47,7 @@ const GITHUB_LABEL: Record<Locale, string> = {
 
 // Slim bar in the top page margin; the shared header's own top space is removed.
 const barClass =
-  "font-heading border-border relative z-20 h-12 shrink-0 border-b px-2 md:h-10 md:border-b-0 [&>nav]:h-full [&>nav]:pt-0 sm:[&>nav]:pt-0";
-const textActionClass =
-  "h-7 w-auto rounded-md px-2.5 text-sm font-medium text-foreground";
+  "font-heading border-border relative z-20 h-12 shrink-0 border-b px-2 md:border-b-0 [&>nav]:h-full [&>nav]:pt-0 sm:[&>nav]:pt-0";
 
 export function Header() {
   const { t } = useTranslation();
@@ -85,7 +83,15 @@ export function Header() {
     // Keep the current page on screen until its translation is ready; if the
     // download fails, the page itself retries it.
     await loadLanguage(value as Locale).catch(() => {});
-    await navigate({ to: withLocale(pathname, value as Locale) });
+    // Only the language changes: keep the hand, the scroll position and history.
+    await navigate({
+      to: withLocale(pathname, value as Locale),
+      search: true,
+      hash: true,
+      replace: true,
+      resetScroll: false,
+      hashScrollIntoView: false,
+    });
   };
 
   return (
@@ -144,7 +150,8 @@ export function Header() {
               onClick={props.onClick}
               className={cn(
                 props.className,
-                "md:aria-[current=page]:bg-border md:h-7 md:rounded-md md:px-2.5 md:text-sm md:font-medium"
+                // Translucent, so the sliding highlight still shows on the current page.
+                "md:aria-[current=page]:bg-foreground/6 md:h-7 md:px-2.5 md:text-sm"
               )}
             >
               {props.children}
@@ -204,6 +211,8 @@ export function Header() {
           )}
 
           <a
+            // Lets the sliding highlight replace the button's own hover color.
+            data-slot="button"
             href={GITHUB_REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
@@ -221,6 +230,8 @@ export function Header() {
           </a>
 
           <LanguageToggle
+            // As much space around the icon as around the text buttons.
+            className={isNarrowViewport ? undefined : "h-7 w-9 rounded-lg"}
             label={t("ui.language")}
             current={language}
             options={languages.map((lang) => ({
@@ -231,7 +242,6 @@ export function Header() {
             isNarrowViewport={isNarrowViewport}
             onChange={(value) => handleLanguageChange(value)}
           />
-          <ThemeToggle />
         </>
       }
     />

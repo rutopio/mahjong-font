@@ -1,28 +1,44 @@
 import { useTranslation } from "react-i18next";
 
 import { TileSvg } from "@/components/mahjong/tile-svg";
+import type { TileAlign } from "@/lib/render-tile-svg";
+import { cn } from "@/lib/utils";
 
 interface MahjongPreviewProps {
   text: string;
   theme: string;
   tileColor: string;
+  align: TileAlign;
 }
+
+const alignClass = {
+  left: "justify-start",
+  center: "justify-center",
+  right: "justify-end",
+} as const;
 
 export function MahjongPreview({
   text,
   theme,
   tileColor,
+  align,
 }: MahjongPreviewProps) {
   const { t } = useTranslation();
 
   return (
     // A size container, so tall results shrink to the height the pane offers.
-    <div className="[container-type:size] relative mx-auto flex min-h-14 w-full flex-1 items-center justify-center overflow-hidden">
+    <div
+      className={cn(
+        "[container-type:size] relative mx-auto flex min-h-14 w-full flex-1 items-center overflow-hidden",
+        alignClass[align]
+      )}
+    >
       <TileSvg
         text={text}
         theme={theme}
         tileColor={tileColor}
         limitTileHeight
+        align={align}
         ariaLabel={
           text ? `${t("ui.mahjongPreview")}: ${text}` : t("ui.mahjongPreview")
         }

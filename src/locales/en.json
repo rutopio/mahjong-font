@@ -10,15 +10,15 @@
     "placeholder": "Add line breaks to display multiple rows of tiles...",
     "clearInput": "Clear all input",
     "examples": "Examples...",
+    "previewAlign": "Preview alignment",
+    "alignLeft": "Align left",
+    "alignCenter": "Align center",
+    "alignRight": "Align right",
     "theme": "Font Theme",
-    "switchToDark": "Switch to dark mode",
-    "switchToLight": "Switch to light mode",
     "monochrome": "Monochrome",
     "colorful": "Colorful",
     "showRedIndicator": "Show red tile markers",
-    "showKeyboard": "Show keyboard",
-    "hideKeyboard": "Hide keyboard",
-    "howToUse": "How to Use",
+    "keyboard": "Keyboard",
     "dice": "Dice",
     "saveAsImage": "Save as Image",
     "savePng": "Save as PNG",
@@ -72,7 +72,6 @@
 
   "apiActions": {
     "label": "API page actions",
-    "outline": "On this page",
     "scrollToTop": "Scroll to top",
     "currentUrl": "Current URL"
   },

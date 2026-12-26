@@ -97,7 +97,10 @@ syncMetadata(window.location.pathname);
 // Track the initial load and SPA navigations; gtag config disables automatic page views.
 router.subscribe("onResolved", ({ fromLocation, toLocation }) => {
   syncMetadata(toLocation.pathname);
-  if (fromLocation && fromLocation.pathname !== toLocation.pathname) {
+  if (
+    fromLocation &&
+    stripLocale(fromLocation.pathname) !== stripLocale(toLocation.pathname)
+  ) {
     requestAnimationFrame(() =>
       document.getElementById("main-content")?.focus({ preventScroll: true })
     );

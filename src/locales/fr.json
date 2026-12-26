@@ -10,15 +10,15 @@
     "placeholder": "Ajoutez des sauts de ligne pour afficher plusieurs rangées de tuiles...",
     "clearInput": "Tout effacer",
     "examples": "Exemples...",
+    "previewAlign": "Alignement de l'aperçu",
+    "alignLeft": "Aligner à gauche",
+    "alignCenter": "Centrer",
+    "alignRight": "Aligner à droite",
     "theme": "Thème",
-    "switchToDark": "Passer au mode sombre",
-    "switchToLight": "Passer au mode clair",
     "monochrome": "Monochrome",
     "colorful": "Couleur",
     "showRedIndicator": "Afficher les marqueurs de tuiles rouges",
-    "showKeyboard": "Afficher le clavier",
-    "hideKeyboard": "Masquer le clavier",
-    "howToUse": "Notation",
+    "keyboard": "Clavier",
     "dice": "Dés",
     "saveAsImage": "Enregistrer en image",
     "savePng": "Enregistrer en PNG",
@@ -72,7 +72,6 @@
 
   "apiActions": {
     "label": "Actions de la page API",
-    "outline": "Sommaire",
     "scrollToTop": "Haut de page",
     "currentUrl": "URL actuelle"
   },

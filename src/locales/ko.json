@@ -10,15 +10,15 @@
     "placeholder": "줄바꿈으로 패보를 여러 줄로 표시할 수 있습니다...",
     "clearInput": "입력 모두 지우기",
     "examples": "사용 예시...",
+    "previewAlign": "미리보기 정렬",
+    "alignLeft": "왼쪽 정렬",
+    "alignCenter": "가운데 정렬",
+    "alignRight": "오른쪽 정렬",
     "theme": "테마",
-    "switchToDark": "다크 모드로 전환",
-    "switchToLight": "라이트 모드로 전환",
     "monochrome": "흑백",
     "colorful": "컬러",
     "showRedIndicator": "적패 표시",
-    "showKeyboard": "키보드 표시",
-    "hideKeyboard": "키보드 숨기기",
-    "howToUse": "표기법",
+    "keyboard": "키보드",
     "dice": "주사위",
     "saveAsImage": "이미지로 저장",
     "savePng": "PNG로 저장",
@@ -72,7 +72,6 @@
 
   "apiActions": {
     "label": "API 페이지 작업",
-    "outline": "목차",
     "scrollToTop": "맨 위로 이동",
     "currentUrl": "현재 URL"
   },

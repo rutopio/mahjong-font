@@ -89,7 +89,7 @@ export function ColorPickerPopover({
       <AriaButton
         autoFocus
         aria-label={pickerLabel}
-        className="size-8 rounded-md p-0 outline-none focus:ring focus:ring-offset-2"
+        className="size-7.5 rounded-md p-0 outline-none focus:ring focus:ring-offset-2"
         style={{ backgroundColor: color }}
       >
         <ColorSwatch />

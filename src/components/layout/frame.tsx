@@ -20,14 +20,14 @@ export function Frame() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-10 hidden md:block"
     >
-      <div className="bg-border absolute inset-y-0 left-10 w-px" />
-      <div className="bg-border absolute inset-y-0 right-10 w-px" />
-      <div className="bg-border absolute inset-x-0 top-10 h-px" />
-      <div className="bg-border absolute inset-x-0 bottom-10 h-px" />
-      <FrameDot className="top-9 left-9" />
-      <FrameDot className="top-9 right-9" />
-      <FrameDot className="bottom-9 left-9" />
-      <FrameDot className="right-9 bottom-9" />
+      <div className="bg-border absolute inset-y-0 left-12 w-px" />
+      <div className="bg-border absolute inset-y-0 right-12 w-px" />
+      <div className="bg-border absolute inset-x-0 top-12 h-px" />
+      <div className="bg-border absolute inset-x-0 bottom-12 h-px" />
+      <FrameDot className="top-11 left-11" />
+      <FrameDot className="top-11 right-11" />
+      <FrameDot className="bottom-11 left-11" />
+      <FrameDot className="right-11 bottom-11" />
     </div>
   );
 }

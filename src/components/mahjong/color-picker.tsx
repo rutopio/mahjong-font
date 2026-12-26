@@ -28,7 +28,7 @@ export function ColorPicker(props: ColorPickerProps) {
   if (isTouchDevice()) {
     return (
       <label
-        className="relative inline-flex size-8 overflow-hidden rounded-md outline-none focus-within:ring focus-within:ring-offset-2"
+        className="relative inline-flex size-7.5 overflow-hidden rounded-md outline-none focus-within:ring focus-within:ring-offset-2"
         style={{ backgroundColor: color }}
       >
         <input
@@ -48,7 +48,7 @@ export function ColorPicker(props: ColorPickerProps) {
       aria-label={pickerLabel}
       aria-haspopup="dialog"
       aria-expanded={false}
-      className="size-8 rounded-md p-0 outline-none focus:ring focus:ring-offset-2"
+      className="size-7.5 rounded-md p-0 outline-none focus:ring focus:ring-offset-2"
       style={{ backgroundColor: color }}
       onClick={() => setRequested(true)}
     />

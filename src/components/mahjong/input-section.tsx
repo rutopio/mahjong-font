@@ -2,9 +2,10 @@ import { XIcon } from "@phosphor-icons/react";
 import { Button } from "@rutopio/ui/button";
 import type { RefObject } from "react";
 import { useTranslation } from "react-i18next";
-import { NotationsButton } from "@/components/mahjong/notations-button";
-import { ThemeSelector } from "@/components/mahjong/theme-selector";
 import { YakuSelector } from "@/components/mahjong/yaku-selector";
+import { SegmentedTabs } from "@/components/ui/segmented-control";
+
+export type InputPanel = "keyboard" | "notation";
 
 interface InputSectionProps {
   input: string;
@@ -13,14 +14,7 @@ interface InputSectionProps {
   onSelectionChange: (start: number, end: number) => void;
   selectedOption: string;
   onOptionChange: (value: string) => void;
-  theme: string;
-  onThemeChange: (value: string) => void;
-  onRedIndicatorChange: (enabled: boolean) => void;
-  onShowNotations: () => void;
-  keyboardVisible: boolean;
-  onToggleKeyboard: () => void;
-  tileColor: string;
-  onColorChange: (value: string) => void;
+  panel: InputPanel;
 }
 
 export function InputSection({
@@ -30,26 +24,19 @@ export function InputSection({
   onSelectionChange,
   selectedOption,
   onOptionChange,
-  theme,
-  onThemeChange,
-  onRedIndicatorChange,
-  onShowNotations,
-  keyboardVisible,
-  onToggleKeyboard,
-  tileColor,
-  onColorChange,
+  panel,
 }: InputSectionProps) {
   const { t } = useTranslation();
 
   return (
-    <div className="flex w-full flex-col items-center gap-4">
-      <div className="relative w-full">
+    <div className="has-[textarea:focus-visible]:ring-ring/50 @container flex w-full flex-col ring-inset has-[textarea:focus-visible]:ring-[3px] lg:shrink-0 lg:grow">
+      <div className="relative flex w-full lg:grow">
         <textarea
           ref={textareaRef}
           placeholder={t("ui.placeholder")}
           aria-label={t("ui.placeholder")}
           rows={Math.min(6, input.split(/\r\n?|\n/).length)}
-          className="border-input bg-background focus-visible:border-ring focus-visible:ring-ring/50 min-h-12 w-full resize-y rounded-md border px-4 py-2 pr-12 font-mono text-base leading-7 outline-none focus-visible:ring-[3px] lg:text-lg"
+          className="min-h-12 w-full resize-none bg-transparent p-4 pr-14 font-mono text-lg leading-7 outline-none lg:text-2xl lg:leading-9"
           value={input}
           onChange={(e) => {
             onInputChange(e.target.value);
@@ -77,34 +64,20 @@ export function InputSection({
         )}
       </div>
 
-      <div className="flex w-full flex-col gap-4 lg:flex-row lg:justify-between">
-        <div className="flex flex-col items-center gap-4 lg:flex-row lg:flex-wrap lg:gap-2">
-          <YakuSelector
-            selectedOption={selectedOption}
-            onOptionChange={onOptionChange}
-          />
-          <ThemeSelector
-            theme={theme}
-            onThemeChange={onThemeChange}
-            onRedIndicatorChange={onRedIndicatorChange}
-            tileColor={tileColor}
-            onColorChange={onColorChange}
-          />
-        </div>
-
-        <div className="mx-auto flex items-center gap-2 lg:mx-0">
-          <Button
-            type="button"
-            variant="outline"
-            data-early-action="toggle-keyboard"
-            aria-controls="mahjong-tile-picker"
-            aria-expanded={keyboardVisible}
-            onClick={onToggleKeyboard}
-          >
-            {t(keyboardVisible ? "ui.hideKeyboard" : "ui.showKeyboard")}
-          </Button>
-          <NotationsButton onClick={onShowNotations} />
-        </div>
+      <div className="flex w-full flex-wrap items-center justify-between gap-2 px-4 pt-2 pb-4">
+        <YakuSelector
+          selectedOption={selectedOption}
+          onOptionChange={onOptionChange}
+        />
+        <SegmentedTabs
+          aria-label={`${t("ui.keyboard")} / ${t("notation.notation")}`}
+          earlyAction="tab"
+          options={[
+            { value: "keyboard", label: t("ui.keyboard") },
+            { value: "notation", label: t("notation.notation") },
+          ]}
+          value={panel}
+        />
       </div>
     </div>
   );

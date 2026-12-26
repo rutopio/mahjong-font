@@ -6,8 +6,14 @@ import { cn } from "@/lib/utils";
 
 const NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 const MODIFIABLE_TILE_AT_END = /(?:0[mpsz]|[1-9][mps]|[1-7]z|5[mps]\*)$/i;
-const CONTROL_BUTTON_CLASS =
-  "border-border bg-background text-foreground hover:bg-accent focus-visible:ring-ring/50 flex h-12 sm:h-16 min-w-0 flex-col items-center justify-center gap-1.5 rounded-md border border-dashed shadow-xs transition-colors duration-150 outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-40";
+// Cells have no border: the 1px gaps of the table show through as its lines.
+const CELL_CLASS =
+  "bg-background hover:bg-accent focus-visible:ring-ring/50 flex h-12 min-w-0 items-center justify-center transition-colors duration-150 outline-none focus-visible:ring-[3px] focus-visible:ring-inset sm:h-16";
+const CONTROL_CELL_CLASS = cn(
+  CELL_CLASS,
+  "text-foreground disabled:bg-background flex-col gap-1.5 disabled:cursor-not-allowed disabled:*:opacity-40"
+);
+const ROW_CLASS = "grid grid-cols-5 gap-px sm:grid-cols-10";
 const ROWS = [
   { labelKey: "tilePicker.honors", suit: "z", count: 7 },
   { labelKey: "tilePicker.characters", suit: "m", count: 9 },
@@ -41,7 +47,7 @@ function TileButton({
       type="button"
       aria-label={label}
       title={tile}
-      className="border-input bg-background hover:bg-accent focus-visible:ring-ring/50 flex h-12 min-w-0 items-center justify-center rounded-md border p-1.5 shadow-xs transition-colors duration-150 outline-none focus-visible:ring-[3px] sm:h-16"
+      className={cn(CELL_CLASS, "p-1.5")}
       onClick={() => onSelect(tile)}
     >
       <TileSvg
@@ -81,7 +87,7 @@ function NotationButton({
       aria-label={accessibleLabel}
       title={accessibleLabel}
       disabled={disabled}
-      className={CONTROL_BUTTON_CLASS}
+      className={CONTROL_CELL_CLASS}
       onClick={() => onSelect(token)}
     >
       <span className="font-mono text-lg leading-none">{symbol}</span>
@@ -109,7 +115,7 @@ function ActionButton({
       aria-label={label}
       title={label}
       disabled={disabled}
-      className={CONTROL_BUTTON_CLASS}
+      className={CONTROL_CELL_CLASS}
       onClick={onClick}
     >
       {icon}
@@ -137,14 +143,14 @@ export function TilePicker({
 
   return (
     <section aria-label={t("tilePicker.title")} className="w-full">
-      <div className="space-y-2 sm:space-y-3">
+      <div className="border-border bg-border flex flex-col gap-px overflow-hidden rounded-md border shadow-xs">
         {ROWS.map((row) => (
           <fieldset
             key={row.suit}
             aria-label={t(row.labelKey)}
             className="min-w-0 border-0 p-0"
           >
-            <div className="grid grid-cols-5 gap-2 sm:grid-cols-10">
+            <div className={ROW_CLASS}>
               {NUMBERS.map((number) => {
                 if (row.suit === "z" && number === 8) {
                   return (
@@ -172,7 +178,13 @@ export function TilePicker({
                   );
                 }
                 if (number > row.count) {
-                  return <span key={number} aria-hidden="true" />;
+                  return (
+                    <span
+                      key={number}
+                      aria-hidden="true"
+                      className="bg-background"
+                    />
+                  );
                 }
                 const tile = `${number}${row.suit}`;
                 return (
@@ -211,7 +223,7 @@ export function TilePicker({
           aria-label={t("notation.dice")}
           className="min-w-0 border-0 p-0"
         >
-          <div className="grid grid-cols-5 gap-2 sm:grid-cols-10">
+          <div className={ROW_CLASS}>
             {NUMBERS.slice(0, 6).map((number) => {
               const tile = `${number}.`;
               return (

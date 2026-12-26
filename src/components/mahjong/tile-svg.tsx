@@ -4,6 +4,7 @@ import { DEFAULT_TILE_COLOR } from "@/lib/constants";
 import {
   buildTilesContent,
   renderTilesSvgContent,
+  type TileAlign,
 } from "@/lib/render-tile-svg";
 import { loadTilesData, readTilesData } from "@/lib/tiles-data";
 
@@ -15,6 +16,7 @@ interface TileSvgProps {
   className?: string;
   ariaLabel?: string;
   limitTileHeight?: boolean;
+  align?: TileAlign;
 }
 
 function TileSvgContent({
@@ -24,9 +26,10 @@ function TileSvgContent({
   className,
   ariaLabel,
   limitTileHeight,
+  align,
 }: TileSvgProps) {
   const data = readTilesData(theme, text) ?? use(loadTilesData(theme, text));
-  const content = buildTilesContent({ text, theme, tileColor, data });
+  const content = buildTilesContent({ text, theme, tileColor, data, align });
   const svg = content ? renderTilesSvgContent(content) : "";
   const previewStyle =
     limitTileHeight && content && content.maxRowHeight > 0

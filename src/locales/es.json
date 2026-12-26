@@ -10,15 +10,15 @@
     "placeholder": "Añade saltos de línea para mostrar varias filas de fichas...",
     "clearInput": "Borrar todo",
     "examples": "Ejemplos...",
+    "previewAlign": "Alineación de la vista previa",
+    "alignLeft": "Alinear a la izquierda",
+    "alignCenter": "Centrar",
+    "alignRight": "Alinear a la derecha",
     "theme": "Tema",
-    "switchToDark": "Cambiar a modo oscuro",
-    "switchToLight": "Cambiar a modo claro",
     "monochrome": "Monocromo",
     "colorful": "Color",
     "showRedIndicator": "Mostrar marcas de fichas rojas",
-    "showKeyboard": "Mostrar teclado",
-    "hideKeyboard": "Ocultar teclado",
-    "howToUse": "Notación",
+    "keyboard": "Teclado",
     "dice": "Dados",
     "saveAsImage": "Guardar como imagen",
     "savePng": "Guardar como PNG",
@@ -72,7 +72,6 @@
 
   "apiActions": {
     "label": "Acciones de la página API",
-    "outline": "Índice",
     "scrollToTop": "Ir arriba",
     "currentUrl": "URL actual"
   },

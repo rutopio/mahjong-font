@@ -10,15 +10,15 @@
     "placeholder": "Gunakan baris baru untuk menampilkan beberapa baris ubin...",
     "clearInput": "Hapus semua",
     "examples": "Contoh...",
+    "previewAlign": "Perataan pratinjau",
+    "alignLeft": "Rata kiri",
+    "alignCenter": "Rata tengah",
+    "alignRight": "Rata kanan",
     "theme": "Tema",
-    "switchToDark": "Beralih ke mode gelap",
-    "switchToLight": "Beralih ke mode terang",
     "monochrome": "Hitam-putih",
     "colorful": "Berwarna",
     "showRedIndicator": "Tampilkan penanda ubin merah",
-    "showKeyboard": "Tampilkan papan tombol",
-    "hideKeyboard": "Sembunyikan papan tombol",
-    "howToUse": "Notasi",
+    "keyboard": "Papan tombol",
     "dice": "Dadu",
     "saveAsImage": "Simpan sebagai gambar",
     "savePng": "Simpan sebagai PNG",
@@ -72,7 +72,6 @@
 
   "apiActions": {
     "label": "Tindakan halaman API",
-    "outline": "Daftar isi",
     "scrollToTop": "Ke atas",
     "currentUrl": "URL saat ini"
   },

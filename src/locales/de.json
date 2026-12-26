@@ -10,15 +10,15 @@
     "placeholder": "Mit Zeilenumbrüchen mehrere Steinreihen anzeigen...",
     "clearInput": "Alles löschen",
     "examples": "Beispiele...",
+    "previewAlign": "Ausrichtung der Vorschau",
+    "alignLeft": "Linksbündig",
+    "alignCenter": "Zentriert",
+    "alignRight": "Rechtsbündig",
     "theme": "Thema",
-    "switchToDark": "Zum Dunkelmodus wechseln",
-    "switchToLight": "Zum Hellmodus wechseln",
     "monochrome": "Schwarz-Weiß",
     "colorful": "Farbig",
     "showRedIndicator": "Rote-Fünfen-Markierungen anzeigen",
-    "showKeyboard": "Tastatur anzeigen",
-    "hideKeyboard": "Tastatur ausblenden",
-    "howToUse": "Notation",
+    "keyboard": "Tastatur",
     "dice": "Würfel",
     "saveAsImage": "Als Bild speichern",
     "savePng": "Als PNG speichern",
@@ -72,7 +72,6 @@
 
   "apiActions": {
     "label": "API-Seiten-Aktionen",
-    "outline": "Inhaltsverzeichnis",
     "scrollToTop": "Nach oben",
     "currentUrl": "Aktuelle URL"
   },

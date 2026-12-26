@@ -65,9 +65,9 @@ function NotationContent({
 export function Notations({ theme }: { theme: string }) {
   const { t } = useTranslation();
   return (
-    <div className="flex flex-col gap-4">
-      <div className="rounded-md border">
-        <div className="hidden sm:block">
+    <div className="@container flex flex-col gap-4">
+      <div className="bg-background rounded-md border">
+        <div className="hidden @lg:block">
           <Table>
             <TableHeader>
               <TableRow>
@@ -96,7 +96,7 @@ export function Notations({ theme }: { theme: string }) {
           </Table>
         </div>
 
-        <div className="block sm:hidden">
+        <div className="block @lg:hidden">
           {notationItems.map((item, index) => (
             <div
               key={item.titleKey}
@@ -120,35 +120,45 @@ export function Notations({ theme }: { theme: string }) {
           ))}
         </div>
       </div>
-      <div className="rounded-md border">
-        {notationExamples.map((example, index) => (
-          <div
-            key={example.notation}
-            className={cn(
-              "flex flex-col p-2",
-              index < notationExamples.length - 1 && "border-b",
-              index === 3 ? "gap-8" : "gap-4"
-            )}
-          >
-            <div className="flex items-center gap-4 p-2">
-              <div className="text-base font-semibold wrap-break-word">
-                {t(example.combination)}
-              </div>
-              <Badge variant="outline">{example.notation}</Badge>
-            </div>
-
-            <TileSvg
-              text={expandMahjongNotation(example.notation)}
-              theme={theme}
-              className={cn(
-                "[&>svg]:h-auto [&>svg]:w-auto [&>svg]:max-w-full",
-                example.combination === "notation.dice-examples"
-                  ? "[&>svg]:max-h-10 sm:[&>svg]:max-h-[4.375rem]"
-                  : "[&>svg]:max-h-16 sm:[&>svg]:max-h-28"
-              )}
-            />
-          </div>
-        ))}
+      <div className="bg-background rounded-md border">
+        <Table className="table-fixed">
+          <colgroup>
+            <col className="w-[27%]" />
+            <col className="w-[34%]" />
+            <col />
+          </colgroup>
+          <TableHeader className="sr-only">
+            <TableRow>
+              <TableHead>{t("notation.combination")}</TableHead>
+              <TableHead>{t("notation.notation")}</TableHead>
+              <TableHead>{t("notation.display")}</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {notationExamples.map((example) => (
+              <TableRow key={example.notation}>
+                <TableCell className="font-semibold text-pretty whitespace-normal">
+                  {t(example.combination)}
+                </TableCell>
+                <TableCell className="font-mono wrap-anywhere whitespace-normal">
+                  {example.notation}
+                </TableCell>
+                <TableCell>
+                  <TileSvg
+                    text={expandMahjongNotation(example.notation)}
+                    theme={theme}
+                    className={cn(
+                      "[&>svg]:h-auto [&>svg]:w-auto [&>svg]:max-w-full",
+                      example.combination === "notation.dice-examples"
+                        ? "[&>svg]:max-h-8"
+                        : "[&>svg]:max-h-12"
+                    )}
+                  />
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
       </div>
     </div>
   );

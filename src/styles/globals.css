@@ -21,10 +21,7 @@
 @layer base {
   :root {
     --frame: var(--muted);
-  }
-
-  .dark {
-    --frame: var(--sidebar);
+    color-scheme: light;
   }
 
   /* The content panel scrolls, so the page itself needs no scrollbar gutter. */
@@ -35,12 +32,5 @@
   html,
   body {
     background-color: var(--frame);
-  }
-
-  /* Keep the floating page actions inside the frame on medium widths. */
-  @media (min-width: 48rem) {
-    :root {
-      --gutter-offset: min(calc(50% + 21rem + 0.5rem), calc(100% - 5.5rem));
-    }
   }
 }

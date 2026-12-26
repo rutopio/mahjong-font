@@ -29,12 +29,23 @@ function resolveColor(
   return c ? `rgb(${c[0]},${c[1]},${c[2]})` : "#000";
 }
 
+export type TileAlign = "left" | "center" | "right";
+
+/** Share of a shorter row's free space that goes before it. */
+const ALIGN_OFFSET: Record<TileAlign, number> = {
+  left: 0,
+  center: 0.5,
+  right: 1,
+};
+
 interface RenderOptions {
   text: string;
   theme: string;
   /** Six-digit hex color overriding the tile base (colorful only). */
   tileColor: string;
   data: TilesData;
+  /** How shorter rows line up with the widest one. */
+  align?: TileAlign;
 }
 
 /** Tile content as a positioned <g>, plus its total box size in font units. */
@@ -52,6 +63,7 @@ export function buildTilesContent({
   theme,
   tileColor,
   data,
+  align = "left",
 }: RenderOptions): TilesContent | null {
   const {
     palette,
@@ -144,7 +156,9 @@ export function buildTilesContent({
       }
       // Tile outlines extend past their horizontal advances; match that overlap vertically.
       y -= Math.min(previousOverlap, row.overlap);
-      const group = `<g transform="translate(${MARGIN - row.minX} ${y + row.maxY}) scale(1 -1)">${row.groups}</g>`;
+      const free = width - MARGIN * 2 - (row.maxX - row.minX);
+      const x = MARGIN - row.minX + free * ALIGN_OFFSET[align];
+      const group = `<g transform="translate(${x} ${y + row.maxY}) scale(1 -1)">${row.groups}</g>`;
       y += row.maxY - row.minY;
       previousOverlap = row.overlap;
       return group;

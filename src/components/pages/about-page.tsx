@@ -1,6 +1,5 @@
 import { Article, ArticleSection } from "@rutopio/ui/article";
 import { GithubMarkIcon } from "@rutopio/ui/github-mark-icon";
-import type { OutlineListItem as OutlineItem } from "@rutopio/ui/outline-list";
 import { PageIntro } from "@rutopio/ui/page-intro";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
@@ -16,11 +15,6 @@ const linkClass =
 export function AboutPage() {
   const { t } = useTranslation();
   const lang = useLang();
-  const outlineItems: OutlineItem[] = [
-    { id: "source-code", label: t("about.sourceHeading"), depth: 2 },
-    { id: "downloads", label: t("about.downloadsHeading"), depth: 2 },
-    { id: "license", label: t("about.licenseHeading"), depth: 2 },
-  ];
 
   return (
     <>
@@ -117,11 +111,7 @@ export function AboutPage() {
           </ul>
         </ArticleSection>
       </Article>
-      <ApiPageActions
-        items={outlineItems}
-        pageTitle={t("about.title")}
-        actionsLabel={t("about.actionsLabel")}
-      />
+      <ApiPageActions label={t("about.actionsLabel")} />
     </>
   );
 }

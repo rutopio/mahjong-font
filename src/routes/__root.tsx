@@ -1,12 +1,12 @@
 import { BreakpointIndicator } from "@rutopio/ui/breakpoint-indicator";
 import { PageTransition } from "@rutopio/ui/page-transition";
+import { ScrollArea } from "@rutopio/ui/scroll-area";
 import { Toaster } from "@rutopio/ui/sonner";
 import { createRootRoute, Outlet, useLocation } from "@tanstack/react-router";
-import { lazy, Suspense, use, useState } from "react";
+import { lazy, Suspense, use, useLayoutEffect, useState } from "react";
 
 import "@/styles/globals.css";
 
-import { Footer } from "@/components/layout/footer";
 import { Frame } from "@/components/layout/frame";
 import { Header } from "@/components/layout/header";
 import { NotFound } from "@/components/layout/not-found";
@@ -47,12 +47,23 @@ export const Route = createRootRoute({
   errorComponent: RootError,
 });
 
-// Apply language before children render to avoid showing the previous locale on first paint.
+// The first render needs the language right away. Later changes wait for the
+// commit, since they update mounted components, but still land before paint.
 function useLangSync() {
   const lang = useLang();
   if (!isLanguageLoaded(lang)) use(loadLanguage(lang));
-  if (i18n.language !== lang) i18n.changeLanguage(lang);
+  useState(() => {
+    if (i18n.language !== lang) void i18n.changeLanguage(lang);
+  });
+  useLayoutEffect(() => {
+    if (i18n.language !== lang) void i18n.changeLanguage(lang);
+  }, [lang]);
   return lang;
+}
+
+/** Path without its language prefix. */
+function currentPage({ pathname }: { pathname: string }) {
+  return stripLocale(pathname).replace(/(.)\/$/, "$1");
 }
 
 // The first page replaces identical prerendered markup, so it must not fade in.
@@ -65,19 +76,19 @@ function StaticPage({ children }: { children: React.ReactNode }) {
   );
 }
 
-// Query and hash updates retain page state and do not restart the entrance animation.
+// Query, hash and language updates retain page state and do not restart the
+// entrance animation.
 function AnimatedOutlet({ animate }: { animate: boolean }) {
-  const pathname = useLocation({ select: (location) => location.pathname });
+  const page = useLocation({ select: currentPage });
   const Page = animate ? PageTransition : StaticPage;
-  const isHome = stripLocale(pathname) === "/";
+  const isHome = page === "/";
   return (
-    <Page key={pathname}>
+    <Page key={page}>
       <div
         className={
           isHome
             ? "flex min-h-0 w-full min-w-0 flex-1 flex-col"
-            : // Leave room for the floating page actions until they fit beside the text.
-              "mx-auto flex w-full max-w-2xl min-w-0 flex-auto flex-col md:max-[54rem]:pr-14"
+            : "mx-auto flex w-full max-w-2xl min-w-0 flex-auto flex-col max-md:pb-16"
         }
       >
         <Outlet />
@@ -88,16 +99,13 @@ function AnimatedOutlet({ animate }: { animate: boolean }) {
 
 function RootComponent() {
   const lang = useLangSync();
-  const pathname = useLocation({ select: (location) => location.pathname });
-  const isHome = stripLocale(pathname) === "/";
-  const [entryPath, setEntryPath] = useState<string | null>(pathname);
-  if (entryPath !== null && entryPath !== pathname) setEntryPath(null);
+  const page = useLocation({ select: currentPage });
+  const isHome = page === "/";
+  const [entryPage, setEntryPage] = useState<string | null>(page);
+  if (entryPage !== null && entryPage !== page) setEntryPage(null);
   return (
     <I18nProvider>
-      <div
-        key={lang}
-        className="bg-frame relative flex h-dvh flex-col md:px-10 md:pb-10"
-      >
+      <div className="bg-frame relative flex h-dvh flex-col md:px-12 md:pb-12">
         <a
           href="#main-content"
           className="focus:bg-background focus:outline-ring sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:px-3 focus:py-2 focus:outline-2"
@@ -106,13 +114,18 @@ function RootComponent() {
         </a>
         <Frame />
         <Header />
-        <div
+        <ScrollArea
           id={MAIN_SCROLL_ID}
-          data-scroll-restoration-id={MAIN_SCROLL_ID}
           className={cn(
-            "bg-background flex min-h-0 min-w-0 flex-1 flex-col",
-            // The generator splits the panel into two panes that scroll on their own.
-            !isHome && "overflow-y-auto overscroll-contain px-6"
+            "bg-background w-full min-w-0 flex-1",
+            isHome && "[&>[data-slot=scroll-area-scrollbar]]:hidden"
+          )}
+          overscrollContain
+          // The generator fills the panel and scrolls its panes on their own.
+          fill={isHome}
+          viewportClassName={cn(
+            "[&>*]:flex [&>*]:flex-col",
+            isHome ? "overflow-visible!" : "[&>*]:min-h-full [&>*]:px-6"
           )}
         >
           <main
@@ -123,13 +136,16 @@ function RootComponent() {
               isHome ? "min-h-0 flex-1" : "flex-[1_0_auto]"
             )}
           >
-            <AnimatedOutlet animate={entryPath !== pathname} />
+            <AnimatedOutlet animate={entryPage !== page} />
           </main>
-          {!isHome && <Footer />}
-        </div>
+        </ScrollArea>
       </div>
-      <Toaster expand={false} closeButton position="top-center" />
-      {import.meta.env.DEV && <BreakpointIndicator />}
+      <Toaster theme="light" expand={false} closeButton position="top-center" />
+      {import.meta.env.DEV && (
+        <div className="contents max-md:[&>div]:bottom-20">
+          <BreakpointIndicator />
+        </div>
+      )}
       <Suspense>
         <TanStackRouterDevtools />
       </Suspense>

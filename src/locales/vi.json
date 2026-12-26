@@ -10,15 +10,15 @@
     "placeholder": "Xuống dòng để hiển thị nhiều hàng quân bài...",
     "clearInput": "Xóa tất cả",
     "examples": "Ví dụ...",
+    "previewAlign": "Căn chỉnh bản xem trước",
+    "alignLeft": "Căn trái",
+    "alignCenter": "Căn giữa",
+    "alignRight": "Căn phải",
     "theme": "Giao diện",
-    "switchToDark": "Chuyển sang chế độ tối",
-    "switchToLight": "Chuyển sang chế độ sáng",
     "monochrome": "Đen trắng",
     "colorful": "Màu",
     "showRedIndicator": "Hiện dấu quân đỏ",
-    "showKeyboard": "Hiện bàn phím",
-    "hideKeyboard": "Ẩn bàn phím",
-    "howToUse": "Ký hiệu",
+    "keyboard": "Bàn phím",
     "dice": "Xúc xắc",
     "saveAsImage": "Lưu dưới dạng hình ảnh",
     "savePng": "Lưu dưới dạng PNG",
@@ -72,7 +72,6 @@
 
   "apiActions": {
     "label": "Thao tác trang API",
-    "outline": "Mục lục",
     "scrollToTop": "Lên đầu trang",
     "currentUrl": "URL hiện tại"
   },
