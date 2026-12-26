@@ -1,0 +1,367 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { loadSource } from "./helpers/load-source.mjs";
+
+const source = (path, imports) =>
+  loadSource(new URL(`../src/lib/${path}`, import.meta.url), { imports });
+
+const notation = await source("mahjong-notation.ts");
+const reader = await source("score-hand.ts", {
+  "./mahjong-notation": notation,
+});
+const scorer = await source("score.ts", { "./score-hand": reader });
+const { arrangeInput, INITIAL_SCORE_SETTINGS } = await source(
+  "score-input.ts",
+  {
+    "./mahjong-notation": notation,
+    "./score": scorer,
+    "./score-hand": reader,
+  }
+);
+const { optionValues } = await source("constants.ts");
+const { DEFAULT_CONDITIONS, scoreBestHand } = scorer;
+
+const EAST = 0;
+const kind = (text) => "mpsz".indexOf(text[1]) * 9 + Number(text[0]) - 1;
+
+function score(text, { win, rules, ...conditions } = {}) {
+  const reading = reader.readHand(text);
+  assert.ok(reading.hands, `${text}: ${JSON.stringify(reading.problem)}`);
+  return scoreBestHand(reading.hands, win ? kind(win) : null, {
+    ...DEFAULT_CONDITIONS,
+    ...conditions,
+    rules: { ...DEFAULT_CONDITIONS.rules, ...rules },
+  });
+}
+
+const summary = (outcome) => [
+  outcome.score?.han,
+  outcome.score?.fu,
+  Number(outcome.score?.total),
+];
+const names = (outcome) =>
+  Array.from(outcome.score?.yaku ?? [], ({ key }) => key.split(".").at(-1));
+
+test("every example hand of the site scores the yaku it is listed under", () => {
+  for (const [key, text] of Object.entries(optionValues)) {
+    const name = key.split(".").at(-1);
+    if (name === "dice") continue;
+    const outcome = score(text);
+    assert.ok(outcome.score, `${key}: ${outcome.problem}`);
+    assert.ok(names(outcome).includes(name), `${key}: ${names(outcome)}`);
+  }
+});
+
+test("han, fu and points of known hands", () => {
+  const pinfu = "234567m345p678s99p";
+  const riichi = { win: "8s", riichi: "riichi", ippatsu: true };
+  const openTanyao = "234m66345s567p 2p-34p";
+  for (const [text, conditions, expected] of [
+    [pinfu, { win: "8s" }, [1, 30, 1000]],
+    [pinfu, { win: "8s", tsumo: true }, [2, 20, 1500]],
+    [pinfu, { win: "8s", seatWind: EAST }, [1, 30, 1500]],
+    [pinfu, { ...riichi, doraIndicators: [kind("8p")] }, [5, 30, 8000]],
+    [pinfu, { ...riichi, doraIndicators: [kind("2m")] }, [4, 30, 7700]],
+    [
+      pinfu,
+      {
+        ...riichi,
+        doraIndicators: [kind("2m")],
+        rules: { roundUpMangan: true },
+      },
+      [4, 30, 8000],
+    ],
+    [pinfu, { win: "8s", honba: 2, riichiSticks: 1 }, [1, 30, 2600]],
+    ["1144m8899m44p22s44z", {}, [2, 25, 1600]],
+    ["1144m8899m44p22s44z", { tsumo: true }, [3, 25, 3200]],
+    [openTanyao, { win: "5s" }, [1, 30, 1000]],
+    ["123m456p789s22p777z", { win: "1m" }, [1, 40, 1300]],
+    ["234m567p22s 0990p 777z", { win: "2m" }, [1, 70, 2300]],
+  ]) {
+    assert.deepEqual(summary(score(text, conditions)), expected, text);
+  }
+  assert.equal(
+    score(openTanyao, { win: "5s", rules: { openTanyao: false } }).problem,
+    "noYaku"
+  );
+});
+
+test("payments split by who wins and how", () => {
+  const { pay } = scorer;
+  const plain = { honba: 0, riichiSticks: 0 };
+  const payment = (base, conditions) => ({
+    ...pay(base, { ...plain, ...conditions }).payment,
+  });
+  assert.deepEqual(payment(2000n, { tsumo: true, seatWind: EAST }), {
+    type: "all",
+    points: 4000n,
+  });
+  assert.deepEqual(payment(2000n, { tsumo: true, seatWind: 1, honba: 1 }), {
+    type: "split",
+    dealer: 4100n,
+    others: 2100n,
+  });
+  assert.deepEqual(payment(8000n, { tsumo: false, seatWind: EAST }), {
+    type: "ron",
+    points: 48000n,
+  });
+});
+
+// Worked examples whose hands and answers other sites publish.
+test("examples from the Japanese Wikipedia article on scoring", () => {
+  // https://ja.wikipedia.org/wiki/麻雀の得点計算
+  const dealer = { seatWind: EAST };
+  const riichi = { riichi: "riichi" };
+  const tsumo = { tsumo: true };
+  for (const [text, conditions, expected] of [
+    [
+      "55677m234p66p567s_6m",
+      { ...dealer, ...riichi, ...tsumo, doraIndicators: [kind("8p")] },
+      [4, 30, 11700],
+    ],
+    [
+      "123789p3467899s_2s",
+      { ...riichi, ...tsumo, ippatsu: true, uraIndicators: [kind("3m")] },
+      [4, 20, 5200],
+    ],
+    [
+      "456789p34578s22z_6s",
+      {
+        ...dealer,
+        ...riichi,
+        doraIndicators: [kind("7s")],
+        uraIndicators: [kind("6p")],
+      },
+      [4, 30, 11600],
+    ],
+    [
+      "123p3z_3z 1s-23s 4s-56s 7s-89s",
+      { doraIndicators: [kind("1s")] },
+      [2, 30, 2000],
+    ],
+    [
+      "223344s77p5m1177z_5m",
+      { ...dealer, ...tsumo, roundWind: 1, doraIndicators: [kind("9s")] },
+      [3, 25, 4800],
+    ],
+    // 110 fu from a single yaku.
+    ["345p11z55z_5z 0110m 0110s", dealer, [1, 110, 5300]],
+    // The reading with three colors beats the one with pinfu.
+    ["2234455m234s234p_3m", {}, [4, 40, 8000]],
+  ]) {
+    assert.deepEqual(summary(score(text, conditions)), expected, text);
+  }
+
+  const limit = (text, conditions) => {
+    const { score: result } = score(text, conditions);
+    return [result.han, Number(result.total)];
+  };
+  assert.deepEqual(
+    limit("333m777p88p111s77z_7z", {
+      ...dealer,
+      ...riichi,
+      roundWind: 1,
+      doraIndicators: [kind("6p")],
+      uraIndicators: [kind("8m")],
+    }),
+    [9, 24000]
+  );
+  assert.deepEqual(limit("12p99p666z777z_3p 5z-55z", {}), [13, 32000]);
+  assert.deepEqual(limit("111s99s555z666z77z_9s", {})[0], 13);
+  assert.deepEqual(limit("1122337788999s_9s", tsumo)[0], 14);
+  const fourQuads = "0110z 0220z 0330z 0440z 6z_6z";
+  assert.equal(limit(fourQuads, {})[1], 128000);
+  assert.equal(limit(fourQuads, dealer)[1], 192000);
+
+  const { fuItems } = score("77z12p666z_3p 9m-99m 8p-888p", tsumo).score;
+  assert.equal(
+    fuItems.reduce((sum, { fu }) => sum + fu, 0),
+    46
+  );
+});
+
+test("examples from the English Wikipedia and Majandofu", () => {
+  // https://en.wikipedia.org/wiki/Japanese_mahjong_scoring_rules leaves the
+  // sequences open; https://majandofu.com/ca-mahjong-fu-points
+  const wikipedia = "123m456p789s222z5z_5z";
+  const threeTriplets = "77z666z123p999m22s_2s";
+  const middleWait = "11p12345m555z333s_3m";
+  const openPinfu = "88s34m567p234s_2m 2p-34p";
+  for (const [text, conditions, expected] of [
+    [wikipedia, { tsumo: true }, [2, 40, 2700]],
+    [wikipedia, {}, [1, 50, 1600]],
+    [threeTriplets, { tsumo: true }, [4, 50, 8000]],
+    [threeTriplets, { tsumo: true, seatWind: EAST }, [4, 50, 12000]],
+    [middleWait, {}, [1, 50, 1600]],
+    [middleWait, { seatWind: EAST }, [1, 50, 2400]],
+    [openPinfu, {}, [2, 30, 2000]],
+    [openPinfu, { seatWind: EAST }, [2, 30, 2900]],
+  ]) {
+    assert.deepEqual(summary(score(text, conditions)), expected, text);
+  }
+});
+
+test("aotenjou examples from the Japanese Wikipedia", () => {
+  // https://ja.wikipedia.org/wiki/青天井ルール
+  const rules = { noLimit: true };
+  const south = { roundWind: 1, seatWind: 1, riichi: "riichi" };
+  for (const [text, conditions, expected] of [
+    [
+      "123p999p777z6z_6z 0550z",
+      {
+        seatWind: 2,
+        riichi: "riichi",
+        ippatsu: true,
+        doraIndicators: [kind("8p"), kind("8p")],
+        uraIndicators: [kind("8p"), kind("8p")],
+      },
+      // The article leaves this one unrounded: 48318382080.
+      [25, 90, 48318382100],
+    ],
+    [
+      "345m34p5p*4455s88s3s_3s",
+      { seatWind: EAST, riichi: "riichi", tsumo: true },
+      [8, 20, 123000],
+    ],
+    ["111m22p666p222z88s_8s", south, [7, 60, 122900]],
+    // A yakuman counts as 13 han that other yaku add to.
+    ["111m22p666p222z88s_8s", { ...south, tsumo: true }, [17, 50, 104857600]],
+    ["11m222p666p444s88s_8s", { tsumo: true }, [14, 40, 10485900]],
+  ]) {
+    assert.deepEqual(
+      summary(score(text, { ...conditions, rules })),
+      expected,
+      text
+    );
+  }
+  // 52 han and 40 fu, beyond what a number holds exactly.
+  const { payment, total } = scorer.pay(40n << 54n, {
+    tsumo: true,
+    seatWind: EAST,
+    honba: 0,
+    riichiSticks: 0,
+  });
+  assert.equal(payment.points, 1441151880758558800n);
+  assert.equal(total, 4323455642275676400n);
+});
+
+test("optional rules change yakuman and wind pairs", () => {
+  const multiple = (text, rules, conditions) =>
+    score(text, { ...conditions, rules }).score.yakuman;
+  for (const text of [
+    "111m111p444p333s1z_1z",
+    "19m19p19s1234567z_1m",
+    "1112345678999m_2m",
+    "11122233344z22s_4z",
+  ]) {
+    assert.equal(multiple(text, {}), 1, text);
+    assert.equal(multiple(text, { doubleYakuman: true }), 2, text);
+  }
+  const windPair = (doubleWindFu) =>
+    score("123m456p789s234p11z", {
+      win: "1m",
+      seatWind: EAST,
+      riichi: "riichi",
+      rules: { doubleWindFu },
+    }).score.fuItems.find(({ type }) => type === "pair").fu;
+  assert.equal(windPair(true), 4);
+  assert.equal(windPair(false), 2);
+});
+
+test("conditions that cannot hold are ignored", () => {
+  const open = "234m66345s567p 2p-34p";
+  assert.deepEqual(
+    names(
+      score(open, {
+        riichi: "riichi",
+        ippatsu: true,
+        rinshan: true,
+        tsumo: true,
+      })
+    ),
+    ["tanyao"]
+  );
+  assert.deepEqual(
+    names(score("123m456p789s234p11z", { tsumo: true, chankan: true })),
+    ["menzen_tsumo"]
+  );
+});
+
+test("melds, winning tile and unreadable hands", () => {
+  const read = (text) => {
+    const { hands, problem } = reader.readHand(text);
+    return hands
+      ? Array.from(hands[0].melds, ({ type, concealed }) =>
+          concealed ? `concealed ${type}` : type
+        )
+      : { ...problem };
+  };
+  assert.deepEqual(read("567s99m_0880m 222p-2p= 3s-333s"), [
+    "concealed quad",
+    "quad",
+    "quad",
+  ]);
+  assert.deepEqual(read("123m456p11z 2s3s-4s 7z7z-7z"), [
+    "sequence",
+    "triplet",
+  ]);
+  // Four of a kind set apart is a quad only when the count needs it.
+  assert.deepEqual(read("123m456p789s22z 8888m"), ["concealed quad"]);
+  assert.deepEqual(read(""), { type: "empty" });
+  assert.deepEqual(read("1.2.3."), { type: "empty" });
+  assert.deepEqual(read("123m"), { type: "tooFew", tiles: 11 });
+  assert.deepEqual(read("123456789m123456p"), { type: "tooMany", tiles: 1 });
+  assert.deepEqual(read("111123456m 1m2m3m-22z"), { type: "fiveOfAKind" });
+  assert.deepEqual(read("1m-5p9s"), { type: "melds" });
+
+  assert.equal(score("99123m123999p77z_9m").winningTile, kind("9m"));
+  assert.equal(
+    score("99123m123999p77z_9m", { win: "3p" }).winningTile,
+    kind("3p")
+  );
+  assert.equal(score("13579m2468p1234z4z").problem, "notWinning");
+});
+
+test("rows are separate hands unless they only make one together", () => {
+  const rows = (text) => Array.from(reader.readRows(text));
+  assert.deepEqual(rows("1112345678999m_2m\n\n1.2.\n19m19p19s1234567z_1m"), [
+    "1112345678999m_2m",
+    "19m19p19s1234567z_1m",
+  ]);
+  const split = "123m456p789s22z\n7z-7z7z";
+  assert.deepEqual(rows(split), [split]);
+});
+
+test("the preview sets the winning tile apart from the rest of the hand", () => {
+  const arrange = (input, win, row = 0) =>
+    arrangeInput(input, {
+      ...INITIAL_SCORE_SETTINGS,
+      input,
+      row,
+      winningTile: win ? kind(win) : null,
+    });
+  const expand = (text) =>
+    text.replace(/(\d+)([mpsz])/g, (_, digits, suit) =>
+      [...digits].map((digit) => digit + suit).join("")
+    );
+  for (const [input, win, expected] of [
+    ["123m 456p 789s 111z 22z", null, "123m456p789s1112z_2z"],
+    ["1112345678999m_2m", null, "1112345678999m_2m"],
+    // The old winning tile goes back into the hand.
+    ["1112345678999m_2m", "5m", "1112234678999m_5m"],
+    ["777m234888p4568s_8s", "7m", "77m234888p45688s_7m"],
+    // Red fives and melds stay as they were written.
+    ["234m66345s* 567p 2p-34p", "2m", "34m345s*66s567p 2p-34p_2m"],
+    ["0110z 0220z 0330z 0440z 6z_6z", null, "6z 0110z 0220z 0330z 0440z_6z"],
+    // Incomplete hands are shown as typed.
+    ["123m 45p", null, "123m 45p"],
+  ]) {
+    assert.equal(arrange(input, win), expand(expected), input);
+  }
+  // A pick only applies to its own row.
+  const row = "1112345678999m_2m";
+  assert.equal(
+    arrange(`${row}\n${row}`, "5m", 1),
+    expand("1112345678999m_2m\n1112234678999m_5m")
+  );
+});

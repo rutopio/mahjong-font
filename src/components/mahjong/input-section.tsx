@@ -7,7 +7,7 @@ import { SegmentedTabs } from "@/components/ui/segmented-control";
 import { splitNotation } from "@/lib/mahjong-notation";
 import { cn } from "@/lib/utils";
 
-export type InputPanel = "keyboard" | "notation";
+export type InputPanel = "keyboard" | "notation" | "score";
 
 // A textarea cannot space tiles apart, so its own text is transparent and a copy
 // behind it draws the characters and badges. Both must lay out text identically:
@@ -152,11 +152,13 @@ export function InputSection({
           onOptionChange={onOptionChange}
         />
         <SegmentedTabs
-          aria-label={`${t("ui.keyboard")} / ${t("notation.notation")}`}
+          aria-label={`${t("ui.keyboard")} / ${t("notation.notation")} / ${t("score.tab")}`}
           earlyAction="tab"
+          itemClassName="px-2 sm:px-3"
           options={[
             { value: "keyboard", label: t("ui.keyboard") },
             { value: "notation", label: t("notation.notation") },
+            { value: "score", label: t("score.tab") },
           ]}
           value={panel}
         />

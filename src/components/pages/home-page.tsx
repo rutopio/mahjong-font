@@ -13,6 +13,7 @@ import {
 } from "@/components/mahjong/input-section";
 import { MahjongPreview } from "@/components/mahjong/mahjong-preview";
 import { Notations } from "@/components/mahjong/notations";
+import { ScorePanel } from "@/components/mahjong/score-panel";
 import { ThemeSelector } from "@/components/mahjong/theme-selector";
 import { TilePicker } from "@/components/mahjong/tile-picker";
 import { useMahjongState } from "@/hooks/use-mahjong-state";
@@ -23,6 +24,7 @@ import {
   removeNotationAtSelection,
 } from "@/lib/mahjong-notation";
 import type { TileAlign } from "@/lib/render-tile-svg";
+import { arrangeInput, INITIAL_SCORE_SETTINGS } from "@/lib/score-input";
 import { cn } from "@/lib/utils";
 
 const panelClass =
@@ -42,6 +44,7 @@ export function HomePage() {
     handleOptionChange,
   } = useMahjongState();
   const [panel, setPanel] = useState<InputPanel>("keyboard");
+  const [scoreSettings, setScoreSettings] = useState(INITIAL_SCORE_SETTINGS);
   const [align, setAlign] = useState<TileAlign>("left");
   const [selection, setSelection] = useState<NotationSelection | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -75,7 +78,11 @@ export function HomePage() {
   const cursorStart = selection?.start ?? input.length;
   const cursorEnd = selection?.end ?? cursorStart;
 
-  const transformedText = expandMahjongNotation(input);
+  // While scoring, the hand is shown with its winning tile set apart.
+  const isScoring = panel === "score";
+  const resultText = isScoring
+    ? arrangeInput(input, scoreSettings)
+    : expandMahjongNotation(input);
 
   if (!ready) {
     return (
@@ -114,7 +121,7 @@ export function HomePage() {
           </div>
 
           <MahjongPreview
-            text={transformedText}
+            text={resultText}
             theme={theme}
             tileColor={tileColor}
             align={align}
@@ -128,7 +135,7 @@ export function HomePage() {
               aria-hidden={!input}
             >
               <ActionButtons
-                text={transformedText}
+                text={expandMahjongNotation(input)}
                 theme={theme}
                 tileColor={tileColor}
               />
@@ -198,6 +205,15 @@ export function HomePage() {
             <ScrollArea className="flex-1" overscrollContain>
               <Notations theme={theme} />
             </ScrollArea>
+          </Tabs.Panel>
+          <Tabs.Panel value="score" className={panelClass}>
+            <ScorePanel
+              input={input}
+              settings={scoreSettings}
+              onSettingsChange={setScoreSettings}
+              theme={theme}
+              tileColor={tileColor}
+            />
           </Tabs.Panel>
         </div>
       </Tabs.Root>
