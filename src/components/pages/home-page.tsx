@@ -15,6 +15,7 @@ import {
 import { MahjongPreview } from "@/components/mahjong/mahjong-preview";
 import { Notations } from "@/components/mahjong/notations";
 import { ScorePanel } from "@/components/mahjong/score-panel";
+import { StyleDrawer } from "@/components/mahjong/style-drawer";
 import { ThemeSelector } from "@/components/mahjong/theme-selector";
 import { TilePicker } from "@/components/mahjong/tile-picker";
 import { useMahjongState } from "@/hooks/use-mahjong-state";
@@ -117,10 +118,10 @@ export function HomePage() {
 
       <section
         aria-label={t("ui.mahjongPreview")}
-        className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto overscroll-contain p-4"
+        className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto overscroll-contain p-4 max-md:py-3"
       >
-        <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center gap-4">
-          <div className="flex w-full flex-wrap items-center gap-2">
+        <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center gap-4 max-md:gap-3">
+          <div className="flex w-full flex-wrap items-center gap-2 max-md:hidden">
             <ThemeSelector
               theme={theme}
               onThemeChange={setTheme}
@@ -138,20 +139,32 @@ export function HomePage() {
 
           {/* In the bottom page margin; without one, below the preview, where it
               keeps its space while hidden so that the preview does not shift. */}
-          <div
-            className={cn(
-              "flex w-full items-center md:fixed md:right-14 md:bottom-0 md:z-20 md:h-14 md:w-auto md:px-2",
-              !input && "invisible"
-            )}
-            aria-hidden={!input}
-          >
-            <ActionButtons
-              text={resultText}
-              isRearranged={isScoring}
-              scoreParam={scoreParam}
-              theme={theme}
-              tileColor={tileColor}
-            />
+          <div className="flex w-full flex-wrap items-center justify-between gap-2 md:contents">
+            <div className="md:hidden">
+              <StyleDrawer
+                text={resultText}
+                theme={theme}
+                onThemeChange={setTheme}
+                onRedIndicatorChange={setRedIndicator}
+                tileColor={tileColor}
+                onColorChange={setTileColor}
+              />
+            </div>
+            <div
+              className={cn(
+                "flex items-center md:fixed md:right-14 md:bottom-0 md:z-20 md:h-14 md:w-auto md:px-2",
+                !input && "invisible"
+              )}
+              aria-hidden={!input}
+            >
+              <ActionButtons
+                text={resultText}
+                isRearranged={isScoring}
+                scoreParam={scoreParam}
+                theme={theme}
+                tileColor={tileColor}
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -159,19 +172,24 @@ export function HomePage() {
       <Tabs.Root
         value={panel}
         onValueChange={(value) => setPanel(value as InputPanel)}
-        className="border-border relative flex h-[60%] shrink-0 flex-col border-t lg:h-auto lg:w-1/2 lg:border-t-0 lg:border-r"
+        className="border-border relative flex h-[60%] shrink-0 flex-col border-t max-md:h-[68%] max-md:pb-14 lg:h-auto lg:w-1/2 lg:border-t-0 lg:border-r"
       >
         <FrameDot className="-top-[4.5px] -left-1 lg:-right-[4.5px] lg:left-auto" />
         <FrameDot className="-top-[4.5px] -right-1 lg:top-auto lg:-right-[4.5px] lg:-bottom-1" />
         {/* The input stays put and only the pane below it scrolls. Beside the
             result they split about 1:3; the input grows if its content needs it. */}
-        <div className="flex max-h-[65%] shrink-0 flex-col overflow-y-auto overscroll-contain lg:min-h-1/4">
+        <div className="flex max-h-[65%] shrink-0 flex-col overflow-y-auto overscroll-contain max-md:max-h-1/2 lg:min-h-1/4">
           <InputSection
             input={input}
             onInputChange={handleInputChange}
             textareaRef={textareaRef}
             onSelectionChange={(start, end) => setSelection({ start, end })}
             panel={panel}
+            canUndo={canUndo}
+            onUndo={() => {
+              setSelection(null);
+              undo();
+            }}
             theme={theme}
             tileColor={tileColor}
             players={players}
@@ -190,10 +208,13 @@ export function HomePage() {
         <div className="border-border relative flex min-h-0 flex-1 flex-col border-t">
           <FrameDot className="-top-[4.5px] -left-1 md:hidden lg:block" />
           <FrameDot className="-top-[4.5px] -right-[4.5px] md:hidden lg:block" />
-          <Tabs.Panel value="keyboard" className={cn("bg-hatch", panelClass)}>
+          <Tabs.Panel
+            value="keyboard"
+            className={cn("bg-hatch max-md:[container-type:size]", panelClass)}
+          >
             <ScrollArea className="flex-1" fill overscrollContain>
-              <div className="flex min-h-full p-4">
-                <div className="m-auto w-full max-w-3xl">
+              <div className="flex min-h-full md:p-4">
+                <div className="flex w-full md:m-auto md:max-w-3xl">
                   <TilePicker
                     players={players}
                     input={input}

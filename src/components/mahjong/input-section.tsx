@@ -1,4 +1,10 @@
-import { XIcon } from "@phosphor-icons/react";
+import {
+  ArrowUUpLeftIcon,
+  BookOpenTextIcon,
+  CalculatorIcon,
+  KeyboardIcon,
+  XIcon,
+} from "@phosphor-icons/react";
 import { Button } from "@rutopio/ui/button";
 import { type RefObject, useRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -19,6 +25,8 @@ export type InputPanel = "keyboard" | "notation" | "score";
 // `left`, which leaves line breaks and the caret alone.
 const inputTextClass =
   "w-full p-4 pr-14 font-mono text-lg leading-7 whitespace-pre-wrap break-words [scrollbar-gutter:stable] lg:text-2xl lg:leading-9";
+
+const tabIconClass = "size-5 md:hidden";
 
 /** Room for the gaps between badges; plain text keeps its normal spacing. */
 const badgeTrackingClass = "tracking-[0.25em]";
@@ -64,6 +72,8 @@ interface InputSectionProps {
   selectedOption: string;
   onOptionChange: (value: string) => void;
   panel: InputPanel;
+  canUndo: boolean;
+  onUndo: () => void;
 }
 
 export function InputSection({
@@ -78,6 +88,8 @@ export function InputSection({
   selectedOption,
   onOptionChange,
   panel,
+  canUndo,
+  onUndo,
 }: InputSectionProps) {
   const { t } = useTranslation();
   const text = input.replace(/\r\n?/g, "\n");
@@ -88,7 +100,13 @@ export function InputSection({
 
   return (
     <div className="has-[textarea:focus-visible]:ring-ring/50 flex w-full flex-col ring-inset has-[textarea:focus-visible]:ring-[3px] lg:shrink-0 lg:grow">
-      <div className="relative flex w-full lg:grow">
+      <div
+        className={cn(
+          "relative flex w-full lg:grow",
+          // Phones leave the space to the points; the preview shows the hand.
+          panel === "score" && input && "max-md:hidden"
+        )}
+      >
         {/* Gives the pane the height of the wrapped text, up to six lines. */}
         <div
           aria-hidden="true"
@@ -165,8 +183,8 @@ export function InputSection({
         )}
       </div>
 
-      <div className="flex w-full flex-wrap items-center justify-between gap-2 px-4 pt-2 pb-4">
-        <div className="flex items-center gap-2">
+      <div className="flex w-full flex-wrap items-center justify-between gap-2 px-4 pt-2 pb-4 max-md:py-2">
+        <div className="flex min-w-0 items-center gap-2 max-md:w-full">
           <SegmentedControl
             aria-label={t("players.label")}
             earlyAction="players"
@@ -185,17 +203,49 @@ export function InputSection({
             selectedOption={selectedOption}
             onOptionChange={onOptionChange}
           />
+          <Button
+            type="button"
+            variant="ghost"
+            className="h-9 shrink-0 px-2 text-base md:hidden"
+            disabled={!canUndo}
+            onClick={onUndo}
+          >
+            <ArrowUUpLeftIcon aria-hidden="true" />
+            {t("ui.undo")}
+          </Button>
         </div>
-        {/* Beside the result, the tabs sit in the bottom page margin. */}
-        <div className="lg:fixed lg:bottom-0 lg:left-14 lg:z-20 lg:flex lg:h-14 lg:items-center lg:px-2">
+        {/* Beside the result, the tabs sit in the bottom page margin; on phones
+            they are a bar at the bottom of the screen. */}
+        <div className="max-md:border-border max-md:bg-frame max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-20 max-md:h-14 max-md:border-t lg:fixed lg:bottom-0 lg:left-14 lg:z-20 lg:flex lg:h-14 lg:items-center lg:px-2">
           <SegmentedTabs
             aria-label={`${t("ui.keyboard")} / ${t("notation.notation")} / ${t("score.tab")}`}
             earlyAction="tab"
             itemClassName="px-2 sm:px-3"
             options={[
-              { value: "keyboard", label: t("ui.keyboard") },
-              { value: "notation", label: t("notation.notation") },
-              { value: "score", label: t("score.tab") },
+              {
+                value: "keyboard",
+                label: t("ui.keyboard"),
+                icon: (
+                  <KeyboardIcon className={tabIconClass} aria-hidden="true" />
+                ),
+              },
+              {
+                value: "notation",
+                label: t("notation.notation"),
+                icon: (
+                  <BookOpenTextIcon
+                    className={tabIconClass}
+                    aria-hidden="true"
+                  />
+                ),
+              },
+              {
+                value: "score",
+                label: t("score.tab"),
+                icon: (
+                  <CalculatorIcon className={tabIconClass} aria-hidden="true" />
+                ),
+              },
             ]}
             value={panel}
           />

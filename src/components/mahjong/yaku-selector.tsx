@@ -138,7 +138,7 @@ export function YakuSelector({
       role="combobox"
       aria-expanded={open}
       aria-label={t("ui.examples")}
-      className="border-input bg-background hover:bg-muted w-fit min-w-36 justify-start px-3 font-normal sm:min-w-[180px]"
+      className="border-input bg-background hover:bg-muted min-w-0 flex-1 justify-start px-3 font-normal md:w-fit md:min-w-[180px] md:flex-none"
       onClick={() => isNarrowViewport && setOpen(true)}
     >
       <BookmarkSimpleIcon aria-hidden="true" />

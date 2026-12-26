@@ -9,6 +9,8 @@ import { cn } from "@/lib/utils";
 interface SegmentedOption<T extends string> {
   value: T;
   label: string;
+  /** Shown above the label on phones, where tabs form a bar. */
+  icon?: React.ReactNode;
 }
 
 interface SegmentedProps<T extends string> {
@@ -22,6 +24,7 @@ interface SegmentedProps<T extends string> {
 
 interface SegmentedControlProps<T extends string> extends SegmentedProps<T> {
   onValueChange: (value: T) => void;
+  className?: string;
 }
 
 const trackClass = "bg-muted inline-flex h-9 shrink-0 rounded-lg p-[3px]";
@@ -59,11 +62,12 @@ export function SegmentedControl<T extends string>({
   value,
   onValueChange,
   earlyAction,
+  className,
   itemClassName,
 }: SegmentedControlProps<T>) {
   const id = useId();
   return (
-    <div className={trackClass}>
+    <div className={cn(trackClass, className)}>
       <RadioGroup
         aria-label={ariaLabel}
         className={listClass}
@@ -94,7 +98,8 @@ export function SegmentedControl<T extends string>({
 
 /**
  * Switches panels; render inside a `Tabs.Root` controlled by the same value.
- * On large screens it sits in the page margin and looks like the navbar there.
+ * On large screens it sits in the page margin and looks like the navbar there;
+ * on phones it is a bar of icons with labels.
  */
 export function SegmentedTabs<T extends string>({
   "aria-label": ariaLabel,
@@ -122,14 +127,23 @@ export function SegmentedTabs<T extends string>({
   }, [count, registerItem]);
 
   return (
-    <div className={cn(trackClass, "lg:bg-transparent lg:p-0")}>
+    <div
+      className={cn(
+        trackClass,
+        "max-md:flex max-md:h-full max-md:bg-transparent max-md:p-0 lg:bg-transparent lg:p-0"
+      )}
+    >
       <Tabs.List
         ref={listRef}
         aria-label={ariaLabel}
-        className={cn(listClass, "lg:auto-cols-auto lg:gap-2")}
+        className={cn(listClass, "max-md:w-full lg:auto-cols-auto lg:gap-2")}
         {...hover.handlers}
       >
-        <Thumb className="lg:hidden" options={options} value={value} />
+        <Thumb
+          className="max-md:hidden lg:hidden"
+          options={options}
+          value={value}
+        />
         <FluidHoverHighlight
           className="rounded-lg max-lg:hidden"
           hover={hover}
@@ -141,11 +155,13 @@ export function SegmentedTabs<T extends string>({
             data-early-action={earlyAction && `${earlyAction}-${option.value}`}
             className={cn(
               itemClass,
+              "max-md:focus-visible:ring-ring/50 max-md:data-active:bg-foreground/6 max-md:m-1 max-md:h-auto max-md:flex-col max-md:gap-0.5 max-md:rounded-lg max-md:text-sm max-md:focus-visible:ring-[3px] max-md:focus-visible:ring-inset",
               // Translucent, so the sliding highlight still shows on the current tab.
               "lg:text-foreground lg:data-active:bg-foreground/6 lg:focus-visible:outline-ring lg:rounded-lg lg:focus-visible:outline-2",
               itemClassName
             )}
           >
+            {option.icon}
             {option.label}
           </Tabs.Tab>
         ))}

@@ -99,11 +99,11 @@ function ScoreSummary({
   const isYakuman = countsAsYakuman(score);
 
   return (
-    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 p-4">
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 p-4 max-md:gap-x-3 max-md:py-3">
       <p className="text-3xl font-bold wrap-anywhere tabular-nums">
         {t("score.points", { points: number(score.total) })}
       </p>
-      <div className="flex min-w-0 flex-1 basis-52 flex-col gap-0.5 text-right">
+      <div className="flex min-w-0 flex-1 basis-44 flex-col gap-0.5 text-right md:basis-52">
         <p className="flex flex-wrap items-center justify-end gap-x-2 text-base font-semibold">
           <span className="text-muted-foreground text-base font-medium">
             {t(closed ? "score.closedHand" : "score.openHand")}
@@ -299,10 +299,11 @@ export function ScorePanel({
               )}
             </div>
 
-            {/* Pinned to the bottom where that leaves room for the details. */}
+            {/* Pinned to the bottom where that leaves room for the details. Phones
+                show it first, right under the points it changes. */}
             <div
               className={cn(
-                "bg-background border-border bottom-0 z-10 mt-auto border-t",
+                "bg-background border-border bottom-0 z-10 mt-auto border-t max-md:order-first max-md:mt-0 max-md:border-b",
                 // Three players have one more row of conditions.
                 conditions.players === 3
                   ? "[@container_(min-width:24rem)_and_(min-height:27.25rem)]:sticky [@container_(min-width:32rem)_and_(min-height:22.25rem)]:sticky"

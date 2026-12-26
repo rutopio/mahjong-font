@@ -160,7 +160,7 @@ function ToggleCell({
         )}
         <span
           className={cn(
-            "max-w-full items-center justify-center gap-x-4 gap-y-0.5 text-center text-base",
+            "max-w-full items-center justify-center gap-x-2.5 gap-y-0.5 text-center text-base md:gap-x-4",
             isSquare ? "grid grid-cols-2" : "flex flex-wrap"
           )}
         >
@@ -169,7 +169,7 @@ function ToggleCell({
               key={option}
               data-choice={index}
               className={cn(
-                "grid min-w-0 wrap-anywhere transition-colors",
+                "grid min-w-0 wrap-anywhere transition-colors max-md:py-1",
                 index === selected ? "font-bold" : "font-normal",
                 (index !== selected || disabled) && "text-neutral-500",
                 disabled && "opacity-60"

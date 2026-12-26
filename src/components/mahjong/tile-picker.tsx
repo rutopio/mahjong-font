@@ -7,14 +7,17 @@ import { cn } from "@/lib/utils";
 
 const NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 const MODIFIABLE_TILE_AT_END = /(?:0[mpsz]|[1-9][mps]|[1-7]z|5[mps]\*)$/i;
+// On phones the six rows share the height of the pane.
 // Cells have no border: the 1px gaps of the table show through as its lines.
 const CELL_CLASS =
-  "bg-background hover:bg-accent focus-visible:ring-ring/50 flex h-12 min-w-0 items-center justify-center transition-colors duration-150 outline-none focus-visible:ring-[3px] focus-visible:ring-inset sm:h-16";
+  "bg-background hover:bg-accent focus-visible:ring-ring/50 flex h-[clamp(2.5rem,(100cqh-6px)/6,3.75rem)] min-w-0 items-center justify-center transition-colors duration-150 outline-none focus-visible:ring-[3px] focus-visible:ring-inset md:h-16";
 const CONTROL_CELL_CLASS = cn(
   CELL_CLASS,
-  "text-foreground disabled:bg-background flex-col gap-1.5 disabled:cursor-not-allowed disabled:*:opacity-40"
+  "text-foreground disabled:bg-background flex-col gap-1.5 disabled:cursor-not-allowed disabled:*:opacity-40 max-md:gap-1"
 );
-const ROW_CLASS = "grid grid-cols-5 gap-px sm:grid-cols-10";
+const ROW_CLASS = "grid w-full grid-cols-10 gap-px";
+const CONTROL_LABEL_CLASS =
+  "text-center text-xs leading-none wrap-anywhere max-md:text-[11px]";
 const ROWS = [
   { labelKey: "tilePicker.honors", suit: "z", count: 7 },
   { labelKey: "tilePicker.characters", suit: "m", count: 9 },
@@ -54,7 +57,7 @@ function TileButton({
       disabled={disabled}
       className={cn(
         CELL_CLASS,
-        "disabled:bg-background p-1.5 disabled:cursor-not-allowed disabled:*:opacity-20"
+        "disabled:bg-background p-0.5 disabled:cursor-not-allowed disabled:*:opacity-20 md:p-1.5"
       )}
       onClick={() => onSelect(tile)}
     >
@@ -99,7 +102,7 @@ function NotationButton({
       onClick={() => onSelect(token)}
     >
       <span className="font-mono text-lg leading-none">{symbol}</span>
-      <span className="text-[9px] leading-none sm:text-xs">{shortLabel}</span>
+      <span className={CONTROL_LABEL_CLASS}>{shortLabel}</span>
     </button>
   );
 }
@@ -127,7 +130,7 @@ function ActionButton({
       onClick={onClick}
     >
       {icon}
-      <span className="text-[9px] leading-none sm:text-xs">{shortLabel}</span>
+      <span className={CONTROL_LABEL_CLASS}>{shortLabel}</span>
     </button>
   );
 }
@@ -152,16 +155,76 @@ export function TilePicker({
   const canMarkFuuro = Boolean(lastTile);
   const canMarkKakan = Boolean(lastTile && !lastTile.startsWith("0"));
 
+  const fuuroButton = (
+    <NotationButton
+      token="-"
+      symbol="−"
+      label={t("tilePicker.fuuro")}
+      shortLabel={t("tilePicker.fuuroShort")}
+      disabled={!canMarkFuuro}
+      onSelect={onSelect}
+    />
+  );
+  const kakanButton = (
+    <NotationButton
+      token="="
+      symbol="="
+      label={t("tilePicker.kakan")}
+      shortLabel={t("tilePicker.kakanShort")}
+      disabled={!canMarkKakan}
+      onSelect={onSelect}
+    />
+  );
+  const editControls = (
+    <>
+      <NotationButton
+        token=" "
+        symbol="␣"
+        label={t("notation.space")}
+        shortLabel={t("notation.space")}
+        disabled={!input}
+        onSelect={onSelect}
+      />
+      <NotationButton
+        token="_"
+        symbol="_"
+        label={t("notation.big-gap")}
+        shortLabel={t("notation.big-gap")}
+        disabled={!input}
+        onSelect={onSelect}
+      />
+      <ActionButton
+        icon={<BackspaceIcon className="size-5" aria-hidden="true" />}
+        label={t("tilePicker.removeLast")}
+        shortLabel={t("tilePicker.removeLastShort")}
+        disabled={cursorStart === 0 && cursorEnd === 0}
+        onClick={onRemoveLast}
+      />
+      <ActionButton
+        icon={<KeyReturnIcon className="size-5" aria-hidden="true" />}
+        label={t("tilePicker.newLine")}
+        shortLabel={t("tilePicker.newLine")}
+        disabled={!input}
+        onClick={onNewLine}
+      />
+    </>
+  );
+
   return (
-    <section aria-label={t("tilePicker.title")} className="w-full">
-      <div className="border-border bg-border flex flex-col gap-px overflow-hidden rounded-md border shadow-xs">
+    <section aria-label={t("tilePicker.title")} className="flex w-full">
+      <div className="border-border bg-border flex w-full flex-col gap-px md:overflow-hidden md:rounded-md md:border md:shadow-xs">
         {ROWS.map((row) => (
           <fieldset
             key={row.suit}
             aria-label={t(row.labelKey)}
             className="min-w-0 border-0 p-0"
           >
-            <div className={ROW_CLASS}>
+            <div
+              className={cn(
+                ROW_CLASS,
+                row.suit === "z" && "max-md:grid-cols-8"
+              )}
+            >
               {NUMBERS.map((number) => {
                 if (row.suit === "z" && number === 8) {
                   return (
@@ -177,15 +240,9 @@ export function TilePicker({
                 }
                 if (row.suit === "z" && number === 9) {
                   return (
-                    <NotationButton
-                      key="fuuro"
-                      token="-"
-                      symbol="−"
-                      label={t("tilePicker.fuuro")}
-                      shortLabel={t("tilePicker.fuuroShort")}
-                      disabled={!canMarkFuuro}
-                      onSelect={onSelect}
-                    />
+                    <div key="fuuro" className="contents max-md:hidden">
+                      {fuuroButton}
+                    </div>
                   );
                 }
                 if (number > row.count) {
@@ -216,14 +273,7 @@ export function TilePicker({
                 );
               })}
               {row.suit === "z" ? (
-                <NotationButton
-                  token="="
-                  symbol="="
-                  label={t("tilePicker.kakan")}
-                  shortLabel={t("tilePicker.kakanShort")}
-                  disabled={!canMarkKakan}
-                  onSelect={onSelect}
-                />
+                <div className="contents max-md:hidden">{kakanButton}</div>
               ) : (
                 <TileButton
                   tile={`5${row.suit}*`}
@@ -241,7 +291,7 @@ export function TilePicker({
           aria-label={t("notation.dice")}
           className="min-w-0 border-0 p-0"
         >
-          <div className={ROW_CLASS}>
+          <div className={cn(ROW_CLASS, "max-md:grid-cols-6")}>
             {NUMBERS.slice(0, 6).map((number) => {
               const tile = `${number}.`;
               return (
@@ -255,38 +305,17 @@ export function TilePicker({
                 />
               );
             })}
-            <NotationButton
-              token=" "
-              symbol="␣"
-              label={t("notation.space")}
-              shortLabel={t("notation.space")}
-              disabled={!input}
-              onSelect={onSelect}
-            />
-            <NotationButton
-              token="_"
-              symbol="_"
-              label={t("notation.big-gap")}
-              shortLabel={t("notation.big-gap")}
-              disabled={!input}
-              onSelect={onSelect}
-            />
-            <ActionButton
-              icon={<BackspaceIcon className="size-5" aria-hidden="true" />}
-              label={t("tilePicker.removeLast")}
-              shortLabel={t("tilePicker.removeLastShort")}
-              disabled={cursorStart === 0 && cursorEnd === 0}
-              onClick={onRemoveLast}
-            />
-            <ActionButton
-              icon={<KeyReturnIcon className="size-5" aria-hidden="true" />}
-              label={t("tilePicker.newLine")}
-              shortLabel={t("tilePicker.newLine")}
-              disabled={!input}
-              onClick={onNewLine}
-            />
+            <div className="contents max-md:hidden">{editControls}</div>
           </div>
         </fieldset>
+        {/* Phones keep every editing key in one row that stays in reach. */}
+        <div className="bg-border sticky bottom-0 md:hidden">
+          <div className="grid w-full grid-cols-6 gap-px">
+            {fuuroButton}
+            {kakanButton}
+            {editControls}
+          </div>
+        </div>
       </div>
     </section>
   );
