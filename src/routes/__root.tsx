@@ -147,10 +147,14 @@ function RootComponent() {
         </div>
       )}
       <Suspense>
-        {/* Clear of the text buttons in the bottom margin. */}
-        <TanStackRouterDevtools
-          toggleButtonProps={{ style: { left: "50%" } }}
-        />
+        {/* Clear of the buttons in the page margins. */}
+        <div className="max-md:hidden">
+          <TanStackRouterDevtools
+            toggleButtonProps={{
+              style: { left: "65%", top: "0.7rem", bottom: "auto" },
+            }}
+          />
+        </div>
       </Suspense>
     </I18nProvider>
   );

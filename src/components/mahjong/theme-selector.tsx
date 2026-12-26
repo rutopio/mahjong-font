@@ -43,6 +43,7 @@ export function ThemeSelector({
     <div className="contents">
       <SegmentedControl
         aria-label={t("ui.theme")}
+        className="bg-foreground/6"
         earlyAction="theme"
         onValueChange={onThemeChange}
         options={themeOptions.map(({ value, labelKey }) => ({

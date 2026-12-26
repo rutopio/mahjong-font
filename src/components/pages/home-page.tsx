@@ -22,10 +22,13 @@ import { MahjongPreview } from "@/components/mahjong/mahjong-preview";
 import { Notations } from "@/components/mahjong/notations";
 import { ScorePanel } from "@/components/mahjong/score-panel";
 import { StyleDrawer } from "@/components/mahjong/style-drawer";
+import { StylePopover } from "@/components/mahjong/style-popover";
 import { ThemeSelector } from "@/components/mahjong/theme-selector";
 import { TilePicker } from "@/components/mahjong/tile-picker";
+import { useLang } from "@/hooks/use-lang";
 import { useMahjongState } from "@/hooks/use-mahjong-state";
 import { offsetWithBreakPoints } from "@/lib/breakable-notation";
+import type { Locale } from "@/lib/locale";
 import {
   expandMahjongNotation,
   hasLongLine,
@@ -48,8 +51,24 @@ import { cn } from "@/lib/utils";
 const panelClass =
   "focus-visible:ring-ring/50 flex flex-col outline-none focus-visible:ring-[3px] focus-visible:ring-inset min-h-0 flex-1";
 
+/** Languages whose names for the tile styles are short. */
+const SHORT_NAMES: ReadonlySet<Locale> = new Set([
+  "en",
+  "ja",
+  "ko",
+  "zh-CN",
+  "zh-TW",
+]);
+/** From which width half the bottom margin holds all the tile styles. */
+const FITS_EARLY = { button: "max-xl:block", controls: "max-xl:hidden" };
+const FITS_LATE = {
+  button: "max-[1500px]:block",
+  controls: "max-[1500px]:hidden",
+};
+
 export function HomePage() {
   const { t, ready } = useTranslation();
+  const lang = useLang();
   const {
     input,
     setInput,
@@ -192,6 +211,15 @@ export function HomePage() {
     );
   }
 
+  const styleFit = SHORT_NAMES.has(lang) ? FITS_EARLY : FITS_LATE;
+  const styleProps = {
+    theme,
+    onThemeChange: setTheme,
+    onRedIndicatorChange: setRedIndicator,
+    tileColor,
+    onColorChange: setTileColor,
+  };
+
   return (
     <div className="flex min-h-0 w-full flex-1 flex-col lg:flex-row-reverse">
       <h1 className="sr-only">{t("ui.toolTitle")}</h1>
@@ -201,16 +229,6 @@ export function HomePage() {
         className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto overscroll-contain p-4 max-md:py-3"
       >
         <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center gap-4 max-md:gap-3">
-          <div className="flex w-full flex-wrap items-center gap-2 max-md:hidden">
-            <ThemeSelector
-              theme={theme}
-              onThemeChange={setTheme}
-              onRedIndicatorChange={setRedIndicator}
-              tileColor={tileColor}
-              onColorChange={setTileColor}
-            />
-          </div>
-
           {input ? (
             <MahjongPreview
               text={resultText}
@@ -257,14 +275,17 @@ export function HomePage() {
               keeps its space while hidden so that the preview does not shift. */}
           <div className="flex w-full flex-wrap items-center justify-between gap-2 md:contents">
             <div className="md:hidden">
-              <StyleDrawer
-                text={resultText}
-                theme={theme}
-                onThemeChange={setTheme}
-                onRedIndicatorChange={setRedIndicator}
-                tileColor={tileColor}
-                onColorChange={setTileColor}
-              />
+              <StyleDrawer text={resultText} {...styleProps} />
+            </div>
+            {/* Under the preview; one button where the names do not fit there.
+                Stacked, it goes between the reset and save buttons. */}
+            <div className="hidden items-center gap-2 px-2 md:fixed md:bottom-0 md:left-[38%] md:z-20 md:flex md:h-14 lg:left-1/2">
+              <div className={cn("hidden", styleFit.button)}>
+                <StylePopover {...styleProps} />
+              </div>
+              <div className={cn("flex items-center gap-2", styleFit.controls)}>
+                <ThemeSelector {...styleProps} />
+              </div>
             </div>
             <div
               className={cn(
