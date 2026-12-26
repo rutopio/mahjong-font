@@ -138,7 +138,7 @@ function ScoreDetails({
   const rawFu = score.fuItems.reduce((sum, item) => sum + item.fu, 0);
 
   return (
-    <div className="divide-border flex flex-col divide-y @lg:flex-row @lg:divide-x @lg:divide-y-0">
+    <div className="divide-border flex flex-col divide-y @lg:flex-1 @lg:flex-row @lg:divide-x @lg:divide-y-0">
       <Breakdown
         title={t("score.yakuList")}
         total={isYakuman ? "" : han(score.han)}
@@ -239,7 +239,7 @@ export function ScorePanel({
       <div className="@container [container-type:size] -mt-px flex min-h-0 flex-1 flex-col">
         <ScrollArea className="flex-1" fill overscrollContain>
           <div className="flex min-h-full flex-col">
-            <div className="divide-border divide-y">
+            <div className="divide-border flex flex-1 flex-col divide-y">
               {outcome?.score && (
                 <ScoreDetails score={outcome.score} {...style} />
               )}
