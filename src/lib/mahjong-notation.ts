@@ -82,6 +82,88 @@ export function splitNotation(text: string): NotationSegment[] {
   return segments;
 }
 
+export interface NotationPart {
+  text: string;
+  /** Whether these characters draw nothing and are not a gap either. */
+  isUnknown: boolean;
+}
+
+/**
+ * Split text between tiles into gaps and characters that mean nothing. Digits
+ * that end at the caret may still be waiting for their suit.
+ */
+export function splitUnknown(
+  { start, text }: NotationSegment,
+  caret: number
+): NotationPart[] {
+  return text
+    .split(/([^\s_]+)/)
+    .flatMap((part, index, parts) => {
+      if (index % 2 === 0) return [{ text: part, isUnknown: false }];
+      const end = start + parts.slice(0, index + 1).join("").length;
+      const waiting = end === caret ? (/\d+$/.exec(part)?.[0].length ?? 0) : 0;
+      return [
+        { text: part.slice(0, part.length - waiting), isUnknown: true },
+        { text: part.slice(part.length - waiting), isUnknown: false },
+      ];
+    })
+    .filter((part) => part.text);
+}
+
+/** More tiles than this make a line too small to read well. */
+const LONG_LINE = 20;
+const WRAPPED_LINE = 14;
+
+const tilesIn = (line: string) =>
+  splitNotation(line).filter((segment) => segment.isTile);
+
+export function hasLongLine(text: string) {
+  return text
+    .split(/\r\n?|\n/)
+    .some((line) => tilesIn(line).length > LONG_LINE);
+}
+
+function wrapLine(line: string): string[] {
+  const tiles = tilesIn(line);
+  if (tiles.length <= WRAPPED_LINE) return [line];
+  // A line can only end after a suit, and best where a gap or a new suit starts.
+  const suit = (index: number) => {
+    for (const tile of tiles.slice(index)) {
+      const letter = /[A-Za-z.]/.exec(tile.text);
+      if (letter) return letter[0].toLowerCase();
+    }
+  };
+  let best = 0;
+  let bestRank = 0;
+  let count = 0;
+  for (const [index, tile] of tiles.slice(0, WRAPPED_LINE).entries()) {
+    if (/^\d$/.test(tile.text)) continue;
+    const end = tile.start + tile.text.length;
+    const isEarly = index + 1 < WRAPPED_LINE / 2;
+    const isBoundary =
+      /^[\s_]/.test(line.slice(end)) || suit(index) !== suit(index + 1);
+    const rank = isBoundary && !isEarly ? 2 : 1;
+    if (rank >= bestRank) {
+      best = end;
+      bestRank = rank;
+      count = index + 1;
+    }
+  }
+  if (count === 0) return wrapLine(expandMahjongNotation(line));
+  return [
+    line.slice(0, best),
+    ...wrapLine(line.slice(best).replace(/^[\s_]+/, "")),
+  ];
+}
+
+/** Break every line that is too long into lines of up to one hand. */
+export function wrapLongLines(text: string) {
+  return text
+    .split(/\r\n?|\n/)
+    .flatMap((line) => (hasLongLine(line) ? wrapLine(line) : [line]))
+    .join("\n");
+}
+
 /** Remove the final tile or separator without changing grouped notation. */
 export function removeLastNotationItem(text: string) {
   const tile = text.match(/([0-9]+)([mpsz])\*?[-=]?$/i);

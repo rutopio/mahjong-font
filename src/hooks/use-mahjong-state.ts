@@ -98,6 +98,7 @@ export function useMahjongState() {
   const [state, setState] = useState(getInitialState);
   const { input, theme, tileColor, players, settings, panel } = state;
   const [past, setPast] = useState<Snapshot[]>([]);
+  const [future, setFuture] = useState<Snapshot[]>([]);
   const lastTyped = useRef(0);
   const [redIndicatorEnabled, setRedIndicatorEnabled] = useState(
     () =>
@@ -106,10 +107,16 @@ export function useMahjongState() {
   );
   const selectedOption = findMatchingOption(input, players);
 
+  const current: Snapshot = {
+    input,
+    players,
+    settings,
+    savedRules: state.savedRules,
+  };
+
   const syncUrl = (next: GeneratorState) => {
     const encoded = encodePageQuery(next, scoreParamOf(next));
-    const current = window.location.search.slice(1);
-    if (current !== encoded) {
+    if (window.location.search.slice(1) !== encoded) {
       const url = `${window.location.pathname}?${encoded}${window.location.hash}`;
       void navigate({ href: url, replace: true, resetScroll: false });
     }
@@ -127,25 +134,33 @@ export function useMahjongState() {
     const now = Date.now();
     const continues = isTyping && now - lastTyped.current < TYPING_PAUSE_MS;
     lastTyped.current = isTyping ? now : 0;
-    if (!continues) {
-      const { savedRules } = state;
-      setPast([
-        ...past.slice(1 - MAX_UNDO),
-        { input, players, settings, savedRules },
-      ]);
-    }
+    if (!continues) setPast([...past.slice(1 - MAX_UNDO), current]);
+    setFuture([]);
     update(change);
+  };
+
+  const restore = (snapshot: Snapshot) => {
+    lastTyped.current = 0;
+    // Show the points when nothing else changes, or undo would seem to do nothing.
+    const isScoreOnly =
+      snapshot.input === input && snapshot.players === players;
+    update({ ...snapshot, panel: isScoreOnly ? "score" : panel });
   };
 
   const undo = () => {
     const previous = past.at(-1);
     if (!previous) return;
-    lastTyped.current = 0;
     setPast(past.slice(0, -1));
-    // Show the points when nothing else changes, or undo would seem to do nothing.
-    const isScoreOnly =
-      previous.input === input && previous.players === players;
-    update({ ...previous, panel: isScoreOnly ? "score" : panel });
+    setFuture([current, ...future]);
+    restore(previous);
+  };
+
+  const redo = () => {
+    const [next, ...later] = future;
+    if (!next) return;
+    setPast([...past, current]);
+    setFuture(later);
+    restore(next);
   };
 
   useMountEffect(() => {
@@ -213,6 +228,7 @@ export function useMahjongState() {
     setInput,
     typeInput,
     undo,
+    redo,
     canUndo: past.length > 0,
     selectedOption,
     players,

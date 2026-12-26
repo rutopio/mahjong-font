@@ -23,6 +23,7 @@ export function AboutPage() {
           <PageIntro title={t("about.title")} />
           <p className="text-pretty">{t("about.intro")}</p>
           <p className="text-pretty">{t("about.features")}</p>
+          <p className="text-pretty">{t("about.scoring")}</p>
           <p className="text-pretty">
             {t("about.apiPrefix")}
             <Link to={withLocale("/api", lang)} className={linkClass}>

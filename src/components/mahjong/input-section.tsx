@@ -13,7 +13,7 @@ import {
   SegmentedControl,
   SegmentedTabs,
 } from "@/components/ui/segmented-control";
-import { splitNotation } from "@/lib/mahjong-notation";
+import { splitNotation, splitUnknown } from "@/lib/mahjong-notation";
 import type { Players } from "@/lib/score-hand";
 import { cn } from "@/lib/utils";
 
@@ -65,6 +65,8 @@ interface InputSectionProps {
   onInputChange: (value: string) => void;
   textareaRef: RefObject<HTMLTextAreaElement | null>;
   onSelectionChange: (start: number, end: number) => void;
+  /** Where typing continues; digits right before it may be unfinished. */
+  caret: number;
   players: Players;
   onPlayersChange: (players: Players) => void;
   theme: string;
@@ -81,6 +83,7 @@ export function InputSection({
   onInputChange,
   textareaRef,
   onSelectionChange,
+  caret,
   players,
   onPlayersChange,
   theme,
@@ -94,6 +97,17 @@ export function InputSection({
   const { t } = useTranslation();
   const text = input.replace(/\r\n?/g, "\n");
   const segments = splitNotation(text);
+  const parts = segments.map((segment) =>
+    segment.isTile ? [] : splitUnknown(segment, caret)
+  );
+  const unknown = [
+    ...new Set(
+      parts
+        .flat()
+        .filter((part) => part.isUnknown)
+        .map((part) => part.text)
+    ),
+  ];
   const hasBadges = segments.some((segment) => segment.isTile);
   const textClass = cn(inputTextClass, hasBadges && badgeTrackingClass);
   const badgesRef = useRef<HTMLDivElement>(null);
@@ -127,7 +141,7 @@ export function InputSection({
             hasBadges && "-left-[0.125em]"
           )}
         >
-          {segments.map((segment) =>
+          {segments.map((segment, index) =>
             segment.isTile ? (
               <TileBadge key={segment.start} text={segment.text} />
             ) : (
@@ -136,7 +150,18 @@ export function InputSection({
                 className="relative"
                 style={{ left: hasBadges ? `${LETTER_SPACING / 2}em` : 0 }}
               >
-                {segment.text}
+                {parts[index]?.map((part, partIndex) => (
+                  <span
+                    // biome-ignore lint/suspicious/noArrayIndexKey: parts have no identity beyond their position
+                    key={partIndex}
+                    className={cn(
+                      part.isUnknown &&
+                        "text-red-600 underline decoration-wavy decoration-1 underline-offset-4"
+                    )}
+                  >
+                    {part.text}
+                  </span>
+                ))}
               </span>
             )
           )}
@@ -147,6 +172,7 @@ export function InputSection({
           ref={textareaRef}
           placeholder={t("ui.placeholder")}
           aria-label={t("ui.placeholder")}
+          aria-describedby="input-unknown"
           className={cn(
             textClass,
             "caret-foreground placeholder:text-muted-foreground selection:bg-primary/20 absolute inset-0 h-full resize-none bg-transparent text-transparent outline-none selection:text-transparent"
@@ -183,6 +209,18 @@ export function InputSection({
         )}
       </div>
 
+      <p
+        id="input-unknown"
+        role="status"
+        className={cn(
+          "truncate px-4 text-base text-red-600 empty:hidden",
+          panel === "score" && "max-md:hidden"
+        )}
+      >
+        {unknown.length > 0 &&
+          t("ui.unknownNotation", { text: unknown.join(" ") })}
+      </p>
+
       <div className="flex w-full flex-wrap items-center justify-between gap-2 px-4 pt-2 pb-4 max-md:py-2">
         <div className="flex min-w-0 items-center gap-2 max-md:w-full">
           <SegmentedControl
@@ -207,6 +245,7 @@ export function InputSection({
             type="button"
             variant="ghost"
             className="h-9 shrink-0 px-2 text-base md:px-3"
+            aria-keyshortcuts="Meta+Z Control+Z"
             disabled={!canUndo}
             onClick={onUndo}
           >

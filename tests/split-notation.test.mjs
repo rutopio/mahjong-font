@@ -6,9 +6,13 @@ import { loadSource } from "./helpers/load-source.mjs";
 const source = (path) =>
   loadSource(new URL(`../src/lib/${path}`, import.meta.url));
 
-const { expandMahjongNotation, splitNotation } = await source(
-  "mahjong-notation.ts"
-);
+const {
+  expandMahjongNotation,
+  hasLongLine,
+  splitNotation,
+  splitUnknown,
+  wrapLongLines,
+} = await source("mahjong-notation.ts");
 const { shapeTiles } = await source("shape-tiles.ts");
 const { ligatures } = JSON.parse(
   await readFile(
@@ -60,4 +64,43 @@ test("badges match the tiles the font draws and keep every character", () => {
     assert.equal(segments.map((segment) => segment.text).join(""), input);
     assert.equal(tiles(input).length, drawn(input), JSON.stringify(input));
   }
+});
+
+test("characters that draw nothing are marked, but not digits being typed", () => {
+  const unknown = (text, caret = -1) =>
+    Array.from(splitNotation(text))
+      .filter((segment) => !segment.isTile)
+      .flatMap((segment) => Array.from(splitUnknown(segment, caret)))
+      .filter((part) => part.isUnknown)
+      .map((part) => part.text);
+  for (const [input, caret, expected] of [
+    ["1m_2m 3p\n4s", -1, []],
+    ["222z9x", 6, ["9x"]],
+    ["79z", 3, ["9z"]],
+    ["1m--", -1, ["-"]],
+    ["1m23", 4, []],
+    ["1m23", 0, ["23"]],
+    ["1mx23", 5, ["x"]],
+    ["12 1m", 2, []],
+  ]) {
+    assert.deepEqual(unknown(input, caret), expected, input);
+  }
+});
+
+test("long lines break at gaps and suits without losing a tile", () => {
+  for (const [input, expected] of [
+    ["123456789m123456789p123456789s", "123456789m\n123456789p\n123456789s"],
+    ["123456789m123456789p11z", "123456789m123456789p11z"],
+    [
+      "123m\n123m456m789m123p456p_789p123s456s",
+      "123m\n123m456m789m\n123p456p_789p\n123s456s",
+    ],
+  ]) {
+    assert.equal(wrapLongLines(input), expected);
+  }
+  const grouped = `${"1".repeat(30)}m`;
+  assert.equal(hasLongLine(grouped), true);
+  const wrapped = wrapLongLines(grouped);
+  assert.equal(hasLongLine(wrapped), false);
+  assert.equal(tiles(wrapped).length, 30);
 });

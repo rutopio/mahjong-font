@@ -4,6 +4,7 @@ import { PageIntro } from "@rutopio/ui/page-intro";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { ArticleHeading } from "@/components/article/article-heading";
+import { CodeBlock } from "@/components/article/code-block";
 import { ApiPageActions } from "@/components/navigation/api-page-actions";
 
 const INLINE_MARKUP_RE = /(`[^`]+`|\*\*[^*]+\*\*)/;
@@ -152,15 +153,15 @@ export function ApiDocsPage() {
             </ArticleHeading>
           }
         >
-          <code className="bg-muted block overflow-x-auto rounded-md px-4 py-3 font-mono text-base whitespace-nowrap">
+          <CodeBlock>
             {`${origin}/img/<${t("imgApi.tilePlaceholder")}>?theme=color&color=AA7942`}
-          </code>
+          </CodeBlock>
           <p className="text-pretty">
             {parseDescription(t("imgApi.encodingIntro"))}
           </p>
-          <code className="bg-muted block overflow-x-auto rounded-md px-4 py-3 font-mono text-base whitespace-nowrap">
+          <CodeBlock>
             {`const imageUrl = \`${origin}/img/\${encodeURIComponent(tile.replace(/\\r\\n?|\\n/g, "~"))}\`;`}
-          </code>
+          </CodeBlock>
           <p className="text-pretty">
             {parseDescription(t("imgApi.multilineRule"))}
           </p>
@@ -177,15 +178,15 @@ export function ApiDocsPage() {
             {parseDescription(t("imgApi.convertIntro"))}
           </p>
           <div className="flex flex-col gap-6">
-            <code className="bg-muted block overflow-x-auto rounded-md px-4 py-3 font-mono text-base whitespace-nowrap">
+            <CodeBlock>
               {origin}/<span className="text-destructive">?tile=</span>
               7m7m7m2p3p4p8p8p8p4s5s6s8s_8s&amp;theme=color&amp;color=AA7942
-            </code>
-            <code className="bg-muted block overflow-x-auto rounded-md px-4 py-3 font-mono text-base whitespace-nowrap">
+            </CodeBlock>
+            <CodeBlock>
               {origin}
               <span className="text-destructive">/img/</span>
               7m7m7m2p3p4p8p8p8p4s5s6s8s_8s?theme=color&amp;color=AA7942
-            </code>
+            </CodeBlock>
           </div>
         </ArticleSection>
 
@@ -267,9 +268,7 @@ export function ApiDocsPage() {
                     </>
                   }
                 >
-                  <code className="bg-muted block overflow-x-auto rounded-md px-4 py-3 font-mono text-base whitespace-nowrap">
-                    {fullUrl}
-                  </code>
+                  <CodeBlock>{fullUrl}</CodeBlock>
                   <div className="flex min-h-20 items-center justify-center overflow-x-auto">
                     <img
                       src={ex.path}
@@ -295,13 +294,9 @@ export function ApiDocsPage() {
           }
         >
           <p className="text-muted-foreground text-base">Markdown:</p>
-          <code className="bg-muted block overflow-x-auto rounded-md px-4 py-3 font-mono text-base whitespace-nowrap">
-            {`![${embedAlt}](${embedUrl})`}
-          </code>
+          <CodeBlock>{`![${embedAlt}](${embedUrl})`}</CodeBlock>
           <p className="text-muted-foreground text-base">HTML:</p>
-          <code className="bg-muted block overflow-x-auto rounded-md px-4 py-3 font-mono text-base whitespace-nowrap">
-            {`<img src="${embedUrl}" alt="${embedAlt}" />`}
-          </code>
+          <CodeBlock>{`<img src="${embedUrl}" alt="${embedAlt}" />`}</CodeBlock>
         </ArticleSection>
       </Article>
       <ApiPageActions />

@@ -1,13 +1,19 @@
 import { Tabs } from "@base-ui/react/tabs";
-import { CircleNotchIcon, CursorClickIcon } from "@phosphor-icons/react";
+import {
+  ArrowElbowDownLeftIcon,
+  CircleNotchIcon,
+  CursorClickIcon,
+} from "@phosphor-icons/react";
 import { Button } from "@rutopio/ui/button";
 import { FluidHoverControls } from "@rutopio/ui/fluid-hover-controls";
 import { ScrollArea } from "@rutopio/ui/scroll-area";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useMountEffect } from "@rutopio/ui/use-mount-effect";
+import { useEffectEvent, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { FrameDot } from "@/components/layout/frame";
 import { ActionButtons } from "@/components/mahjong/action-buttons";
+import { EmptyPreview } from "@/components/mahjong/empty-preview";
 import {
   type InputPanel,
   InputSection,
@@ -21,9 +27,11 @@ import { TilePicker } from "@/components/mahjong/tile-picker";
 import { useMahjongState } from "@/hooks/use-mahjong-state";
 import {
   expandMahjongNotation,
+  hasLongLine,
   insertNotationAtSelection,
   type NotationSelection,
   removeNotationAtSelection,
+  wrapLongLines,
 } from "@/lib/mahjong-notation";
 import { type TileKind, tileNotation } from "@/lib/score-hand";
 import { arrangeRows, forPlayers } from "@/lib/score-input";
@@ -40,6 +48,7 @@ export function HomePage() {
     setInput,
     typeInput,
     undo,
+    redo,
     canUndo,
     selectedOption,
     players,
@@ -86,6 +95,31 @@ export function HomePage() {
     setSelection(null);
     typeInput(value);
   };
+
+  // The browser cannot undo what buttons did to the text, so take over its keys.
+  const handleUndoKeys = useEffectEvent((event: KeyboardEvent) => {
+    if (!(event.metaKey || event.ctrlKey) || event.altKey) return;
+    const key = event.key.toLowerCase();
+    const isRedo =
+      (key === "z" && event.shiftKey) || (key === "y" && event.ctrlKey);
+    if (key !== "z" && !isRedo) return;
+    // Dialogs and other text fields keep their own undo.
+    const isElsewhere =
+      event.target instanceof Element &&
+      event.target.closest(
+        'input:not([type="checkbox"], [type="radio"]), [data-slot="dialog-content"], [data-slot="drawer-content"], [data-slot="drawer-popup"]'
+      );
+    if (isElsewhere || event.isComposing) return;
+    event.preventDefault();
+    setSelection(null);
+    if (isRedo) redo();
+    else undo();
+  });
+  useMountEffect(() => {
+    const listener = (event: KeyboardEvent) => handleUndoKeys(event);
+    window.addEventListener("keydown", listener);
+    return () => window.removeEventListener("keydown", listener);
+  });
 
   const cursorStart = selection?.start ?? input.length;
   const cursorEnd = selection?.end ?? cursorStart;
@@ -154,12 +188,41 @@ export function HomePage() {
             />
           </div>
 
-          <MahjongPreview
-            text={resultText}
-            theme={theme}
-            tileColor={tileColor}
-            targets={winningTileTargets}
-          />
+          {input ? (
+            <MahjongPreview
+              text={resultText}
+              theme={theme}
+              tileColor={tileColor}
+              targets={winningTileTargets}
+            />
+          ) : (
+            <EmptyPreview
+              players={players}
+              theme={theme}
+              tileColor={tileColor}
+              onSelect={(example) => {
+                setSelection(null);
+                handleOptionChange(example);
+              }}
+            />
+          )}
+          {!isScoring && hasLongLine(input) && (
+            <div className="bg-muted text-muted-foreground flex items-center gap-1 rounded-full py-1 pr-1 pl-4 text-base">
+              {t("ui.longLine")}
+              <Button
+                type="button"
+                variant="ghost"
+                className="h-8 rounded-full px-3 text-base"
+                onClick={() => {
+                  setSelection(null);
+                  setInput(wrapLongLines(input));
+                }}
+              >
+                <ArrowElbowDownLeftIcon aria-hidden="true" />
+                {t("ui.wrapLines")}
+              </Button>
+            </div>
+          )}
           {winningTileTargets.length > 0 && (
             <p className="bg-muted text-muted-foreground flex items-center gap-1.5 rounded-full px-3 py-1 text-center text-sm">
               <CursorClickIcon className="size-4 shrink-0" aria-hidden="true" />
@@ -213,6 +276,7 @@ export function HomePage() {
             input={input}
             onInputChange={handleInputChange}
             textareaRef={textareaRef}
+            caret={cursorEnd}
             onSelectionChange={(start, end) => setSelection({ start, end })}
             panel={panel}
             canUndo={canUndo}

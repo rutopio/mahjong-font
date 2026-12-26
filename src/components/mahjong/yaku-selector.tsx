@@ -36,7 +36,7 @@ import { expandMahjongNotation } from "@/lib/mahjong-notation";
 import type { Players } from "@/lib/score-hand";
 import { cn } from "@/lib/utils";
 
-const PARENTHETICAL_SUFFIX_RE = /\s*\(.*\)$/;
+export const PARENTHETICAL_SUFFIX_RE = /\s*\(.*\)$/;
 
 interface TileStyle {
   theme: string;
