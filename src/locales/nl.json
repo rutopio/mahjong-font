@@ -363,9 +363,7 @@
     "title": "De bizarste handen uit Mudazumo Naki Kaikaku",
     "actionsLabel": "Acties op de handenpagina",
     "intro": "In de manga Mudazumo Naki Kaikaku (The Legend of Koizumi) beslissen wereldleiders met mahjong over het lot van de aarde. Hier staan de winnende handen met een eigen naam en hun punten.",
-    "tilesNote": "De meeste bronnen noemen alleen de yaku, de wacht of de punten, niet elke steen. Handen met ‘Voorbeeld’ zijn daaruit gereconstrueerd en kunnen afwijken van de tekeningen.",
-    "recorded": "Stenen bekend",
-    "reconstructed": "Voorbeeld",
+    "tilesNote": "De meeste bronnen noemen alleen de yaku, de wacht of de punten, niet elke steen. De meeste handen zijn daarom daaruit gereconstrueerd en kunnen afwijken van de tekeningen.",
     "open": "Openen in de rekenmachine",
     "groups": {
       "impossible": "Onmogelijke handen",
@@ -389,7 +387,6 @@
       "ringOfNibelung": "Elke kan heet naar een opera uit de Ring en pakt de wachtstenen van de tegenstanders af.",
       "gungnir": "Dubbele yakuman van de deler. Door de aansprakelijkheidsregel delen twee spelers de betaling.",
       "powerOfDreams": "Het ‘grote bamboebos’ telt hier niet als yaku; ura-dora maken er een getelde yakuman van.",
-      "yaltaOne": "Churchill, Roosevelt en Stalin winnen op dezelfde steen. De bronnen zeggen niet wie welke hand heeft.",
       "halo": "Hij breekt zijn eigen drietal om de winden uit te lokken en roept ze dan één voor één.",
       "electrigger": "De teslaspoelen op zijn armen sturen de tegenstander naar een andere dimensie terwijl hij wint.",
       "balkenkreuzOne": "De helft van een kruisvuur: Rudel wint op dezelfde steen met de volgende hand.",

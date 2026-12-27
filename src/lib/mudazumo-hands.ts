@@ -1,6 +1,6 @@
 // The hands of the manga "Mudazumo Naki Kaikaku", as notation and points settings.
-// No source spells out most hands tile by tile: unless `recorded`, the tiles are
-// made up to fit the yaku, the wait and the points that are on record.
+// No source spells out most hands tile by tile: their tiles are made up to fit
+// the yaku, the wait and the points that are on record.
 
 /** Rule digits in the order of score-url.ts. */
 const RULES = {
@@ -24,7 +24,6 @@ export interface MudazumoHand {
   /** Points settings as in a link, without the tab and the rules. */
   score: string;
   rules?: keyof typeof RULES;
-  recorded?: boolean;
   /** The manga's own total, where it is not what the calculator says. */
   points?: bigint;
   /** Has a text in `mudazumo.notes`. */
@@ -66,7 +65,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         tiles: "5555z 5555z 5555z 5z-555z 55z",
         score: "rinshan.d7z7z7z7z",
         rules: "koizumi",
-        recorded: true,
         points: 90865195024359483499283685761351700n,
         note: true,
       },
@@ -78,7 +76,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         tiles: "66666666666z 6z-66z",
         score: "ron.s1",
         rules: "koizumi",
-        recorded: true,
         note: true,
       },
       {
@@ -89,7 +86,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         tiles: "11111111111111p",
         score: "ron.s1",
         rules: "koizumi",
-        recorded: true,
         note: true,
       },
       {
@@ -134,7 +130,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         tiles: "19m19p19s1234567z_1p",
         score: "s1.w1p",
         rules: "double",
-        recorded: true,
         note: true,
       },
       {
@@ -182,7 +177,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         tiles: "1z-11z 2z-22z 3z-33z 4z-44z 2p_2p",
         score: "ron.s1.w2p",
         rules: "double",
-        recorded: true,
         note: true,
       },
       {
@@ -193,7 +187,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         tiles: "1z-11z 2z-22z 3z-33z 4z-44z 6z_6z",
         score: "ron.s1.w6z",
         rules: "double",
-        recorded: true,
       },
       {
         id: "ringOfNibelung",
@@ -230,7 +223,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         tiles: "333m777p222s555s9p_9p",
         score: "ron.s1.w9p",
         rules: "double",
-        note: true,
       },
       {
         id: "yaltaTwo",

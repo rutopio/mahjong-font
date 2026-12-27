@@ -363,9 +363,7 @@
     "title": "The outlandish hands of Mudazumo Naki Kaikaku",
     "actionsLabel": "Hands page actions",
     "intro": "In the manga Mudazumo Naki Kaikaku (The Legend of Koizumi), world leaders settle the fate of the planet over mahjong. This page collects its named winning hands and what they score.",
-    "tilesNote": "Most sources give only the yaku, the wait or the points, not every tile. Hands marked “Illustrative” were rebuilt from those clues and may differ from the drawings.",
-    "recorded": "Tiles on record",
-    "reconstructed": "Illustrative",
+    "tilesNote": "Most sources give only the yaku, the wait or the points, not every tile. Most hands here were therefore rebuilt from those clues and may differ from the drawings.",
     "open": "Open in calculator",
     "groups": {
       "impossible": "Impossible hands",
@@ -389,7 +387,6 @@
       "ringOfNibelung": "Each quad is named after an opera of the Ring cycle and takes away the opponents’ waits.",
       "gungnir": "A dealer’s double yakuman. Under the liability rule, the discarder and the liable player split the payment.",
       "powerOfDreams": "“Big bamboo forest” is not a yaku in this match; ura dora lift it to a counted yakuman.",
-      "yaltaOne": "Churchill, Roosevelt and Stalin win on the same discard. The sources do not say who holds which hand.",
       "halo": "He breaks up his own triplet to lure out the winds, then calls them one after another.",
       "electrigger": "The Tesla coils on his arms send the opponent to another dimension while he wins.",
       "balkenkreuzOne": "One half of a crossfire: Rudel wins on the same discard with the next hand.",

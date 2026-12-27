@@ -1,5 +1,4 @@
 import { Article, ArticleSection } from "@rutopio/ui/article";
-import { Badge } from "@rutopio/ui/badge";
 import { PageIntro } from "@rutopio/ui/page-intro";
 import { ClientOnly } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
@@ -76,18 +75,13 @@ function Hand({ hand }: { hand: MudazumoHand }) {
 
   return (
     <li className="border-border flex max-w-none! flex-col gap-3 border-t py-6 first:border-t-0">
-      <div className="flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          <h3 className="text-base font-bold text-pretty" lang="ja">
-            {hand.name}
-          </h3>
-          <p className="text-quiet text-base">
-            {lang === "ja" ? player : `${hand.english} · ${player}`}
-          </p>
-        </div>
-        <Badge variant={hand.recorded ? "default" : "secondary"}>
-          {t(hand.recorded ? "mudazumo.recorded" : "mudazumo.reconstructed")}
-        </Badge>
+      <div>
+        <h3 className="text-base font-bold text-pretty" lang="ja">
+          {hand.name}
+        </h3>
+        <p className="text-quiet text-base">
+          {lang === "ja" ? player : `${hand.english} · ${player}`}
+        </p>
       </div>
       {/* The outlines are too heavy for the prerendered page. */}
       <div className="flex h-9 items-center sm:h-12">

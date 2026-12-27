@@ -363,9 +363,7 @@
     "title": "Die verrücktesten Hände aus Mudazumo Naki Kaikaku",
     "actionsLabel": "Aktionen der Händeseite",
     "intro": "Im Manga Mudazumo Naki Kaikaku (The Legend of Koizumi) entscheiden Staatsoberhäupter beim Mahjong über das Schicksal der Welt. Hier sind die Gewinnhände mit eigenem Namen und ihre Punkte gesammelt.",
-    "tilesNote": "Die meisten Quellen nennen nur Yaku, Wartesteine oder Punkte, nicht jeden Stein. Mit „Beispiel“ markierte Hände wurden daraus rekonstruiert und können von den Zeichnungen abweichen.",
-    "recorded": "Steine belegt",
-    "reconstructed": "Beispiel",
+    "tilesNote": "Die meisten Quellen nennen nur Yaku, Wartesteine oder Punkte, nicht jeden Stein. Die meisten Hände wurden daher daraus rekonstruiert und können von den Zeichnungen abweichen.",
     "open": "Im Rechner öffnen",
     "groups": {
       "impossible": "Unmögliche Hände",
@@ -389,7 +387,6 @@
       "ringOfNibelung": "Jeder Kan trägt den Namen einer Oper aus dem Ring und nimmt den Gegnern ihre Wartesteine.",
       "gungnir": "Doppelter Yakuman des Gebers. Wegen der Haftungsregel teilen sich zwei Spieler die Zahlung.",
       "powerOfDreams": "Der „große Bambuswald“ zählt hier nicht als Yaku; erst Ura-Dora machen einen gezählten Yakuman daraus.",
-      "yaltaOne": "Churchill, Roosevelt und Stalin gewinnen mit demselben Stein. Wer welche Hand hält, sagen die Quellen nicht.",
       "halo": "Er bricht seinen eigenen Drilling auf, lockt so die Winde hervor und ruft sie nacheinander.",
       "electrigger": "Die Teslaspulen an seinen Armen schicken den Gegner in eine andere Dimension, während er gewinnt.",
       "balkenkreuzOne": "Eine Hälfte des Kreuzfeuers: Rudel gewinnt mit der nächsten Hand auf denselben Stein.",

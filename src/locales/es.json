@@ -363,9 +363,7 @@
     "title": "Las manos más disparatadas de Mudazumo Naki Kaikaku",
     "actionsLabel": "Acciones de la página de manos",
     "intro": "En el manga Mudazumo Naki Kaikaku (The Legend of Koizumi), los líderes mundiales deciden el destino del planeta al mahjong. Aquí se reúnen las manos ganadoras con nombre propio y sus puntos.",
-    "tilesNote": "La mayoría de las fuentes solo dan los yaku, la espera o los puntos, no cada ficha. Las manos marcadas como «Ejemplo» se reconstruyeron con esas pistas y pueden diferir de los dibujos.",
-    "recorded": "Fichas documentadas",
-    "reconstructed": "Ejemplo",
+    "tilesNote": "La mayoría de las fuentes solo dan los yaku, la espera o los puntos, no cada ficha. Por eso, casi todas las manos se reconstruyeron con esas pistas y pueden diferir de los dibujos.",
     "open": "Abrir en la calculadora",
     "groups": {
       "impossible": "Manos imposibles",
@@ -389,7 +387,6 @@
       "ringOfNibelung": "Cada kan lleva el nombre de una ópera del Anillo y quita a los rivales las fichas que esperan.",
       "gungnir": "Doble yakuman del repartidor. Por la regla de responsabilidad, dos jugadores se reparten el pago.",
       "powerOfDreams": "El «gran bosque de bambú» no es un yaku en esta partida; los ura dora lo convierten en yakuman contado.",
-      "yaltaOne": "Churchill, Roosevelt y Stalin ganan con el mismo descarte. Las fuentes no dicen quién tiene cada mano.",
       "halo": "Rompe su propio trío para atraer los vientos y luego los pide uno tras otro.",
       "electrigger": "Las bobinas de Tesla de sus brazos envían al rival a otra dimensión mientras él gana.",
       "balkenkreuzOne": "La mitad de un fuego cruzado: Rudel gana con el mismo descarte y la mano siguiente.",
