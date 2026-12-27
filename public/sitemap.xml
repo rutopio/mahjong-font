@@ -649,4 +649,220 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://mahjong.chingru.com/mudazumo</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahjong.chingru.com/fr/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahjong.chingru.com/de/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahjong.chingru.com/es/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mahjong.chingru.com/pt/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mahjong.chingru.com/nl/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mahjong.chingru.com/id/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mahjong.chingru.com/vi/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/mudazumo"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mahjong.chingru.com/en/mudazumo</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahjong.chingru.com/fr/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahjong.chingru.com/de/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahjong.chingru.com/es/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mahjong.chingru.com/pt/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mahjong.chingru.com/nl/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mahjong.chingru.com/id/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mahjong.chingru.com/vi/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/mudazumo"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mahjong.chingru.com/zh_tw/mudazumo</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahjong.chingru.com/fr/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahjong.chingru.com/de/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahjong.chingru.com/es/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mahjong.chingru.com/pt/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mahjong.chingru.com/nl/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mahjong.chingru.com/id/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mahjong.chingru.com/vi/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/mudazumo"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mahjong.chingru.com/zh_cn/mudazumo</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahjong.chingru.com/fr/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahjong.chingru.com/de/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahjong.chingru.com/es/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mahjong.chingru.com/pt/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mahjong.chingru.com/nl/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mahjong.chingru.com/id/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mahjong.chingru.com/vi/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/mudazumo"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mahjong.chingru.com/ko/mudazumo</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahjong.chingru.com/fr/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahjong.chingru.com/de/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahjong.chingru.com/es/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mahjong.chingru.com/pt/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mahjong.chingru.com/nl/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mahjong.chingru.com/id/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mahjong.chingru.com/vi/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/mudazumo"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mahjong.chingru.com/fr/mudazumo</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahjong.chingru.com/fr/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahjong.chingru.com/de/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahjong.chingru.com/es/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mahjong.chingru.com/pt/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mahjong.chingru.com/nl/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mahjong.chingru.com/id/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mahjong.chingru.com/vi/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/mudazumo"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mahjong.chingru.com/de/mudazumo</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahjong.chingru.com/fr/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahjong.chingru.com/de/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahjong.chingru.com/es/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mahjong.chingru.com/pt/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mahjong.chingru.com/nl/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mahjong.chingru.com/id/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mahjong.chingru.com/vi/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/mudazumo"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mahjong.chingru.com/es/mudazumo</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahjong.chingru.com/fr/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahjong.chingru.com/de/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahjong.chingru.com/es/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mahjong.chingru.com/pt/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mahjong.chingru.com/nl/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mahjong.chingru.com/id/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mahjong.chingru.com/vi/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/mudazumo"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mahjong.chingru.com/pt/mudazumo</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahjong.chingru.com/fr/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahjong.chingru.com/de/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahjong.chingru.com/es/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mahjong.chingru.com/pt/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mahjong.chingru.com/nl/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mahjong.chingru.com/id/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mahjong.chingru.com/vi/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/mudazumo"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mahjong.chingru.com/nl/mudazumo</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahjong.chingru.com/fr/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahjong.chingru.com/de/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahjong.chingru.com/es/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mahjong.chingru.com/pt/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mahjong.chingru.com/nl/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mahjong.chingru.com/id/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mahjong.chingru.com/vi/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/mudazumo"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mahjong.chingru.com/id/mudazumo</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahjong.chingru.com/fr/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahjong.chingru.com/de/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahjong.chingru.com/es/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mahjong.chingru.com/pt/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mahjong.chingru.com/nl/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mahjong.chingru.com/id/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mahjong.chingru.com/vi/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/mudazumo"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mahjong.chingru.com/vi/mudazumo</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahjong.chingru.com/fr/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahjong.chingru.com/de/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahjong.chingru.com/es/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mahjong.chingru.com/pt/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mahjong.chingru.com/nl/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mahjong.chingru.com/id/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mahjong.chingru.com/vi/mudazumo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/mudazumo"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>

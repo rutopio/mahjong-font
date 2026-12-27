@@ -60,6 +60,7 @@
     "imageCopyFailed": "Não foi possível copiar a imagem",
     "navHome": "Editor",
     "navImageApi": "Image API",
+    "navMudazumo": "Mudazumo",
     "navAbout": "Sobre",
     "navMenu": "Menu de navegação",
     "copyTileImageUrl": "Copiar ligação da imagem",
@@ -69,7 +70,6 @@
     "tryAgain": "Tentar novamente",
     "loading": "A carregar"
   },
-
   "about": {
     "title": "Sobre",
     "actionsLabel": "Ações da página Sobre",
@@ -87,13 +87,11 @@
     "fontLicense": "Fonte: SIL Open Font License 1.1",
     "codeLicense": "Código: MIT License"
   },
-
   "apiActions": {
     "label": "Ações da página API",
     "scrollToTop": "Voltar ao topo",
     "currentUrl": "URL atual"
   },
-
   "share": {
     "share": "Partilhar",
     "copyLink": "Copiar ligação",
@@ -105,7 +103,6 @@
     "shareDescription": "Escolha como partilhar ou copie a ligação.",
     "copied": "Copiado"
   },
-
   "tilePicker": {
     "usedUp": "as quatro já estão em uso",
     "title": "Selecionar peças para introduzir",
@@ -124,7 +121,6 @@
     "removeLastShort": "Apagar",
     "newLine": "Nova linha"
   },
-
   "groups": {
     "one_han": "1 Han",
     "two_han": "2 Han",
@@ -133,7 +129,6 @@
     "yakuman": "Yakuman",
     "others": "Outros"
   },
-
   "yaku": {
     "one_han": {
       "tanyao": "Tanyao (Tudo simples)",
@@ -176,7 +171,6 @@
       "dice": "Dados"
     }
   },
-
   "imgApi": {
     "title": "Image API",
     "intro": "Adicione uma cadeia de peças no caminho do URL para obter uma imagem incorporável (SVG por predefinição; use `format` para PNG ou JPG). O caminho é obrigatório; `theme`, `color`, `size` e `format` utilizam os valores predefinidos quando omitidos.",
@@ -215,7 +209,6 @@
     "copied": "Ligação copiada",
     "copyFailed": "Falha ao copiar"
   },
-
   "notation": {
     "tileName": "Tipo",
     "notation": "Notação",
@@ -248,7 +241,6 @@
     "big-gap-examples": "Espaço longo",
     "dice-examples": "Dados"
   },
-
   "players": {
     "label": "Número de jogadores",
     "four": "4J",
@@ -365,6 +357,49 @@
       "aka_dora": "Aka-dora",
       "ura_dora": "Ura-dora",
       "kita": "Dora do norte"
+    }
+  },
+  "mudazumo": {
+    "title": "As mãos mais absurdas de Mudazumo Naki Kaikaku",
+    "actionsLabel": "Ações da página de mãos",
+    "intro": "No mangá Mudazumo Naki Kaikaku (The Legend of Koizumi), líderes mundiais decidem o destino do planeta no mahjong. Esta página reúne as mãos vencedoras com nome próprio e seus pontos.",
+    "tilesNote": "A maioria das fontes informa só os yaku, a espera ou os pontos, não cada peça. As mãos marcadas como “Exemplo” foram reconstruídas com essas pistas e podem diferir dos desenhos.",
+    "recorded": "Peças documentadas",
+    "reconstructed": "Exemplo",
+    "open": "Abrir na calculadora",
+    "groups": {
+      "impossible": "Mãos impossíveis",
+      "yakuman": "Yakuman",
+      "signature": "Mãos marcantes"
+    },
+    "sourcesHeading": "Fontes",
+    "disclaimer": "Página de fãs não oficial. O mangá é uma sátira fictícia, sem ligação com as pessoas reais citadas.",
+    "notes": {
+      "genesis": "As 18 peças foram raspadas até ficarem brancas, e quatro dragões vermelhos indicam os dora. Os pontos são os do mangá; a calculadora soma os pagamentos de um tsumo e chega a outro total.",
+      "yggdrasil": "Só dragões verdes multiplicados. A divisão aqui é um exemplo.",
+      "nirvana": "As 14 peças são 1 pin. O mangá conta um yakuman triplo, o golpe que derrota Mao.",
+      "hatsuHatsu": "Um jogo tem só quatro dragões verdes. Esta mão usa seis.",
+      "finalRisingSun": "Com os dragões brancos e os 9 sou presos em kan, ele raspa um dragão branco e até fabrica um 9 sou para vencer.",
+      "emeraldGreen": "Do OVA: os quatro 4 sou estão no kan fechado do rival, então ele lixa um 5 sou para criar o quinto.",
+      "risingSun": "O 1 pin é o sol do Japão. Os dragões brancos que faltam muitas vezes vêm de outras peças raspadas.",
+      "balticFleet": "Cada kan traz mais dora. Sem limite de pontos, passa de 1,5 quatrilhão.",
+      "trinity": "Os três dragões representam o Pai, o Filho e o Espírito Santo. Vence com a peça de reposição após um kan aberto.",
+      "logos": "A peça descartada era a mais barata. A outra traria também os três grandes dragões.",
+      "thousandWinds": "Os quatro ventos estão abertos e resta uma peça. O jogador termina igualmente nu.",
+      "ringOfNibelung": "Cada kan tem o nome de uma ópera do Anel e tira dos rivais as peças que esperam.",
+      "gungnir": "Yakuman duplo do dealer. Pela regra de responsabilidade, dois jogadores dividem o pagamento.",
+      "powerOfDreams": "A “grande floresta de bambu” não é um yaku nesta partida; os ura dora a tornam um yakuman contado.",
+      "yaltaOne": "Churchill, Roosevelt e Stalin vencem com o mesmo descarte. As fontes não dizem quem tem qual mão.",
+      "halo": "Ele desfaz a própria trinca para atrair os ventos e depois os chama um a um.",
+      "electrigger": "As bobinas de Tesla nos braços mandam o rival a outra dimensão enquanto ele vence.",
+      "balkenkreuzOne": "Metade de um fogo cruzado: Rudel vence com o mesmo descarte e a mão seguinte.",
+      "designerChildren": "Sua obsessão por gêmeos: sete pares de um só naipe.",
+      "threeStrikes": "Trincas de 3 nos três naipes são três strikes, lembrança do beisebol.",
+      "patriot": "Os jogadores dos dois lados são aliados e lhe dão três chamadas.",
+      "unionJack": "As trincas de 4 em três naipes são as três cores da bandeira.",
+      "pleiades": "Ele vira a mesa quando as peças são ruins e fica mais forte a cada falta.",
+      "tomahawk": "Uma peça raspada como dragão branco vai parar na mão do rival, que a descarta na hora.",
+      "cutieBlossom": "O único yaku com “flor” no nome: dizem que só ídolos podem vencer com ele."
     }
   }
 }

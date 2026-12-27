@@ -60,6 +60,7 @@
     "imageCopyFailed": "Afbeelding kan niet worden gekopieerd",
     "navHome": "Editor",
     "navImageApi": "Image API",
+    "navMudazumo": "Mudazumo",
     "navAbout": "Over",
     "navMenu": "Navigatiemenu",
     "copyTileImageUrl": "Afbeeldingslink kopiëren",
@@ -69,7 +70,6 @@
     "tryAgain": "Opnieuw proberen",
     "loading": "Laden"
   },
-
   "about": {
     "title": "Over",
     "actionsLabel": "Acties op de Over-pagina",
@@ -87,13 +87,11 @@
     "fontLicense": "Lettertype: SIL Open Font License 1.1",
     "codeLicense": "Code: MIT License"
   },
-
   "apiActions": {
     "label": "API-pagina-acties",
     "scrollToTop": "Naar boven",
     "currentUrl": "Huidige URL"
   },
-
   "share": {
     "share": "Delen",
     "copyLink": "Link kopiëren",
@@ -105,7 +103,6 @@
     "shareDescription": "Kies een manier om te delen of kopieer de link.",
     "copied": "Gekopieerd"
   },
-
   "tilePicker": {
     "usedUp": "alle vier gebruikt",
     "title": "Stenen selecteren om in te voeren",
@@ -124,7 +121,6 @@
     "removeLastShort": "Wissen",
     "newLine": "Nieuwe regel"
   },
-
   "groups": {
     "one_han": "1 Han",
     "two_han": "2 Han",
@@ -133,7 +129,6 @@
     "yakuman": "Yakuman",
     "others": "Overig"
   },
-
   "yaku": {
     "one_han": {
       "tanyao": "Tanyao (Alleen eenvoudige stenen)",
@@ -176,7 +171,6 @@
       "dice": "Dobbelstenen"
     }
   },
-
   "imgApi": {
     "title": "Image API",
     "intro": "Voeg een steennotatie toe aan het URL-pad om een insluitbare afbeelding te krijgen (standaard SVG; gebruik `format` voor PNG of JPG). Het pad is verplicht; `theme`, `color`, `size` en `format` gebruiken standaardwaarden wanneer weggelaten.",
@@ -215,7 +209,6 @@
     "copied": "Link gekopieerd",
     "copyFailed": "Kopiëren mislukt"
   },
-
   "notation": {
     "tileName": "Type",
     "notation": "Notatie",
@@ -248,7 +241,6 @@
     "big-gap-examples": "Grote ruimte",
     "dice-examples": "Dobbelstenen"
   },
-
   "players": {
     "label": "Aantal spelers",
     "four": "4P",
@@ -365,6 +357,49 @@
       "aka_dora": "Aka-dora",
       "ura_dora": "Ura-dora",
       "kita": "Noord-dora"
+    }
+  },
+  "mudazumo": {
+    "title": "De bizarste handen uit Mudazumo Naki Kaikaku",
+    "actionsLabel": "Acties op de handenpagina",
+    "intro": "In de manga Mudazumo Naki Kaikaku (The Legend of Koizumi) beslissen wereldleiders met mahjong over het lot van de aarde. Hier staan de winnende handen met een eigen naam en hun punten.",
+    "tilesNote": "De meeste bronnen noemen alleen de yaku, de wacht of de punten, niet elke steen. Handen met ‘Voorbeeld’ zijn daaruit gereconstrueerd en kunnen afwijken van de tekeningen.",
+    "recorded": "Stenen bekend",
+    "reconstructed": "Voorbeeld",
+    "open": "Openen in de rekenmachine",
+    "groups": {
+      "impossible": "Onmogelijke handen",
+      "yakuman": "Yakuman",
+      "signature": "Kenmerkende handen"
+    },
+    "sourcesHeading": "Bronnen",
+    "disclaimer": "Een onofficiële fanpagina. De manga is fictieve satire en staat los van de echte personen die erin voorkomen.",
+    "notes": {
+      "genesis": "Alle 18 stenen zijn blanco geschraapt en vier rode draken wijzen de dora aan. De punten komen uit de manga; de rekenmachine telt de betalingen bij tsumo en komt op een ander totaal.",
+      "yggdrasil": "Alleen vermenigvuldigde groene draken. De verdeling is hier een voorbeeld.",
+      "nirvana": "Alle 14 stenen zijn de 1 pin. De manga telt een driedubbele yakuman, de klap die Mao verslaat.",
+      "hatsuHatsu": "Een spel heeft maar vier groene draken. Deze hand gebruikt er zes.",
+      "finalRisingSun": "De witte draken en 9 sou zitten vast in kans, dus schraapt hij een witte draak en maakt hij zelfs een 9 sou om te winnen.",
+      "emeraldGreen": "Uit de OVA: alle vier 4 sou liggen in de gesloten kan van de tegenstander, dus schaaft hij een 5 sou tot een vijfde.",
+      "risingSun": "De 1 pin is de Japanse zon. Ontbrekende witte draken ontstaan vaak door andere stenen kaal te schrapen.",
+      "balticFleet": "Elke kan levert meer dora op. Zonder puntenlimiet komt het boven 1,5 biljard uit.",
+      "trinity": "De drie draken staan voor de Vader, de Zoon en de Heilige Geest. Gewonnen op de vervangende steen na een open kan.",
+      "logos": "De weggegooide steen was de goedkope. De andere had ook de grote drie draken opgeleverd.",
+      "thousandWinds": "Alle vier winden zijn geroepen en er blijft één steen over. De speler eindigt net zo naakt.",
+      "ringOfNibelung": "Elke kan heet naar een opera uit de Ring en pakt de wachtstenen van de tegenstanders af.",
+      "gungnir": "Dubbele yakuman van de deler. Door de aansprakelijkheidsregel delen twee spelers de betaling.",
+      "powerOfDreams": "Het ‘grote bamboebos’ telt hier niet als yaku; ura-dora maken er een getelde yakuman van.",
+      "yaltaOne": "Churchill, Roosevelt en Stalin winnen op dezelfde steen. De bronnen zeggen niet wie welke hand heeft.",
+      "halo": "Hij breekt zijn eigen drietal om de winden uit te lokken en roept ze dan één voor één.",
+      "electrigger": "De teslaspoelen op zijn armen sturen de tegenstander naar een andere dimensie terwijl hij wint.",
+      "balkenkreuzOne": "De helft van een kruisvuur: Rudel wint op dezelfde steen met de volgende hand.",
+      "designerChildren": "Zijn obsessie met tweelingen: zeven paren van één soort.",
+      "threeStrikes": "Drieën in alle drie de soorten zijn drie slag, uit zijn honkbalherinneringen.",
+      "patriot": "Links en rechts zitten bondgenoten die hem drie stenen toespelen.",
+      "unionJack": "Drietallen van 4 in drie soorten staan voor de drie kleuren van de vlag.",
+      "pleiades": "Bij slechte stenen gooit hij de tafel om, en elke fout maakt hem sterker.",
+      "tomahawk": "Een tot witte draak geschraapte steen belandt bij de tegenstander, die hem meteen weggooit.",
+      "cutieBlossom": "De enige yaku met ‘bloem’ in de naam; alleen idolen zouden ermee kunnen winnen."
     }
   }
 }

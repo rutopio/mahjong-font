@@ -8,7 +8,7 @@ import { expandMahjongNotation } from "./lib/mahjong-notation";
 import { loadTilesData } from "./lib/tiles-data";
 import { decodeFromQuery, encodeToQuery } from "./lib/url-state";
 
-const PAGES: Page[] = ["home", "api", "about"];
+const PAGES: Page[] = ["home", "api", "about", "mudazumo"];
 
 export const routes = LANGS.flatMap((lang) =>
   PAGES.map((page) => ({

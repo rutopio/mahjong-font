@@ -60,6 +60,7 @@
     "imageCopyFailed": "이미지를 복사할 수 없습니다",
     "navHome": "제작",
     "navImageApi": "Image API",
+    "navMudazumo": "무다즈모",
     "navAbout": "소개",
     "navMenu": "내비게이션 메뉴",
     "copyTileImageUrl": "이미지 링크 복사",
@@ -69,7 +70,6 @@
     "tryAgain": "다시 시도",
     "loading": "로딩 중"
   },
-
   "about": {
     "title": "소개",
     "actionsLabel": "소개 페이지 작업",
@@ -87,13 +87,11 @@
     "fontLicense": "폰트: SIL Open Font License 1.1",
     "codeLicense": "코드: MIT License"
   },
-
   "apiActions": {
     "label": "API 페이지 작업",
     "scrollToTop": "맨 위로 이동",
     "currentUrl": "현재 URL"
   },
-
   "share": {
     "share": "공유",
     "copyLink": "링크 복사",
@@ -105,7 +103,6 @@
     "shareDescription": "공유 방법을 선택하거나 링크를 복사하세요.",
     "copied": "복사됨"
   },
-
   "tilePicker": {
     "usedUp": "4장 모두 사용됨",
     "title": "패를 선택하여 입력",
@@ -124,7 +121,6 @@
     "removeLastShort": "하나 삭제",
     "newLine": "줄바꿈"
   },
-
   "groups": {
     "one_han": "1판",
     "two_han": "2판",
@@ -133,7 +129,6 @@
     "yakuman": "역만",
     "others": "기타"
   },
-
   "yaku": {
     "one_han": {
       "tanyao": "단요구(断么九)",
@@ -176,7 +171,6 @@
       "dice": "주사위"
     }
   },
-
   "imgApi": {
     "title": "Image API",
     "intro": "패보를 URL 경로에 넣으면 바로 삽입할 수 있는 이미지를 얻을 수 있습니다 (기본은 SVG, `format`으로 PNG 또는 JPG 지정 가능). 패보 경로는 필수이며, `theme`·`color`·`size`·`format`을 생략하면 기본값이 적용됩니다.",
@@ -215,7 +209,6 @@
     "copied": "링크가 복사되었습니다",
     "copyFailed": "복사에 실패했습니다"
   },
-
   "notation": {
     "tileName": "종류",
     "notation": "표기법",
@@ -248,7 +241,6 @@
     "big-gap-examples": "큰 간격",
     "dice-examples": "주사위"
   },
-
   "players": {
     "label": "대국 인원",
     "four": "4인",
@@ -365,6 +357,49 @@
       "aka_dora": "적도라",
       "ura_dora": "뒷도라",
       "kita": "북 도라"
+    }
+  },
+  "mudazumo": {
+    "title": "무다즈모 없는 개혁의 기상천외한 패보",
+    "actionsLabel": "패보 페이지 동작",
+    "intro": "만화 《무다즈모 없는 개혁》에서는 각국 정상이 마작으로 세계의 운명을 정합니다. 작중에서 이름이 붙은 화료와 점수를 모았습니다.",
+    "tilesNote": "대부분의 자료에는 역, 대기, 점수만 있고 패가 한 장씩 적혀 있지 않습니다. ‘예시’ 표시가 있는 패는 그 단서로 다시 짠 것이라 만화 그림과 다를 수 있습니다.",
+    "recorded": "패 기록 있음",
+    "reconstructed": "예시",
+    "open": "계산기로 열기",
+    "groups": {
+      "impossible": "있을 수 없는 패",
+      "yakuman": "역만",
+      "signature": "대표 기술"
+    },
+    "sourcesHeading": "참고 자료",
+    "disclaimer": "팬이 정리한 비공식 페이지입니다. 만화는 허구의 풍자 작품이며 실존 인물과 관계가 없습니다.",
+    "notes": {
+      "genesis": "18장을 모두 깎아 백으로 만들고, 도라 표시패도 중 4장입니다. 점수는 작중 수치이며, 계산기는 쯔모 지불로 계산해 합계가 다릅니다.",
+      "yggdrasil": "증식시킨 발로만 된 손입니다. 후로 형태는 예시입니다.",
+      "nirvana": "14장 모두 1통입니다. 작중에서는 트리플 역만으로, 마오쩌둥을 쓰러뜨린 일격입니다.",
+      "hatsuHatsu": "발은 4장뿐인데 이 손은 6장을 씁니다.",
+      "finalRisingSun": "백과 9삭이 상대의 깡으로 막히자 백을 깎아 내고 9삭까지 만들어 화료합니다.",
+      "emeraldGreen": "OVA의 장면입니다. 4삭 4장이 모두 상대의 안깡에 있어 5삭을 깎아 다섯 번째를 만듭니다.",
+      "risingSun": "1통은 일장기의 해입니다. 모자란 백은 다른 패를 깎아 만들기도 합니다.",
+      "balticFleet": "깡을 할 때마다 도라가 늘어납니다. 점수 상한이 없어 1500조 점을 넘습니다.",
+      "trinity": "삼원패를 성부, 성자, 성령에 빗댄 손입니다. 대명깡 뒤 영상패로 화료합니다.",
+      "logos": "상대가 버린 패는 싼 쪽이었습니다. 비싼 쪽이면 대삼원도 붙습니다.",
+      "thousandWinds": "바람패 네 종류를 모두 울고 한 장만 남습니다. 본인도 옷을 모두 벗습니다.",
+      "ringOfNibelung": "네 번의 깡에 《니벨룽의 반지》 각 작품의 이름이 붙고, 상대의 대기패도 막습니다.",
+      "gungnir": "친의 더블 역만입니다. 책임 지불 규칙으로 두 사람이 절반씩 냅니다.",
+      "powerOfDreams": "이 대국에서 대죽림은 역이 아니며, 뒷도라 덕분에 헤아림 역만이 됩니다.",
+      "yaltaOne": "처칠, 루스벨트, 스탈린이 같은 패로 동시에 화료합니다. 누가 어느 손인지는 자료에 없습니다.",
+      "halo": "자신의 안커를 일부러 깨 바람패를 유인하고 차례로 웁니다.",
+      "electrigger": "두 팔의 테슬라 코일로 상대를 다른 차원에 보내고 화료합니다.",
+      "balkenkreuzOne": "십자포화의 한쪽입니다. 루델이 다음 손으로 같은 패에 화료합니다.",
+      "designerChildren": "쌍둥이에 대한 집착이 드러난, 한 종류만의 치또이쯔입니다.",
+      "threeStrikes": "세 종류의 3이 모인 삼진. 야구의 추억에서 나온 손입니다.",
+      "patriot": "양옆이 모두 아군이라 일부러 패를 내어 세 번 울게 합니다.",
+      "unionJack": "세 종류의 4 커쯔를 영국 국기의 세 가지 색에 빗댔습니다.",
+      "pleiades": "패가 나쁘면 탁자를 뒤엎습니다. 촌보를 할수록 강해집니다.",
+      "tomahawk": "깎아서 만든 백을 상대 손에 바꿔 넣어 곧바로 버리게 합니다.",
+      "cutieBlossom": "이름에 ‘꽃’이 들어가는 유일한 역이라 아이돌만 화료할 수 있다고 합니다."
     }
   }
 }

@@ -60,6 +60,7 @@
     "imageCopyFailed": "無法複製圖片",
     "navHome": "製作",
     "navImageApi": "Image API",
+    "navMudazumo": "小泉傳說",
     "navAbout": "關於",
     "navMenu": "導覽選單",
     "copyTileImageUrl": "複製圖片連結",
@@ -69,7 +70,6 @@
     "tryAgain": "重試",
     "loading": "載入中"
   },
-
   "about": {
     "title": "關於",
     "actionsLabel": "關於頁面操作",
@@ -87,13 +87,11 @@
     "fontLicense": "字型：SIL Open Font License 1.1",
     "codeLicense": "程式碼：MIT License"
   },
-
   "apiActions": {
     "label": "API 頁面操作",
     "scrollToTop": "回到頂端",
     "currentUrl": "目前網址"
   },
-
   "share": {
     "share": "分享",
     "copyLink": "複製連結",
@@ -105,7 +103,6 @@
     "shareDescription": "選擇分享方式，或複製連結。",
     "copied": "已複製"
   },
-
   "tilePicker": {
     "usedUp": "4 張都已用完",
     "title": "點選牌面輸入",
@@ -124,7 +121,6 @@
     "removeLastShort": "移除一張",
     "newLine": "換行"
   },
-
   "groups": {
     "one_han": "一飜",
     "two_han": "二飜",
@@ -133,7 +129,6 @@
     "yakuman": "役満",
     "others": "其他"
   },
-
   "yaku": {
     "one_han": {
       "tanyao": "断么九",
@@ -176,7 +171,6 @@
       "dice": "骰子"
     }
   },
-
   "imgApi": {
     "title": "Image API",
     "intro": "把牌譜放進網址路徑就能得到可直接內嵌的圖片（預設 SVG，亦可用 `format` 要求 PNG 或 JPG）。牌譜路徑為必填；`theme`、`color`、`size`、`format` 省略時會套用預設值。",
@@ -215,7 +209,6 @@
     "copied": "已複製連結",
     "copyFailed": "複製失敗"
   },
-
   "notation": {
     "tileName": "種類",
     "notation": "表記方法",
@@ -248,7 +241,6 @@
     "big-gap-examples": "使用大間隔",
     "dice-examples": "骰子"
   },
-
   "players": {
     "label": "對局人數",
     "four": "四人",
@@ -365,6 +357,49 @@
       "aka_dora": "赤寶牌",
       "ura_dora": "裏寶牌",
       "kita": "拔北"
+    }
+  },
+  "mudazumo": {
+    "title": "小泉麻將傳說的奇葩牌譜",
+    "actionsLabel": "牌譜頁面操作",
+    "intro": "漫畫《ムダヅモ無き改革》裡，各國首腦用麻將決定世界命運。這裡收集了劇中有名字的和了形，以及它們的點數。",
+    "tilesNote": "多數資料只記載役種、待牌或點數，沒有逐張列出手牌。標示「示意」的牌姿，是依這些線索重新排出來的，不一定和漫畫畫面相同。",
+    "recorded": "牌面有記載",
+    "reconstructed": "示意",
+    "open": "用計算機開啟",
+    "groups": {
+      "impossible": "不可能的牌",
+      "yakuman": "役滿",
+      "signature": "招牌手牌"
+    },
+    "sourcesHeading": "資料來源",
+    "disclaimer": "這是愛好者整理的非官方頁面。漫畫是虛構的諷刺作品，與真實人物無關。",
+    "notes": {
+      "genesis": "18 張牌全部削成白，連寶牌表示牌都是四張中。點數是漫畫裡的數字，計算機依自摸支付計算，總點數會不同。",
+      "yggdrasil": "整副牌都是增殖出來的發。這裡的副露方式是示意。",
+      "nirvana": "14 張牌全是一筒。漫畫裡算三倍役滿，給了毛沢東致命一擊。",
+      "hatsuHatsu": "一副牌只有四張發，這手卻用了六張。",
+      "finalRisingSun": "白和九索都被對手槓光，於是自己削出白，再造出九索來和牌。",
+      "emeraldGreen": "OVA 版的橋段：四張四索已被對手暗槓，便把五索削成第五張四索。",
+      "risingSun": "一筒就是日之丸。缺少的白，常常是用指力把別的牌削出來的。",
+      "balticFleet": "每開一次槓，寶牌就跟著增加。採用沒有上限的青天井，點數超過一千五百兆。",
+      "trinity": "把三元牌比作聖父、聖子、聖靈。大明槓後用嶺上牌和了。",
+      "logos": "對手打出的是低目。如果是高目，還會加上大三元。",
+      "thousandWinds": "四組風牌全部副露，手裡只剩一張牌，人也脫到一件不剩。",
+      "ringOfNibelung": "四次槓各以《尼伯龍根的指環》的一部歌劇命名，順便封死對手的待牌。",
+      "gungnir": "親家的雙倍役滿。因為適用包牌，由放銃者和包牌者平分支付。",
+      "powerOfDreams": "這場牌局不承認大竹林這個役，靠裏寶牌才湊到累計役滿。",
+      "yaltaOne": "邱吉爾、羅斯福、史達林同時和同一張牌。資料沒有寫明誰拿哪一手。",
+      "halo": "故意拆掉自己的暗刻，引誘對手打出風牌，再一路碰成大四喜。",
+      "electrigger": "靠雙臂上的特斯拉線圈，把對手送到異次元後和牌。",
+      "balkenkreuzOne": "和下一手的魯德爾同時和了同一張牌，組成十字砲火。",
+      "designerChildren": "執著於雙胞胎，連手牌也只收同一種花色的對子。",
+      "threeStrikes": "三種花色各一組三，三個三振，出自他的棒球回憶。",
+      "patriot": "左右兩家都是自己人，專門打牌給他副露三次。",
+      "unionJack": "三種花色的四，代表英國國旗的三種顏色。",
+      "pleiades": "手牌不好就翻桌。每犯規一次，牌運反而越強。",
+      "tomahawk": "先把牌削成白，再偷換到對手手上，讓對方一發放銃。",
+      "cutieBlossom": "嶺上開花是唯一帶有「花」字的役，據說只有偶像才能和。"
     }
   }
 }

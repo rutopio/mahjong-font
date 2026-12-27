@@ -13,6 +13,7 @@ import { Route as Char123LocaleChar125RouteRouteImport } from './routes/{-$local
 import { Route as Char123LocaleChar125IndexRouteImport } from './routes/{-$locale}/index'
 import { Route as Char123LocaleChar125AboutIndexRouteImport } from './routes/{-$locale}/about/index'
 import { Route as Char123LocaleChar125ApiIndexRouteImport } from './routes/{-$locale}/api/index'
+import { Route as Char123LocaleChar125MudazumoIndexRouteImport } from './routes/{-$locale}/mudazumo/index'
 
 const Char123LocaleChar125RouteRoute =
   Char123LocaleChar125RouteRouteImport.update({
@@ -38,17 +39,25 @@ const Char123LocaleChar125ApiIndexRoute =
     path: '/api/',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
+const Char123LocaleChar125MudazumoIndexRoute =
+  Char123LocaleChar125MudazumoIndexRouteImport.update({
+    id: '/mudazumo/',
+    path: '/mudazumo/',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
   '/{-$locale}/about/': typeof Char123LocaleChar125AboutIndexRoute
   '/{-$locale}/api/': typeof Char123LocaleChar125ApiIndexRoute
+  '/{-$locale}/mudazumo/': typeof Char123LocaleChar125MudazumoIndexRoute
 }
 export interface FileRoutesByTo {
   '/{-$locale}': typeof Char123LocaleChar125IndexRoute
   '/{-$locale}/about': typeof Char123LocaleChar125AboutIndexRoute
   '/{-$locale}/api': typeof Char123LocaleChar125ApiIndexRoute
+  '/{-$locale}/mudazumo': typeof Char123LocaleChar125MudazumoIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -56,19 +65,29 @@ export interface FileRoutesById {
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
   '/{-$locale}/about/': typeof Char123LocaleChar125AboutIndexRoute
   '/{-$locale}/api/': typeof Char123LocaleChar125ApiIndexRoute
+  '/{-$locale}/mudazumo/': typeof Char123LocaleChar125MudazumoIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/{-$locale}' | '/{-$locale}/' | '/{-$locale}/about/' | '/{-$locale}/api/'
+    | '/{-$locale}'
+    | '/{-$locale}/'
+    | '/{-$locale}/about/'
+    | '/{-$locale}/api/'
+    | '/{-$locale}/mudazumo/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/{-$locale}' | '/{-$locale}/about' | '/{-$locale}/api'
+  to:
+    | '/{-$locale}'
+    | '/{-$locale}/about'
+    | '/{-$locale}/api'
+    | '/{-$locale}/mudazumo'
   id:
     | '__root__'
     | '/{-$locale}'
     | '/{-$locale}/'
     | '/{-$locale}/about/'
     | '/{-$locale}/api/'
+    | '/{-$locale}/mudazumo/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -105,6 +124,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LocaleChar125ApiIndexRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
+    '/{-$locale}/mudazumo/': {
+      id: '/{-$locale}/mudazumo/'
+      path: '/mudazumo'
+      fullPath: '/{-$locale}/mudazumo/'
+      preLoaderRoute: typeof Char123LocaleChar125MudazumoIndexRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
   }
 }
 
@@ -112,6 +138,7 @@ interface Char123LocaleChar125RouteRouteChildren {
   Char123LocaleChar125IndexRoute: typeof Char123LocaleChar125IndexRoute
   Char123LocaleChar125AboutIndexRoute: typeof Char123LocaleChar125AboutIndexRoute
   Char123LocaleChar125ApiIndexRoute: typeof Char123LocaleChar125ApiIndexRoute
+  Char123LocaleChar125MudazumoIndexRoute: typeof Char123LocaleChar125MudazumoIndexRoute
 }
 
 const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChildren =
@@ -119,6 +146,8 @@ const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChil
     Char123LocaleChar125IndexRoute: Char123LocaleChar125IndexRoute,
     Char123LocaleChar125AboutIndexRoute: Char123LocaleChar125AboutIndexRoute,
     Char123LocaleChar125ApiIndexRoute: Char123LocaleChar125ApiIndexRoute,
+    Char123LocaleChar125MudazumoIndexRoute:
+      Char123LocaleChar125MudazumoIndexRoute,
   }
 
 const Char123LocaleChar125RouteRouteWithChildren =

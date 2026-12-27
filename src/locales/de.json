@@ -60,6 +60,7 @@
     "imageCopyFailed": "Bild konnte nicht kopiert werden",
     "navHome": "Editor",
     "navImageApi": "Image API",
+    "navMudazumo": "Mudazumo",
     "navAbout": "Über",
     "navMenu": "Navigationsmenü",
     "copyTileImageUrl": "Bild-Link kopieren",
@@ -69,7 +70,6 @@
     "tryAgain": "Erneut versuchen",
     "loading": "Wird geladen"
   },
-
   "about": {
     "title": "Über",
     "actionsLabel": "Aktionen der Über-Seite",
@@ -87,13 +87,11 @@
     "fontLicense": "Schrift: SIL Open Font License 1.1",
     "codeLicense": "Code: MIT License"
   },
-
   "apiActions": {
     "label": "API-Seiten-Aktionen",
     "scrollToTop": "Nach oben",
     "currentUrl": "Aktuelle URL"
   },
-
   "share": {
     "share": "Teilen",
     "copyLink": "Link kopieren",
@@ -105,7 +103,6 @@
     "shareDescription": "Wähle eine Teilen-Methode oder kopiere den Link.",
     "copied": "Kopiert"
   },
-
   "tilePicker": {
     "usedUp": "alle vier verwendet",
     "title": "Steine auswählen",
@@ -124,7 +121,6 @@
     "removeLastShort": "Löschen",
     "newLine": "Neue Zeile"
   },
-
   "groups": {
     "one_han": "1 Han",
     "two_han": "2 Han",
@@ -133,7 +129,6 @@
     "yakuman": "Yakuman",
     "others": "Sonstige"
   },
-
   "yaku": {
     "one_han": {
       "tanyao": "Tanyao (Nur Grundziegel)",
@@ -176,7 +171,6 @@
       "dice": "Würfel"
     }
   },
-
   "imgApi": {
     "title": "Image API",
     "intro": "Füge eine Stein-Notation in den URL-Pfad ein, um ein einbettbares Bild zu erhalten (Standard: SVG; für PNG oder JPG verwende `format`). Der Pfad ist erforderlich; `theme`, `color`, `size` und `format` verwenden bei Auslassung Standardwerte.",
@@ -215,7 +209,6 @@
     "copied": "Link kopiert",
     "copyFailed": "Kopieren fehlgeschlagen"
   },
-
   "notation": {
     "tileName": "Typ",
     "notation": "Notation",
@@ -248,7 +241,6 @@
     "big-gap-examples": "Große Lücke",
     "dice-examples": "Würfel"
   },
-
   "players": {
     "label": "Spielerzahl",
     "four": "4P",
@@ -365,6 +357,49 @@
       "aka_dora": "Aka-Dora",
       "ura_dora": "Ura-Dora",
       "kita": "Nordziegel-Dora"
+    }
+  },
+  "mudazumo": {
+    "title": "Die verrücktesten Hände aus Mudazumo Naki Kaikaku",
+    "actionsLabel": "Aktionen der Händeseite",
+    "intro": "Im Manga Mudazumo Naki Kaikaku (The Legend of Koizumi) entscheiden Staatsoberhäupter beim Mahjong über das Schicksal der Welt. Hier sind die Gewinnhände mit eigenem Namen und ihre Punkte gesammelt.",
+    "tilesNote": "Die meisten Quellen nennen nur Yaku, Wartesteine oder Punkte, nicht jeden Stein. Mit „Beispiel“ markierte Hände wurden daraus rekonstruiert und können von den Zeichnungen abweichen.",
+    "recorded": "Steine belegt",
+    "reconstructed": "Beispiel",
+    "open": "Im Rechner öffnen",
+    "groups": {
+      "impossible": "Unmögliche Hände",
+      "yakuman": "Yakuman",
+      "signature": "Markenzeichen"
+    },
+    "sourcesHeading": "Quellen",
+    "disclaimer": "Eine inoffizielle Fanseite. Der Manga ist fiktive Satire und steht in keiner Verbindung zu den genannten realen Personen.",
+    "notes": {
+      "genesis": "Alle 18 Steine sind blank gekratzt, vier rote Drachen zeigen die Dora an. Die Punkte stammen aus dem Manga; der Rechner zählt die Zahlungen bei Tsumo und kommt auf eine andere Summe.",
+      "yggdrasil": "Nichts als vermehrte grüne Drachen. Die Aufteilung ist hier nur ein Beispiel.",
+      "nirvana": "Alle 14 Steine sind die 1 Pin. Im Manga ein dreifacher Yakuman, der Mao besiegt.",
+      "hatsuHatsu": "Ein Satz hat nur vier grüne Drachen. Diese Hand nutzt sechs.",
+      "finalRisingSun": "Weiße Drachen und 9 Sou sind in Kans gesperrt. Also kratzt er einen weißen Drachen frei und baut sogar eine 9 Sou zum Gewinnen.",
+      "emeraldGreen": "Aus der OVA: Alle vier 4 Sou liegen im verdeckten Kan des Gegners, also schabt er eine 5 Sou zur fünften.",
+      "risingSun": "Die 1 Pin ist die japanische Sonne. Fehlende weiße Drachen entstehen oft durch Abkratzen anderer Steine.",
+      "balticFleet": "Jeder Kan bringt weitere Dora. Ohne Punktegrenze sind es über 1,5 Billiarden.",
+      "trinity": "Die drei Drachen stehen für Vater, Sohn und Heiligen Geist. Gewonnen mit dem Ersatzstein nach einem offenen Kan.",
+      "logos": "Abgelegt wurde der billigere Stein. Der andere hätte noch die großen drei Drachen gebracht.",
+      "thousandWinds": "Alle vier Winde sind gerufen, ein Stein bleibt übrig. Der Spieler steht am Ende genauso nackt da.",
+      "ringOfNibelung": "Jeder Kan trägt den Namen einer Oper aus dem Ring und nimmt den Gegnern ihre Wartesteine.",
+      "gungnir": "Doppelter Yakuman des Gebers. Wegen der Haftungsregel teilen sich zwei Spieler die Zahlung.",
+      "powerOfDreams": "Der „große Bambuswald“ zählt hier nicht als Yaku; erst Ura-Dora machen einen gezählten Yakuman daraus.",
+      "yaltaOne": "Churchill, Roosevelt und Stalin gewinnen mit demselben Stein. Wer welche Hand hält, sagen die Quellen nicht.",
+      "halo": "Er bricht seinen eigenen Drilling auf, lockt so die Winde hervor und ruft sie nacheinander.",
+      "electrigger": "Die Teslaspulen an seinen Armen schicken den Gegner in eine andere Dimension, während er gewinnt.",
+      "balkenkreuzOne": "Eine Hälfte des Kreuzfeuers: Rudel gewinnt mit der nächsten Hand auf denselben Stein.",
+      "designerChildren": "Seine Besessenheit von Zwillingen als sieben Paare einer Farbe.",
+      "threeStrikes": "Dreien in allen drei Farben ergeben drei Strikes, aus seinen Baseball-Erinnerungen.",
+      "patriot": "Links und rechts sitzen Verbündete, die ihm drei Rufe zuspielen.",
+      "unionJack": "Drillinge der 4 in drei Farben stehen für die drei Farben der Flagge.",
+      "pleiades": "Bei schlechten Steinen kippt er den Tisch um und wird mit jedem Foul stärker.",
+      "tomahawk": "Ein zum weißen Drachen geschabter Stein landet beim Gegner, der ihn sofort abwirft.",
+      "cutieBlossom": "Das einzige Yaku mit „Blume“ im Namen; nur Idole sollen damit gewinnen können."
     }
   }
 }

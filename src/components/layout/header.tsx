@@ -69,10 +69,13 @@ export function Header() {
   const isHome = currentPage === "/";
   const isApi = currentPage === "/api";
   const isAbout = currentPage === "/about";
+  const isMudazumo = currentPage === "/mudazumo";
   const isNarrowViewport = useIsNarrowViewport();
   // The generator has buttons of its own in its place.
   const pageTitle =
-    (isApi && t("ui.navImageApi")) || (isAbout && t("ui.navAbout"));
+    (isApi && t("ui.navImageApi")) ||
+    (isAbout && t("ui.navAbout")) ||
+    (isMudazumo && t("ui.navMudazumo"));
 
   const handleLanguageChange = async (value: string) => {
     // Keep the current page on screen until its translation is ready; if the
@@ -130,6 +133,12 @@ export function Header() {
                 label: t("ui.navImageApi"),
                 href: withLocale("/api", language),
                 active: isApi,
+              },
+              {
+                id: "mudazumo",
+                label: t("ui.navMudazumo"),
+                href: withLocale("/mudazumo", language),
+                active: isMudazumo,
               },
               {
                 id: "about",
@@ -228,7 +237,9 @@ export function Header() {
                     aria-label={GITHUB_LABEL[language]}
                     className={cn(
                       buttonVariants({ variant: "ghost", size: "icon" }),
-                      textActionClass
+                      textActionClass,
+                      // No room beside the other pages; About links there too.
+                      "max-lg:hidden"
                     )}
                   >
                     {item.label}
@@ -244,7 +255,7 @@ export function Header() {
                   className={cn(
                     props.className,
                     // Translucent, so the sliding highlight still shows on the current page.
-                    "md:not-short:aria-[current=page]:bg-foreground/6 md:not-short:h-9 md:not-short:px-3 md:not-short:text-base"
+                    "md:not-short:aria-[current=page]:bg-foreground/6 md:not-short:h-9 md:not-short:px-3 md:not-short:text-base md:short:max-[52rem]:px-2!"
                   )}
                 >
                   {props.children}

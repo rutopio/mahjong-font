@@ -13,7 +13,7 @@ export type Lang =
   | "nl"
   | "id"
   | "vi";
-export type Page = "home" | "api" | "about";
+export type Page = "home" | "api" | "about" | "mudazumo";
 
 export interface RouteMeta {
   lang: Lang;
@@ -44,6 +44,11 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
       description:
         "Mahjong Font は、牌譜の文字列からカラーまたは白黒の麻雀牌図を作成できるツールです。",
     },
+    mudazumo: {
+      title: "ムダヅモ無き改革の珍牌譜 | 麻雀牌図作成ツール",
+      description:
+        "漫画『ムダヅモ無き改革』の珍しい牌譜を、牌図・役・点数付きで紹介。点数計算機でも開けます。",
+    },
   },
   en: {
     home: {
@@ -61,6 +66,12 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
       description:
         "Mahjong Font creates color and monochrome mahjong tile diagrams from notation strings.",
     },
+    mudazumo: {
+      title:
+        "The outlandish hands of Mudazumo Naki Kaikaku | Mahjong Tile Image Generator",
+      description:
+        "The most outlandish hands of the manga Mudazumo Naki Kaikaku, with tiles, yaku and points, ready to open in the calculator.",
+    },
   },
   "zh-TW": {
     home: {
@@ -77,6 +88,11 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
       title: "關於 | 麻將牌圖產生器",
       description: "Mahjong Font 能用牌譜文字製作彩色或黑白麻將牌圖。",
     },
+    mudazumo: {
+      title: "小泉麻將傳說的奇葩牌譜 | 麻將牌圖產生器",
+      description:
+        "收集漫畫《ムダヅモ無き改革》的奇葩牌譜，附牌圖、役種與點數，並可用計算機開啟。",
+    },
   },
   "zh-CN": {
     home: {
@@ -92,6 +108,11 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
     about: {
       title: "关于 | 麻将牌图生成器",
       description: "Mahjong Font 能用牌谱文字制作彩色或黑白麻将牌图。",
+    },
+    mudazumo: {
+      title: "小泉麻将传说的奇葩牌谱 | 麻将牌图生成器",
+      description:
+        "收集漫画《ムダヅモ無き改革》的奇葩牌谱，附牌图、役种与点数，并可用计算器打开。",
     },
   },
   ko: {
@@ -110,6 +131,11 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
       description:
         "Mahjong Font는 패보 문자열로 컬러 또는 흑백 마작패 이미지를 제작하는 도구입니다.",
     },
+    mudazumo: {
+      title: "무다즈모 없는 개혁의 기상천외한 패보 | 마작패 이미지 제작 도구",
+      description:
+        "만화 《무다즈모 없는 개혁》의 기상천외한 패보를 패 그림, 역, 점수와 함께 소개합니다. 점수 계산기로도 열 수 있습니다.",
+    },
   },
   fr: {
     home: {
@@ -126,6 +152,12 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
       title: "À propos | Générateur d'images de tuiles de mahjong",
       description:
         "Mahjong Font crée des diagrammes de tuiles de mahjong en couleur ou en noir et blanc à partir de chaînes de notation.",
+    },
+    mudazumo: {
+      title:
+        "Les mains délirantes de Mudazumo Naki Kaikaku | Générateur d'images de tuiles de mahjong",
+      description:
+        "Les mains les plus délirantes du manga Mudazumo Naki Kaikaku, avec tuiles, yaku et points, à ouvrir dans le calculateur.",
     },
   },
   de: {
@@ -144,6 +176,12 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
       description:
         "Mahjong Font erstellt farbige oder schwarz-weiße Mahjong-Stein-Diagramme aus Notationszeichenketten.",
     },
+    mudazumo: {
+      title:
+        "Die verrücktesten Hände aus Mudazumo Naki Kaikaku | Mahjong-Stein-Bildgenerator",
+      description:
+        "Die verrücktesten Hände des Mangas Mudazumo Naki Kaikaku mit Steinen, Yaku und Punkten, direkt im Rechner zu öffnen.",
+    },
   },
   es: {
     home: {
@@ -160,6 +198,12 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
       title: "Acerca de | Generador de imágenes de fichas de mahjong",
       description:
         "Mahjong Font crea diagramas de fichas de mahjong en color o blanco y negro a partir de cadenas de notación.",
+    },
+    mudazumo: {
+      title:
+        "Las manos más disparatadas de Mudazumo Naki Kaikaku | Generador de imágenes de fichas de mahjong",
+      description:
+        "Las manos más disparatadas del manga Mudazumo Naki Kaikaku, con fichas, yaku y puntos, listas para abrir en la calculadora.",
     },
   },
   pt: {
@@ -178,6 +222,12 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
       description:
         "Mahjong Font cria diagramas de peças de mahjong a cores ou a preto e branco a partir de cadeias de notação.",
     },
+    mudazumo: {
+      title:
+        "As mãos mais absurdas de Mudazumo Naki Kaikaku | Gerador de imagens de peças de mahjong",
+      description:
+        "As mãos mais absurdas do mangá Mudazumo Naki Kaikaku, com peças, yaku e pontos, prontas para abrir na calculadora.",
+    },
   },
   nl: {
     home: {
@@ -194,6 +244,12 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
       title: "Over | Mahjong-stenen afbeeldinggenerator",
       description:
         "Mahjong Font maakt gekleurde of zwart-witte mahjong-steendiagrammen van notatietekens.",
+    },
+    mudazumo: {
+      title:
+        "De bizarste handen uit Mudazumo Naki Kaikaku | Mahjong-stenen afbeeldinggenerator",
+      description:
+        "De bizarste handen uit de manga Mudazumo Naki Kaikaku, met stenen, yaku en punten, direct te openen in de rekenmachine.",
     },
   },
   id: {
@@ -212,6 +268,12 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
       description:
         "Mahjong Font membuat diagram batu mahjong berwarna atau hitam-putih dari string notasi.",
     },
+    mudazumo: {
+      title:
+        "Susunan tergila dari Mudazumo Naki Kaikaku | Pembuat Gambar Batu Mahjong",
+      description:
+        "Susunan tergila dari manga Mudazumo Naki Kaikaku, lengkap dengan ubin, yaku, dan poin, siap dibuka di kalkulator.",
+    },
   },
   vi: {
     home: {
@@ -228,6 +290,12 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
       title: "Giới thiệu | Công cụ tạo hình quân mạt chược",
       description:
         "Mahjong Font tạo sơ đồ quân mạt chược màu hoặc đen trắng từ chuỗi ký hiệu.",
+    },
+    mudazumo: {
+      title:
+        "Những tay bài kỳ quặc trong Mudazumo Naki Kaikaku | Công cụ tạo hình quân mạt chược",
+      description:
+        "Những tay bài kỳ quặc nhất của manga Mudazumo Naki Kaikaku, kèm quân bài, yaku và điểm, mở được trong máy tính điểm.",
     },
   },
 };
@@ -331,8 +399,10 @@ export function resolveRoute(pathname: string): RouteMeta {
       break;
     }
   }
-  const page: Page =
-    bare === "/api" ? "api" : bare === "/about" ? "about" : "home";
+  const page =
+    (["api", "about", "mudazumo"] as const).find(
+      (name) => bare === `/${name}`
+    ) ?? "home";
   return { lang, page, path: pathFor(lang, page) };
 }
 

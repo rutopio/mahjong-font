@@ -60,6 +60,7 @@
     "imageCopyFailed": "Gagal menyalin gambar",
     "navHome": "Editor",
     "navImageApi": "Image API",
+    "navMudazumo": "Mudazumo",
     "navAbout": "Tentang",
     "navMenu": "Menu navigasi",
     "copyTileImageUrl": "Salin tautan gambar",
@@ -69,7 +70,6 @@
     "tryAgain": "Coba lagi",
     "loading": "Memuat"
   },
-
   "about": {
     "title": "Tentang",
     "actionsLabel": "Tindakan halaman Tentang",
@@ -87,13 +87,11 @@
     "fontLicense": "Font: SIL Open Font License 1.1",
     "codeLicense": "Kode: MIT License"
   },
-
   "apiActions": {
     "label": "Tindakan halaman API",
     "scrollToTop": "Ke atas",
     "currentUrl": "URL saat ini"
   },
-
   "share": {
     "share": "Bagikan",
     "copyLink": "Salin tautan",
@@ -105,7 +103,6 @@
     "shareDescription": "Pilih cara berbagi atau salin tautan.",
     "copied": "Disalin"
   },
-
   "tilePicker": {
     "usedUp": "keempatnya sudah dipakai",
     "title": "Pilih batu",
@@ -124,7 +121,6 @@
     "removeLastShort": "Hapus",
     "newLine": "Baris baru"
   },
-
   "groups": {
     "one_han": "1 han",
     "two_han": "2 han",
@@ -133,7 +129,6 @@
     "yakuman": "Yakuman",
     "others": "Lainnya"
   },
-
   "yaku": {
     "one_han": {
       "tanyao": "Tanyao (Semua batu tengah)",
@@ -176,7 +171,6 @@
       "dice": "Dadu"
     }
   },
-
   "imgApi": {
     "title": "Image API",
     "intro": "Tambahkan string batu ke jalur URL untuk mendapatkan gambar yang dapat disematkan (SVG secara default; gunakan `format` untuk PNG atau JPG). Jalur batu wajib diisi; `theme`, `color`, `size`, dan `format` menggunakan nilai default jika dihilangkan.",
@@ -215,7 +209,6 @@
     "copied": "Tautan disalin",
     "copyFailed": "Gagal menyalin"
   },
-
   "notation": {
     "tileName": "Jenis",
     "notation": "Notasi",
@@ -248,7 +241,6 @@
     "big-gap-examples": "Celah besar",
     "dice-examples": "Dadu"
   },
-
   "players": {
     "label": "Jumlah pemain",
     "four": "4P",
@@ -365,6 +357,49 @@
       "aka_dora": "Aka-dora",
       "ura_dora": "Ura-dora",
       "kita": "Dora utara"
+    }
+  },
+  "mudazumo": {
+    "title": "Susunan tergila dari Mudazumo Naki Kaikaku",
+    "actionsLabel": "Aksi halaman susunan",
+    "intro": "Dalam manga Mudazumo Naki Kaikaku (The Legend of Koizumi), para pemimpin dunia menentukan nasib bumi lewat mahjong. Halaman ini mengumpulkan susunan menang yang punya nama beserta poinnya.",
+    "tilesNote": "Kebanyakan sumber hanya menyebut yaku, ubin yang ditunggu, atau poin, bukan setiap ubin. Susunan bertanda “Ilustrasi” disusun ulang dari petunjuk itu dan bisa berbeda dari gambar aslinya.",
+    "recorded": "Ubin tercatat",
+    "reconstructed": "Ilustrasi",
+    "open": "Buka di kalkulator",
+    "groups": {
+      "impossible": "Susunan mustahil",
+      "yakuman": "Yakuman",
+      "signature": "Susunan andalan"
+    },
+    "sourcesHeading": "Sumber",
+    "disclaimer": "Halaman penggemar tidak resmi. Manga ini satire fiksi dan tidak terkait dengan tokoh nyata yang disebut.",
+    "notes": {
+      "genesis": "Ke-18 ubin dikerik sampai polos, dan empat naga merah menjadi penunjuk dora. Poinnya dari manga; kalkulator menghitung pembayaran tsumo sehingga totalnya berbeda.",
+      "yggdrasil": "Semuanya naga hijau yang digandakan. Pembagiannya di sini hanya ilustrasi.",
+      "nirvana": "Ke-14 ubin adalah 1 pin. Manga menghitungnya sebagai yakuman rangkap tiga, pukulan yang mengalahkan Mao.",
+      "hatsuHatsu": "Satu set hanya punya empat naga hijau. Susunan ini memakai enam.",
+      "finalRisingSun": "Naga putih dan 9 sou terkunci dalam kan, jadi ia mengerik naga putih dan bahkan membuat 9 sou untuk menang.",
+      "emeraldGreen": "Dari OVA: keempat 4 sou ada di kan tertutup lawan, jadi ia mengikis 5 sou menjadi yang kelima.",
+      "risingSun": "1 pin adalah matahari Jepang. Naga putih yang kurang sering dibuat dengan mengerik ubin lain.",
+      "balticFleet": "Setiap kan menambah dora. Tanpa batas poin, hasilnya lewat 1,5 kuadriliun.",
+      "trinity": "Tiga naga melambangkan Bapa, Putra, dan Roh Kudus. Menang dengan ubin pengganti setelah kan terbuka.",
+      "logos": "Ubin yang dibuang adalah yang murah. Yang satunya akan menambah tiga naga besar.",
+      "thousandWinds": "Keempat angin sudah dibuka dan tersisa satu ubin. Pemainnya pun berakhir telanjang.",
+      "ringOfNibelung": "Setiap kan dinamai menurut opera dalam siklus Ring dan merebut ubin yang ditunggu lawan.",
+      "gungnir": "Yakuman ganda bandar. Karena aturan tanggung jawab, dua pemain membagi pembayaran.",
+      "powerOfDreams": "“Hutan bambu besar” bukan yaku di pertandingan ini; ura dora menjadikannya yakuman hitungan.",
+      "yaltaOne": "Churchill, Roosevelt, dan Stalin menang dengan buangan yang sama. Sumber tidak menyebut siapa memegang susunan mana.",
+      "halo": "Ia memecah triplet sendiri untuk memancing ubin angin, lalu memanggilnya satu per satu.",
+      "electrigger": "Kumparan Tesla di lengannya mengirim lawan ke dimensi lain selagi ia menang.",
+      "balkenkreuzOne": "Separuh dari tembakan silang: Rudel menang dengan buangan yang sama lewat susunan berikutnya.",
+      "designerChildren": "Obsesinya pada anak kembar: tujuh pasang dari satu jenis.",
+      "threeStrikes": "Angka 3 di ketiga jenis berarti tiga strike, dari kenangannya bermain bisbol.",
+      "patriot": "Pemain di kedua sisinya adalah sekutu yang memberinya tiga panggilan.",
+      "unionJack": "Triplet 4 di tiga jenis melambangkan tiga warna bendera.",
+      "pleiades": "Ia membalik meja saat ubinnya buruk, dan makin kuat setiap kali melanggar.",
+      "tomahawk": "Ubin yang dikerik menjadi naga putih diselipkan ke lawan, yang langsung membuangnya.",
+      "cutieBlossom": "Satu-satunya yaku dengan kata “bunga”, konon hanya idola yang bisa menang dengannya."
     }
   }
 }

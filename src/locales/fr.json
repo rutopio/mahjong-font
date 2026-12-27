@@ -60,6 +60,7 @@
     "imageCopyFailed": "Impossible de copier l'image",
     "navHome": "Éditeur",
     "navImageApi": "Image API",
+    "navMudazumo": "Mudazumo",
     "navAbout": "À propos",
     "navMenu": "Menu de navigation",
     "copyTileImageUrl": "Copier le lien de l'image",
@@ -69,7 +70,6 @@
     "tryAgain": "Réessayer",
     "loading": "Chargement"
   },
-
   "about": {
     "title": "À propos",
     "actionsLabel": "Actions de la page À propos",
@@ -87,13 +87,11 @@
     "fontLicense": "Police : SIL Open Font License 1.1",
     "codeLicense": "Code : MIT License"
   },
-
   "apiActions": {
     "label": "Actions de la page API",
     "scrollToTop": "Haut de page",
     "currentUrl": "URL actuelle"
   },
-
   "share": {
     "share": "Partager",
     "copyLink": "Copier le lien",
@@ -105,7 +103,6 @@
     "shareDescription": "Choisissez le mode de partage ou copiez le lien.",
     "copied": "Copié"
   },
-
   "tilePicker": {
     "usedUp": "les quatre sont utilisées",
     "title": "Sélectionner les tuiles",
@@ -124,7 +121,6 @@
     "removeLastShort": "Effacer",
     "newLine": "À la ligne"
   },
-
   "groups": {
     "one_han": "1 han",
     "two_han": "2 han",
@@ -133,7 +129,6 @@
     "yakuman": "Yakuman",
     "others": "Autres"
   },
-
   "yaku": {
     "one_han": {
       "tanyao": "Tanyao (Tout ordinaire)",
@@ -176,7 +171,6 @@
       "dice": "Dés"
     }
   },
-
   "imgApi": {
     "title": "Image API",
     "intro": "Ajoutez une chaîne de tuiles au chemin de l'URL pour obtenir une image intégrable (SVG par défaut ; utilisez `format` pour PNG ou JPG). Le chemin est obligatoire ; `theme`, `color`, `size` et `format` utilisent leurs valeurs par défaut s'ils sont omis.",
@@ -215,7 +209,6 @@
     "copied": "Lien copié",
     "copyFailed": "Échec de la copie"
   },
-
   "notation": {
     "tileName": "Type",
     "notation": "Notation",
@@ -248,7 +241,6 @@
     "big-gap-examples": "Grand espace",
     "dice-examples": "Dés"
   },
-
   "players": {
     "label": "Nombre de joueurs",
     "four": "4J",
@@ -365,6 +357,49 @@
       "aka_dora": "Aka-dora",
       "ura_dora": "Ura-dora",
       "kita": "Dora nord"
+    }
+  },
+  "mudazumo": {
+    "title": "Les mains délirantes de Mudazumo Naki Kaikaku",
+    "actionsLabel": "Actions de la page des mains",
+    "intro": "Dans le manga Mudazumo Naki Kaikaku (The Legend of Koizumi), les dirigeants du monde jouent le sort de la planète au mahjong. Cette page réunit les mains gagnantes qui portent un nom, avec leurs points.",
+    "tilesNote": "La plupart des sources ne donnent que les yaku, l’attente ou les points, pas chaque tuile. Les mains marquées « Exemple » ont été reconstituées d’après ces indices et peuvent différer des dessins.",
+    "recorded": "Tuiles attestées",
+    "reconstructed": "Exemple",
+    "open": "Ouvrir dans le calculateur",
+    "groups": {
+      "impossible": "Mains impossibles",
+      "yakuman": "Yakuman",
+      "signature": "Mains fétiches"
+    },
+    "sourcesHeading": "Sources",
+    "disclaimer": "Page de fan non officielle. Le manga est une satire fictive, sans lien avec les personnes réelles citées.",
+    "notes": {
+      "genesis": "Les 18 tuiles sont grattées à blanc et quatre dragons rouges indiquent les dora. Les points sont ceux du manga ; le calculateur compte les paiements d’un tsumo, d’où un total différent.",
+      "yggdrasil": "Rien que des dragons verts multipliés. Leur répartition est ici un exemple.",
+      "nirvana": "Les 14 tuiles sont des 1 pin. Le manga compte un triple yakuman, le coup qui achève Mao.",
+      "hatsuHatsu": "Un jeu n’a que quatre dragons verts. Cette main en utilise six.",
+      "finalRisingSun": "Les dragons blancs et les 9 sou étant bloqués dans des kan, il gratte un dragon blanc et fabrique même un 9 sou pour gagner.",
+      "emeraldGreen": "Dans l’OVA, les quatre 4 sou sont dans le kan caché adverse ; il rabote donc un 5 sou pour en faire un cinquième.",
+      "risingSun": "Le 1 pin est le soleil du Japon. Les dragons blancs manquants sont souvent obtenus en grattant d’autres tuiles.",
+      "balticFleet": "Chaque kan ajoute des dora. Sans plafond, le total dépasse 1,5 billiard.",
+      "trinity": "Les trois dragons figurent le Père, le Fils et le Saint-Esprit. Gagnée sur la tuile de remplacement après un kan ouvert.",
+      "logos": "La tuile jetée était la moins chère. L’autre aurait ajouté les trois grands dragons.",
+      "thousandWinds": "Les quatre vents sont appelés, il ne reste qu’une tuile. Le joueur finit tout aussi nu.",
+      "ringOfNibelung": "Chaque kan porte le nom d’un opéra du Ring et prive les adversaires de leurs attentes.",
+      "gungnir": "Double yakuman du donneur. Selon la règle de responsabilité, deux joueurs se partagent le paiement.",
+      "powerOfDreams": "La « grande bambouseraie » n’est pas un yaku dans cette partie ; les ura dora en font un yakuman compté.",
+      "yaltaOne": "Churchill, Roosevelt et Staline gagnent sur la même tuile. Les sources ne disent pas qui a quelle main.",
+      "halo": "Il casse son propre brelan pour attirer les vents, puis les appelle l’un après l’autre.",
+      "electrigger": "Les bobines Tesla de ses bras envoient l’adversaire dans une autre dimension pendant qu’il gagne.",
+      "balkenkreuzOne": "La moitié d’un tir croisé : Rudel gagne sur la même tuile avec la main suivante.",
+      "designerChildren": "Son obsession des jumeaux : sept paires d’une seule famille.",
+      "threeStrikes": "Des 3 dans les trois familles font trois prises, souvenir de ses années de baseball.",
+      "patriot": "Ses voisins sont des alliés et lui offrent trois appels.",
+      "unionJack": "Les brelans de 4 dans trois familles évoquent les trois couleurs du drapeau.",
+      "pleiades": "Il renverse la table quand ses tuiles sont mauvaises, et chaque faute le rend plus fort.",
+      "tomahawk": "Une tuile grattée en dragon blanc est glissée à l’adversaire, qui la jette aussitôt.",
+      "cutieBlossom": "Le seul yaku dont le nom contient « fleur » : seules les idoles pourraient gagner avec."
     }
   }
 }
