@@ -32,6 +32,9 @@ const HAN_FONTS: Record<string, string> = {
 };
 const JAPANESE_FONTS = "'Hiragino Sans','Yu Gothic','Noto Sans JP'";
 
+/** Every digit is equally wide; the text is measured with it too. */
+export const SCORE_TEXT_STYLE = "font-variant-numeric:tabular-nums";
+
 const DEFAULT_WIDTH = 1200;
 const PADDING = 64;
 const TEXT_SIZE = 20;
@@ -81,10 +84,8 @@ export function renderScoreSheet({
   const widthOf = (text: string, size = TEXT_SIZE, weight = 400) =>
     measure(text, size, weight, family);
 
-  /**
-   * `y` is the middle of the line. The measured length is fixed, because system
-   * fonts are spaced differently at every zoom.
-   */
+  // `y` is the middle of the line. The length is left to the font: fixing it
+  // squeezes the digits wherever the font is spaced differently.
   const drawText = (
     text: string,
     x: number,
@@ -93,7 +94,6 @@ export function renderScoreSheet({
   ) =>
     text
       ? `<text x="${x}" y="${y + size * 0.36}" font-size="${size}" font-weight="${weight}"` +
-        ` textLength="${widthOf(text, size, weight)}" lengthAdjust="spacingAndGlyphs"` +
         `${end ? ' text-anchor="end"' : ""}${opacity < 1 ? ` fill-opacity="${opacity}"` : ""}>${escapeXml(text)}</text>`
       : "";
   const drawLine = (
@@ -250,7 +250,7 @@ export function renderScoreSheet({
     `<svg xmlns="http://www.w3.org/2000/svg" ` +
     `viewBox="0 0 ${canvasWidth} ${canvasHeight}" ` +
     `width="${canvasWidth * density}" height="${canvasHeight * density}">` +
-    `<g transform="translate(${PADDING} ${offsetY}) scale(${scale})" fill="${color}" font-family="${family}">` +
+    `<g transform="translate(${PADDING} ${offsetY}) scale(${scale})" fill="${color}" font-family="${family}" style="${SCORE_TEXT_STYLE}">` +
     `${content.inner}</g></svg>`
   );
 }

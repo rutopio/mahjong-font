@@ -9,7 +9,11 @@ import {
   type ExportLayout,
   renderExportSvg,
 } from "./render-export-svg";
-import { type MeasureText, renderScoreSheet } from "./render-score-sheet";
+import {
+  type MeasureText,
+  renderScoreSheet,
+  SCORE_TEXT_STYLE,
+} from "./render-score-sheet";
 import type { ScoreSheet } from "./score-sheet";
 import { loadTilesData } from "./tiles-data";
 
@@ -47,12 +51,33 @@ export interface ExportOptions {
   sheet?: ScoreSheet;
 }
 
-let measureContext: CanvasRenderingContext2D | null | undefined;
+let measuringText: SVGTextElement | undefined;
+const textWidths = new Map<string, number>();
+/** Drawn as in the picture; a canvas cannot measure tabular figures. */
 const measureText: MeasureText = (text, size, weight, family) => {
-  measureContext ??= document.createElement("canvas").getContext("2d");
-  if (!measureContext) return text.length * size * 0.6;
-  measureContext.font = `${weight} ${size}px ${family}`;
-  return measureContext.measureText(text).width;
+  const key = [size, weight, family, text].join("|");
+  const known = textWidths.get(key);
+  if (known !== undefined) return known;
+  if (!measuringText) {
+    const namespace = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(namespace, "svg");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute(
+      "style",
+      "position:fixed;top:0;left:0;width:0;height:0;visibility:hidden"
+    );
+    measuringText = document.createElementNS(namespace, "text");
+    measuringText.setAttribute("style", SCORE_TEXT_STYLE);
+    svg.append(measuringText);
+    document.body.append(svg);
+  }
+  measuringText.setAttribute("font-size", String(size));
+  measuringText.setAttribute("font-weight", String(weight));
+  measuringText.setAttribute("font-family", family);
+  measuringText.textContent = text;
+  const width = measuringText.getComputedTextLength();
+  textWidths.set(key, width);
+  return width;
 };
 
 /** The picture exactly as it is saved in this format. */
