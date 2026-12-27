@@ -10,7 +10,7 @@ import type { TilesData } from "./tiles-data";
 import { decodeFromQuery } from "./url-state";
 
 /** Raise this whenever the same URL starts to draw a different image. */
-const IMAGE_VERSION = "v6";
+const IMAGE_VERSION = "v7";
 
 const ALLOWED_METHODS = "GET, HEAD, OPTIONS";
 /** A week in browsers and a month at the edge: the URL alone sets the image. */
