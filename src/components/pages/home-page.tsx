@@ -50,7 +50,7 @@ import { textActionClass } from "@/lib/text-action";
 import { cn } from "@/lib/utils";
 
 const panelClass =
-  "focus-visible:ring-ring/50 flex flex-col outline-none focus-visible:ring-[3px] focus-visible:ring-inset min-h-0 flex-1";
+  "focus-visible:ring-ring/50 flex flex-col outline-none focus-visible:ring-[3px] focus-visible:ring-inset tab-panel";
 
 // Everything ruled inside these panes uses the quieter line.
 const quietPanelClass = cn(panelClass, "[--border:var(--hairline)]");

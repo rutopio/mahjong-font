@@ -44,6 +44,38 @@
   );
 }
 
+/* Panels lie on top of each other, so that one fades into the next while its
+   content slides in from the side of the tab that was pressed. */
+@utility tab-panel {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  transition: opacity 200ms ease-out;
+  & > * {
+    transition: translate 200ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  &[data-starting-style] {
+    opacity: 0;
+    &[data-activation-direction="right"] > * {
+      translate: 1rem 0;
+    }
+    &[data-activation-direction="left"] > * {
+      translate: -1rem 0;
+    }
+  }
+  &[data-ending-style] {
+    opacity: 0;
+    pointer-events: none;
+    transition-duration: 120ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    & > * {
+      transition: none;
+    }
+  }
+}
+
 /* The surface under the preview: lit in the middle, a touch darker around it. */
 @utility bg-table {
   background-image: radial-gradient(
