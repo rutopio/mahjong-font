@@ -25,7 +25,7 @@ const TRAILING_SLASH_RE = /\/$/;
 /** The font menu, which sits among the page links on wide screens. */
 const DOWNLOAD_ID = "download";
 const GITHUB_ID = "github";
-const FONT_VERSION = "v2.2";
+const FONT_VERSION = "v3.0";
 const GITHUB_LABEL: Record<Locale, string> = {
   ja: "GitHub リポジトリ（新しいタブで開く）",
   en: "GitHub repository (opens in a new tab)",

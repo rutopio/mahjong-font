@@ -22,6 +22,86 @@ value = (
 (170,121,66,255),
 (5,18,117,255),
 (255,255)
+),
+(
+(0,255),
+(77,117,72,255),
+(156,40,20,255),
+(10,34,192,255),
+(5,18,117,255),
+(255,255)
+),
+(
+(0,255),
+(77,117,72,255),
+(156,40,20,255),
+(64,144,52,255),
+(5,18,117,255),
+(255,255)
+),
+(
+(0,255),
+(77,117,72,255),
+(156,40,20,255),
+(212,184,61,255),
+(5,18,117,255),
+(255,255)
+),
+(
+(0,255),
+(77,117,72,255),
+(156,40,20,255),
+(186,39,26,255),
+(5,18,117,255),
+(255,255)
+),
+(
+(0,255),
+(77,117,72,255),
+(156,40,20,255),
+(81,178,248,255),
+(5,18,117,255),
+(255,255)
+),
+(
+(0,255),
+(77,117,72,255),
+(156,40,20,255),
+(199,148,224,255),
+(5,18,117,255),
+(255,255)
+),
+(
+(0,255),
+(77,117,72,255),
+(156,40,20,255),
+(112,28,49,255),
+(5,18,117,255),
+(255,255)
+),
+(
+(0,255),
+(77,117,72,255),
+(156,40,20,255),
+(237,189,222,255),
+(5,18,117,255),
+(255,255)
+),
+(
+(0,255),
+(77,117,72,255),
+(156,40,20,255),
+(194,215,203,255),
+(5,18,117,255),
+(255,255)
+),
+(
+(0,255),
+(77,117,72,255),
+(156,40,20,255),
+(0,255),
+(5,18,117,255),
+(255,255)
 )
 );
 },
@@ -47,18 +127,42 @@ automatic = 1;
 code = "languagesystem DFLT dflt;
 ";
 name = Languagesystems;
-}
-);
-features = (
-{
-automatic = 1;
-code = "feature hwid;
-";
-tag = aalt;
 },
 {
-code = "script DFLT;
-language dflt;
+code = "# \"123m\" is short for \"1m2m3m\". Digits take the suit after them from right to
+# left. Glyphs that cannot occur yet mark them, so that suits do not mix.
+lookup GROUP_M {
+	rsub [zero one two three four five six seven eight nine]' [zero one two three four five six seven eight nine] [M m] by [oneOfCharacters-mahjong.hor oneOfCharacters-mahjong.h2 twoOfCharacters-mahjong.h2 threeOfCharacters-mahjong.h2 fourOfCharacters-mahjong.h2 fiveOfCharacters-mahjong.h2 sixOfCharacters-mahjong.h2 sevenOfCharacters-mahjong.h2 eightOfCharacters-mahjong.h2 nineOfCharacters-mahjong.h2];
+	rsub [zero one two three four five six seven eight nine]' [oneOfCharacters-mahjong.hor oneOfCharacters-mahjong.h2 twoOfCharacters-mahjong.h2 threeOfCharacters-mahjong.h2 fourOfCharacters-mahjong.h2 fiveOfCharacters-mahjong.h2 sixOfCharacters-mahjong.h2 sevenOfCharacters-mahjong.h2 eightOfCharacters-mahjong.h2 nineOfCharacters-mahjong.h2] by [oneOfCharacters-mahjong.hor oneOfCharacters-mahjong.h2 twoOfCharacters-mahjong.h2 threeOfCharacters-mahjong.h2 fourOfCharacters-mahjong.h2 fiveOfCharacters-mahjong.h2 sixOfCharacters-mahjong.h2 sevenOfCharacters-mahjong.h2 eightOfCharacters-mahjong.h2 nineOfCharacters-mahjong.h2];
+} GROUP_M;
+lookup GROUP_P {
+	rsub [zero one two three four five six seven eight nine]' [zero one two three four five six seven eight nine] [P p] by [oneOfCircles-mahjong.hor oneOfCircles-mahjong.h2 twoOfCircles-mahjong.h2 threeOfCircles-mahjong.h2 fourOfCircles-mahjong.h2 fiveOfCircles-mahjong.h2 sixOfCircles-mahjong.h2 sevenOfCircles-mahjong.h2 eightOfCircles-mahjong.h2 nineOfCircles-mahjong.h2];
+	rsub [zero one two three four five six seven eight nine]' [oneOfCircles-mahjong.hor oneOfCircles-mahjong.h2 twoOfCircles-mahjong.h2 threeOfCircles-mahjong.h2 fourOfCircles-mahjong.h2 fiveOfCircles-mahjong.h2 sixOfCircles-mahjong.h2 sevenOfCircles-mahjong.h2 eightOfCircles-mahjong.h2 nineOfCircles-mahjong.h2] by [oneOfCircles-mahjong.hor oneOfCircles-mahjong.h2 twoOfCircles-mahjong.h2 threeOfCircles-mahjong.h2 fourOfCircles-mahjong.h2 fiveOfCircles-mahjong.h2 sixOfCircles-mahjong.h2 sevenOfCircles-mahjong.h2 eightOfCircles-mahjong.h2 nineOfCircles-mahjong.h2];
+} GROUP_P;
+lookup GROUP_S {
+	rsub [zero one two three four five six seven eight nine]' [zero one two three four five six seven eight nine] [S s] by [oneOfBamboos-mahjong.hor oneOfBamboos-mahjong.h2 twoOfBamboos-mahjong.h2 threeOfBamboos-mahjong.h2 fourOfBamboos-mahjong.h2 fiveOfBamboos-mahjong.h2 sixOfBamboos-mahjong.h2 sevenOfBamboos-mahjong.h2 eightOfBamboos-mahjong.h2 nineOfBamboos-mahjong.h2];
+	rsub [zero one two three four five six seven eight nine]' [oneOfBamboos-mahjong.hor oneOfBamboos-mahjong.h2 twoOfBamboos-mahjong.h2 threeOfBamboos-mahjong.h2 fourOfBamboos-mahjong.h2 fiveOfBamboos-mahjong.h2 sixOfBamboos-mahjong.h2 sevenOfBamboos-mahjong.h2 eightOfBamboos-mahjong.h2 nineOfBamboos-mahjong.h2] by [oneOfBamboos-mahjong.hor oneOfBamboos-mahjong.h2 twoOfBamboos-mahjong.h2 threeOfBamboos-mahjong.h2 fourOfBamboos-mahjong.h2 fiveOfBamboos-mahjong.h2 sixOfBamboos-mahjong.h2 sevenOfBamboos-mahjong.h2 eightOfBamboos-mahjong.h2 nineOfBamboos-mahjong.h2];
+} GROUP_S;
+lookup GROUP_Z {
+	rsub [zero one two three four five six seven]' [zero one two three four five six seven eight nine] [Z z] by [eastWind-mahjong.hor eastWind-mahjong.h2 southWind-mahjong.h2 westWind-mahjong.h2 northWind-mahjong.h2 whiteDragon-mahjong.h2 greenDragon-mahjong.h2 redDragon-mahjong.h2];
+	rsub [zero one two three four five six seven]' [eastWind-mahjong.hor eastWind-mahjong.h2 southWind-mahjong.h2 westWind-mahjong.h2 northWind-mahjong.h2 whiteDragon-mahjong.h2 greenDragon-mahjong.h2 redDragon-mahjong.h2] by [eastWind-mahjong.hor eastWind-mahjong.h2 southWind-mahjong.h2 westWind-mahjong.h2 northWind-mahjong.h2 whiteDragon-mahjong.h2 greenDragon-mahjong.h2 redDragon-mahjong.h2];
+} GROUP_Z;
+lookup GROUP_DICE {
+	rsub [one two three four five six]' [zero one two three four five six seven eight nine] [period] by [fiveOfCharacters-mahjong.aka.h2 fiveOfCharacters-mahjong.aka.hor fiveOfCircles-mahjong.aka.h2 fiveOfCircles-mahjong.aka.hor fiveOfBamboos-mahjong.aka.h2 fiveOfBamboos-mahjong.aka.hor];
+	rsub [one two three four five six]' [fiveOfCharacters-mahjong.aka.h2 fiveOfCharacters-mahjong.aka.hor fiveOfCircles-mahjong.aka.h2 fiveOfCircles-mahjong.aka.hor fiveOfBamboos-mahjong.aka.h2 fiveOfBamboos-mahjong.aka.hor] by [fiveOfCharacters-mahjong.aka.h2 fiveOfCharacters-mahjong.aka.hor fiveOfCircles-mahjong.aka.h2 fiveOfCircles-mahjong.aka.hor fiveOfBamboos-mahjong.aka.h2 fiveOfBamboos-mahjong.aka.hor];
+} GROUP_DICE;
+lookup UNMARK {
+	rsub [oneOfCharacters-mahjong.hor oneOfCharacters-mahjong.h2 twoOfCharacters-mahjong.h2 threeOfCharacters-mahjong.h2 fourOfCharacters-mahjong.h2 fiveOfCharacters-mahjong.h2 sixOfCharacters-mahjong.h2 sevenOfCharacters-mahjong.h2 eightOfCharacters-mahjong.h2 nineOfCharacters-mahjong.h2]' [zero one two three four five six seven eight nine] [M m] by [back-mahjong oneOfCharacters-mahjong twoOfCharacters-mahjong threeOfCharacters-mahjong fourOfCharacters-mahjong fiveOfCharacters-mahjong sixOfCharacters-mahjong sevenOfCharacters-mahjong eightOfCharacters-mahjong nineOfCharacters-mahjong];
+	rsub [oneOfCharacters-mahjong.hor oneOfCharacters-mahjong.h2 twoOfCharacters-mahjong.h2 threeOfCharacters-mahjong.h2 fourOfCharacters-mahjong.h2 fiveOfCharacters-mahjong.h2 sixOfCharacters-mahjong.h2 sevenOfCharacters-mahjong.h2 eightOfCharacters-mahjong.h2 nineOfCharacters-mahjong.h2]' [back-mahjong oneOfCharacters-mahjong twoOfCharacters-mahjong threeOfCharacters-mahjong fourOfCharacters-mahjong fiveOfCharacters-mahjong sixOfCharacters-mahjong sevenOfCharacters-mahjong eightOfCharacters-mahjong nineOfCharacters-mahjong] by [back-mahjong oneOfCharacters-mahjong twoOfCharacters-mahjong threeOfCharacters-mahjong fourOfCharacters-mahjong fiveOfCharacters-mahjong sixOfCharacters-mahjong sevenOfCharacters-mahjong eightOfCharacters-mahjong nineOfCharacters-mahjong];
+	rsub [oneOfCircles-mahjong.hor oneOfCircles-mahjong.h2 twoOfCircles-mahjong.h2 threeOfCircles-mahjong.h2 fourOfCircles-mahjong.h2 fiveOfCircles-mahjong.h2 sixOfCircles-mahjong.h2 sevenOfCircles-mahjong.h2 eightOfCircles-mahjong.h2 nineOfCircles-mahjong.h2]' [zero one two three four five six seven eight nine] [P p] by [back-mahjong oneOfCircles-mahjong twoOfCircles-mahjong threeOfCircles-mahjong fourOfCircles-mahjong fiveOfCircles-mahjong sixOfCircles-mahjong sevenOfCircles-mahjong eightOfCircles-mahjong nineOfCircles-mahjong];
+	rsub [oneOfCircles-mahjong.hor oneOfCircles-mahjong.h2 twoOfCircles-mahjong.h2 threeOfCircles-mahjong.h2 fourOfCircles-mahjong.h2 fiveOfCircles-mahjong.h2 sixOfCircles-mahjong.h2 sevenOfCircles-mahjong.h2 eightOfCircles-mahjong.h2 nineOfCircles-mahjong.h2]' [back-mahjong oneOfCircles-mahjong twoOfCircles-mahjong threeOfCircles-mahjong fourOfCircles-mahjong fiveOfCircles-mahjong sixOfCircles-mahjong sevenOfCircles-mahjong eightOfCircles-mahjong nineOfCircles-mahjong] by [back-mahjong oneOfCircles-mahjong twoOfCircles-mahjong threeOfCircles-mahjong fourOfCircles-mahjong fiveOfCircles-mahjong sixOfCircles-mahjong sevenOfCircles-mahjong eightOfCircles-mahjong nineOfCircles-mahjong];
+	rsub [oneOfBamboos-mahjong.hor oneOfBamboos-mahjong.h2 twoOfBamboos-mahjong.h2 threeOfBamboos-mahjong.h2 fourOfBamboos-mahjong.h2 fiveOfBamboos-mahjong.h2 sixOfBamboos-mahjong.h2 sevenOfBamboos-mahjong.h2 eightOfBamboos-mahjong.h2 nineOfBamboos-mahjong.h2]' [zero one two three four five six seven eight nine] [S s] by [back-mahjong oneOfBamboos-mahjong twoOfBamboos-mahjong threeOfBamboos-mahjong fourOfBamboos-mahjong fiveOfBamboos-mahjong sixOfBamboos-mahjong sevenOfBamboos-mahjong eightOfBamboos-mahjong nineOfBamboos-mahjong];
+	rsub [oneOfBamboos-mahjong.hor oneOfBamboos-mahjong.h2 twoOfBamboos-mahjong.h2 threeOfBamboos-mahjong.h2 fourOfBamboos-mahjong.h2 fiveOfBamboos-mahjong.h2 sixOfBamboos-mahjong.h2 sevenOfBamboos-mahjong.h2 eightOfBamboos-mahjong.h2 nineOfBamboos-mahjong.h2]' [back-mahjong oneOfBamboos-mahjong twoOfBamboos-mahjong threeOfBamboos-mahjong fourOfBamboos-mahjong fiveOfBamboos-mahjong sixOfBamboos-mahjong sevenOfBamboos-mahjong eightOfBamboos-mahjong nineOfBamboos-mahjong] by [back-mahjong oneOfBamboos-mahjong twoOfBamboos-mahjong threeOfBamboos-mahjong fourOfBamboos-mahjong fiveOfBamboos-mahjong sixOfBamboos-mahjong sevenOfBamboos-mahjong eightOfBamboos-mahjong nineOfBamboos-mahjong];
+	rsub [eastWind-mahjong.hor eastWind-mahjong.h2 southWind-mahjong.h2 westWind-mahjong.h2 northWind-mahjong.h2 whiteDragon-mahjong.h2 greenDragon-mahjong.h2 redDragon-mahjong.h2]' [zero one two three four five six seven eight nine] [Z z] by [back-mahjong eastWind-mahjong southWind-mahjong westWind-mahjong northWind-mahjong whiteDragon-mahjong greenDragon-mahjong redDragon-mahjong];
+	rsub [eastWind-mahjong.hor eastWind-mahjong.h2 southWind-mahjong.h2 westWind-mahjong.h2 northWind-mahjong.h2 whiteDragon-mahjong.h2 greenDragon-mahjong.h2 redDragon-mahjong.h2]' [back-mahjong eastWind-mahjong southWind-mahjong westWind-mahjong northWind-mahjong whiteDragon-mahjong greenDragon-mahjong redDragon-mahjong] by [back-mahjong eastWind-mahjong southWind-mahjong westWind-mahjong northWind-mahjong whiteDragon-mahjong greenDragon-mahjong redDragon-mahjong];
+	rsub [fiveOfCharacters-mahjong.aka.h2 fiveOfCharacters-mahjong.aka.hor fiveOfCircles-mahjong.aka.h2 fiveOfCircles-mahjong.aka.hor fiveOfBamboos-mahjong.aka.h2 fiveOfBamboos-mahjong.aka.hor]' [zero one two three four five six seven eight nine] [period] by [dieFace1 dieFace2 dieFace3 dieFace4 dieFace5 dieFace6];
+	rsub [fiveOfCharacters-mahjong.aka.h2 fiveOfCharacters-mahjong.aka.hor fiveOfCircles-mahjong.aka.h2 fiveOfCircles-mahjong.aka.hor fiveOfBamboos-mahjong.aka.h2 fiveOfBamboos-mahjong.aka.hor]' [dieFace1 dieFace2 dieFace3 dieFace4 dieFace5 dieFace6] by [dieFace1 dieFace2 dieFace3 dieFace4 dieFace5 dieFace6];
+} UNMARK;
 lookup SUB_0 {
 	sub space space space by space-han.double;
 	sub space space by space-han;
@@ -400,6 +504,41 @@ lookup SUB_0 {
 	sub five period by dieFace5;
 	sub six period by dieFace6;
 } SUB_0;
+";
+name = Notation;
+}
+);
+features = (
+{
+automatic = 1;
+code = "feature hwid;
+";
+tag = aalt;
+},
+{
+code = "script DFLT;
+language dflt;
+lookup GROUP_M;
+lookup GROUP_P;
+lookup GROUP_S;
+lookup GROUP_Z;
+lookup GROUP_DICE;
+lookup UNMARK;
+lookup SUB_0;
+";
+tag = rlig;
+},
+{
+code = "# For software that skips required ligatures.
+script DFLT;
+language dflt;
+lookup GROUP_M;
+lookup GROUP_P;
+lookup GROUP_S;
+lookup GROUP_Z;
+lookup GROUP_DICE;
+lookup UNMARK;
+lookup SUB_0;
 ";
 tag = liga;
 },
@@ -481356,10 +481495,10 @@ value = "https://github.com/rutopio/mahjong-font";
 },
 {
 key = versionString;
-value = "2.2";
+value = "3.0";
 }
 );
 unitsPerEm = 1000;
-versionMajor = 2;
-versionMinor = 200;
+versionMajor = 3;
+versionMinor = 0;
 }

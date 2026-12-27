@@ -165,6 +165,29 @@ Static files served from `public/` for crawlers and agents:
 
 See [Releases](https://github.com/rutopio/mahjong-font/releases).
 
+Suits can be grouped: `123m` draws the same tiles as `1m2m3m`. The tiles are
+required ligatures (`rlig`), so they stay tiles with letter spacing or with
+optional ligatures turned off.
+
+The two color fonts hold the tile colors of the site's color picker as palettes
+0 to 10, in the same order. Palette 0 is the default. In CSS:
+
+```css
+@font-palette-values --blue-tiles {
+  font-family: "Riichi-Mahjong-Colorful";
+  base-palette: 1;
+}
+
+.tiles {
+  font-family: "Riichi-Mahjong-Colorful";
+  font-palette: --blue-tiles;
+}
+```
+
+Features, palettes and the version are defined in `fonts/Riichi-Mahjong.glyphs`.
+`python scripts/build-font-features.py` compiles them into the built fonts when
+no outline has changed (`pip install "fonttools[woff]"`).
+
 ## License
 
 The source code is licensed under the [MIT License](./LICENSE).
