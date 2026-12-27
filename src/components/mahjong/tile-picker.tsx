@@ -90,7 +90,7 @@ function NotationButton({
   disabled,
   onSelect,
 }: {
-  token: "-" | "=" | " " | "_";
+  token: "-" | "=" | "!" | " " | "_";
   symbol: string;
   label: string;
   shortLabel: string;
@@ -163,7 +163,7 @@ export function TilePicker({
   // Three-player games are played without 2m to 8m.
   const lacksMiddleCharacters = players === 3;
   const canMarkFuuro = Boolean(lastTile);
-  const canMarkKakan = Boolean(lastTile && !lastTile.startsWith("0"));
+  const isKnownTile = Boolean(lastTile && !lastTile.startsWith("0"));
 
   const fuuroButton = (
     <NotationButton
@@ -176,13 +176,24 @@ export function TilePicker({
       onSelect={onSelect}
     />
   );
+  const faceDownButton = (
+    <NotationButton
+      key="face-down"
+      token="!"
+      symbol="!"
+      label={t("tilePicker.faceDown")}
+      shortLabel={t("tilePicker.faceDownShort")}
+      disabled={!isKnownTile}
+      onSelect={onSelect}
+    />
+  );
   const kakanButton = (
     <NotationButton
       token="="
       symbol="="
       label={t("tilePicker.kakan")}
       shortLabel={t("tilePicker.kakanShort")}
-      disabled={!canMarkKakan}
+      disabled={!isKnownTile}
       onSelect={onSelect}
     />
   );
@@ -238,16 +249,7 @@ export function TilePicker({
             <div className={ROW_CLASS}>
               {NUMBERS.map((number) => {
                 if (row.suit === "z" && number === 8) {
-                  return (
-                    <TileButton
-                      key="0z"
-                      tile="0z"
-                      label={`${t(row.labelKey)} ${t("tilePicker.faceDown")} (0z)`}
-                      theme={theme}
-                      tileColor={tileColor}
-                      onSelect={onSelect}
-                    />
-                  );
+                  return faceDownButton;
                 }
                 if (row.suit === "z" && number === 9) {
                   return fuuroButton;
