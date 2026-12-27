@@ -52,11 +52,13 @@ export function tileNotation(kind: TileKind): string {
 
 interface Token {
   text: string;
-  /** Undefined for a face-down tile. */
+  /** Undefined for a face-down tile that does not say what it is. */
   kind?: TileKind;
   red: boolean;
   called: boolean;
   added: boolean;
+  /** Face down, but known. */
+  turned: boolean;
 }
 
 /** Tiles between gaps. Dice and unknown characters are left out. */
@@ -76,22 +78,30 @@ function readBlocks(text: string): Token[][] {
       red: segment.text.includes("*"),
       called: segment.text.includes("-"),
       added: segment.text.includes("="),
+      turned: segment.text.includes("~"),
     });
   }
   return blocks.filter((block) => block.length > 0);
 }
 
-/** Copies of each tile, with the two hidden ones of a concealed quad. */
+/** Copies of each tile, with the unnamed ones of a concealed quad. */
 function countWritten(blocks: Token[][]): number[] {
   const counts = new Array<number>(34).fill(0);
   for (const { kind } of blocks.flat()) {
     if (kind !== undefined) counts[kind] = (counts[kind] ?? 0) + 1;
   }
   for (const block of blocks) {
-    for (let i = 0; i + 4 <= block.length; i++) {
-      const meld = readMeld(block.slice(i, i + 4));
+    let i = 0;
+    while (i + 4 <= block.length) {
+      const tokens = block.slice(i, i + 4);
+      const meld = readMeld(tokens);
       if (meld?.type === "quad" && meld.concealed) {
-        counts[meld.kind] = (counts[meld.kind] ?? 0) + 2;
+        const unnamed = tokens.filter(({ kind }) => kind === undefined).length;
+        counts[meld.kind] = (counts[meld.kind] ?? 0) + unnamed;
+        // The next quad may follow at once, and shares no tile with this one.
+        i += 4;
+      } else {
+        i++;
       }
     }
   }
@@ -132,10 +142,15 @@ function readMeld(tokens: Token[]): Meld | null {
   const same = kinds.every((kind) => kind === first);
   const called = tokens.filter((token) => token.called).length;
   const added = tokens.filter((token) => token.added).length;
-  const faceDown = tokens.length - kinds.length;
+  const unnamed = tokens.length - kinds.length;
 
-  if (faceDown > 0) {
-    return tokens.length === 4 && faceDown === 2 && same && !called && !added
+  // Only a concealed quad has tiles face down.
+  if (unnamed > 0 || tokens.some((token) => token.turned)) {
+    return tokens.length === 4 &&
+      (unnamed === 0 || unnamed === 2) &&
+      same &&
+      !called &&
+      !added
       ? { type: "quad", kind: first, concealed: true }
       : null;
   }
@@ -191,7 +206,10 @@ function readBlock(block: Token[]): Reading[] {
         });
       }
     }
-    if (token.kind !== undefined && !token.called && !token.added) {
+    if (
+      token.kind !== undefined &&
+      !(token.called || token.added || token.turned)
+    ) {
       visit(index + 1, {
         concealed: [...concealed, token.kind],
         melds,
@@ -206,7 +224,9 @@ function readBlock(block: Token[]): Reading[] {
   if (
     block.length === 4 &&
     first?.kind !== undefined &&
-    block.every((t) => t.kind === first.kind && !t.called && !t.added)
+    block.every(
+      (t) => t.kind === first.kind && !(t.called || t.added || t.turned)
+    )
   ) {
     results.push({
       concealed: [],

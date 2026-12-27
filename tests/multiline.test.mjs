@@ -23,18 +23,18 @@ test("share query and image path preserve multiline notation", async () => {
   );
   const { encodeImageTilePath, decodeImageTilePath } =
     await loadSource(imageInputUrl);
-  const input = "1m2m\n3p4p\n5s";
+  const input = "1m2m\n3p4p~\n5s";
   const query = encodeToQuery({
     input,
     theme: "colorful",
     tileColor: "#aa7942",
   });
-  assert.match(query, /tile=1m2m~3p4p~5s/);
+  assert.match(query, /tile=1m2m!3p4p~!5s/);
   assert.equal(decodeFromQuery(`?${query}`).input, input);
   const path = encodeImageTilePath(input);
-  assert.equal(path, "1m2m~3p4p~5s");
+  assert.equal(path, "1m2m!3p4p~!5s");
   assert.equal(decodeImageTilePath(path), input);
-  assert.equal(decodeImageTilePath("1m%7E2p"), "1m\n2p");
+  assert.equal(decodeImageTilePath("1m%212p"), "1m\n2p");
 });
 
 test("SVG rows share a left edge and empty rows retain vertical space", async () => {

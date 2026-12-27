@@ -622,3 +622,29 @@ test("three players: tiles, calls, dora and norths set aside", () => {
   assert.ok(names(score(pinfu, first)).includes("chiihou"));
   assert.ok(!names(score(pinfu, { ...first, kita: 1 })).includes("chiihou"));
 });
+
+test("a tile turned with ~ still counts, and quads may touch", () => {
+  const rest = "234567m22s 789p";
+  const [plain, named, touching] = ["0110z", "1z~1z1z1z~", "0220z0110z"];
+  assert.deepEqual(
+    summary(score(`${rest} ${named}`)),
+    summary(score(`${rest} ${plain}`))
+  );
+  // A red five that is face down is still a dora.
+  const fives = (quad) =>
+    names(score(`234567m22s 789s ${quad}`, { tsumo: true }));
+  assert.ok(fives("5p*~5p5p5p~").includes("aka_dora"));
+  assert.ok(!fives("0550p").includes("aka_dora"));
+
+  const melds = (text) =>
+    Array.from(reader.readHand(text).hands ?? [], ({ melds }) => melds.length);
+  assert.deepEqual(melds(`234m22s 789p ${touching}`), [2]);
+  assert.deepEqual(melds(`234m22s 789p 2z~2z2z2z~1z~1z1z1z~`), [2]);
+  assert.deepEqual(Array.from(reader.findExtraCopies(touching)), []);
+  assert.deepEqual(Array.from(reader.findExtraCopies("1z~1z1z1z~ 1z")), [27]);
+  // Face down has no meaning outside a concealed quad.
+  for (const text of ["1z~1z1z1z-", "1z~1z1z", "1z~"]) {
+    assert.ok(reader.readHand(`${rest} ${text}`).problem, text);
+  }
+  assert.equal(reader.hasCalls(named), false);
+});

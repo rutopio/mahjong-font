@@ -24,7 +24,8 @@ A tile string is a concatenation of tile tokens with no separators.
 - Called meld / open tile (fuuro): append `-`, e.g. `3m3m3m-` (pon),
   `4s5s-6s` (chi), `6m6m6m-6m` (daiminkan).
 - Added kan (ka-kan): append `=`, e.g. `3m3m3m-3m=`.
-- Closed kan (an-kan): use `0m`, `0p`, `0s`, `0z` for the face-down tiles.
+- Closed kan (an-kan): use `0m`, `0p`, `0s`, `0z` for the face-down tiles, e.g. `0p5p5p*0p`.
+- Face down, still known: append `~`, e.g. `1z~1z1z1z~` or `5p*~`. It draws the back of the tile.
 - Gap / spacing: `_` inserts a gap, e.g. `123m456p_5z`.
 
 Example string: `7m7m7m2p3p4p8p8p8p4s5s6s8s_8s`

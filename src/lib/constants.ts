@@ -290,6 +290,12 @@ export const notationItems: NotationItem[] = [
     badges: ["0m", "0p", "0s", "0z"],
   },
   {
+    type: "badges",
+    titleKey: "notation.face-down",
+    descriptionKey: "notation.explainOfFaceDown",
+    badges: ["1z~", "5p*~"],
+  },
+  {
     type: "description",
     titleKey: "notation.space",
     descriptionKey: "notation.explainOfSpace",

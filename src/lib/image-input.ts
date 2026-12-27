@@ -24,16 +24,16 @@ export function splitImageExtension(segment: string): {
 
 export function decodeImageTilePath(segment: string): string | null {
   try {
-    const tile = decodeURIComponent(segment).replaceAll("~", "\n");
+    const tile = decodeURIComponent(segment).replaceAll("!", "\n");
     return isValidImageTile(tile) ? tile : null;
   } catch {
     return null;
   }
 }
 
-/** A URL-safe line separator for the image endpoint's single path segment. */
+/** Lines end in `!`, which URLs keep as it is and no notation uses. */
 export function encodeImageTilePath(tile: string): string {
-  return encodeURIComponent(tile.replace(/\r\n?|\n/g, "~"));
+  return encodeURIComponent(tile.replace(/\r\n?|\n/g, "!"));
 }
 
 /** One cache URL per distinct image, however the request ordered its options. */

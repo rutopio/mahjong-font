@@ -31,7 +31,7 @@ function NotationContent({ item, t }: { item: NotationItem; t: TFunction }) {
     case "range":
       return (
         <>
-          <NotationBadge>{item.start}</NotationBadge> ~{" "}
+          <NotationBadge>{item.start}</NotationBadge> –{" "}
           <NotationBadge>{item.end}</NotationBadge>
           {item.suffix}
         </>

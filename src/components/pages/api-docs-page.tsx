@@ -44,7 +44,7 @@ const EXAMPLES: { id: string; labelKey: string; path: string }[] = [
   {
     id: "example-multiline",
     labelKey: "imgApi.exampleMultiline",
-    path: "/img/1m2m3m~4p5p6p~7s8s9s",
+    path: "/img/1m2m3m!4p5p6p!7s8s9s",
   },
   {
     id: "example-color-dots",
@@ -171,7 +171,7 @@ export function ApiDocsPage() {
             {parseDescription(t("imgApi.encodingIntro"))}
           </p>
           <CodeBlock>
-            {`const imageUrl = \`${origin}/img/\${encodeURIComponent(tile.replace(/\\r\\n?|\\n/g, "~"))}\`;`}
+            {`const imageUrl = \`${origin}/img/\${encodeURIComponent(tile.replace(/\\r\\n?|\\n/g, "!"))}\`;`}
           </CodeBlock>
           <p className="text-pretty">
             {parseDescription(t("imgApi.multilineRule"))}

@@ -23,13 +23,13 @@ interface MahjongUrlState {
 
 export function encodeToQuery(state: MahjongUrlState): string {
   const urlTheme = THEME_INTERNAL_MAP[state.theme] || "color";
-  const tile = state.input.replace(/\r\n?|\n/g, "~");
+  const tile = state.input.replace(/\r\n?|\n/g, "!");
   const params = new URLSearchParams({ tile, theme: urlTheme });
   if (urlTheme !== "mono") {
     params.set("color", state.tileColor.replace("#", ""));
   }
-  // URLSearchParams escapes ~ as %7E; keep the line marker readable.
-  return params.toString().replaceAll("%7E", "~");
+  // URLSearchParams escapes both; keep face-down tiles and line ends readable.
+  return params.toString().replaceAll("%7E", "~").replaceAll("%21", "!");
 }
 
 /** tileOverride supplies notation from the /img path instead of the query. */
@@ -38,7 +38,7 @@ export function decodeFromQuery(
   tileOverride?: string
 ): MahjongUrlState {
   const params = new URLSearchParams(search);
-  const input = tileOverride ?? params.get("tile")?.replaceAll("~", "\n");
+  const input = tileOverride ?? params.get("tile")?.replaceAll("!", "\n");
   const urlTheme = params.get("theme");
   const theme = urlTheme ? THEME_URL_MAP[urlTheme] : undefined;
 

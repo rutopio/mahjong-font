@@ -16,7 +16,9 @@ export function createAppRouter(history?: RouterHistory) {
     scrollRestoration: true,
     scrollToTopSelectors: [MAIN_SCROLL_SELECTOR],
     stringifySearch: (search) =>
-      defaultStringifySearch(search).replaceAll("%7E", "~"),
+      defaultStringifySearch(search)
+        .replaceAll("%7E", "~")
+        .replaceAll("%21", "!"),
   });
 }
 
