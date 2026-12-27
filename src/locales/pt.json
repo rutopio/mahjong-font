@@ -68,7 +68,8 @@
     "close": "Fechar",
     "errorOccurred": "Ocorreu um erro",
     "tryAgain": "Tentar novamente",
-    "loading": "A carregar"
+    "loading": "A carregar",
+    "onThisPage": "Nesta página"
   },
   "about": {
     "title": "Sobre",

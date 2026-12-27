@@ -68,7 +68,8 @@
     "close": "關閉",
     "errorOccurred": "發生錯誤",
     "tryAgain": "重試",
-    "loading": "載入中"
+    "loading": "載入中",
+    "onThisPage": "本頁內容"
   },
   "about": {
     "title": "關於",

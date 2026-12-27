@@ -68,7 +68,8 @@
     "close": "Close",
     "errorOccurred": "An error occurred",
     "tryAgain": "Try again",
-    "loading": "Loading"
+    "loading": "Loading",
+    "onThisPage": "On this page"
   },
   "about": {
     "title": "About",

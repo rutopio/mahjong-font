@@ -5,6 +5,7 @@ import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { ArticleHeading } from "@/components/article/article-heading";
 import { CodeBlock } from "@/components/article/code-block";
+import { TableOfContents } from "@/components/article/table-of-contents";
 import { Swatch } from "@/components/mahjong/swatch";
 import { ApiPageActions } from "@/components/navigation/api-page-actions";
 import { useLang } from "@/hooks/use-lang";
@@ -34,7 +35,7 @@ export function AboutPage() {
   const lang = useLang();
 
   return (
-    <>
+    <div className="relative flex flex-auto flex-col">
       <Article className="py-6 sm:py-12">
         <header className="flex flex-col gap-6">
           <PageIntro title={t("about.title")} />
@@ -150,7 +151,15 @@ export function AboutPage() {
           </ul>
         </ArticleSection>
       </Article>
+      <TableOfContents
+        items={[
+          { id: "source-code", label: t("about.sourceHeading"), depth: 2 },
+          { id: "downloads", label: t("about.downloadsHeading"), depth: 2 },
+          { id: "font-colors", label: t("about.fontColorsHeading"), depth: 2 },
+          { id: "license", label: t("about.licenseHeading"), depth: 2 },
+        ]}
+      />
       <ApiPageActions label={t("about.actionsLabel")} />
-    </>
+    </div>
   );
 }

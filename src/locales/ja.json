@@ -68,7 +68,8 @@
     "close": "閉じる",
     "errorOccurred": "エラーが発生しました",
     "tryAgain": "再試行",
-    "loading": "読み込み中"
+    "loading": "読み込み中",
+    "onThisPage": "このページの内容"
   },
   "about": {
     "title": "このツールについて",

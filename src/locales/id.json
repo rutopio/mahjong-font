@@ -68,7 +68,8 @@
     "close": "Tutup",
     "errorOccurred": "Terjadi kesalahan",
     "tryAgain": "Coba lagi",
-    "loading": "Memuat"
+    "loading": "Memuat",
+    "onThisPage": "Di halaman ini"
   },
   "about": {
     "title": "Tentang",

@@ -68,7 +68,8 @@
     "close": "Fermer",
     "errorOccurred": "Une erreur est survenue",
     "tryAgain": "Réessayer",
-    "loading": "Chargement"
+    "loading": "Chargement",
+    "onThisPage": "Sur cette page"
   },
   "about": {
     "title": "À propos",

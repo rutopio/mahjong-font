@@ -68,7 +68,8 @@
     "close": "Đóng",
     "errorOccurred": "Đã xảy ra lỗi",
     "tryAgain": "Thử lại",
-    "loading": "Đang tải"
+    "loading": "Đang tải",
+    "onThisPage": "Trên trang này"
   },
   "about": {
     "title": "Giới thiệu",

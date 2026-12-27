@@ -3,6 +3,7 @@ import { PageIntro } from "@rutopio/ui/page-intro";
 import { ClientOnly } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { ArticleHeading } from "@/components/article/article-heading";
+import { TableOfContents } from "@/components/article/table-of-contents";
 import { TileSvg } from "@/components/mahjong/tile-svg";
 import { ApiPageActions } from "@/components/navigation/api-page-actions";
 import { useLang } from "@/hooks/use-lang";
@@ -41,6 +42,9 @@ const SOURCES = [
   },
 ];
 
+/** Japanese names mean something to readers of kanji only. */
+const readsKanji = (lang: string) => ["ja", "zh-TW", "zh-CN"].includes(lang);
+
 const { theme, tileColor } = decodeFromQuery("");
 
 function Hand({ hand }: { hand: MudazumoHand }) {
@@ -68,15 +72,16 @@ function Hand({ hand }: { hand: MudazumoHand }) {
     ? t("score.points", { points: total, value: total })
     : sheet.points;
   const query = encodePageQuery({ input: hand.tiles, theme, tileColor }, param);
-  // Japanese names mean something to readers of kanji and kana only.
-  const player = ["ja", "zh-TW", "zh-CN"].includes(lang)
-    ? hand.player.ja
-    : hand.player.en;
+  const player = readsKanji(lang) ? hand.player.ja : hand.player.en;
 
   return (
     <li className="border-border flex max-w-none! flex-col gap-3 border-t py-6 first:border-t-0">
       <div>
-        <h3 className="text-base font-bold text-pretty" lang="ja">
+        <h3
+          id={hand.id}
+          className="scroll-mt-6 text-base font-bold text-pretty"
+          lang="ja"
+        >
           {hand.name}
         </h3>
         <p className="text-quiet text-base">
@@ -124,9 +129,11 @@ function Hand({ hand }: { hand: MudazumoHand }) {
 
 export function MudazumoPage() {
   const { t } = useTranslation();
+  const lang = useLang();
+  const usesJapaneseNames = readsKanji(lang);
 
   return (
-    <>
+    <div className="relative flex flex-auto flex-col">
       <Article className="py-6 sm:py-12">
         <header className="flex flex-col gap-6">
           <PageIntro title={t("mudazumo.title")} />
@@ -175,7 +182,21 @@ export function MudazumoPage() {
           <p className="text-quiet text-pretty">{t("mudazumo.disclaimer")}</p>
         </ArticleSection>
       </Article>
+      <TableOfContents
+        items={[
+          ...MUDAZUMO_GROUPS.flatMap(({ id, hands }) => [
+            { id, label: t(`mudazumo.groups.${id}`), depth: 2 as const },
+            ...hands.map((hand) => ({
+              id: hand.id,
+              label: usesJapaneseNames ? hand.name : hand.english,
+              depth: 3 as const,
+              lang: usesJapaneseNames ? "ja" : "en",
+            })),
+          ]),
+          { id: "sources", label: t("mudazumo.sourcesHeading"), depth: 2 },
+        ]}
+      />
       <ApiPageActions label={t("mudazumo.actionsLabel")} />
-    </>
+    </div>
   );
 }

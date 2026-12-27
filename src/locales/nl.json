@@ -68,7 +68,8 @@
     "close": "Sluiten",
     "errorOccurred": "Er is een fout opgetreden",
     "tryAgain": "Opnieuw proberen",
-    "loading": "Laden"
+    "loading": "Laden",
+    "onThisPage": "Op deze pagina"
   },
   "about": {
     "title": "Over",

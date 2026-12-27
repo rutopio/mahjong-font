@@ -68,7 +68,8 @@
     "close": "닫기",
     "errorOccurred": "오류가 발생했습니다",
     "tryAgain": "다시 시도",
-    "loading": "로딩 중"
+    "loading": "로딩 중",
+    "onThisPage": "이 페이지의 내용"
   },
   "about": {
     "title": "소개",

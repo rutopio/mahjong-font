@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { ArticleHeading } from "@/components/article/article-heading";
 import { CodeBlock } from "@/components/article/code-block";
+import { TableOfContents } from "@/components/article/table-of-contents";
 import { ApiPageActions } from "@/components/navigation/api-page-actions";
 
 const INLINE_MARKUP_RE = /(`[^`]+`|\*\*[^*]+\*\*)/;
@@ -148,7 +149,7 @@ export function ApiDocsPage() {
   }
 
   return (
-    <>
+    <div className="relative flex flex-auto flex-col">
       <Article className="py-6 sm:py-12">
         <header className="flex flex-col gap-6">
           <PageIntro title={t("imgApi.title")} />
@@ -310,7 +311,25 @@ export function ApiDocsPage() {
           <CodeBlock>{`<img src="${embedUrl}" alt="${embedAlt}" />`}</CodeBlock>
         </ArticleSection>
       </Article>
+      <TableOfContents
+        items={[
+          { id: "url-format", label: t("imgApi.urlFormatHeading"), depth: 2 },
+          {
+            id: "convert-shared-url",
+            label: t("imgApi.convertHeading"),
+            depth: 2,
+          },
+          { id: "parameters", label: t("imgApi.paramsHeading"), depth: 2 },
+          { id: "examples", label: t("imgApi.examplesHeading"), depth: 2 },
+          ...EXAMPLES.map((ex) => ({
+            id: ex.id,
+            label: t(ex.labelKey),
+            depth: 3 as const,
+          })),
+          { id: "embedding", label: t("imgApi.embedHeading"), depth: 2 },
+        ]}
+      />
       <ApiPageActions />
-    </>
+    </div>
   );
 }
