@@ -32,9 +32,9 @@ test("each tile keeps its suffix and marks together", () => {
     ["123m", ["1", "2", "3m"]],
     ["5m*-5p=*", ["5m*-", "5p=*"]],
     ["1m--", ["1m-"]],
-    ["1z~11z5p~*5p*~", ["1z~", "1", "1z", "5p~*", "5p*~"]],
-    ["0m~", ["0m"]],
-    ["1m~-", ["1m~"]],
+    ["1z!11z5p!*5p*!", ["1z!", "1", "1z", "5p!*", "5p*!"]],
+    ["0m!", ["0m"]],
+    ["1m!-", ["1m!"]],
     ["1m*", ["1m"]],
     ["0m=", ["0m"]],
     ["6.7.", ["6."]],
@@ -56,7 +56,7 @@ test("badges match the tiles the font draws and keep every character", () => {
     ).length;
   const inputs = Object.keys(ligatures);
   // Every short combination of the characters that matter.
-  const chars = [..."0157mz.*-=~a _"];
+  const chars = [..."0157mz.*-=!a _"];
   let combinations = [""];
   for (let length = 1; length <= 4; length++) {
     combinations = combinations.flatMap((text) => chars.map((c) => text + c));

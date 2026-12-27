@@ -35,10 +35,10 @@ export interface NotationSegment {
   isTile: boolean;
 }
 
-const NOTATION_RUN_RE = /(\d+)([A-Za-z.])?([*=~-]*)/g;
+const NOTATION_RUN_RE = /(\d+)([A-Za-z.])?([*=!-]*)/g;
 /** One tile, as the font's ligatures define it. */
 const TILE_RE =
-  /^(?:0[mpsz]-?|5[mps](?:\*[-=~]?|[-=~]\*?)?|[1-9][mps][-=~]?|[1-7]z[-=~]?|[1-6]\.)/i;
+  /^(?:0[mpsz]-?|5[mps](?:\*[-=!]?|[-=!]\*?)?|[1-9][mps][-=!]?|[1-7]z[-=!]?|[1-6]\.)/i;
 
 /**
  * Split notation into tiles and everything else, keeping every character.
@@ -166,7 +166,7 @@ export function wrapLongLines(text: string) {
 
 /** Remove the final tile or separator without changing grouped notation. */
 export function removeLastNotationItem(text: string) {
-  const tile = text.match(/([0-9]+)([mpsz])\*?[-=~]?$/i);
+  const tile = text.match(/([0-9]+)([mpsz])\*?[-=!]?$/i);
   if (tile?.[1] && tile[2]) {
     const before = text.slice(0, -tile[0].length);
     return tile[1].length > 1

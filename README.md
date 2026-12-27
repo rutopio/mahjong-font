@@ -46,7 +46,7 @@ Hosted on ![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-F3
    - Pon (triplet): `3m3m3m-`
    - Dai-minkan (open quad): `6m6m6m-6m`
 8. Ka-kan (added quad): add an equals sign (`=`) after the added tile, for example `3m3m3m-3m=`.
-9. An-kan (closed quad): use `0p`, `0s`, `0m`, `0z` for the face-down tiles. To keep what a face-down tile is, add a tilde (`~`) after it instead, for example `1z~1z1z1z~`.
+9. An-kan (closed quad): use `0p`, `0s`, `0m`, `0z` for the face-down tiles. To keep what a face-down tile is, add an exclamation mark (`!`) after it instead, for example `1z!1z1z1z!`.
 
 ## 表記法
 
@@ -68,7 +68,7 @@ Hosted on ![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-F3
    - 碰（ポン）：`3m3m3m-`
    - 大明槓（ダイミンカン）：`6m6m6m-6m`
 8. 加槓（カカン）：後ろにイコールマーク（`=`）を付ける。例：`3m3m3m-3m=`.
-9. 暗槓（アンカン）：`0p`, `0s`, `0m`, `0z` 牌を裏返し表記。どの牌かを残す場合は後ろにチルダ（`~`）を付ける。例：`1z~1z1z1z~`.
+9. 暗槓（アンカン）：`0p`, `0s`, `0m`, `0z` 牌を裏返し表記。どの牌かを残す場合は後ろに感嘆符（`!`）を付ける。例：`1z!1z1z1z!`.
 
 ## 表記方式
 
@@ -90,7 +90,7 @@ Hosted on ![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-F3
    - 碰：`3m3m3m-`
    - 大明槓：`6m6m6m-6m`
 8. 加槓：在表記牌的後面加上等號（`=`）。例：`3m3m3m-3m=`.
-9. 暗槓：使用 `0p`, `0s`, `0m`, `0z` 表示翻過來的牌。若要保留是哪一張牌，改在牌的後面加上波浪號（`~`）。例：`1z~1z1z1z~`.
+9. 暗槓：使用 `0p`, `0s`, `0m`, `0z` 表示翻過來的牌。若要保留是哪一張牌，改在牌的後面加上驚嘆號（`!`）。例：`1z!1z1z1z!`.
 
 ## Generate tile data
 
@@ -132,7 +132,7 @@ https://mahjong.chingru.com/img/<tile>?theme=color&color=AA7942&size=default
 
 | Parameter | Location | Type            | Default  | Description                                                                  |
 | --------- | -------- | --------------- | -------- | ---------------------------------------------------------------------------- |
-| `tile`    | path     | `string`        | required | Tile string (same [notation](#notation)). `_` for a gap; `!` starts a new left-aligned row, for example `1m2m3m!4p5p6p`. |
+| `tile`    | path     | `string`        | required | Tile string (same [notation](#notation)). `_` for a gap; `~` starts a new left-aligned row, for example `1m2m3m~4p5p6p`. |
 | `theme`   | query    | `color \| color-dots \| mono` | `color`  | `color-dots` shows red-five markers; `mono` is monochrome. |
 | `color`   | query    | `string` (hex)  | `AA7942` | Main tile color, six-digit hex without `#`. Applies to both color themes. |
 | `size`    | query    | `default \| story \| square \| wide` | `default` | Canvas aspect ratio; `default` matches the diagram’s natural size (same as **Default** in the save dialog). |
@@ -149,7 +149,7 @@ For example:
 
 
 Tip: take any share URL from the app and swap `?tile=` for the `/img/` path to
-get the matching image. Both URLs use `!` for a new row. See the
+get the matching image. Both URLs use `~` for a new row. See the
 [API documentation and examples](https://mahjong.chingru.com/en/api).
 
 ## Site files

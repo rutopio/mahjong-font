@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Let `~` after a tile draw its back, in the Glyphs source and the built fonts.
+"""Let `!` after a tile draw its back, in the Glyphs source and the built fonts.
 
 Run once after exporting fonts whose source lacks these rules; safe to repeat.
 """
@@ -19,10 +19,10 @@ def sequences() -> list[list[str]]:
     red = [
         ["five", suit, *marks]
         for suit in "MPSmps"
-        for marks in (["asterisk", "asciitilde"], ["asciitilde", "asterisk"])
+        for marks in (["asterisk", "exclam"], ["exclam", "asterisk"])
     ]
     plain = [
-        [DIGITS[number], suit, "asciitilde"]
+        [DIGITS[number], suit, "exclam"]
         for number in range(1, 10)
         for suit in ("MPSmps" if number > 7 else "MPSZmpsz")
     ]
@@ -31,7 +31,7 @@ def sequences() -> list[list[str]]:
 
 def update_source() -> None:
     text = SOURCE.read_text(encoding="utf-8")
-    if "asciitilde by back-mahjong;" in text:
+    if "exclam by back-mahjong;" in text:
         return
     anchor = "\tsub one M hyphen by oneOfCharacters-mahjong.hor;\n"
     if text.count(anchor) != 1:

@@ -132,7 +132,7 @@ test("the width scales vector and raster images", async () => {
 test("SVG names the tiles and escapes them", async () => {
   const { send } = await setup();
   const svg = await (
-    await send(encodeURIComponent('1m!2m</title><script>&"\u0007牌'))
+    await send(encodeURIComponent('1m~2m</title><script>&"\u0007牌'))
   ).text();
   assert.match(svg, /<svg[^>]+role="img"><title>Mahjong tiles: 1m \/ 2m&lt;/);
   assert.doesNotMatch(svg, /<script>|牌/);

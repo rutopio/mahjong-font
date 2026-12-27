@@ -293,7 +293,7 @@ export const notationItems: NotationItem[] = [
     type: "badges",
     titleKey: "notation.face-down",
     descriptionKey: "notation.explainOfFaceDown",
-    badges: ["1z~", "5p*~"],
+    badges: ["1z!", "5p*!"],
   },
   {
     type: "description",

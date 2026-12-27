@@ -78,7 +78,7 @@ function readBlocks(text: string): Token[][] {
       red: segment.text.includes("*"),
       called: segment.text.includes("-"),
       added: segment.text.includes("="),
-      turned: segment.text.includes("~"),
+      turned: segment.text.includes("!"),
     });
   }
   return blocks.filter((block) => block.length > 0);
