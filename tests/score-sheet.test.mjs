@@ -33,7 +33,7 @@ const sheet = {
   tables: ["Yaku", "Fu"].map((title) => ({
     title,
     total: "4 han",
-    items: Array.from({ length: 14 }, (_, index) => ({
+    items: Array.from({ length: 40 }, (_, index) => ({
       label: `Item ${index}`,
       tiles: index % 2 ? "1z1z1z" : undefined,
       value: "1 han",
@@ -53,8 +53,8 @@ const render = (options) =>
 
 test("a saved score lists every row and escapes its text", () => {
   const svg = render();
-  assert.match(svg, /^<svg [^>]*width="1600" height="\d+"/);
-  assert.equal(svg.match(/>Item \d+</g).length, 28);
+  assert.match(svg, /^<svg [^>]*width="2400" height="\d+"/);
+  assert.equal(svg.match(/>Item \d+</g).length, 80);
   assert.match(svg, /Closed &lt;hand&gt;/);
   assert.match(svg, /Pays &amp; loses/);
 });
