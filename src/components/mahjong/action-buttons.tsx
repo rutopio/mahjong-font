@@ -49,6 +49,10 @@ interface ActionButtonsProps {
   scoreParam?: string;
   /** The points, to be saved along with the hand. */
   scoreSheet?: ScoreSheet;
+  /** Keeps the place of the buttons while there is nothing to save. */
+  isEmpty: boolean;
+  /** Shown after the share button. */
+  children?: React.ReactNode;
 }
 
 const gridButtonClass =
@@ -61,6 +65,8 @@ export function ActionButtons({
   isRearranged = false,
   scoreParam,
   scoreSheet,
+  isEmpty,
+  children,
 }: ActionButtonsProps) {
   const { t } = useTranslation();
   const [downloadOpen, setDownloadOpen] = useState(false);
@@ -139,6 +145,7 @@ export function ActionButtons({
           variant="ghost"
           className={cn(
             textActionClass,
+            isEmpty && "invisible",
             "bg-primary! text-primary-foreground! hover:bg-primary/85! phone:order-last phone:ml-1 short:max-[52rem]:px-2 short:max-[52rem]:[&_svg]:hidden"
           )}
           onClick={() => {
@@ -155,6 +162,7 @@ export function ActionButtons({
           variant="ghost"
           className={cn(
             textActionClass,
+            isEmpty && "invisible",
             "phone:size-11 phone:p-0 phone:[&_svg]:size-5"
           )}
           onClick={handleShareClick}
@@ -165,6 +173,7 @@ export function ActionButtons({
           />
           <span className="phone:sr-only">{t("share.share")}</span>
         </Button>
+        {children}
       </FluidHoverControls>
 
       {downloadRequested && (

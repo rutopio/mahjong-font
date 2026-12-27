@@ -26,6 +26,7 @@ import { ScorePanel } from "@/components/mahjong/score-panel";
 import { StylePopover } from "@/components/mahjong/style-popover";
 import { ThemeSelector } from "@/components/mahjong/theme-selector";
 import { TilePicker } from "@/components/mahjong/tile-picker";
+import { LanguageMenu } from "@/components/navigation/language-menu";
 import { useIsPhone } from "@/hooks/use-is-phone";
 import { useLang } from "@/hooks/use-lang";
 import { useMahjongState } from "@/hooks/use-mahjong-state";
@@ -356,16 +357,20 @@ export function HomePage() {
               >
                 <ArrowUUpLeftIcon aria-hidden="true" />
               </Button>
-              <div className={cn(!input && "invisible")} aria-hidden={!input}>
-                <ActionButtons
-                  text={resultText}
-                  isRearranged={isScoring}
-                  scoreSheet={scoreSheet}
-                  scoreParam={scoreParam}
-                  theme={theme}
-                  tileColor={tileColor}
-                />
-              </div>
+              <ActionButtons
+                text={resultText}
+                isRearranged={isScoring}
+                scoreSheet={scoreSheet}
+                scoreParam={scoreParam}
+                theme={theme}
+                tileColor={tileColor}
+                isEmpty={!input}
+              >
+                {/* As close to share as undo is; elsewhere the header has it. */}
+                <div className="phone:flex min-[360px]:phone:-ml-2 hidden">
+                  <LanguageMenu className="size-11 rounded-lg [&_svg]:size-5" />
+                </div>
+              </ActionButtons>
             </div>
           </div>
         </div>

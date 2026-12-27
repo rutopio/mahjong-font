@@ -8,19 +8,13 @@ import {
 import { ActionMenu } from "@rutopio/ui/action-menu";
 import { Badge } from "@rutopio/ui/badge";
 import { buttonVariants } from "@rutopio/ui/button";
-import { LanguageToggle } from "@rutopio/ui/language-toggle";
 import { HeaderNavigation, SiteHeader } from "@rutopio/ui/site-header";
 import { useIsNarrowViewport } from "@rutopio/ui/use-is-narrow-viewport";
-import { Link, useLocation, useNavigate } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { LanguageMenu } from "@/components/navigation/language-menu";
 import { useLang } from "@/hooks/use-lang";
-import {
-  FONT_VERSION,
-  fontDownloads,
-  GITHUB_REPO_URL,
-  languages,
-} from "@/lib/constants";
-import { loadLanguage } from "@/lib/i18n";
+import { FONT_VERSION, fontDownloads, GITHUB_REPO_URL } from "@/lib/constants";
 import { type Locale, stripLocale, withLocale } from "@/lib/locale";
 import { textActionClass } from "@/lib/text-action";
 import { cn } from "@/lib/utils";
@@ -61,7 +55,6 @@ function downloadFont(url: string) {
 
 export function Header() {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const pathname = useLocation({ select: (l) => l.pathname });
   const language = useLang();
   const currentPage =
@@ -76,21 +69,6 @@ export function Header() {
     (isApi && t("ui.navImageApi")) ||
     (isAbout && t("ui.navAbout")) ||
     (isMudazumo && t("ui.navMudazumo"));
-
-  const handleLanguageChange = async (value: string) => {
-    // Keep the current page on screen until its translation is ready; if the
-    // download fails, the page itself retries it.
-    await loadLanguage(value as Locale).catch(() => {});
-    // Only the language changes: keep the hand, the scroll position and history.
-    await navigate({
-      to: withLocale(pathname, value as Locale),
-      search: true,
-      hash: true,
-      replace: true,
-      resetScroll: false,
-      hashScrollIntoView: false,
-    });
-  };
 
   return (
     <SiteHeader
@@ -274,20 +252,13 @@ export function Header() {
         </>
       }
       actions={
-        <LanguageToggle
-          // As much space around the icon as around the text buttons.
-          className={
-            isNarrowViewport ? undefined : "h-9 w-11 rounded-lg [&_svg]:size-5"
-          }
-          label={t("ui.language")}
-          current={language}
-          options={languages.map((lang) => ({
-            value: lang.value as Locale,
-            label: lang.label,
-            htmlLang: lang.value,
-          }))}
-          isNarrowViewport={isNarrowViewport}
-          onChange={(value) => handleLanguageChange(value)}
+        <LanguageMenu
+          className={cn(
+            // As much space around the icon as around the text buttons.
+            !isNarrowViewport && "h-9 w-11 rounded-lg [&_svg]:size-5",
+            // The generator has it among its own buttons there.
+            isHome && "phone:hidden"
+          )}
         />
       }
     />
