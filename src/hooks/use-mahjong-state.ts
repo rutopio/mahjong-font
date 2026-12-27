@@ -41,12 +41,24 @@ function readRedIndicatorPreference() {
   }
 }
 
+const AUTO_SORT_STORAGE_KEY = "mahjong-auto-sort";
+
+function readAutoSort() {
+  try {
+    return window.localStorage.getItem(AUTO_SORT_STORAGE_KEY) !== "false";
+  } catch {
+    return true;
+  }
+}
+
 /** What undo brings back; colors and tabs are quick to change by hand. */
 interface Snapshot {
   input: string;
   players: Players;
   settings: ScoreSettings;
   savedRules: SavedRules;
+  /** Whether the points tab puts the loose tiles in order. */
+  autoSort: boolean;
 }
 
 interface GeneratorState extends Snapshot {
@@ -94,6 +106,7 @@ function readState(search: string, panel?: InputPanel): GeneratorState {
     players,
     settings,
     savedRules,
+    autoSort: !isBrowser || readAutoSort(),
     panel: panel ?? (isScoring ? "score" : "keyboard"),
   };
 }
@@ -110,7 +123,7 @@ export const scoreParamOf = ({
 export function useMahjongState() {
   const navigate = useNavigate();
   const [state, setState] = useState(getInitialState);
-  const { input, theme, tileColor, players, settings, panel } = state;
+  const { input, theme, tileColor, players, settings, panel, autoSort } = state;
   const [past, setPast] = useState<Snapshot[]>([]);
   const [future, setFuture] = useState<Snapshot[]>([]);
   const lastTyped = useRef(0);
@@ -126,6 +139,7 @@ export function useMahjongState() {
     players,
     settings,
     savedRules: state.savedRules,
+    autoSort,
   };
 
   const syncUrl = (next: GeneratorState, isEdit = true) => {
@@ -142,6 +156,16 @@ export function useMahjongState() {
     setState(next);
     syncUrl(next);
     if (next.savedRules !== state.savedRules) writeSavedRules(next.savedRules);
+    if (next.autoSort !== autoSort) {
+      try {
+        window.localStorage.setItem(
+          AUTO_SORT_STORAGE_KEY,
+          String(next.autoSort)
+        );
+      } catch {
+        // The switch still works when browser storage is unavailable.
+      }
+    }
   };
 
   /** An update that undo can take back. */
@@ -216,6 +240,10 @@ export function useMahjongState() {
         next.conditions.rules
       ),
     });
+  const setAutoSort = (value: boolean) => edit({ autoSort: value });
+  /** An order of the user's own, which sorting would undo at once. */
+  const setTileOrder = (next: ScoreSettings) =>
+    edit({ input: next.input, settings: next, autoSort: false });
   const resetScore = () =>
     edit({ settings: INITIAL_SCORE_SETTINGS, savedRules: {} });
 
@@ -253,6 +281,9 @@ export function useMahjongState() {
     settings,
     setScoreSettings,
     resetScore,
+    autoSort,
+    setAutoSort,
+    setTileOrder,
     scoreParam: scoreParamOf(state),
     theme,
     setTheme,

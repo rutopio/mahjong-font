@@ -331,25 +331,20 @@ export function readHand(
 }
 
 /**
- * Lay a hand out the way it is held: sorted loose tiles, melds, then the
- * winning tile set apart. Suits keep the order they were written in.
- * `loose` are the sorted tiles, which come first in the text.
+ * Lay a hand out the way it is held: loose tiles, melds, then the winning tile
+ * set apart. `loose` are the loose tiles, which come first in the text; without
+ * `sorted` they keep the order they were written in.
  */
 export function arrangeHand(
   hand: Hand,
-  winningTile: TileKind
+  winningTile: TileKind,
+  sorted = true
 ): { text: string; loose: TileKind[] } {
   const winner = hand.concealed.lastIndexOf(winningTile);
-  const suitOf = (kind: TileKind) => Math.floor(kind / 9);
-  const suits = [...new Set(hand.concealed.map(suitOf))];
   const loose = hand.concealed
     .map((kind, index) => ({ kind, index }))
     .filter(({ index }) => index !== winner)
-    .sort(
-      (a, b) =>
-        suits.indexOf(suitOf(a.kind)) - suits.indexOf(suitOf(b.kind)) ||
-        a.kind - b.kind
-    );
+    .sort((a, b) => (sorted ? a.kind - b.kind : 0));
   const text = [
     loose.map(({ index }) => hand.written.concealed[index]).join(""),
     ...hand.written.melds,

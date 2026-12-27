@@ -21,6 +21,9 @@ async function scoreModules(window) {
     "./mahjong-notation": notation,
     "./score": score,
     "./score-hand": hand,
+    "./tile-rows": await libSource("tile-rows.ts", {
+      "@/lib/mahjong-notation": notation,
+    }),
   });
   return {
     "@/lib/saved-rules": await libSource(

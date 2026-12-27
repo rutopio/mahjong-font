@@ -4,6 +4,7 @@ import {
   ArrowUUpLeftIcon,
   CircleNotchIcon,
   CursorClickIcon,
+  HandGrabbingIcon,
 } from "@phosphor-icons/react";
 import { Button } from "@rutopio/ui/button";
 import { FluidHoverControls } from "@rutopio/ui/fluid-hover-controls";
@@ -27,6 +28,7 @@ import { StylePopover } from "@/components/mahjong/style-popover";
 import { ThemeSelector } from "@/components/mahjong/theme-selector";
 import { TilePicker } from "@/components/mahjong/tile-picker";
 import { LanguageMenu } from "@/components/navigation/language-menu";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useIsPhone } from "@/hooks/use-is-phone";
 import { useLang } from "@/hooks/use-lang";
 import { useMahjongState } from "@/hooks/use-mahjong-state";
@@ -49,9 +51,15 @@ import {
   type TileKind,
   tileNotation,
 } from "@/lib/score-hand";
-import { arrangeRows, forPlayers, scoreInput } from "@/lib/score-input";
+import {
+  arrangeRows,
+  forPlayers,
+  moveLooseTile,
+  scoreInput,
+} from "@/lib/score-input";
 import { buildScoreSheet } from "@/lib/score-sheet";
 import { textActionClass } from "@/lib/text-action";
+import { moveTile, placeTiles } from "@/lib/tile-rows";
 import { cn } from "@/lib/utils";
 
 const panelClass =
@@ -59,6 +67,9 @@ const panelClass =
 
 // Everything ruled inside these panes uses the quieter line.
 const quietPanelClass = cn(panelClass, "[--border:var(--hairline)]");
+
+const hintClass =
+  "bg-foreground/4 text-quiet flex items-center gap-1.5 rounded-full px-3 py-1 text-center";
 
 /** Languages whose names for the tile styles are short. */
 const SHORT_NAMES: ReadonlySet<Locale> = new Set([
@@ -93,6 +104,9 @@ export function HomePage() {
     settings,
     setScoreSettings,
     resetScore,
+    autoSort,
+    setAutoSort,
+    setTileOrder,
     scoreParam,
     theme,
     setTheme,
@@ -191,7 +205,9 @@ export function HomePage() {
   // While scoring, the hand is shown, saved and shared with its winning tile
   // set apart.
   const isScoring = panel === "score";
-  const arrangedRows = isScoring ? arrangeRows(input, scoreSettings) : [];
+  const arrangedRows = isScoring
+    ? arrangeRows(input, scoreSettings, autoSort)
+    : [];
   const resultText = isScoring
     ? arrangedRows.map(({ text }) => text).join("\n")
     : expandMahjongNotation(input);
@@ -216,6 +232,7 @@ export function HomePage() {
       line,
       glyph,
       pressed,
+      order: pressed ? undefined : { group: line, place: glyph },
       label: `${t("score.winningTile")}: ${tileNotation(kind)}`,
       onPress: () =>
         setScoreSettings({
@@ -230,6 +247,27 @@ export function HomePage() {
       target(hand.winningTile, -1, true),
     ];
   });
+
+  // Any other text has all its tiles free to move.
+  const isHand = winningTileTargets.length > 0;
+  const tileTargets =
+    isHand || resultText !== expandMahjongNotation(input)
+      ? winningTileTargets
+      : placeTiles(resultText).map((place, index) => ({
+          ...place,
+          order: { group: 0, place: index },
+          label: t("ui.moveTile", { index: index + 1 }),
+        }));
+  const handleMove = (group: number, from: number, to: number) => {
+    if (isHand) {
+      setSelection(null);
+      setTileOrder(
+        moveLooseTile(input, scoreSettings, autoSort, group, from, to)
+      );
+    } else {
+      applyKeyboardEdit(moveTile(input, from, to));
+    }
+  };
 
   if (!ready) {
     return (
@@ -274,7 +312,8 @@ export function HomePage() {
                     text={isScoring ? resultText : input}
                     theme={theme}
                     tileColor={tileColor}
-                    targets={winningTileTargets}
+                    targets={tileTargets}
+                    onMove={handleMove}
                     caret={isScoring ? undefined : cursorEnd}
                     onCaretChange={applyKeyboardEdit}
                   />
@@ -286,7 +325,8 @@ export function HomePage() {
                     text={resultText}
                     theme={theme}
                     tileColor={tileColor}
-                    targets={winningTileTargets}
+                    targets={tileTargets}
+                    onMove={handleMove}
                   />
                 </div>
               )}
@@ -319,18 +359,35 @@ export function HomePage() {
               </Button>
             </div>
           )}
-          {/* Keeps its space on the other tabs, so that the hand stays put. */}
           {input && (isScoring || !hasLongLine(input)) && (
-            <p
-              aria-hidden={winningTileTargets.length === 0}
+            <div
               className={cn(
-                "bg-foreground/4 text-quiet flex items-center gap-1.5 rounded-full px-3 py-1 text-center text-sm",
-                winningTileTargets.length === 0 && "phone:hidden invisible"
+                // A second line goes up into free space, so the hand stays put.
+                "md:not-short:h-7 flex flex-wrap content-end items-center justify-center gap-2 text-sm",
+                !isHand && "phone:hidden"
               )}
             >
-              <CursorClickIcon className="size-4 shrink-0" aria-hidden="true" />
-              {t("score.pickWinningTile")}
-            </p>
+              <p className={cn(hintClass, isHand && "max-[359px]:hidden")}>
+                {isHand ? (
+                  <CursorClickIcon className="size-4 shrink-0" aria-hidden />
+                ) : (
+                  <HandGrabbingIcon className="size-4 shrink-0" aria-hidden />
+                )}
+                {isHand ? t("score.pickWinningTile") : t("ui.dragTiles")}
+              </p>
+              {isHand && (
+                // biome-ignore lint/a11y/noLabelWithoutControl: the checkbox is inside
+                <label
+                  className={cn(
+                    hintClass,
+                    "hover:bg-foreground/8 phone:min-h-9 cursor-pointer transition-colors select-none"
+                  )}
+                >
+                  <Checkbox checked={autoSort} onCheckedChange={setAutoSort} />
+                  {t("score.autoSort")}
+                </label>
+              )}
+            </div>
           )}
 
           <div className="contents">

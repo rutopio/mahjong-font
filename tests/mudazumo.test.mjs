@@ -15,6 +15,9 @@ const input = await source("score-input.ts", {
   "./mahjong-notation": notation,
   "./score": scorer,
   "./score-hand": reader,
+  "./tile-rows": await source("tile-rows.ts", {
+    "@/lib/mahjong-notation": notation,
+  }),
 });
 const { decodeScore } = await source("score-url.ts", {
   "./score": scorer,

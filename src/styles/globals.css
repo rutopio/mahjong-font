@@ -53,6 +53,20 @@
   }
 }
 
+/* A dropped tile slides from the pointer into its place. */
+@utility animate-tile-landing {
+  animation: tile-landing 150ms ease-out;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes tile-landing {
+  from {
+    transform: translate(var(--landing-x), var(--landing-y));
+  }
+}
+
 /* What shows through a transparent picture. */
 @utility bg-checker {
   background: repeating-conic-gradient(#d4d4d4 0 25%, #fff 0 50%) 0 0 / 12px

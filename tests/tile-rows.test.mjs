@@ -14,6 +14,8 @@ const {
   placeInRows,
   caretInRows,
   caretBeside,
+  moveTile,
+  placeTiles,
 } = await load("tile-rows", { "@/lib/mahjong-notation": notation });
 const { ligatures } = JSON.parse(
   await readFile(new URL("../src/data/tiles-data.json", import.meta.url))
@@ -109,4 +111,21 @@ test("the cursor beside a tile writes out a group it would split", () => {
   assert.deepEqual(press("123m4p", 2, "after"), { value: "123m4p", caret: 4 });
   assert.deepEqual(press("123m4p", 0, "before"), { value: "123m4p", caret: 0 });
   assert.deepEqual(press("1m2m_", 1, "after"), { value: "1m2m_", caret: 5 });
+});
+
+test("a tile moves to the place of another and the gaps stay", () => {
+  assert.deepEqual(plain(moveTile("123m 4p", 0, 2)), {
+    value: "2m3m1m 4p",
+    caret: 6,
+  });
+  assert.equal(moveTile("123m 4p", 3, 0).value, "4p1m2m3m ");
+  assert.equal(moveTile("1m\n5p*-6p", 1, 0).value, "5p*-1m\n6p");
+  assert.equal(moveTile("123m", 1, 1).value, "123m");
+  assert.equal(moveTile("123m", 0, 9).value, "123m");
+  assert.deepEqual(plain(placeTiles("12m 3p\n_1z")), [
+    { line: 0, glyph: 0 },
+    { line: 0, glyph: 1 },
+    { line: 0, glyph: 3 },
+    { line: 1, glyph: 1 },
+  ]);
 });

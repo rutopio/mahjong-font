@@ -1,6 +1,10 @@
 import { useTranslation } from "react-i18next";
 
-import { TileSvg, type TileTarget } from "@/components/mahjong/tile-svg";
+import {
+  type MoveTiles,
+  TileSvg,
+  type TileTarget,
+} from "@/components/mahjong/tile-svg";
 import {
   caretBeside,
   caretInRows,
@@ -14,6 +18,7 @@ interface PhonePreviewProps {
   theme: string;
   tileColor: string;
   targets: readonly TileTarget[];
+  onMove: MoveTiles;
   /** Offset of the cursor in the text; without it, none shows. */
   caret?: number;
   onCaretChange: (next: { value: string; caret: number }) => void;
@@ -25,11 +30,13 @@ export function PhonePreview({
   theme,
   tileColor,
   targets,
+  onMove,
   caret,
   onCaretChange,
 }: PhonePreviewProps) {
   const { t } = useTranslation();
   const rows = layoutRows(text);
+  let count = 0;
   const placed =
     caret === undefined
       ? targets.flatMap((target) => {
@@ -45,6 +52,7 @@ export function PhonePreview({
                     {
                       line,
                       glyph,
+                      order: { group: 0, place: count++ },
                       label: t("ui.placeCaret", { tile: token.text }),
                       onPress: (side) =>
                         onCaretChange(caretBeside(text, token, side)),
@@ -62,6 +70,7 @@ export function PhonePreview({
         tileColor={tileColor}
         limitTileHeight
         targets={placed}
+        onMove={onMove}
         caret={caret === undefined ? undefined : caretInRows(rows, caret)}
         ariaLabel={`${t("ui.mahjongPreview")}: ${text}`}
         className="[&>svg]:tile-shadow [&>svg]:h-auto [&>svg]:max-h-[min(var(--preview-max-height)*1.25,100cqh)] [&>svg]:w-auto [&>svg]:max-w-full [&>svg]:overflow-visible"

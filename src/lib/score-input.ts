@@ -10,6 +10,7 @@ import {
   readRows,
   type TileKind,
 } from "./score-hand";
+import { moveTile } from "./tile-rows";
 
 export interface ScoreSettings {
   conditions: Conditions;
@@ -87,7 +88,8 @@ interface ArrangedRow {
 /** The rows with every complete hand laid out around its winning tile. */
 export function arrangeRows(
   input: string,
-  settings: ScoreSettings
+  settings: ScoreSettings,
+  sorted = true
 ): ArrangedRow[] {
   const { rows, row, picks } = scoreInput(input, settings);
   if (rows.length === 0) return [{ text: expandMahjongNotation(input) }];
@@ -99,9 +101,36 @@ export function arrangeRows(
     );
     if (!outcome) return { text: expandMahjongNotation(written) };
     const { hand, winningTile } = outcome;
-    const { text, loose } = arrangeHand(hand, winningTile);
+    const { text, loose } = arrangeHand(hand, winningTile, sorted);
     return { text, hand: { loose, winningTile } };
   });
+}
+
+/** Moves a loose tile of a complete hand; the hand is written as it is shown. */
+export function moveLooseTile(
+  input: string,
+  settings: ScoreSettings,
+  sorted: boolean,
+  line: number,
+  from: number,
+  to: number
+): ScoreSettings {
+  const { rows, picks } = scoreInput(input, settings);
+  const shown = arrangeRows(input, settings, sorted)[line];
+  if (!shown?.hand) return settings;
+  // The loose tiles come first, so they count from the start of the row.
+  const { value } = moveTile(shown.text, from, to);
+  const next =
+    rows.length === 1
+      ? value
+      : rows.map((row, index) => (index === line ? value : row)).join("\n");
+  return {
+    ...settings,
+    input: next,
+    row: picks.row,
+    winningTile:
+      picks.row === line ? shown.hand.winningTile : picks.winningTile,
+  };
 }
 
 export function arrangeInput(input: string, settings: ScoreSettings): string {

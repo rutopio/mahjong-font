@@ -173,3 +173,42 @@ export function caretBeside(
   const text = (part: TileToken[]) => part.map((token) => token.text).join("");
   return { value: text(tokens), caret: text(tokens.slice(0, count)).length };
 }
+
+/**
+ * Moves a tile to the place of another one, both counted without the gaps,
+ * which stay where they are. Grouped notation is written out.
+ */
+export function moveTile(
+  source: string,
+  from: number,
+  to: number
+): { value: string; caret: number } {
+  const tokens = tokenize(source);
+  const tiles = tokens.filter(({ isTile }) => isTile);
+  const tile = tiles[from];
+  const target = tiles[to];
+  if (!tile || !target || tile === target) {
+    return { value: source, caret: source.length };
+  }
+  const rest = tokens.filter((token) => token !== tile);
+  const index = rest.indexOf(target) + (to > from ? 1 : 0);
+  const text = (part: TileToken[]) => part.map((token) => token.text).join("");
+  const before = text(rest.slice(0, index)) + tile.text;
+  return { value: before + text(rest.slice(index)), caret: before.length };
+}
+
+/** The line and the place in it of every tile, gaps counted. */
+export function placeTiles(source: string): { line: number; glyph: number }[] {
+  let line = 0;
+  let glyph = 0;
+  return tokenize(source).flatMap((token) => {
+    if (token.text === "\n") {
+      line++;
+      glyph = 0;
+      return [];
+    }
+    if (!token.hasGlyph) return [];
+    const place = { line, glyph: glyph++ };
+    return token.isTile ? [place] : [];
+  });
+}

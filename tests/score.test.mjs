@@ -10,14 +10,16 @@ const reader = await source("score-hand.ts", {
   "./mahjong-notation": notation,
 });
 const scorer = await source("score.ts", { "./score-hand": reader });
-const { arrangeInput, INITIAL_SCORE_SETTINGS } = await source(
-  "score-input.ts",
-  {
+const tileRows = await source("tile-rows.ts", {
+  "@/lib/mahjong-notation": notation,
+});
+const { arrangeInput, arrangeRows, moveLooseTile, INITIAL_SCORE_SETTINGS } =
+  await source("score-input.ts", {
     "./mahjong-notation": notation,
     "./score": scorer,
     "./score-hand": reader,
-  }
-);
+    "./tile-rows": tileRows,
+  });
 const { yakuExamples } = await source("constants.ts");
 const { DEFAULT_CONDITIONS, scoreBestHand } = scorer;
 
@@ -546,8 +548,8 @@ test("the preview sets the winning tile apart from the rest of the hand", () => 
     // The old winning tile goes back into the hand.
     ["1112345678999m_2m", "5m", "1112234678999m 5m"],
     ["777m234888p4568s_8s", "7m", "77m234888p45688s 7m"],
-    // Red fives and melds stay as they were written.
-    ["234m66345s* 567p 2p-34p", "2m", "34m345s*66s567p 2p-34p 2m"],
+    // Red fives and melds stay as written; suits always come in one order.
+    ["234m66345s* 567p 2p-34p", "2m", "34m567p345s*66s 2p-34p 2m"],
     ["0110z 0220z 0330z 0440z 6z_6z", null, "6z 0110z 0220z 0330z 0440z 6z"],
     // Incomplete hands are shown as typed.
     ["123m 45p", null, "123m 45p"],
@@ -647,4 +649,27 @@ test("a tile turned with ! still counts, and quads may touch", () => {
     assert.ok(reader.readHand(`${rest} ${text}`).problem, text);
   }
   assert.equal(reader.hasCalls(named), false);
+});
+
+test("a loose tile moves within its hand and the winning tile stays", () => {
+  const settings = { ...INITIAL_SCORE_SETTINGS };
+  const hand = "1z456p234m678s55s1z 1z";
+  const [sorted] = arrangeRows(hand, settings);
+  assert.equal(sorted.text, "2m3m4m4p5p6p5s5s6s7s8s1z1z 1z");
+  const [written] = arrangeRows(hand, settings, false);
+  assert.equal(written.text, "1z4p5p6p2m3m4m6s7s8s5s5s1z 1z");
+
+  const moved = moveLooseTile(hand, settings, true, 0, 0, 2);
+  assert.equal(moved.input, "3m4m2m4p5p6p5s5s6s7s8s1z1z 1z");
+  assert.equal(arrangeRows(moved.input, moved, false)[0].text, moved.input);
+
+  // A pick for another row and the other rows themselves are kept.
+  const two = `${hand}\n\n111m222m333m444m5m 5m`;
+  const picked = { ...settings, input: two, row: 1, winningTile: 0 };
+  const next = moveLooseTile(two, picked, true, 0, 12, 0);
+  assert.equal(
+    next.input,
+    "1z2m3m4m4p5p6p5s5s6s7s8s1z 1z\n111m222m333m444m5m 5m"
+  );
+  assert.deepEqual([next.row, next.winningTile], [1, 0]);
 });
