@@ -75,6 +75,8 @@
     "apiSuffix": ".",
     "sourceHeading": "Kode sumber",
     "downloadsHeading": "Unduhan",
+    "fontColorsHeading": "Warna font",
+    "fontColors": "Font berwarna memuat 11 warna batu. Di CSS, atur base-palette ke salah satu nomor ini untuk menggantinya (bawaannya 0). Aplikasi lain mungkin hanya menampilkan warna bawaan.",
     "licenseHeading": "Lisensi",
     "fontLicense": "Font: SIL Open Font License 1.1",
     "codeLicense": "Kode: MIT License"

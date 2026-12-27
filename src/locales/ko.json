@@ -75,6 +75,8 @@
     "apiSuffix": "를 이용할 수 있습니다.",
     "sourceHeading": "소스 코드",
     "downloadsHeading": "다운로드",
+    "fontColorsHeading": "글꼴 색상",
+    "fontColors": "컬러 글꼴에는 11가지 패 색상이 들어 있습니다. CSS에서 base-palette를 아래 번호로 지정하면 바뀝니다(기본값은 0). 다른 앱에서는 기본 색상만 표시될 수 있습니다.",
     "licenseHeading": "라이선스",
     "fontLicense": "폰트: SIL Open Font License 1.1",
     "codeLicense": "코드: MIT License"

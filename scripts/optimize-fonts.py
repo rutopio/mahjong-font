@@ -71,17 +71,9 @@ def content_codepoints() -> set[int]:
     return chars
 
 
-def package_coverage(family: str) -> set[int]:
-    files = ROOT / f"node_modules/@fontsource-variable/noto-sans-{family}/files"
-    shards = list(files.glob("*.woff2"))
-    if not shards:
-        raise ValueError(f"Install dependencies before regenerating: {files}")
-    return set().union(*(set(TTFont(path).getBestCmap()) for path in shards))
-
-
 def save_noto(family: str, content: set[int], inter: set[int]) -> str:
     font = TTFont(source(family))
-    wanted = (content - inter) & set(font.getBestCmap()) & package_coverage(family)
+    wanted = (content - inter) & set(font.getBestCmap())
     wanted = {cp for cp in wanted if cp >= 0xA0}
     options = subset.Options()
     options.hinting = False

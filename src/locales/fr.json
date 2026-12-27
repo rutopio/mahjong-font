@@ -75,6 +75,8 @@
     "apiSuffix": ".",
     "sourceHeading": "Code source",
     "downloadsHeading": "Téléchargements",
+    "fontColorsHeading": "Couleurs de la police",
+    "fontColors": "Les polices en couleur contiennent 11 couleurs de tuiles. En CSS, indiquez l’un de ces numéros dans base-palette pour en changer (0 par défaut). D’autres logiciels peuvent n’afficher que la couleur par défaut.",
     "licenseHeading": "Licence",
     "fontLicense": "Police : SIL Open Font License 1.1",
     "codeLicense": "Code : MIT License"

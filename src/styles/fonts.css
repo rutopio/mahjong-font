@@ -1,7 +1,25 @@
-@import "@rutopio/ui/cjk-fonts.css";
-@import "@fontsource-variable/noto-sans-jp";
-@import "@fontsource-variable/noto-sans-tc";
 @import "./generated-noto.css";
+
+/* Noto holds only the characters of the site's own text; run
+   scripts/optimize-fonts.py after changing it. */
+@theme {
+  --font-sans:
+    "Inter Variable", "Inter Fallback", "Noto Sans TC Variable",
+    "Noto Sans JP Variable", ui-sans-serif, system-ui, sans-serif;
+}
+@layer base {
+  html:lang(ja) {
+    --font-sans:
+      "Inter Variable", "Noto Sans JP Variable", "Noto Sans TC Variable",
+      ui-sans-serif, system-ui, sans-serif;
+  }
+  /* Accented letters come from Noto, so the system font moves the text less. */
+  html:lang(vi) {
+    --font-sans:
+      "Inter Variable", "Noto Sans TC Variable", ui-sans-serif, system-ui,
+      sans-serif;
+  }
+}
 
 @font-face {
   font-family: "Inter Variable";
@@ -27,6 +45,30 @@
   font-display: swap;
 }
 
+/* Arial with the metrics of Inter, so that lines break in the same places. */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  font-weight: 100 500;
+  font-display: swap;
+  unicode-range: U+20-FF;
+  size-adjust: 106.43%;
+  ascent-override: 91.03%;
+  descent-override: 22.66%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  font-weight: 600 900;
+  font-display: swap;
+  unicode-range: U+20-FF;
+  size-adjust: 100.56%;
+  ascent-override: 96.34%;
+  descent-override: 23.99%;
+  line-gap-override: 0%;
+}
+
 /* System fonts with the metrics of Paper Mono, so that text does not move when
    it arrives. */
 @font-face {
@@ -34,7 +76,7 @@
   src:
     local("Menlo"), local("Courier New"), local("DejaVu Sans Mono"),
     local("Roboto Mono"), local("Droid Sans Mono");
-  size-adjust: 100.6%;
+  size-adjust: 100.5%;
   ascent-override: 95.4%;
   descent-override: 23.9%;
   line-gap-override: 0%;

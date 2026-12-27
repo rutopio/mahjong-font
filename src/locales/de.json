@@ -75,6 +75,8 @@
     "apiSuffix": ".",
     "sourceHeading": "Quellcode",
     "downloadsHeading": "Downloads",
+    "fontColorsHeading": "Schriftfarben",
+    "fontColors": "Die farbigen Schriften enthalten 11 Steinfarben. In CSS wechselst du sie, indem du base-palette auf eine dieser Nummern setzt (Standard ist 0). Andere Programme zeigen eventuell nur die Standardfarbe.",
     "licenseHeading": "Lizenz",
     "fontLicense": "Schrift: SIL Open Font License 1.1",
     "codeLicense": "Code: MIT License"

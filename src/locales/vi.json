@@ -75,6 +75,8 @@
     "apiSuffix": ".",
     "sourceHeading": "Mã nguồn",
     "downloadsHeading": "Tải về",
+    "fontColorsHeading": "Màu phông chữ",
+    "fontColors": "Phông chữ màu có sẵn 11 màu quân bài. Trong CSS, đặt base-palette thành một trong các số dưới đây để đổi màu (mặc định là 0). Ứng dụng khác có thể chỉ hiển thị màu mặc định.",
     "licenseHeading": "Giấy phép",
     "fontLicense": "Phông chữ: SIL Open Font License 1.1",
     "codeLicense": "Mã nguồn: MIT License"
@@ -216,8 +218,8 @@
     "souzu": "Sách tử (Souzu)",
     "zipai": "Tự bài (Zipai)",
     "dice": "Xúc xắc",
-    "space": "Khoảng cách nhỏ",
-    "big-gap": "Khoảng cách lớn",
+    "space": "Cách nhỏ",
+    "big-gap": "Cách lớn",
     "aka-dora": "Aka-Dora",
     "fuuro": "Gọi bài (Fuuro)",
     "ka-kan": "Kan thêm",
@@ -237,7 +239,7 @@
     "souzu-fuuro-examples": "Sách tử & Gọi bài",
     "zipai-ka-kan-examples": "Tự bài & Kan thêm",
     "zipai-an-kan-examples": "Tự bài & Kan kín",
-    "big-gap-examples": "Khoảng cách lớn",
+    "big-gap-examples": "Cách lớn",
     "dice-examples": "Xúc xắc"
   },
 

@@ -75,6 +75,8 @@
     "apiSuffix": "。",
     "sourceHeading": "源代码",
     "downloadsHeading": "下载",
+    "fontColorsHeading": "字体配色",
+    "fontColors": "彩色字体内置 11 种牌色。在 CSS 中把 base-palette 设为下方的编号即可切换（默认为 0）。其他软件可能只会显示默认的颜色。",
     "licenseHeading": "许可证",
     "fontLicense": "字体：SIL Open Font License 1.1",
     "codeLicense": "代码：MIT License"

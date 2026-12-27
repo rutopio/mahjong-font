@@ -75,6 +75,8 @@
     "apiSuffix": ".",
     "sourceHeading": "Código fuente",
     "downloadsHeading": "Descargas",
+    "fontColorsHeading": "Colores de la fuente",
+    "fontColors": "Las fuentes en color incluyen 11 colores de ficha. En CSS, asigna a base-palette uno de estos números para cambiarlo (0 es el predeterminado). Otras aplicaciones pueden mostrar solo el color predeterminado.",
     "licenseHeading": "Licencia",
     "fontLicense": "Fuente: SIL Open Font License 1.1",
     "codeLicense": "Código: MIT License"

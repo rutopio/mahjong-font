@@ -75,6 +75,8 @@
     "apiSuffix": ".",
     "sourceHeading": "Código-fonte",
     "downloadsHeading": "Transferências",
+    "fontColorsHeading": "Cores da fonte",
+    "fontColors": "As fontes coloridas incluem 11 cores de peça. Em CSS, defina base-palette com um destes números para trocar (0 é o padrão). Outros programas podem mostrar apenas a cor padrão.",
     "licenseHeading": "Licença",
     "fontLicense": "Fonte: SIL Open Font License 1.1",
     "codeLicense": "Código: MIT License"

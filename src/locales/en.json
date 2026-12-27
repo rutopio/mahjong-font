@@ -75,6 +75,8 @@
     "apiSuffix": ".",
     "sourceHeading": "Source Code",
     "downloadsHeading": "Downloads",
+    "fontColorsHeading": "Font colors",
+    "fontColors": "The color fonts hold 11 tile colors. In CSS, set base-palette to one of these numbers to switch (0 is the default). Other apps may only show the default color.",
     "licenseHeading": "License",
     "fontLicense": "Font: SIL Open Font License 1.1",
     "codeLicense": "Code: MIT License"

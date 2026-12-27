@@ -4,9 +4,9 @@ const GITHUB_PROFILE_URL = "https://github.com/rutopio";
 
 export const GITHUB_REPO_URL = `${GITHUB_PROFILE_URL}/mahjong-font`;
 
-// HEAD follows the default branch, which changes with each release line.
-const FONT_DOWNLOAD_BASE_URL =
-  "https://raw.githubusercontent.com/rutopio/mahjong-font/HEAD/fonts/otf";
+/** The GitHub release, by its tag, that the font links download from. */
+export const FONT_VERSION = "3.0";
+const FONT_DOWNLOAD_BASE_URL = `${GITHUB_REPO_URL}/releases/download/${FONT_VERSION}`;
 
 interface LanguageOption {
   value: string;

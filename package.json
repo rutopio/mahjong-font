@@ -36,8 +36,6 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.6",
     "@cloudflare/workers-types": "5.20261110.1",
-    "@fontsource-variable/noto-sans-jp": "5.3.1",
-    "@fontsource-variable/noto-sans-tc": "5.3.1",
     "@tailwindcss/vite": "4.3.5",
     "@tanstack/react-router-devtools": "1.167.3",
     "@tanstack/router-plugin": "1.169.0",

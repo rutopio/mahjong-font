@@ -75,6 +75,8 @@
     "apiSuffix": " を利用できます。",
     "sourceHeading": "ソースコード",
     "downloadsHeading": "ダウンロード",
+    "fontColorsHeading": "フォントの配色",
+    "fontColors": "カラーフォントには 11 色の牌の配色が入っています。CSS の base-palette に下の番号を指定すると切り替わります（既定は 0）。CSS 以外では、既定の色だけで表示されるアプリもあります。",
     "licenseHeading": "ライセンス",
     "fontLicense": "フォント：SIL Open Font License 1.1",
     "codeLicense": "コード：MIT License"

@@ -60,7 +60,7 @@ function imgBadgePlugin(): Plugin {
   };
 }
 
-// Preload core fonts; CJK subsets load on demand.
+// Preload core fonts; the CJK subsets load on demand.
 const PUBLIC_PRELOAD_FONTS = [
   "/fonts/ui/inter-normal-core.woff2",
   "/fonts/PaperMono%5Bwght%5D.woff2?v=fb6978c5",
@@ -78,44 +78,6 @@ function fontPreloadPlugin(): Plugin {
         ).join("\n");
         return html.replace("</head>", `${tags}\n  </head>`);
       },
-    },
-  };
-}
-
-const FONT_FACE_RE = /@font-face\s*\{[^}]*\}/g;
-
-// CJK packages declare hundreds of unicode-range faces that would block the
-// first paint. Serve them as a separate stylesheet that loads after the app.
-// It precedes the main one so the site's own subsets keep taking priority.
-function cjkFontFacesPlugin(): Plugin {
-  return {
-    name: "cjk-font-faces",
-    enforce: "post",
-    generateBundle(_options, bundle) {
-      const html = bundle["index.html"];
-      const css = Object.values(bundle).find(
-        (file) => file.type === "asset" && file.fileName.endsWith(".css")
-      );
-      if (html?.type !== "asset" || css?.type !== "asset") return;
-      const moved: string[] = [];
-      css.source = css.source.toString().replace(FONT_FACE_RE, (face) => {
-        // Only package fonts are bundled; the site's own are under /fonts/.
-        if (!face.includes("/assets/")) return face;
-        moved.push(face);
-        return "";
-      });
-      const id = this.emitFile({
-        type: "asset",
-        name: "cjk.css",
-        source: moved.join(""),
-      });
-      const href = `/${this.getFileName(id)}`;
-      html.source = html.source
-        .toString()
-        .replace(
-          '<link rel="stylesheet"',
-          `<link rel="stylesheet" data-href="${href}"><script>addEventListener("load",()=>{const l=document.querySelector("link[data-href]");l.href=l.dataset.href})</script><noscript><link rel="stylesheet" href="${href}"></noscript>$&`
-        );
     },
   };
 }
@@ -144,7 +106,6 @@ export default defineConfig({
     tanstackRouter(),
     react(),
     fontPreloadPlugin(),
-    cjkFontFacesPlugin(),
   ],
   resolve: {
     alias: { "@": path.resolve(__dirname, "./src") },

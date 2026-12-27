@@ -75,6 +75,8 @@
     "apiSuffix": " om steendiagrammen in een webpagina in te sluiten.",
     "sourceHeading": "Broncode",
     "downloadsHeading": "Downloads",
+    "fontColorsHeading": "Letterkleuren",
+    "fontColors": "De gekleurde lettertypen bevatten 11 steenkleuren. Stel in CSS base-palette in op een van deze nummers om te wisselen (0 is de standaard). Andere programma’s tonen mogelijk alleen de standaardkleur.",
     "licenseHeading": "Licentie",
     "fontLicense": "Lettertype: SIL Open Font License 1.1",
     "codeLicense": "Code: MIT License"
@@ -174,7 +176,7 @@
     "intro": "Voeg een steennotatie toe aan het URL-pad om een insluitbare afbeelding te krijgen (standaard SVG; gebruik `format` voor PNG of JPG). Het pad is verplicht; `theme`, `color`, `size` en `format` gebruiken standaardwaarden wanneer weggelaten.",
     "urlFormatHeading": "URL-formaat",
     "tilePlaceholder": "stenen",
-    "encodingIntro": "Codeer bij het opbouwen van de URL in code de tekenreeks met `encodeURIComponent` zodat spaties en speciale tekens veilig in het pad staan.",
+    "encodingIntro": "Codeer de tekenreeks met `encodeURIComponent` zodat spaties en speciale tekens veilig in het pad staan.",
     "convertHeading": "Converteren vanuit een gedeelde URL",
     "convertIntro": "Vervang `?tile=` in de gedeelde URL door het pad `/img/` om de bijbehorende afbeelding te krijgen (standaard SVG). Behoud andere parameters of kopieer de link vanuit het opslagdialoogvenster.",
     "paramsHeading": "Parameters",
