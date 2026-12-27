@@ -36,6 +36,7 @@
     "exportFormat": "檔案格式",
     "exportBackground": "背景顏色",
     "exportCanvas": "畫布比例",
+    "exportScore": "加入點數明細",
     "exportDownload": "下載",
     "exportCopyImage": "複製圖片",
     "exportLayoutHintDefault": "依牌譜圖的實際尺寸輸出。",

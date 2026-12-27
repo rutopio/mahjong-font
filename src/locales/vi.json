@@ -36,6 +36,7 @@
     "exportFormat": "Định dạng tệp",
     "exportBackground": "Màu nền",
     "exportCanvas": "Tỷ lệ canvas",
+    "exportScore": "Kèm điểm số",
     "exportDownload": "Tải về",
     "exportCopyImage": "Sao chép hình ảnh",
     "exportLayoutHintDefault": "Xuất theo kích thước thực của sơ đồ.",

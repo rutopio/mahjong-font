@@ -45,7 +45,8 @@ import {
   type TileKind,
   tileNotation,
 } from "@/lib/score-hand";
-import { arrangeRows, forPlayers } from "@/lib/score-input";
+import { arrangeRows, forPlayers, scoreInput } from "@/lib/score-input";
+import { buildScoreSheet } from "@/lib/score-sheet";
 import { textActionClass } from "@/lib/text-action";
 import { cn } from "@/lib/utils";
 
@@ -71,7 +72,7 @@ const FITS_LATE = {
 };
 
 export function HomePage() {
-  const { t, ready } = useTranslation();
+  const { t, i18n, ready } = useTranslation();
   const lang = useLang();
   const {
     input,
@@ -177,6 +178,20 @@ export function HomePage() {
   const resultText = isScoring
     ? arrangedRows.map(({ text }) => text).join("\n")
     : expandMahjongNotation(input);
+  const scored = isScoring ? scoreInput(input, scoreSettings) : null;
+  const scoreSheet =
+    scored?.outcome?.score &&
+    buildScoreSheet(
+      scored.outcome.score,
+      {
+        text: arrangedRows[scored.row]?.text ?? "",
+        closed: scored.outcome.hand.melds.every((meld) => meld.concealed),
+        deposits: scoreSettings.conditions.riichiSticks * 1000,
+        players,
+      },
+      t,
+      i18n.language
+    );
   // Pressing a loose tile of a complete hand makes it the winning tile.
   const winningTileTargets = arrangedRows.flatMap(({ hand }, line) => {
     if (!hand) return [];
@@ -308,6 +323,7 @@ export function HomePage() {
               <ActionButtons
                 text={resultText}
                 isRearranged={isScoring}
+                scoreSheet={scoreSheet}
                 scoreParam={scoreParam}
                 theme={theme}
                 tileColor={tileColor}

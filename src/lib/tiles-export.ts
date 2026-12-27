@@ -9,6 +9,8 @@ import {
   type ExportLayout,
   renderExportSvg,
 } from "./render-export-svg";
+import { type MeasureText, renderScoreSheet } from "./render-score-sheet";
+import type { ScoreSheet } from "./score-sheet";
 import { loadTilesData } from "./tiles-data";
 
 export type ExportFormat = "png" | "svg";
@@ -41,17 +43,43 @@ export interface ExportOptions {
   layout: ExportLayout;
   /** A hex color; anything else is transparent. */
   backgroundColor?: string;
+  /** Draws this hand with its points instead of `text`. */
+  sheet?: ScoreSheet;
 }
+
+let measureContext: CanvasRenderingContext2D | null | undefined;
+const measureText: MeasureText = (text, size, weight, family) => {
+  measureContext ??= document.createElement("canvas").getContext("2d");
+  if (!measureContext) return text.length * size * 0.6;
+  measureContext.font = `${weight} ${size}px ${family}`;
+  return measureContext.measureText(text).width;
+};
 
 /** The picture exactly as it is saved in this format. */
 export async function buildExportSvg(
-  { text, theme, tileColor, layout, backgroundColor }: ExportOptions,
+  { text, theme, tileColor, layout, backgroundColor, sheet }: ExportOptions,
   format: ExportFormat
 ): Promise<string> {
+  const background = parseBackground(backgroundColor);
+  if (sheet) {
+    const shown = [
+      sheet.text,
+      ...sheet.tables.flatMap(({ items }) => items.map(({ tiles }) => tiles)),
+    ].join("");
+    const svg = renderScoreSheet({
+      sheet,
+      theme,
+      tileColor,
+      layout,
+      background,
+      data: await loadTilesData(theme, shown),
+      measure: measureText,
+    });
+    return svg ? addSvgBackground(svg, background) : "";
+  }
   const data = await loadTilesData(theme, text);
   const svg = renderExportSvg({ text, theme, tileColor, layout, data });
   if (!svg) return "";
-  const background = parseBackground(backgroundColor);
   return format === "svg"
     ? addSvgBackground(svg, background)
     : augmentSvgForRaster(svg, layout, background);

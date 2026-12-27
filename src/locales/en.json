@@ -36,6 +36,7 @@
     "exportFormat": "File format",
     "exportBackground": "Background color",
     "exportCanvas": "Canvas size",
+    "exportScore": "Include the points",
     "exportDownload": "Download",
     "exportCopyImage": "Copy image",
     "exportLayoutHintDefault": "Uses your diagram’s natural size.",

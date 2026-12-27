@@ -36,6 +36,7 @@
     "exportFormat": "Format file",
     "exportBackground": "Warna latar",
     "exportCanvas": "Rasio kanvas",
+    "exportScore": "Sertakan poin",
     "exportDownload": "Unduh",
     "exportCopyImage": "Salin gambar",
     "exportLayoutHintDefault": "Ekspor sesuai ukuran asli diagram.",

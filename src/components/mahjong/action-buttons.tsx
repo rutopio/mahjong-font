@@ -22,6 +22,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { TileSvg } from "@/components/mahjong/tile-svg";
 import { isTouchDevice } from "@/lib/is-touch-device";
+import type { ScoreSheet } from "@/lib/score-sheet";
 import {
   copyLink,
   shareToFacebook,
@@ -46,6 +47,8 @@ interface ActionButtonsProps {
   isRearranged?: boolean;
   /** The points settings to share along with a rearranged hand. */
   scoreParam?: string;
+  /** The points, to be saved along with the hand. */
+  scoreSheet?: ScoreSheet;
 }
 
 const gridButtonClass =
@@ -57,6 +60,7 @@ export function ActionButtons({
   tileColor,
   isRearranged = false,
   scoreParam,
+  scoreSheet,
 }: ActionButtonsProps) {
   const { t } = useTranslation();
   const [downloadOpen, setDownloadOpen] = useState(false);
@@ -167,6 +171,7 @@ export function ActionButtons({
             text={text}
             theme={theme}
             tileColor={tileColor}
+            scoreSheet={scoreSheet}
           />
         </Suspense>
       )}

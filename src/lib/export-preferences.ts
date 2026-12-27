@@ -9,6 +9,8 @@ const EXPORT_FORMAT_KEY = "mahjong-export-format";
 const EXPORT_LAYOUT_KEY = "mahjong-export-layout";
 const BACKGROUND_KEY = "mahjong-export-background";
 
+const SCORE_KEY = "mahjong-export-score";
+
 const FORMATS: ExportFormat[] = ["png", "svg"];
 const LAYOUTS: ExportLayout[] = ["default", "story", "square", "wide"];
 
@@ -47,6 +49,22 @@ export function readExportLayout(): ExportLayout {
 export function writeExportLayout(layout: ExportLayout) {
   try {
     window.localStorage.setItem(EXPORT_LAYOUT_KEY, layout);
+  } catch {
+    // The dialog still works when browser storage is unavailable.
+  }
+}
+
+export function readExportsScore(): boolean {
+  try {
+    return window.localStorage.getItem(SCORE_KEY) !== "false";
+  } catch {
+    return true;
+  }
+}
+
+export function writeExportsScore(isIncluded: boolean) {
+  try {
+    window.localStorage.setItem(SCORE_KEY, String(isIncluded));
   } catch {
     // The dialog still works when browser storage is unavailable.
   }

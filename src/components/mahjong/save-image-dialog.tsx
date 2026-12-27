@@ -11,19 +11,23 @@ import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { ColorPicker } from "@/components/mahjong/color-picker";
+import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import {
   readExportBackground,
   readExportFormat,
   readExportLayout,
+  readExportsScore,
   writeExportBackground,
   writeExportFormat,
   writeExportLayout,
+  writeExportsScore,
 } from "@/lib/export-preferences";
 import { appendImageApiOptions } from "@/lib/image-api-params";
 import { BACKGROUND_PRESETS, parseBackground } from "@/lib/image-background";
 import { encodeImageTilePath } from "@/lib/image-input";
+import type { ScoreSheet } from "@/lib/score-sheet";
 import {
   buildExportSvg,
   copyExport,
@@ -41,6 +45,7 @@ interface SaveImageDialogProps {
   text: string;
   theme: string;
   tileColor: string;
+  scoreSheet?: ScoreSheet;
 }
 
 const layoutRadioClass =
@@ -133,6 +138,7 @@ function ExportCanvasPreview({
   layout,
   format,
   backgroundColor,
+  sheet,
   readyLabel,
 }: {
   text: string;
@@ -141,6 +147,7 @@ function ExportCanvasPreview({
   layout: ExportLayout;
   format: ExportFormat;
   backgroundColor: string;
+  sheet?: ScoreSheet;
   readyLabel: string;
 }) {
   const [preview, setPreview] = useState<{
@@ -152,7 +159,7 @@ function ExportCanvasPreview({
   useEffect(() => {
     let cancelled = false;
     void buildExportSvg(
-      { text, theme, tileColor, layout, backgroundColor },
+      { text, theme, tileColor, layout, backgroundColor, sheet },
       format
     ).then((svg) => {
       if (cancelled) return;
@@ -166,7 +173,7 @@ function ExportCanvasPreview({
     return () => {
       cancelled = true;
     };
-  }, [text, theme, tileColor, layout, format, backgroundColor]);
+  }, [text, theme, tileColor, layout, format, backgroundColor, sheet]);
 
   const background = parseBackground(backgroundColor);
 
@@ -208,6 +215,7 @@ export function SaveImageDialog({
   text,
   theme,
   tileColor,
+  scoreSheet,
 }: SaveImageDialogProps) {
   const { t } = useTranslation();
   const layoutId = useId();
@@ -217,7 +225,16 @@ export function SaveImageDialog({
   const [backgroundColor, setBackgroundColor] = useState(readExportBackground);
 
   const filename = text || "mahjong";
-  const exportOpts = { text, theme, tileColor, layout, backgroundColor };
+  const [includesScore, setIncludesScore] = useState(readExportsScore);
+  const sheet = includesScore ? scoreSheet : undefined;
+  const exportOpts = {
+    text,
+    theme,
+    tileColor,
+    layout,
+    backgroundColor,
+    sheet,
+  };
 
   const handleFormatChange = (value: ExportFormat) => {
     setFormat(value);
@@ -286,6 +303,7 @@ export function SaveImageDialog({
           layout={layout}
           format={format}
           backgroundColor={backgroundColor}
+          sheet={sheet}
           readyLabel={t("ui.mahjongPreview")}
         />
 
@@ -346,6 +364,23 @@ export function SaveImageDialog({
           {t(LAYOUT_HINT_KEYS[layout])}
         </p>
 
+        {scoreSheet && (
+          <label
+            htmlFor={`${layoutId}-score`}
+            className="flex shrink-0 cursor-pointer items-center gap-2 self-center py-1 text-base"
+          >
+            <Checkbox
+              id={`${layoutId}-score`}
+              checked={includesScore}
+              onCheckedChange={(checked) => {
+                setIncludesScore(checked);
+                writeExportsScore(checked);
+              }}
+            />
+            {t("ui.exportScore")}
+          </label>
+        )}
+
         <div className="flex shrink-0 flex-wrap gap-2">
           <SegmentedControl
             aria-label={t("ui.exportFormat")}
@@ -383,15 +418,18 @@ export function SaveImageDialog({
             <CopyIcon aria-hidden="true" />
             {t("ui.exportCopyImage")}
           </Button>
-          <Button
-            type="button"
-            variant="outline"
-            className="hidden min-w-0 flex-1 gap-2 sm:inline-flex"
-            onClick={handleCopyImageLink}
-          >
-            <CopyIcon aria-hidden="true" />
-            <span className="truncate">{t("ui.copyTileImageUrl")}</span>
-          </Button>
+          {/* The image URL can only draw the tiles. */}
+          {!sheet && (
+            <Button
+              type="button"
+              variant="outline"
+              className="hidden min-w-0 flex-1 gap-2 sm:inline-flex"
+              onClick={handleCopyImageLink}
+            >
+              <CopyIcon aria-hidden="true" />
+              <span className="truncate">{t("ui.copyTileImageUrl")}</span>
+            </Button>
+          )}
         </div>
       </DialogContent>
     </Dialog>

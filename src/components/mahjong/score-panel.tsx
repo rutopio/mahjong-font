@@ -17,6 +17,7 @@ import {
   type Players,
 } from "@/lib/score-hand";
 import { type ScoreSettings, scoreInput } from "@/lib/score-input";
+import { countRawFu, countsAsYakuman, paymentLines } from "@/lib/score-sheet";
 import { cn } from "@/lib/utils";
 
 const SLOT = "\uFFFC";
@@ -62,19 +63,7 @@ function Payment({
   deposits: number;
   players: Players;
 }) {
-  const { payment } = score;
-  const lines =
-    payment.type === "ron"
-      ? [{ phrase: "score.payRon", value: payment.points }]
-      : payment.type === "all"
-        ? [{ phrase: "score.payAll", value: payment.points }]
-        : [
-            { phrase: "score.payDealer", value: payment.dealer },
-            {
-              phrase: players === 3 ? "score.payOther" : "score.payOthers",
-              value: payment.others,
-            },
-          ];
+  const lines = paymentLines(score, players);
   return lines.map((line, index) => (
     <p
       // biome-ignore lint/suspicious/noArrayIndexKey: the number of a line rolls on when who pays changes
@@ -134,9 +123,6 @@ function Breakdown({
 
 /** Without a ceiling points can run to dozens of digits, too many for phones. */
 const isHuge = (score: Score) => score.total >= 10n ** 12n;
-
-/** Without a ceiling a yakuman is counted in han and fu like any other hand. */
-const countsAsYakuman = (score: Score) => score.fu === 0;
 
 function ScoreSummary({
   score,
@@ -201,7 +187,7 @@ function ScoreDetails({
 }: TileStyle & { score: Score }) {
   const { t, i18n } = useTranslation();
   const isYakuman = countsAsYakuman(score);
-  const rawFu = score.fuItems.reduce((sum, item) => sum + item.fu, 0);
+  const rawFu = countRawFu(score);
 
   return (
     <div className="divide-border flex flex-col divide-y @lg:flex-1 @lg:flex-row @lg:divide-x @lg:divide-y-0">

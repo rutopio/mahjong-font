@@ -36,6 +36,7 @@
     "exportFormat": "Bestandsformaat",
     "exportBackground": "Achtergrondkleur",
     "exportCanvas": "Canvasverhouding",
+    "exportScore": "Punten toevoegen",
     "exportDownload": "Downloaden",
     "exportCopyImage": "Afbeelding kopiëren",
     "exportLayoutHintDefault": "Exporteert op de werkelijke grootte van het diagram.",

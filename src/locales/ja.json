@@ -36,6 +36,7 @@
     "exportFormat": "ファイル形式",
     "exportBackground": "背景色",
     "exportCanvas": "キャンバスサイズ",
+    "exportScore": "点数の内訳を入れる",
     "exportDownload": "ダウンロード",
     "exportCopyImage": "画像をコピー",
     "exportLayoutHintDefault": "牌図の実サイズで出力します。",

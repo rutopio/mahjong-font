@@ -36,6 +36,7 @@
     "exportFormat": "파일 형식",
     "exportBackground": "배경색",
     "exportCanvas": "캔버스 비율",
+    "exportScore": "점수 내역 넣기",
     "exportDownload": "다운로드",
     "exportCopyImage": "이미지 복사",
     "exportLayoutHintDefault": "패보 이미지의 실제 크기로 출력합니다.",

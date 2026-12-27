@@ -36,6 +36,7 @@
     "exportFormat": "Dateiformat",
     "exportBackground": "Hintergrundfarbe",
     "exportCanvas": "Seitenverhältnis",
+    "exportScore": "Punkte einfügen",
     "exportDownload": "Herunterladen",
     "exportCopyImage": "Bild kopieren",
     "exportLayoutHintDefault": "Exportiert in der tatsächlichen Größe des Diagramms.",
