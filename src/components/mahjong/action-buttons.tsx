@@ -139,7 +139,7 @@ export function ActionButtons({
           variant="ghost"
           className={cn(
             textActionClass,
-            "bg-primary! text-primary-foreground! hover:bg-primary/85! phone:order-last phone:ml-1"
+            "bg-primary! text-primary-foreground! hover:bg-primary/85! phone:order-last phone:ml-1 short:max-[52rem]:px-2 short:max-[52rem]:[&_svg]:hidden"
           )}
           onClick={() => {
             setDownloadRequested(true);

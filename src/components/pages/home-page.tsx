@@ -344,7 +344,7 @@ export function HomePage() {
               </div>
             </div>
             {/* In the bottom page margin, or in the navbar of phones. */}
-            <div className="phone:top-0 phone:right-13 phone:h-12 phone:gap-0 phone:bottom-auto phone:px-0 fixed right-14 bottom-0 z-20 flex h-14 items-center px-2">
+            <div className="phone:top-0 phone:right-2 phone:h-12 phone:gap-0 phone:bottom-auto phone:px-0 fixed right-14 bottom-0 z-20 flex h-14 items-center px-2">
               <Button
                 type="button"
                 variant="ghost"

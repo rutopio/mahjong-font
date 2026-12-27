@@ -91,7 +91,11 @@ export function Header() {
 
   return (
     <SiteHeader
-      className={barClass}
+      className={cn(
+        barClass,
+        // The generator puts its own buttons at the right end.
+        isHome && "phone:[&>nav]:justify-start phone:[&>nav]:gap-0"
+      )}
       label={
         (
           {
