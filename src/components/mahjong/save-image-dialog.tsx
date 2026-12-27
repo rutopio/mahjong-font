@@ -186,12 +186,12 @@ function ExportCanvasPreview({
       {preview ? (
         <div
           className={cn(
-            "border-input shrink-0 overflow-hidden rounded-md border",
+            "outline-input shrink-0 overflow-hidden rounded-md outline-1 -outline-offset-1",
             background === undefined && "bg-checker"
           )}
           style={{
             aspectRatio: `${preview.width} / ${preview.height}`,
-            // The border keeps the picture a hair away from the edges.
+            // An outline: a border would change the ratio of the picture.
             backgroundColor: background,
             width: `min(100cqw, calc(100cqh * ${preview.width / preview.height}))`,
           }}

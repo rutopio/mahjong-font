@@ -1,8 +1,8 @@
 import { buildTilesContent } from "./render-tile-svg";
 import type { TilesData } from "./tiles-data";
 
-/** Matches client PNG export for the default (tight) layout. */
-export const EXPORT_INTRINSIC_PADDING = 48;
+/** On every side of the default layout, about a quarter of a tile's height. */
+export const EXPORT_INTRINSIC_PADDING = 200;
 export const EXPORT_PNG_SCALE = 2;
 const CANVAS_PADDING = 48;
 
