@@ -35,6 +35,7 @@ import {
   insertNotationAtSelection,
   type NotationSelection,
   removeNotationAtSelection,
+  turnTileAtSelection,
   wrapLongLines,
 } from "@/lib/mahjong-notation";
 import {
@@ -376,6 +377,9 @@ export function HomePage() {
                       applyKeyboardEdit(
                         insertNotationAtSelection(input, tile, selection)
                       )
+                    }
+                    onTurnTile={() =>
+                      applyKeyboardEdit(turnTileAtSelection(input, selection))
                     }
                     onRemoveLast={() =>
                       applyKeyboardEdit(

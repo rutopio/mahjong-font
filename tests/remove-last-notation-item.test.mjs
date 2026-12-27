@@ -53,3 +53,20 @@ test("keyboard edits use the caret and replace selected text", async () => {
     { value: "1m3p", caret: 2 }
   );
 });
+
+test("the face-down key turns the tile before the caret over and back", async () => {
+  const { turnTileAtSelection } = await loadSource(
+    new URL("../src/lib/mahjong-notation.ts", import.meta.url)
+  );
+  for (const [face, back] of [
+    ["1m2z", "1m2z!"],
+    ["5p*", "5p*!"],
+    ["123m", "123m!"],
+  ]) {
+    assert.equal(turnTileAtSelection(face).value, back);
+    assert.equal(turnTileAtSelection(back).value, face);
+  }
+  assert.equal(turnTileAtSelection("5p!*").value, "5p*");
+  const { value, caret } = turnTileAtSelection("1m!2m", { start: 3, end: 3 });
+  assert.deepEqual([value, caret], ["1m2m", 2]);
+});

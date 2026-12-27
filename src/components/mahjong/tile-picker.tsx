@@ -2,6 +2,7 @@ import { BackspaceIcon, KeyReturnIcon } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
 
 import { TileSvg } from "@/components/mahjong/tile-svg";
+import { endsFaceDown } from "@/lib/mahjong-notation";
 import type { Players } from "@/lib/score-hand";
 import { cn } from "@/lib/utils";
 
@@ -13,7 +14,7 @@ const CELL_CLASS =
   "bg-background hover:bg-accent active:bg-foreground/10 *:transition-transform *:duration-150 *:ease-out active:*:scale-[0.96] active:duration-0 focus-visible:ring-ring/50 flex h-[clamp(2.5rem,(100cqh-4px)/5,3.75rem)] min-w-0 items-center justify-center transition-colors duration-150 outline-none focus-visible:ring-[3px] focus-visible:ring-inset md:h-16";
 const CONTROL_CELL_CLASS = cn(
   CELL_CLASS,
-  "text-foreground disabled:bg-background flex-col gap-1.5 disabled:cursor-not-allowed disabled:*:opacity-40 max-md:gap-0.5"
+  "text-foreground disabled:bg-background aria-pressed:bg-accent flex-col gap-1.5 disabled:cursor-not-allowed disabled:*:opacity-40 max-md:gap-0.5"
 );
 const ROW_CLASS = "grid w-full grid-cols-10 gap-px";
 const CONTROL_LABEL_CLASS =
@@ -35,6 +36,7 @@ interface TilePickerProps {
   /** Tiles, as in "1m", of which all four are in use. */
   usedUp: ReadonlySet<string>;
   onSelect: (tile: string) => void;
+  onTurnTile: () => void;
   onRemoveLast: () => void;
   onNewLine: () => void;
 }
@@ -88,6 +90,7 @@ function NotationButton({
   label,
   shortLabel,
   disabled,
+  pressed,
   onSelect,
 }: {
   token: "-" | "=" | "!" | " " | "_";
@@ -95,6 +98,7 @@ function NotationButton({
   label: string;
   shortLabel: string;
   disabled: boolean;
+  pressed?: boolean;
   onSelect: (suffix: string) => void;
 }) {
   const description = `${label} (${token === " " ? "space" : token})`;
@@ -102,6 +106,7 @@ function NotationButton({
     <button
       type="button"
       title={description}
+      aria-pressed={pressed}
       disabled={disabled}
       className={CONTROL_CELL_CLASS}
       onClick={() => onSelect(token)}
@@ -153,6 +158,7 @@ export function TilePicker({
   tileColor,
   usedUp,
   onSelect,
+  onTurnTile,
   onRemoveLast,
   onNewLine,
 }: TilePickerProps) {
@@ -163,6 +169,7 @@ export function TilePicker({
   // Three-player games are played without 2m to 8m.
   const lacksMiddleCharacters = players === 3;
   const canMarkFuuro = Boolean(lastTile);
+  const isFaceDown = endsFaceDown(input.slice(0, cursorStart));
   const isKnownTile = Boolean(lastTile && !lastTile.startsWith("0"));
 
   const fuuroButton = (
@@ -183,8 +190,9 @@ export function TilePicker({
       symbol="!"
       label={t("tilePicker.faceDown")}
       shortLabel={t("tilePicker.faceDownShort")}
-      disabled={!isKnownTile}
-      onSelect={onSelect}
+      disabled={!isKnownTile && !isFaceDown}
+      pressed={isFaceDown}
+      onSelect={onTurnTile}
     />
   );
   const kakanButton = (

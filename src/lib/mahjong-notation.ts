@@ -204,6 +204,26 @@ export function insertNotationAtSelection(
   };
 }
 
+const FACE_DOWN_AT_END_RE = /((?:[1-9][mps]|[1-7]z)\*?)!(\*?)$/i;
+
+export function endsFaceDown(text: string) {
+  return FACE_DOWN_AT_END_RE.test(text);
+}
+
+/** Turn the tile before the caret over, or back. */
+export function turnTileAtSelection(
+  text: string,
+  selection?: NotationSelection | null
+) {
+  const { start } = selectionRange(text, selection);
+  const before = text.slice(0, start);
+  if (!endsFaceDown(before)) {
+    return insertNotationAtSelection(text, "!", selection);
+  }
+  const turned = before.replace(FACE_DOWN_AT_END_RE, "$1$2");
+  return { value: turned + text.slice(start), caret: turned.length };
+}
+
 /** Delete a selection, or the notation item immediately before the caret. */
 export function removeNotationAtSelection(
   text: string,
