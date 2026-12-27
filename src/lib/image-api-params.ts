@@ -1,7 +1,4 @@
-import {
-  DEFAULT_JPG_BACKGROUND,
-  normalizeJpgBackground,
-} from "./jpg-background";
+import { DEFAULT_BACKGROUND, parseBackground } from "./image-background";
 import type { ExportLayout, ImageApiFormat } from "./render-export-svg";
 
 const API_SIZES = new Set<ExportLayout>(["default", "story", "square", "wide"]);
@@ -36,13 +33,14 @@ export function parseImageApiWidth(value: string | null): number | undefined {
 export function readImageApiOptions(searchParams: URLSearchParams): {
   size: ExportLayout;
   format: ImageApiFormat;
-  backgroundColor: string;
+  /** Left out unless asked for: only a JPG needs one. */
+  backgroundColor?: string;
   width?: number;
 } {
   return {
     size: parseImageApiSize(searchParams.get("size")),
     format: parseImageApiFormat(searchParams.get("format")),
-    backgroundColor: normalizeJpgBackground(searchParams.get("bg")),
+    backgroundColor: parseBackground(searchParams.get("bg")),
     width: parseImageApiWidth(searchParams.get("w")),
   };
 }
@@ -61,14 +59,10 @@ export function appendImageApiOptions(
   if (options.format === "png" || options.format === "jpg") {
     params.set("format", options.format);
   }
-  if (options.format === "jpg") {
-    const background = normalizeJpgBackground(options.backgroundColor);
-    if (background !== DEFAULT_JPG_BACKGROUND) {
-      params.set("bg", background.slice(1));
-    } else {
-      params.delete("bg");
-    }
-  } else {
-    params.delete("bg");
-  }
+  const background = parseBackground(options.backgroundColor);
+  // White is what a JPG has anyway; the other formats are transparent.
+  const isImplied =
+    options.format === "jpg" && background === DEFAULT_BACKGROUND;
+  if (background && !isImplied) params.set("bg", background.slice(1));
+  else params.delete("bg");
 }

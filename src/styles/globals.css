@@ -30,6 +30,12 @@
     "Paper Mono", "Paper Mono Fallback", ui-monospace, monospace;
 }
 
+/* What shows through a transparent picture. */
+@utility bg-checker {
+  background: repeating-conic-gradient(#d4d4d4 0 25%, #fff 0 50%) 0 0 / 12px
+    12px;
+}
+
 @utility bg-hatch {
   background-image: repeating-linear-gradient(
     45deg,

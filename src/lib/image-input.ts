@@ -45,7 +45,7 @@ export function imageCacheUrl(
     tileColor: string;
     size: string;
     format: string;
-    backgroundColor: string;
+    backgroundColor?: string;
     width?: number;
   }
 ): string {
@@ -55,7 +55,7 @@ export function imageCacheUrl(
     size: image.size,
     format: image.format,
   });
-  if (image.format === "jpg") params.set("bg", image.backgroundColor);
+  if (image.backgroundColor) params.set("bg", image.backgroundColor);
   if (image.width) params.set("w", String(image.width));
   return `${origin}/img/${encodeImageTilePath(image.input)}?${params}`;
 }

@@ -31,6 +31,7 @@ import {
 } from "@/components/ui/popover";
 import { useLang } from "@/hooks/use-lang";
 import { PRESET_COLORS } from "@/lib/constants";
+import { TRANSPARENT } from "@/lib/image-background";
 
 function EyeDropperButton() {
   const state = use(ColorPickerStateContext);
@@ -60,10 +61,11 @@ function EyeDropperButton() {
 }
 
 interface ColorPickerPopoverProps {
-  /** Hex color. */
+  /** Hex color, or `transparent` where that is allowed. */
   color: string;
   onColorChange: (color: string) => void;
   presetColors?: readonly string[];
+  allowTransparent?: boolean;
   label?: string;
 }
 
@@ -72,11 +74,16 @@ export function ColorPickerPopover({
   color,
   onColorChange,
   presetColors = PRESET_COLORS,
+  allowTransparent,
   label,
 }: ColorPickerPopoverProps) {
   const labels = COLOR_PICKER_LABELS[useLang()];
   const pickerLabel = label ?? labels.picker;
-  const colorValue = parseColor(color).toFormat("hsb");
+  const isTransparent = color === TRANSPARENT;
+  // White without opacity, so that picking plain white is still a change.
+  const colorValue = parseColor(isTransparent ? "#ffffff00" : color).toFormat(
+    "hsb"
+  );
   const isDraggingRef = useRef(false);
 
   // Open after mounting so closing returns focus to this trigger.
@@ -160,6 +167,17 @@ export function ColorPickerPopover({
 
           <div className="grid grid-cols-6 gap-2">
             <EyeDropperButton />
+            {allowTransparent && (
+              <button
+                type="button"
+                aria-label={labels.transparent}
+                aria-pressed={isTransparent}
+                className="aria-pressed:ring-ring ring-offset-background focus-visible:ring-ring inline-flex size-8 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-offset-1 aria-pressed:ring-2 aria-pressed:ring-offset-1"
+                onClick={() => onColorChange(TRANSPARENT)}
+              >
+                <Swatch color={TRANSPARENT} />
+              </button>
+            )}
             {presetColors.map((presetColor) => (
               <ColorSwatchPicker key={presetColor}>
                 <ColorSwatchPickerItem color={presetColor}>

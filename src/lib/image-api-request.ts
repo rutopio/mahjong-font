@@ -1,5 +1,6 @@
 import { readImageApiOptions } from "./image-api-params";
 import { renderImageApiResponse } from "./image-api-render";
+import { DEFAULT_BACKGROUND } from "./image-background";
 import {
   decodeImageTilePath,
   imageCacheUrl,
@@ -9,7 +10,7 @@ import type { TilesData } from "./tiles-data";
 import { decodeFromQuery } from "./url-state";
 
 /** Raise this whenever the same URL starts to draw a different image. */
-const IMAGE_VERSION = "v5";
+const IMAGE_VERSION = "v6";
 
 const ALLOWED_METHODS = "GET, HEAD, OPTIONS";
 /** A week in browsers and a month at the edge: the URL alone sets the image. */
@@ -76,7 +77,10 @@ async function getImage({
   const state = decodeFromQuery(url.search, tile);
   const options = readImageApiOptions(url.searchParams);
   const format = extensionFormat ?? options.format;
-  const image = { ...state, ...options, format };
+  const backgroundColor =
+    options.backgroundColor ??
+    (format === "jpg" ? DEFAULT_BACKGROUND : undefined);
+  const image = { ...state, ...options, format, backgroundColor };
 
   const cacheUrl = imageCacheUrl(url.origin, image);
   const headers = {

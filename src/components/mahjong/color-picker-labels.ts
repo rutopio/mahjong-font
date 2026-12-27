@@ -1,5 +1,6 @@
 export const COLOR_PICKER_LABELS = {
   ja: {
+    transparent: "透明",
     picker: "牌の色を選択",
     area: "彩度と明るさ",
     hue: "色相",
@@ -9,6 +10,7 @@ export const COLOR_PICKER_LABELS = {
     copied: "カラーコードをコピーしました",
   },
   en: {
+    transparent: "Transparent",
     picker: "Pick tile color",
     area: "Saturation and brightness",
     hue: "Hue",
@@ -18,6 +20,7 @@ export const COLOR_PICKER_LABELS = {
     copied: "Color copied to clipboard",
   },
   "zh-TW": {
+    transparent: "透明",
     picker: "選擇牌面顏色",
     area: "飽和度與亮度",
     hue: "色相",
@@ -27,6 +30,7 @@ export const COLOR_PICKER_LABELS = {
     copied: "色碼已複製",
   },
   "zh-CN": {
+    transparent: "透明",
     picker: "选择牌面颜色",
     area: "饱和度与亮度",
     hue: "色相",
@@ -36,6 +40,7 @@ export const COLOR_PICKER_LABELS = {
     copied: "色码已复制",
   },
   ko: {
+    transparent: "투명",
     picker: "패면 색상 선택",
     area: "채도와 밝기",
     hue: "색조",
@@ -45,6 +50,7 @@ export const COLOR_PICKER_LABELS = {
     copied: "색상 코드가 복사되었습니다",
   },
   fr: {
+    transparent: "Transparent",
     picker: "Choisir la couleur des tuiles",
     area: "Saturation et luminosité",
     hue: "Teinte",
@@ -54,6 +60,7 @@ export const COLOR_PICKER_LABELS = {
     copied: "Code couleur copié",
   },
   de: {
+    transparent: "Transparent",
     picker: "Steinfarbe wählen",
     area: "Sättigung und Helligkeit",
     hue: "Farbton",
@@ -63,6 +70,7 @@ export const COLOR_PICKER_LABELS = {
     copied: "Farbcode kopiert",
   },
   es: {
+    transparent: "Transparente",
     picker: "Elegir color de ficha",
     area: "Saturación y brillo",
     hue: "Tono",
@@ -72,6 +80,7 @@ export const COLOR_PICKER_LABELS = {
     copied: "Código de color copiado",
   },
   pt: {
+    transparent: "Transparente",
     picker: "Escolher cor das peças",
     area: "Saturação e brilho",
     hue: "Matiz",
@@ -81,6 +90,7 @@ export const COLOR_PICKER_LABELS = {
     copied: "Código de cor copiado",
   },
   nl: {
+    transparent: "Transparant",
     picker: "Steenkleur kiezen",
     area: "Verzadiging en helderheid",
     hue: "Tint",
@@ -90,6 +100,7 @@ export const COLOR_PICKER_LABELS = {
     copied: "Kleurcode gekopieerd",
   },
   id: {
+    transparent: "Transparan",
     picker: "Pilih warna batu",
     area: "Saturasi dan kecerahan",
     hue: "Corak",
@@ -99,6 +110,7 @@ export const COLOR_PICKER_LABELS = {
     copied: "Kode warna disalin",
   },
   vi: {
+    transparent: "Trong suốt",
     picker: "Chọn màu quân bài",
     area: "Độ bão hòa và độ sáng",
     hue: "Sắc độ",

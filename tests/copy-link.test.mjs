@@ -92,12 +92,7 @@ test("copy link feedback waits for success, reports failure and renews expiry", 
         "@/components/mahjong/tile-svg": { TileSvg: Empty },
         "@/lib/is-touch-device": { isTouchDevice: () => false },
         "@/lib/share-link": share,
-        "@/lib/tiles-export": {
-          copyPng() {},
-          downloadJpg() {},
-          downloadPng() {},
-          downloadSvg() {},
-        },
+        "@/lib/tiles-export": {},
         "@/lib/url-state": {
           encodePageQuery: ({ input }, score) => `tile=${input}&score=${score}`,
         },

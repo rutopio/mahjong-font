@@ -6,14 +6,13 @@ const lib = (name, options) =>
   loadSource(new URL(`../src/lib/${name}.ts`, import.meta.url), options);
 
 async function setup() {
-  const background = await lib("jpg-background");
+  const background = await lib("image-background");
   const input = await lib("image-input");
   const params = await lib("image-api-params", {
-    imports: { "./jpg-background": background, "./render-export-svg": {} },
+    imports: { "./image-background": background, "./render-export-svg": {} },
   });
   const exportSvg = await lib("render-export-svg", {
     imports: {
-      "./jpg-background": background,
       "./render-tile-svg": {
         buildTilesContent: ({ text }) =>
           text.includes("m")
@@ -56,6 +55,7 @@ async function setup() {
     imports: {
       "./image-api-params": params,
       "./image-api-render": render,
+      "./image-background": background,
       "./image-input": input,
       "./url-state": urlState,
     },
@@ -158,4 +158,15 @@ test("unchanged images are neither sent nor drawn again", async () => {
   });
   assert.equal(other.status, 200);
   assert.notEqual(other.headers.get("etag"), etag);
+});
+
+test("SVG and PNG take a background and stay transparent without one", async () => {
+  const { send } = await setup();
+  const body = async (path) => (await send(path)).text();
+  assert.doesNotMatch(await body("1m"), /<rect/);
+  assert.match(await body("1m?bg=ffe2e2"), /<rect[^>]+fill="#ffe2e2"\/>/);
+  assert.doesNotMatch(await body("1m?bg=%22/%3E"), /<rect/);
+  const tag = async (path) => (await send(path)).headers.get("etag");
+  assert.notEqual(await tag("1m.png"), await tag("1m.png?bg=ffffff"));
+  assert.equal(await tag("1m.jpg"), await tag("1m.jpg?bg=ffffff"));
 });

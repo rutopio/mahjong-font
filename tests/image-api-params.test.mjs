@@ -4,14 +4,14 @@ import { loadSource } from "./helpers/load-source.mjs";
 
 test("image api query params round-trip size and format", async () => {
   const background = await loadSource(
-    new URL("../src/lib/jpg-background.ts", import.meta.url)
+    new URL("../src/lib/image-background.ts", import.meta.url)
   );
   const params = await loadSource(
     new URL("../src/lib/image-api-params.ts", import.meta.url),
     {
       imports: {
         "./render-export-svg": {},
-        "./jpg-background": background,
+        "./image-background": background,
       },
     }
   );
@@ -27,12 +27,12 @@ test("image api query params round-trip size and format", async () => {
   );
   assert.equal(wideJpg.size, "wide");
   assert.equal(wideJpg.format, "jpg");
-  assert.equal(wideJpg.backgroundColor, "#ffffff");
+  assert.equal(wideJpg.backgroundColor, undefined);
 
   const defaults = params.readImageApiOptions(new URLSearchParams(""));
   assert.equal(defaults.size, "default");
   assert.equal(defaults.format, "svg");
-  assert.equal(defaults.backgroundColor, "#ffffff");
+  assert.equal(defaults.backgroundColor, undefined);
 
   const fallback = params.readImageApiOptions(
     new URLSearchParams("size=unknown&format=svg")
@@ -56,7 +56,7 @@ test("image api query params round-trip size and format", async () => {
   assert.equal(
     params.readImageApiOptions(new URLSearchParams("format=jpg&bg=invalid"))
       .backgroundColor,
-    "#ffffff"
+    undefined
   );
 
   const natural = new URLSearchParams("theme=color");
@@ -67,6 +67,27 @@ test("image api query params round-trip size and format", async () => {
   assert.equal(natural.get("size"), "default");
   assert.equal(natural.get("format"), null);
   assert.equal(natural.get("bg"), null);
+
+  // White is only implied for JPG.
+  for (const [format, bg] of [
+    ["png", "ffffff"],
+    ["svg", "ffffff"],
+    ["jpg", null],
+  ]) {
+    const white = new URLSearchParams();
+    params.appendImageApiOptions(white, {
+      layout: "default",
+      format,
+      backgroundColor: "#ffffff",
+    });
+    assert.equal(white.get("bg"), bg, format);
+  }
+  params.appendImageApiOptions(query, {
+    layout: "square",
+    format: "png",
+    backgroundColor: "transparent",
+  });
+  assert.equal(query.get("bg"), null);
 
   const explicitDefault = params.readImageApiOptions(
     new URLSearchParams("size=default")

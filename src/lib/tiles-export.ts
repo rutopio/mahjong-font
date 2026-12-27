@@ -1,8 +1,9 @@
 // Export paths directly; DOM capture with webfonts can produce blank images on iOS.
 
+import { parseBackground } from "./image-background";
 import { isTouchDevice } from "./is-touch-device";
-import { normalizeJpgBackground } from "./jpg-background";
 import {
+  addSvgBackground,
   augmentSvgForRaster,
   EXPORT_LAYOUT_SIZE,
   type ExportLayout,
@@ -10,9 +11,11 @@ import {
 } from "./render-export-svg";
 import { loadTilesData } from "./tiles-data";
 
-export type ExportFormat = "png" | "jpg" | "svg";
+export type ExportFormat = "png" | "svg";
 export type { ExportLayout };
 export { EXPORT_LAYOUT_SIZE };
+
+const PNG = "image/png";
 
 function canShareFiles(): boolean {
   return (
@@ -35,34 +38,27 @@ export interface ExportOptions {
   text: string;
   theme: string;
   tileColor: string;
-  filename: string;
-  layout?: ExportLayout;
+  layout: ExportLayout;
+  /** A hex color; anything else is transparent. */
   backgroundColor?: string;
 }
 
-export async function buildExportSvg({
-  text,
-  theme,
-  tileColor,
-  layout = "default",
-}: Omit<ExportOptions, "filename"> & {
-  layout?: ExportLayout;
-}): Promise<string> {
+/** The picture exactly as it is saved in this format. */
+export async function buildExportSvg(
+  { text, theme, tileColor, layout, backgroundColor }: ExportOptions,
+  format: ExportFormat
+): Promise<string> {
   const data = await loadTilesData(theme, text);
-  return renderExportSvg({ text, theme, tileColor, layout, data }) ?? "";
+  const svg = renderExportSvg({ text, theme, tileColor, layout, data });
+  if (!svg) return "";
+  const background = parseBackground(backgroundColor);
+  return format === "svg"
+    ? addSvgBackground(svg, background)
+    : augmentSvgForRaster(svg, layout, background);
 }
 
-async function svgToRasterBlob(
-  svg: string,
-  mime: "image/png" | "image/jpeg",
-  layout: ExportLayout,
-  background?: string
-): Promise<Blob> {
-  const format = mime === "image/jpeg" ? "jpg" : "png";
-  const rasterSvg = augmentSvgForRaster(svg, layout, format, background);
-  const url = URL.createObjectURL(
-    new Blob([rasterSvg], { type: "image/svg+xml" })
-  );
+async function svgToPng(svg: string): Promise<Blob> {
+  const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
   try {
     const img = new Image();
     img.decoding = "async";
@@ -80,25 +76,21 @@ async function svgToRasterBlob(
     canvas.height = intrinsicH;
     const ctx = canvas.getContext("2d");
     if (!ctx) throw new Error("Canvas not supported");
-    if (background) {
-      ctx.fillStyle = background;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-    }
     ctx.drawImage(img, 0, 0, intrinsicW, intrinsicH);
 
     return await new Promise<Blob>((resolve, reject) => {
       canvas.toBlob((blob) => {
         if (blob) resolve(blob);
         else reject(new Error("Failed to generate image"));
-      }, mime);
+      }, PNG);
     });
   } finally {
     URL.revokeObjectURL(url);
   }
 }
 
-async function deliverRaster(blob: Blob, filename: string, mime: string) {
-  const file = new File([blob], filename, { type: mime });
+async function deliverPng(blob: Blob, filename: string) {
+  const file = new File([blob], filename, { type: PNG });
 
   if (
     isTouchDevice() &&
@@ -124,58 +116,21 @@ function downloadFilename(base: string, layout: ExportLayout, ext: string) {
 export async function downloadExport(
   opts: ExportOptions,
   format: ExportFormat,
-  layout: ExportLayout = opts.layout ?? "default"
+  filename: string
 ) {
-  const { filename, ...renderOpts } = opts;
-  const svg = await buildExportSvg({ ...renderOpts, layout });
+  const svg = await buildExportSvg(opts, format);
   if (!svg) throw new Error("Nothing to export");
 
+  const name = downloadFilename(filename, opts.layout, format);
   if (format === "svg") {
-    triggerDownload(
-      new Blob([svg], { type: "image/svg+xml" }),
-      downloadFilename(filename, layout, "svg")
-    );
-    return;
+    triggerDownload(new Blob([svg], { type: "image/svg+xml" }), name);
+  } else {
+    await deliverPng(await svgToPng(svg), name);
   }
-
-  const mime = format === "jpg" ? "image/jpeg" : "image/png";
-  const background =
-    format === "jpg" ? normalizeJpgBackground(opts.backgroundColor) : undefined;
-  const blob = await svgToRasterBlob(svg, mime, layout, background);
-  await deliverRaster(blob, downloadFilename(filename, layout, format), mime);
 }
 
-export async function downloadSvg(opts: ExportOptions) {
-  await downloadExport(opts, "svg", opts.layout ?? "default");
-}
-
-export async function downloadPng(opts: ExportOptions) {
-  await downloadExport(opts, "png", opts.layout ?? "default");
-}
-
-export async function downloadJpg(opts: ExportOptions) {
-  await downloadExport(opts, "jpg", opts.layout ?? "default");
-}
-
-async function buildRasterBlob(
-  opts: Omit<ExportOptions, "filename">,
-  format: "png" | "jpg",
-  layout: ExportLayout = "default"
-) {
-  const svg = await buildExportSvg({ ...opts, layout });
-  if (!svg) throw new Error("Nothing to export");
-  const mime = format === "jpg" ? "image/jpeg" : "image/png";
-  const background =
-    format === "jpg" ? normalizeJpgBackground(opts.backgroundColor) : undefined;
-  return svgToRasterBlob(svg, mime, layout, background);
-}
-
-export async function copyExport(
-  opts: Omit<ExportOptions, "filename">,
-  format: ExportFormat,
-  layout: ExportLayout = "default"
-) {
-  const svg = await buildExportSvg({ ...opts, layout });
+export async function copyExport(opts: ExportOptions, format: ExportFormat) {
+  const svg = await buildExportSvg(opts, format);
   if (!svg) throw new Error("Nothing to export");
 
   if (format === "svg") {
@@ -189,19 +144,7 @@ export async function copyExport(
   if (!navigator.clipboard?.write || typeof ClipboardItem === "undefined") {
     throw new Error("Image clipboard is not supported");
   }
-
-  const mime = format === "jpg" ? "image/jpeg" : "image/png";
   await navigator.clipboard.write([
-    new ClipboardItem({
-      [mime]: buildRasterBlob(opts, format, layout),
-    }),
+    new ClipboardItem({ [PNG]: svgToPng(svg) }),
   ]);
-}
-
-/** @deprecated Use {@link copyExport} with format `"png"`. */
-export async function copyPng(
-  opts: Omit<ExportOptions, "filename">,
-  layout: ExportLayout = "default"
-) {
-  await copyExport(opts, "png", layout);
 }

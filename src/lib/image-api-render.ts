@@ -2,6 +2,7 @@ import { Resvg } from "@resvg/resvg-wasm";
 import { encode as encodeJpeg } from "jpeg-js";
 
 import {
+  addSvgBackground,
   augmentSvgForRaster,
   type ExportLayout,
   type ImageApiFormat,
@@ -91,12 +92,16 @@ export async function renderImageApiResponse({
 
   if (format === "svg") {
     return {
-      body: finishSvg(svg, text, requestedWidth),
+      body: finishSvg(
+        addSvgBackground(svg, backgroundColor),
+        text,
+        requestedWidth
+      ),
       contentType: "image/svg+xml;charset=utf-8",
     };
   }
 
-  const rasterSvg = augmentSvgForRaster(svg, size, format, backgroundColor);
+  const rasterSvg = augmentSvgForRaster(svg, size, backgroundColor);
   const { width, height } = parseSvgPixelSize(rasterSvg);
   let renderWidth = Math.max(
     1,

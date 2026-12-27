@@ -1,4 +1,3 @@
-import { normalizeJpgBackground } from "./jpg-background";
 import { buildTilesContent } from "./render-tile-svg";
 import type { TilesData } from "./tiles-data";
 
@@ -83,41 +82,32 @@ function extractSvgInner(svg: string): string {
   return svg.slice(openEnd + 1, closeStart);
 }
 
+const backgroundRect = (width: number, height: number, color?: string) =>
+  color ? `<rect width="${width}" height="${height}" fill="${color}"/>` : "";
+
+/** Fill the whole canvas behind the tiles; no color leaves it transparent. */
+export function addSvgBackground(svg: string, color?: string): string {
+  const { width, height } = parseSvgPixelSize(svg);
+  return svg.replace(">", () => `>${backgroundRect(width, height, color)}`);
+}
+
 /** Prepare export SVG for raster formats (padding / backgrounds). */
 export function augmentSvgForRaster(
   svg: string,
   layout: ExportLayout,
-  format: "png" | "jpg",
   backgroundColor?: string
 ): string {
+  if (layout !== "default") return addSvgBackground(svg, backgroundColor);
+
   const { width, height } = parseSvgPixelSize(svg);
-  const inner = extractSvgInner(svg);
-  const background = normalizeJpgBackground(backgroundColor);
-
-  if (layout === "default") {
-    const pad = EXPORT_INTRINSIC_PADDING;
-    const viewW = width + pad * 2;
-    const viewH = height + pad * 2;
-    const pixelW = viewW * EXPORT_PNG_SCALE;
-    const pixelH = viewH * EXPORT_PNG_SCALE;
-    const bg =
-      format === "jpg"
-        ? `<rect width="${viewW}" height="${viewH}" fill="${background}"/>`
-        : "";
-    return (
-      `<svg xmlns="http://www.w3.org/2000/svg" ` +
-      `viewBox="0 0 ${viewW} ${viewH}" width="${pixelW}" height="${pixelH}">` +
-      `${bg}<g transform="translate(${pad} ${pad})">${inner}</g></svg>`
-    );
-  }
-
-  const bg =
-    format === "jpg"
-      ? `<rect width="${width}" height="${height}" fill="${background}"/>`
-      : "";
+  const pad = EXPORT_INTRINSIC_PADDING;
+  const viewW = width + pad * 2;
+  const viewH = height + pad * 2;
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" ` +
-    `viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">` +
-    `${bg}${inner}</svg>`
+    `viewBox="0 0 ${viewW} ${viewH}" ` +
+    `width="${viewW * EXPORT_PNG_SCALE}" height="${viewH * EXPORT_PNG_SCALE}">` +
+    backgroundRect(viewW, viewH, backgroundColor) +
+    `<g transform="translate(${pad} ${pad})">${extractSvgInner(svg)}</g></svg>`
   );
 }

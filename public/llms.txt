@@ -62,8 +62,8 @@ when the tile string produces no tiles.
 | `color`   | query    | string (hex)     | `AA7942` | Main tile color, six-digit hex without `#`. Applies to both color themes. |
 | `size`    | query    | `default` \| `story` \| `square` \| `wide` | `default` | Canvas aspect ratio; `default` is the diagram’s natural size. |
 | `w`       | query    | integer (px)     | natural size | Output width, 16 to 4096; the height follows. Rasters are capped at 4 million pixels. |
-| `format`  | query    | `svg` \| `png` \| `jpg` | `svg` | PNG is transparent; JPG is filled with `bg`. |
-| `bg`      | query    | string (hex)     | `ffffff` | JPG background, six-digit hex without `#`. |
+| `format`  | query    | `svg` \| `png` \| `jpg` | `svg` | SVG and PNG are transparent unless `bg` is given. |
+| `bg`      | query    | string (hex)     | `auto` | Background, six-digit hex without `#`. Omitted: transparent for SVG and PNG, white for JPG. |
 
 The tile path is required and limited to 512 characters. Omitted query
 parameters use their defaults. Invalid `size`, `w` or `format` values fall

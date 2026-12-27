@@ -14,16 +14,16 @@ import { ColorPicker } from "@/components/mahjong/color-picker";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import {
+  readExportBackground,
   readExportFormat,
   readExportLayout,
-  readJpgBackground,
+  writeExportBackground,
   writeExportFormat,
   writeExportLayout,
-  writeJpgBackground,
 } from "@/lib/export-preferences";
 import { appendImageApiOptions } from "@/lib/image-api-params";
+import { BACKGROUND_PRESETS, parseBackground } from "@/lib/image-background";
 import { encodeImageTilePath } from "@/lib/image-input";
-import { JPG_BACKGROUND_PRESETS } from "@/lib/jpg-background";
 import {
   buildExportSvg,
   copyExport,
@@ -69,7 +69,7 @@ const LAYOUTS: {
   },
 ];
 
-const FORMATS: ExportFormat[] = ["png", "jpg", "svg"];
+const FORMATS: ExportFormat[] = ["png", "svg"];
 
 const LAYOUT_HINT_KEYS: Record<ExportLayout, string> = {
   default: "ui.exportLayoutHintDefault",
@@ -151,7 +151,10 @@ function ExportCanvasPreview({
 
   useEffect(() => {
     let cancelled = false;
-    void buildExportSvg({ text, theme, tileColor, layout }).then((svg) => {
+    void buildExportSvg(
+      { text, theme, tileColor, layout, backgroundColor },
+      format
+    ).then((svg) => {
       if (cancelled) return;
       if (!svg) {
         setPreview(null);
@@ -163,7 +166,9 @@ function ExportCanvasPreview({
     return () => {
       cancelled = true;
     };
-  }, [text, theme, tileColor, layout]);
+  }, [text, theme, tileColor, layout, format, backgroundColor]);
+
+  const background = parseBackground(backgroundColor);
 
   return (
     <div
@@ -173,11 +178,15 @@ function ExportCanvasPreview({
     >
       {preview ? (
         <div
-          className="border-input shrink-0 overflow-hidden rounded-md border"
+          className={cn(
+            "border-input shrink-0 overflow-hidden rounded-md border",
+            background === undefined && "bg-checker"
+          )}
           style={{
             aspectRatio: `${preview.width} / ${preview.height}`,
+            // The border keeps the picture a hair away from the edges.
+            backgroundColor: background,
             width: `min(100cqw, calc(100cqh * ${preview.width / preview.height}))`,
-            backgroundColor: format === "jpg" ? backgroundColor : "transparent",
           }}
         >
           <div
@@ -205,10 +214,10 @@ export function SaveImageDialog({
   const layoutHintId = useId();
   const [format, setFormat] = useState<ExportFormat>(readExportFormat);
   const [layout, setLayout] = useState<ExportLayout>(readExportLayout);
-  const [backgroundColor, setBackgroundColor] = useState(readJpgBackground);
+  const [backgroundColor, setBackgroundColor] = useState(readExportBackground);
 
   const filename = text || "mahjong";
-  const exportOpts = { text, theme, tileColor, filename, backgroundColor };
+  const exportOpts = { text, theme, tileColor, layout, backgroundColor };
 
   const handleFormatChange = (value: ExportFormat) => {
     setFormat(value);
@@ -222,7 +231,7 @@ export function SaveImageDialog({
 
   const handleDownload = async () => {
     try {
-      await downloadExport(exportOpts, format, layout);
+      await downloadExport(exportOpts, format, filename);
     } catch {
       toast.error(t("ui.saveAsImage"));
     }
@@ -243,11 +252,7 @@ export function SaveImageDialog({
 
   const handleCopyImage = async () => {
     try {
-      await copyExport(
-        { text, theme, tileColor, backgroundColor },
-        format,
-        layout
-      );
+      await copyExport(exportOpts, format);
       toast.success(
         format === "svg" ? t("ui.exportSvgCopied") : t("ui.imageCopied")
       );
@@ -349,22 +354,21 @@ export function SaveImageDialog({
             options={FORMATS.map((value) => ({ value, label: value }))}
             value={format}
           />
-          {format === "jpg" && (
-            <div className="border-input flex h-9 shrink-0 items-center rounded-md border px-0.5">
-              <ColorPicker
-                color={backgroundColor}
-                onColorChange={(color) => {
-                  setBackgroundColor(color);
-                  writeJpgBackground(color);
-                }}
-                presetColors={JPG_BACKGROUND_PRESETS}
-                label={t("ui.exportBackground")}
-              />
-            </div>
-          )}
+          <div className="border-input flex h-9 shrink-0 items-center rounded-md border px-0.5">
+            <ColorPicker
+              color={backgroundColor}
+              onColorChange={(color) => {
+                setBackgroundColor(color);
+                writeExportBackground(color);
+              }}
+              presetColors={BACKGROUND_PRESETS}
+              allowTransparent
+              label={t("ui.exportBackground")}
+            />
+          </div>
           <Button
             type="button"
-            className="min-w-0 flex-1 gap-2"
+            className="min-w-fit flex-1 gap-2"
             onClick={handleDownload}
           >
             <DownloadSimpleIcon aria-hidden="true" />

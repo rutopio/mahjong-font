@@ -1,11 +1,15 @@
-import { normalizeJpgBackground } from "@/lib/jpg-background";
+import {
+  DEFAULT_BACKGROUND,
+  parseBackground,
+  TRANSPARENT,
+} from "@/lib/image-background";
 import type { ExportFormat, ExportLayout } from "@/lib/tiles-export";
 
 const EXPORT_FORMAT_KEY = "mahjong-export-format";
 const EXPORT_LAYOUT_KEY = "mahjong-export-layout";
-const JPG_BACKGROUND_KEY = "mahjong-jpg-background";
+const BACKGROUND_KEY = "mahjong-export-background";
 
-const FORMATS: ExportFormat[] = ["png", "jpg", "svg"];
+const FORMATS: ExportFormat[] = ["png", "svg"];
 const LAYOUTS: ExportLayout[] = ["default", "story", "square", "wide"];
 
 export function readExportFormat(): ExportFormat {
@@ -48,19 +52,20 @@ export function writeExportLayout(layout: ExportLayout) {
   }
 }
 
-export function readJpgBackground(): string {
+/** A hex color, or `transparent`. */
+export function readExportBackground(): string {
   try {
-    return normalizeJpgBackground(
-      window.localStorage.getItem(JPG_BACKGROUND_KEY)
-    );
+    const value = window.localStorage.getItem(BACKGROUND_KEY);
+    if (value === TRANSPARENT) return value;
+    return parseBackground(value) ?? DEFAULT_BACKGROUND;
   } catch {
-    return normalizeJpgBackground(null);
+    return DEFAULT_BACKGROUND;
   }
 }
 
-export function writeJpgBackground(color: string) {
+export function writeExportBackground(background: string) {
   try {
-    window.localStorage.setItem(JPG_BACKGROUND_KEY, color);
+    window.localStorage.setItem(BACKGROUND_KEY, background);
   } catch {
     // The dialog still works when browser storage is unavailable.
   }

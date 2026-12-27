@@ -26,8 +26,8 @@ test("image cache URLs separate every option that changes the image", async () =
     url({ backgroundColor: "#000000" }),
   ];
   assert.equal(new Set(variants).size, variants.length);
-  assert.equal(
+  assert.notEqual(
     url({ format: "png" }),
-    url({ format: "png", backgroundColor: "#000000" })
+    url({ format: "png", backgroundColor: undefined })
   );
 });

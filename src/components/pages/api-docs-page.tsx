@@ -117,7 +117,7 @@ const PARAMS: {
   {
     name: "bg",
     type: ["string (hex)"],
-    default: "ffffff",
+    default: "auto",
     descKey: "imgApi.paramBackgroundDesc",
   },
 ];
