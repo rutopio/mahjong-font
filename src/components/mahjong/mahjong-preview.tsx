@@ -29,7 +29,7 @@ export function MahjongPreview({
         ariaLabel={
           text ? `${t("ui.mahjongPreview")}: ${text}` : t("ui.mahjongPreview")
         }
-        className="[&>svg]:tile-shadow [&>svg]:h-auto [&>svg]:max-h-[min(var(--preview-max-height),100cqh)] [&>svg]:w-auto [&>svg]:max-w-full lg:[&>svg]:max-h-[min(var(--preview-lg-max-height),100cqh)]"
+        className="[&>svg]:tile-shadow lg:not-short:[&>svg]:max-h-[min(var(--preview-lg-max-height),100cqh)] [&>svg]:h-auto [&>svg]:max-h-[min(var(--preview-max-height),100cqh)] [&>svg]:w-auto [&>svg]:max-w-full"
       />
     </div>
   );

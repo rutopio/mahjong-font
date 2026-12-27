@@ -6,7 +6,7 @@ export function FrameDot({ className }: { className?: string }) {
     <span
       aria-hidden="true"
       className={cn(
-        "border-border bg-background pointer-events-none absolute z-10 hidden size-2 rounded-full border md:block",
+        "border-border bg-background md:not-short:block pointer-events-none absolute z-10 hidden size-2 rounded-full border",
         className
       )}
     />
@@ -18,7 +18,7 @@ export function Frame() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-10 hidden md:block"
+      className="md:not-short:block pointer-events-none absolute inset-0 z-10 hidden"
     >
       <div className="bg-border absolute inset-y-0 left-14 w-px" />
       <div className="bg-border absolute inset-y-0 right-14 w-px" />

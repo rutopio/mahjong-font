@@ -1,0 +1,32 @@
+import { useTranslation } from "react-i18next";
+
+import { SegmentedControl } from "@/components/ui/segmented-control";
+import type { Players } from "@/lib/score-hand";
+
+interface PlayersControlProps {
+  players: Players;
+  onPlayersChange: (players: Players) => void;
+  earlyAction?: string;
+  className?: string;
+}
+
+export function PlayersControl({
+  players,
+  onPlayersChange,
+  ...props
+}: PlayersControlProps) {
+  const { t } = useTranslation();
+  return (
+    <SegmentedControl
+      aria-label={t("players.label")}
+      itemClassName="px-2 sm:px-3"
+      options={[
+        { value: "4", label: t("players.four") },
+        { value: "3", label: t("players.three") },
+      ]}
+      value={players === 3 ? "3" : "4"}
+      onValueChange={(value) => onPlayersChange(value === "3" ? 3 : 4)}
+      {...props}
+    />
+  );
+}

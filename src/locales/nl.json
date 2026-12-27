@@ -1,5 +1,10 @@
 {
   "ui": {
+    "input": "Invoer",
+    "save": "Opslaan",
+    "editText": "Tekst",
+    "more": "Meer",
+    "placeCaret": "Cursor naast {{tile}} zetten",
     "mahjongPreview": "Mahjong-stenen voorbeeld",
     "downloadFont": "Lettertype downloaden",
     "monochromeFont": "Zwart-wit stenen",

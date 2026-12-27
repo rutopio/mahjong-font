@@ -8,7 +8,8 @@ import { cn } from "@/lib/utils";
 
 interface SegmentedOption<T extends string> {
   value: T;
-  label: string;
+  label: React.ReactNode;
+  className?: string;
   /** Shown above the label on phones, where tabs form a bar. */
   icon?: React.ReactNode;
 }
@@ -125,15 +126,15 @@ export function SegmentedTabs<T extends string>({
   }, [count, registerItem]);
 
   return (
-    <div className="inline-flex h-9 shrink-0 max-md:flex max-md:h-full">
+    <div className="phone:flex phone:h-full inline-flex h-9 shrink-0">
       <Tabs.List
         ref={listRef}
         aria-label={ariaLabel}
-        className="relative inline-grid auto-cols-fr grid-flow-col max-md:w-full md:auto-cols-auto md:gap-2"
+        className="phone:w-full md:not-short:auto-cols-auto md:not-short:gap-2 relative inline-grid auto-cols-fr grid-flow-col"
         {...hover.handlers}
       >
         <FluidHoverHighlight
-          className="rounded-lg max-md:hidden"
+          className="phone:hidden rounded-lg"
           hover={hover}
         />
         {options.map((option) => (
@@ -143,10 +144,11 @@ export function SegmentedTabs<T extends string>({
             data-early-action={earlyAction && `${earlyAction}-${option.value}`}
             className={cn(
               "text-muted-foreground data-active:text-foreground relative z-10 inline-flex h-full items-center justify-center px-3 text-base font-semibold whitespace-nowrap transition-colors outline-none select-none",
-              "max-md:focus-visible:ring-ring/50 max-md:data-active:bg-foreground/6 max-md:m-1 max-md:h-auto max-md:flex-col max-md:gap-0.5 max-md:rounded-lg max-md:text-sm max-md:focus-visible:ring-[3px] max-md:focus-visible:ring-inset",
+              "phone:focus-visible:ring-ring/50 phone:data-active:bg-foreground/6 phone:m-1 phone:h-auto phone:flex-col phone:gap-0.5 phone:rounded-lg phone:text-sm phone:focus-visible:ring-[3px] phone:focus-visible:ring-inset",
               // Translucent, so the sliding highlight still shows on the current tab.
-              "md:text-foreground md:data-active:bg-foreground/6 md:focus-visible:outline-ring md:rounded-lg md:focus-visible:outline-2",
-              itemClassName
+              "md:not-short:text-foreground md:not-short:data-active:bg-foreground/6 md:not-short:focus-visible:outline-ring md:not-short:rounded-lg md:not-short:focus-visible:outline-2",
+              itemClassName,
+              option.className
             )}
           >
             {option.icon}

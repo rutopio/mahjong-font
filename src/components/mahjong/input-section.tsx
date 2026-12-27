@@ -3,6 +3,7 @@ import {
   BookOpenTextIcon,
   CalculatorIcon,
   KeyboardIcon,
+  TextTIcon,
   XIcon,
 } from "@phosphor-icons/react";
 import { Button } from "@rutopio/ui/button";
@@ -16,12 +17,15 @@ import {
   useRef,
   useState,
 } from "react";
+import { flushSync } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { YakuSelector } from "@/components/mahjong/yaku-selector";
 import {
-  SegmentedControl,
-  SegmentedTabs,
-} from "@/components/ui/segmented-control";
+  MoreDrawer,
+  type TileStyleProps,
+} from "@/components/mahjong/more-drawer";
+import { PlayersControl } from "@/components/mahjong/players-control";
+import { YakuSelector } from "@/components/mahjong/yaku-selector";
+import { SegmentedTabs } from "@/components/ui/segmented-control";
 import {
   addBreakPoints,
   BREAK_POINT,
@@ -40,9 +44,13 @@ export type InputPanel = "keyboard" | "notation" | "score";
 // the letter spacing makes the room, and the copy only shifts characters with
 // `left`, which leaves line breaks and the caret alone.
 const inputTextClass =
-  "w-full p-4 pr-14 font-mono text-lg leading-7 whitespace-pre-wrap break-words [scrollbar-gutter:stable] lg:text-2xl lg:leading-9";
+  "w-full p-4 pr-14 font-mono text-lg leading-7 whitespace-pre-wrap break-words [scrollbar-gutter:stable] lg:not-short:text-2xl lg:not-short:leading-9";
 
-const tabIconClass = "size-5 md:hidden";
+/** The row of buttons above the keys of phones. */
+const toolClass =
+  "h-11 min-w-0 shrink-0 rounded-lg px-3 text-base font-semibold max-w-[38%] max-[23rem]:px-2 max-[23rem]:[&_svg]:hidden short:max-md:px-2 short:max-md:[&_svg]:hidden";
+
+const tabIconClass = "size-5 md:not-short:hidden";
 
 /** Room for the gaps between badges; plain text keeps its normal spacing. */
 const badgeTrackingClass = "tracking-[0.25em]";
@@ -87,8 +95,7 @@ interface InputSectionProps {
   extraCopies: TileKind[];
   players: Players;
   onPlayersChange: (players: Players) => void;
-  theme: string;
-  tileColor: string;
+  styleProps: TileStyleProps;
   selectedOption: string;
   onOptionChange: (value: string) => void;
   panel: InputPanel;
@@ -105,8 +112,7 @@ export function InputSection({
   extraCopies,
   players,
   onPlayersChange,
-  theme,
-  tileColor,
+  styleProps,
   selectedOption,
   onOptionChange,
   panel,
@@ -114,6 +120,7 @@ export function InputSection({
   onUndo,
 }: InputSectionProps) {
   const { t } = useTranslation();
+  const [isTextOpen, setIsTextOpen] = useState(false);
   const text = input.replace(/\r\n?/g, "\n");
   const segments = splitNotation(text);
   const parts = segments.map((segment) =>
@@ -209,12 +216,12 @@ export function InputSection({
   };
 
   return (
-    <div className="has-[textarea:focus-visible]:ring-ring/50 flex w-full flex-col ring-inset has-[textarea:focus-visible]:ring-[3px] lg:shrink-0 lg:grow">
+    <div className="has-[textarea:focus-visible]:ring-ring/50 lg:not-short:shrink-0 lg:not-short:grow flex w-full flex-col ring-inset has-[textarea:focus-visible]:ring-[3px]">
       <div
         className={cn(
-          "relative flex w-full lg:grow",
-          // Phones leave the space to the points; the preview shows the hand.
-          panel === "score" && input && "max-md:hidden"
+          "lg:not-short:grow relative flex w-full",
+          // Phones have the tiles themselves to edit; the text opens on request.
+          (!isTextOpen || panel === "score") && "phone:hidden"
         )}
       >
         {/* Gives the pane the height of the wrapped text, up to six lines. */}
@@ -313,7 +320,7 @@ export function InputSection({
         role="status"
         className={cn(
           "truncate px-4 text-base text-red-600 empty:hidden",
-          panel === "score" && "max-md:hidden"
+          panel === "score" && "phone:hidden"
         )}
       >
         {[
@@ -328,30 +335,59 @@ export function InputSection({
           .join(" / ")}
       </p>
 
-      <div className="flex w-full flex-wrap items-center justify-between gap-2 px-4 pt-2 pb-4 max-md:py-2">
-        <div className="flex w-full min-w-0 items-center gap-2">
-          <SegmentedControl
-            aria-label={t("players.label")}
-            earlyAction="players"
-            itemClassName="px-2 sm:px-3"
-            options={[
-              { value: "4", label: t("players.four") },
-              { value: "3", label: t("players.three") },
-            ]}
-            value={players === 3 ? "3" : "4"}
-            onValueChange={(value) => onPlayersChange(value === "3" ? 3 : 4)}
-          />
+      <div
+        className={cn(
+          "phone:px-2 phone:py-1.5 flex w-full flex-wrap items-center justify-between gap-2 px-4 pt-2 pb-4",
+          panel === "score" && "phone:p-0"
+        )}
+      >
+        <div
+          className={cn(
+            "phone:gap-1 flex w-full min-w-0 items-center gap-2",
+            panel === "score" && "phone:hidden"
+          )}
+        >
+          <Button
+            type="button"
+            variant="outline"
+            aria-expanded={isTextOpen}
+            className={cn(
+              toolClass,
+              "aria-expanded:bg-foreground/6 phone:inline-flex hidden"
+            )}
+            onClick={() => {
+              // Phones only raise their keyboard for a focus during the press.
+              flushSync(() => setIsTextOpen(!isTextOpen));
+              if (!isTextOpen) textareaRef.current?.focus();
+            }}
+          >
+            <TextTIcon aria-hidden="true" />
+            <span className="truncate">{t("ui.editText")}</span>
+          </Button>
+          <div className="phone:hidden contents">
+            <PlayersControl
+              earlyAction="players"
+              players={players}
+              onPlayersChange={onPlayersChange}
+            />
+          </div>
           <YakuSelector
             players={players}
-            theme={theme}
-            tileColor={tileColor}
+            theme={styleProps.theme}
+            tileColor={styleProps.tileColor}
             selectedOption={selectedOption}
             onOptionChange={onOptionChange}
+          />
+          <MoreDrawer
+            players={players}
+            onPlayersChange={onPlayersChange}
+            className={cn(toolClass, "phone:inline-flex hidden")}
+            {...styleProps}
           />
           <Button
             type="button"
             variant="ghost"
-            className="-mr-2 ml-auto h-9 shrink-0 px-2 text-base md:px-3"
+            className="phone:hidden md:not-short:px-3 -mr-2 ml-auto h-9 shrink-0 px-2 text-base"
             aria-keyshortcuts="Meta+Z Control+Z"
             disabled={!canUndo}
             onClick={onUndo}
@@ -362,7 +398,7 @@ export function InputSection({
         </div>
         {/* Beside the result, the tabs sit in the bottom page margin; on phones
             they are a bar at the bottom of the screen. */}
-        <div className="max-md:border-border max-md:bg-frame max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-20 max-md:h-14 max-md:border-t lg:fixed lg:bottom-0 lg:left-14 lg:z-20 lg:flex lg:h-14 lg:items-center lg:px-2">
+        <div className="phone:border-border phone:bg-frame short:right-1/2 phone:fixed phone:left-0 phone:right-0 phone:bottom-0 phone:z-20 phone:h-14 phone:border-t lg:not-short:fixed lg:not-short:bottom-0 lg:not-short:left-14 lg:not-short:z-20 lg:not-short:flex lg:not-short:h-14 lg:not-short:items-center lg:not-short:px-2">
           <SegmentedTabs
             aria-label={`${t("ui.keyboard")} / ${t("notation.notation")} / ${t("score.tab")}`}
             earlyAction="tab"
@@ -370,7 +406,12 @@ export function InputSection({
             options={[
               {
                 value: "keyboard",
-                label: t("ui.keyboard"),
+                label: (
+                  <>
+                    <span className="phone:hidden">{t("ui.keyboard")}</span>
+                    <span className="phone:inline hidden">{t("ui.input")}</span>
+                  </>
+                ),
                 icon: (
                   <KeyboardIcon className={tabIconClass} aria-hidden="true" />
                 ),
@@ -378,6 +419,8 @@ export function InputSection({
               {
                 value: "notation",
                 label: t("notation.notation"),
+                // Phones have it under "more".
+                className: "phone:hidden",
                 icon: (
                   <BookOpenTextIcon
                     className={tabIconClass}

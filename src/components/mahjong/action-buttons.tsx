@@ -139,7 +139,7 @@ export function ActionButtons({
           variant="ghost"
           className={cn(
             textActionClass,
-            "bg-primary! text-primary-foreground! hover:bg-primary/85!"
+            "bg-primary! text-primary-foreground! hover:bg-primary/85! phone:order-last phone:ml-1"
           )}
           onClick={() => {
             setDownloadRequested(true);
@@ -147,19 +147,23 @@ export function ActionButtons({
           }}
         >
           <DownloadSimpleIcon aria-hidden="true" />
-          {t("ui.saveAsImage")}
+          <span className="phone:hidden">{t("ui.saveAsImage")}</span>
+          <span className="phone:inline hidden">{t("ui.save")}</span>
         </Button>
 
         <Button
           variant="ghost"
           className={cn(
             textActionClass,
-            "max-md:border-border max-md:bg-background max-md:shadow-xs"
+            "phone:size-11 phone:p-0 phone:[&_svg]:size-5"
           )}
           onClick={handleShareClick}
         >
-          <ShareNetworkIcon className="md:hidden" aria-hidden="true" />
-          {t("share.share")}
+          <ShareNetworkIcon
+            className="md:not-short:hidden"
+            aria-hidden="true"
+          />
+          <span className="phone:sr-only">{t("share.share")}</span>
         </Button>
       </FluidHoverControls>
 

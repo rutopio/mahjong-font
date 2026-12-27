@@ -47,7 +47,7 @@ const GITHUB_LABEL: Record<Locale, string> = {
 
 // Slim bar in the top page margin; the shared header's own top space is removed.
 const barClass =
-  "font-heading border-border relative z-20 h-12 shrink-0 md:h-14 border-b px-2 md:border-b-0 [&>nav]:h-full [&>nav]:pt-0 sm:[&>nav]:pt-0";
+  "font-heading border-border relative z-20 h-12 phone:[&>nav_button]:min-h-11 phone:[&>nav_button]:min-w-11 shrink-0 md:not-short:h-14 border-b px-2 md:not-short:border-b-0 [&>nav]:h-full [&>nav]:pt-0 sm:[&>nav]:pt-0";
 
 const drawerItemClass =
   "text-foreground focus-visible:outline-ring flex min-h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-base focus-visible:outline-2";
@@ -70,10 +70,9 @@ export function Header() {
   const isApi = currentPage === "/api";
   const isAbout = currentPage === "/about";
   const isNarrowViewport = useIsNarrowViewport();
+  // The generator has buttons of its own in its place.
   const pageTitle =
-    (isHome && t("ui.navHome")) ||
-    (isApi && t("ui.navImageApi")) ||
-    (isAbout && t("ui.navAbout"));
+    (isApi && t("ui.navImageApi")) || (isAbout && t("ui.navAbout"));
 
   const handleLanguageChange = async (value: string) => {
     // Keep the current page on screen until its translation is ready; if the
@@ -241,7 +240,7 @@ export function Header() {
                   className={cn(
                     props.className,
                     // Translucent, so the sliding highlight still shows on the current page.
-                    "md:aria-[current=page]:bg-foreground/6 md:h-9 md:px-3 md:text-base"
+                    "md:not-short:aria-[current=page]:bg-foreground/6 md:not-short:h-9 md:not-short:px-3 md:not-short:text-base"
                   )}
                 >
                   {props.children}

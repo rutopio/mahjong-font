@@ -22,12 +22,35 @@
   }
 }
 
+/* Phones either way up; use-is-phone.ts has the same query. */
+@custom-variant phone {
+  @media (width < 48rem), (height < 27rem) {
+    @slot;
+  }
+}
+
+/* A phone on its side, where things go next to each other. */
+@custom-variant short (@media (height < 27rem));
+
 @theme inline {
   --color-frame: var(--frame);
   --color-hairline: var(--hairline);
   --color-quiet: var(--quiet);
   --font-mono:
     "Paper Mono", "Paper Mono Fallback", ui-monospace, monospace;
+}
+
+@utility animate-caret {
+  animation: caret 1.1s steps(1) infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes caret {
+  60% {
+    opacity: 0;
+  }
 }
 
 /* What shows through a transparent picture. */

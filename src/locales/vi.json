@@ -1,5 +1,10 @@
 {
   "ui": {
+    "input": "Nhập",
+    "save": "Lưu",
+    "editText": "Sửa văn bản",
+    "more": "Thêm",
+    "placeCaret": "Đưa con trỏ đến cạnh {{tile}}",
     "mahjongPreview": "Xem trước quân mạt chược",
     "downloadFont": "Tải phông chữ",
     "monochromeFont": "Quân đen trắng",

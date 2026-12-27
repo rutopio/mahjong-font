@@ -90,7 +90,7 @@ function AnimatedOutlet({ animate }: { animate: boolean }) {
           isHome
             ? "flex min-h-0 w-full min-w-0 flex-1 flex-col"
             : // Text keeps a readable measure; tables and code use the full width.
-              "mx-auto flex w-full max-w-2xl min-w-0 flex-auto flex-col max-md:pb-16 [&_.base-article_:is(p,li)]:max-w-[34rem] [&_h1]:text-2xl [&_h1]:leading-snug [&_h1]:tracking-tight [&_h2]:text-lg"
+              "phone:pb-16 mx-auto flex w-full max-w-2xl min-w-0 flex-auto flex-col [&_.base-article_:is(p,li)]:max-w-[34rem] [&_h1]:text-2xl [&_h1]:leading-snug [&_h1]:tracking-tight [&_h2]:text-lg"
         }
       >
         <Outlet />
@@ -107,7 +107,7 @@ function RootComponent() {
   if (entryPage !== null && entryPage !== page) setEntryPage(null);
   return (
     <I18nProvider>
-      <div className="bg-frame relative flex h-dvh flex-col md:px-14 md:pb-14">
+      <div className="bg-frame md:not-short:px-14 md:not-short:pb-14 relative flex h-dvh flex-col">
         <a
           href="#main-content"
           className="focus:bg-background focus:outline-ring sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:px-3 focus:py-2 focus:outline-2"
@@ -145,13 +145,13 @@ function RootComponent() {
       </div>
       <Toaster theme="light" expand={false} closeButton position="top-center" />
       {import.meta.env.DEV && (
-        <div className="contents max-md:[&>div]:bottom-20">
+        <div className="phone:[&>div]:bottom-20 contents">
           <BreakpointIndicator />
         </div>
       )}
       <Suspense>
         {/* Clear of the buttons in the page margins. */}
-        <div className="max-md:hidden">
+        <div className="phone:hidden">
           <TanStackRouterDevtools
             toggleButtonProps={{
               style: { left: "65%", top: "0.7rem", bottom: "auto" },

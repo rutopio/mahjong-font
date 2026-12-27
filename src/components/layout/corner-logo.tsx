@@ -12,7 +12,7 @@ export function CornerLogo() {
     <Link
       to={withLocale("/", language)}
       aria-label={t("ui.toolTitle")}
-      className="text-foreground focus-visible:outline-ring absolute top-0 left-0 z-20 hidden size-14 items-center justify-center rounded-lg outline-offset-[-6px] focus-visible:outline-2 md:flex"
+      className="text-foreground focus-visible:outline-ring md:not-short:flex absolute top-0 left-0 z-20 hidden size-14 items-center justify-center rounded-lg outline-offset-[-6px] focus-visible:outline-2"
     >
       <svg
         viewBox="0 0 735 734"

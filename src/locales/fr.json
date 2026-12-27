@@ -1,5 +1,10 @@
 {
   "ui": {
+    "input": "Saisie",
+    "save": "Enregistrer",
+    "editText": "Texte",
+    "more": "Plus",
+    "placeCaret": "Placer le curseur près de {{tile}}",
     "mahjongPreview": "Aperçu des tuiles de mahjong",
     "downloadFont": "Télécharger la police",
     "monochromeFont": "Tuiles monochrome",

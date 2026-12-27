@@ -14,8 +14,9 @@ export interface TileTarget {
   /** Negative counts from the end of the line. */
   glyph: number;
   label: string;
-  pressed: boolean;
-  onPress: () => void;
+  pressed?: boolean;
+  /** Which half was pressed; the keyboard counts as after. */
+  onPress: (side: "before" | "after") => void;
 }
 
 interface TileSvgProps {
@@ -27,6 +28,8 @@ interface TileSvgProps {
   ariaLabel?: string;
   limitTileHeight?: boolean;
   targets?: readonly TileTarget[];
+  /** A text cursor, by its line and the glyphs before it. */
+  caret?: { line: number; glyph: number };
 }
 
 const drawFaces = (rows: TilesContent["boxes"]) =>
@@ -47,6 +50,7 @@ function TileSvgContent({
   ariaLabel,
   limitTileHeight,
   targets,
+  caret,
 }: TileSvgProps) {
   const data = use(loadTilesData(theme, text));
   const built = buildTilesContent({ text, theme, tileColor, data });
@@ -65,7 +69,9 @@ function TileSvgContent({
         } as CSSProperties)
       : undefined;
 
-  if (content && targets?.length) {
+  const pen = caret && content?.pens[caret.line];
+
+  if (content && (targets?.length || pen)) {
     return (
       // biome-ignore lint/a11y/useSemanticElements: a fieldset would change the layout
       <div
@@ -84,7 +90,7 @@ function TileSvgContent({
             // biome-ignore lint/security/noDangerouslySetInnerHtml: trusted, locally generated SVG
             dangerouslySetInnerHTML={{ __html: content.inner }}
           />
-          {targets.map(({ line, glyph, label, pressed, onPress }) => {
+          {targets?.map(({ line, glyph, label, pressed, onPress }) => {
             const box = content.boxes[line]?.at(glyph);
             return (
               box && (
@@ -98,16 +104,34 @@ function TileSvgContent({
                   aria-label={label}
                   aria-pressed={pressed}
                   className="hover:fill-foreground/10 focus-visible:stroke-ring cursor-pointer fill-transparent stroke-transparent [stroke-width:40] transition-[fill] outline-none"
-                  onClick={onPress}
+                  onClick={(event) => {
+                    const { left, width } =
+                      event.currentTarget.getBoundingClientRect();
+                    onPress(
+                      event.clientX < left + width / 2 ? "before" : "after"
+                    );
+                  }}
                   onKeyDown={(event) => {
                     if (event.key !== "Enter" && event.key !== " ") return;
                     event.preventDefault();
-                    onPress();
+                    onPress("after");
                   }}
                 />
               )
             );
           })}
+          {pen && (
+            <rect
+              // Starts over when it moves, so that it is visible right away.
+              key={`${caret.line}:${caret.glyph}`}
+              x={(pen.stops[caret.glyph] ?? pen.stops.at(-1) ?? 0) - 22}
+              y={pen.y - 50}
+              width={44}
+              height={content.maxRowHeight + 100}
+              rx={22}
+              className="animate-caret pointer-events-none fill-red-600"
+            />
+          )}
         </svg>
       </div>
     );

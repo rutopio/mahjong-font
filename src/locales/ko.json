@@ -1,5 +1,10 @@
 {
   "ui": {
+    "input": "입력",
+    "save": "저장",
+    "editText": "텍스트 편집",
+    "more": "더보기",
+    "placeCaret": "커서를 {{tile}} 옆으로 이동",
     "mahjongPreview": "마작패 미리보기",
     "downloadFont": "폰트 다운로드",
     "monochromeFont": "흑백 마작패",

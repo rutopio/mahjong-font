@@ -1,5 +1,10 @@
 {
   "ui": {
+    "input": "輸入",
+    "save": "儲存",
+    "editText": "編輯文字",
+    "more": "更多",
+    "placeCaret": "將游標移到 {{tile}} 旁",
     "mahjongPreview": "麻雀牌預覽",
     "downloadFont": "下載字型",
     "monochromeFont": "黑白麻雀牌",

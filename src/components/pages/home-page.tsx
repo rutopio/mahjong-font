@@ -1,6 +1,7 @@
 import { Tabs } from "@base-ui/react/tabs";
 import {
   ArrowElbowDownLeftIcon,
+  ArrowUUpLeftIcon,
   CircleNotchIcon,
   CursorClickIcon,
 } from "@phosphor-icons/react";
@@ -20,11 +21,12 @@ import {
 } from "@/components/mahjong/input-section";
 import { MahjongPreview } from "@/components/mahjong/mahjong-preview";
 import { Notations } from "@/components/mahjong/notations";
+import { PhonePreview } from "@/components/mahjong/phone-preview";
 import { ScorePanel } from "@/components/mahjong/score-panel";
-import { StyleDrawer } from "@/components/mahjong/style-drawer";
 import { StylePopover } from "@/components/mahjong/style-popover";
 import { ThemeSelector } from "@/components/mahjong/theme-selector";
 import { TilePicker } from "@/components/mahjong/tile-picker";
+import { useIsPhone } from "@/hooks/use-is-phone";
 import { useLang } from "@/hooks/use-lang";
 import { useMahjongState } from "@/hooks/use-mahjong-state";
 import { offsetWithBreakPoints } from "@/lib/breakable-notation";
@@ -42,6 +44,7 @@ import {
   countCopies,
   findExtraCopies,
   MAX_COPIES,
+  type Players,
   type TileKind,
   tileNotation,
 } from "@/lib/score-hand";
@@ -84,7 +87,7 @@ export function HomePage() {
     selectedOption,
     players,
     setPlayers,
-    panel,
+    panel: chosenPanel,
     setPanel,
     settings,
     setScoreSettings,
@@ -97,6 +100,10 @@ export function HomePage() {
     setTileColor,
     handleOptionChange,
   } = useMahjongState();
+  const isPhone = useIsPhone();
+  // Phones show the notation in a drawer instead.
+  const panel =
+    isPhone && chosenPanel === "notation" ? "keyboard" : chosenPanel;
   const scoreSettings = forPlayers(settings, players);
   const [selection, setSelection] = useState<NotationSelection | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -152,6 +159,15 @@ export function HomePage() {
     window.addEventListener("keydown", listener);
     return () => window.removeEventListener("keydown", listener);
   });
+
+  const handleUndo = () => {
+    setSelection(null);
+    undo();
+  };
+  const handlePlayersChange = (next: Players) => {
+    setSelection(null);
+    setPlayers(next);
+  };
 
   const cursorStart = selection?.start ?? input.length;
   const cursorEnd = selection?.end ?? cursorStart;
@@ -240,21 +256,40 @@ export function HomePage() {
   };
 
   return (
-    <div className="flex min-h-0 w-full flex-1 flex-col lg:flex-row-reverse">
+    <div className="lg:not-short:flex-row-reverse short:flex-row flex min-h-0 w-full flex-1 flex-col">
       <h1 className="sr-only">{t("ui.toolTitle")}</h1>
 
       <section
         aria-label={t("ui.mahjongPreview")}
-        className="bg-table flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto overscroll-contain p-4 max-md:py-3"
+        className="bg-table phone:px-4 phone:py-3 short:pb-17 flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto overscroll-contain p-4"
       >
-        <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center gap-4 max-md:gap-3">
+        <div className="phone:gap-3 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center gap-4">
           {input ? (
-            <MahjongPreview
-              text={resultText}
-              theme={theme}
-              tileColor={tileColor}
-              targets={winningTileTargets}
-            />
+            <>
+              {/* Only prerendering, before the screen is known, draws both. */}
+              {isPhone !== false && (
+                <div className="phone:flex hidden w-full flex-1">
+                  <PhonePreview
+                    text={isScoring ? resultText : input}
+                    theme={theme}
+                    tileColor={tileColor}
+                    targets={winningTileTargets}
+                    caret={isScoring ? undefined : cursorEnd}
+                    onCaretChange={applyKeyboardEdit}
+                  />
+                </div>
+              )}
+              {!isPhone && (
+                <div className="phone:hidden flex w-full flex-1">
+                  <MahjongPreview
+                    text={resultText}
+                    theme={theme}
+                    tileColor={tileColor}
+                    targets={winningTileTargets}
+                  />
+                </div>
+              )}
+            </>
           ) : (
             <EmptyPreview
               players={players}
@@ -267,7 +302,7 @@ export function HomePage() {
             />
           )}
           {!isScoring && hasLongLine(input) && (
-            <div className="bg-muted text-muted-foreground flex items-center gap-1 rounded-full py-1 pr-1 pl-4 text-base">
+            <div className="phone:hidden bg-muted text-muted-foreground flex items-center gap-1 rounded-full py-1 pr-1 pl-4 text-base">
               {t("ui.longLine")}
               <Button
                 type="button"
@@ -289,7 +324,7 @@ export function HomePage() {
               aria-hidden={winningTileTargets.length === 0}
               className={cn(
                 "bg-foreground/4 text-quiet flex items-center gap-1.5 rounded-full px-3 py-1 text-center text-sm",
-                winningTileTargets.length === 0 && "invisible max-md:hidden"
+                winningTileTargets.length === 0 && "phone:hidden invisible"
               )}
             >
               <CursorClickIcon className="size-4 shrink-0" aria-hidden="true" />
@@ -297,15 +332,10 @@ export function HomePage() {
             </p>
           )}
 
-          {/* In the bottom page margin; without one, below the preview, where it
-              keeps its space while hidden so that the preview does not shift. */}
-          <div className="flex w-full flex-wrap items-center justify-between gap-2 md:contents">
-            <div className="md:hidden">
-              <StyleDrawer text={resultText} {...styleProps} />
-            </div>
+          <div className="contents">
             {/* Under the preview; one button where the names do not fit there.
                 Stacked, it goes between the reset and save buttons. */}
-            <div className="hidden items-center gap-2 px-2 md:fixed md:bottom-0 md:left-[38%] md:z-20 md:flex md:h-14 lg:left-1/2">
+            <div className="md:not-short:fixed md:not-short:bottom-0 md:not-short:left-[38%] md:not-short:z-20 md:not-short:flex md:not-short:h-14 lg:not-short:left-1/2 hidden items-center gap-2 px-2">
               <div className={cn("hidden", styleFit.button)}>
                 <StylePopover {...styleProps} />
               </div>
@@ -313,21 +343,29 @@ export function HomePage() {
                 <ThemeSelector {...styleProps} />
               </div>
             </div>
-            <div
-              className={cn(
-                "flex items-center md:fixed md:right-14 md:bottom-0 md:z-20 md:h-14 md:w-auto md:px-2",
-                !input && "invisible"
-              )}
-              aria-hidden={!input}
-            >
-              <ActionButtons
-                text={resultText}
-                isRearranged={isScoring}
-                scoreSheet={scoreSheet}
-                scoreParam={scoreParam}
-                theme={theme}
-                tileColor={tileColor}
-              />
+            {/* In the bottom page margin, or in the navbar of phones. */}
+            <div className="phone:top-0 phone:right-13 phone:h-12 phone:gap-0 phone:bottom-auto phone:px-0 fixed right-14 bottom-0 z-20 flex h-14 items-center px-2">
+              <Button
+                type="button"
+                variant="ghost"
+                className="phone:inline-flex hidden size-11 rounded-lg [&_svg]:size-5"
+                aria-label={t("ui.undo")}
+                title={t("ui.undo")}
+                disabled={!canUndo}
+                onClick={handleUndo}
+              >
+                <ArrowUUpLeftIcon aria-hidden="true" />
+              </Button>
+              <div className={cn(!input && "invisible")} aria-hidden={!input}>
+                <ActionButtons
+                  text={resultText}
+                  isRearranged={isScoring}
+                  scoreSheet={scoreSheet}
+                  scoreParam={scoreParam}
+                  theme={theme}
+                  tileColor={tileColor}
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -336,13 +374,17 @@ export function HomePage() {
       <Tabs.Root
         value={panel}
         onValueChange={(value) => setPanel(value as InputPanel)}
-        className="border-border relative flex h-[60%] shrink-0 flex-col border-t max-md:h-[68%] max-md:pb-14 lg:h-auto lg:w-1/2 lg:border-t-0 lg:border-r"
+        className={cn(
+          "border-border phone:pb-14 lg:not-short:h-auto lg:not-short:w-1/2 lg:not-short:border-t-0 lg:not-short:border-r short:h-auto short:w-1/2 short:border-t-0 short:border-l short:pb-0 relative flex h-[60%] shrink-0 flex-col border-t",
+          // The keys at their full height; the points can use more.
+          isScoring ? "phone:h-[74%]" : "phone:h-[min(68%,26rem)]"
+        )}
       >
-        <FrameDot className="-top-[4.5px] -left-1 lg:-right-[4.5px] lg:left-auto" />
-        <FrameDot className="-top-[4.5px] -right-1 lg:top-auto lg:-right-[4.5px] lg:-bottom-1" />
+        <FrameDot className="lg:not-short:-right-[4.5px] lg:not-short:left-auto -top-[4.5px] -left-1" />
+        <FrameDot className="lg:not-short:top-auto lg:not-short:-right-[4.5px] lg:not-short:-bottom-1 -top-[4.5px] -right-1" />
         {/* The input stays put and only the pane below it scrolls. Beside the
             result they split about 1:3; the input grows if its content needs it. */}
-        <div className="flex max-h-[65%] shrink-0 flex-col overflow-y-auto overscroll-contain max-md:max-h-1/2 lg:min-h-1/4">
+        <div className="phone:max-h-1/2 lg:not-short:min-h-1/4 flex max-h-[65%] shrink-0 flex-col overflow-y-auto overscroll-contain">
           <InputSection
             input={input}
             onInputChange={handleInputChange}
@@ -352,17 +394,10 @@ export function HomePage() {
             onSelectionChange={(start, end) => setSelection({ start, end })}
             panel={panel}
             canUndo={canUndo}
-            onUndo={() => {
-              setSelection(null);
-              undo();
-            }}
-            theme={theme}
-            tileColor={tileColor}
+            onUndo={handleUndo}
+            styleProps={styleProps}
             players={players}
-            onPlayersChange={(next) => {
-              setSelection(null);
-              setPlayers(next);
-            }}
+            onPlayersChange={handlePlayersChange}
             selectedOption={selectedOption}
             onOptionChange={(value) => {
               setSelection(null);
@@ -372,15 +407,15 @@ export function HomePage() {
         </div>
 
         <div className="border-border relative flex min-h-0 flex-1 flex-col border-t">
-          <FrameDot className="-top-[4.5px] -left-1 md:hidden lg:block" />
-          <FrameDot className="-top-[4.5px] -right-[4.5px] md:hidden lg:block" />
+          <FrameDot className="md:not-short:hidden lg:not-short:block -top-[4.5px] -left-1" />
+          <FrameDot className="md:not-short:hidden lg:not-short:block -top-[4.5px] -right-[4.5px]" />
           <Tabs.Panel
             value="keyboard"
-            className={cn("bg-hatch max-md:[container-type:size]", panelClass)}
+            className={cn("bg-hatch phone:[container-type:size]", panelClass)}
           >
             <ScrollArea className="flex-1" fill overscrollContain>
-              <div className="flex min-h-full md:p-4">
-                <div className="flex w-full md:m-auto md:max-w-3xl">
+              <div className="md:not-short:p-4 flex min-h-full">
+                <div className="md:not-short:m-auto md:not-short:max-w-3xl flex w-full">
                   <TilePicker
                     players={players}
                     input={input}
@@ -425,6 +460,8 @@ export function HomePage() {
               onReset={resetScore}
               theme={theme}
               tileColor={tileColor}
+              isPhone={isPhone}
+              onPlayersChange={handlePlayersChange}
             />
           </Tabs.Panel>
         </div>
@@ -432,7 +469,7 @@ export function HomePage() {
 
       {/* In the bottom page margin; without one, the panel has its own button. */}
       {isScoring && (
-        <div className="fixed bottom-0 left-14 z-20 flex h-14 items-center px-2 max-md:hidden lg:right-1/2 lg:left-auto">
+        <div className="phone:hidden lg:not-short:right-1/2 lg:not-short:left-auto fixed bottom-0 left-14 z-20 flex h-14 items-center px-2">
           <FluidHoverControls
             compact
             label={t("score.conditions")}

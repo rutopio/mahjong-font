@@ -1,5 +1,10 @@
 {
   "ui": {
+    "input": "Masukan",
+    "save": "Simpan",
+    "editText": "Edit teks",
+    "more": "Lainnya",
+    "placeCaret": "Pindahkan kursor ke samping {{tile}}",
     "mahjongPreview": "Pratinjau batu mahjong",
     "downloadFont": "Unduh font",
     "monochromeFont": "Batu hitam-putih",

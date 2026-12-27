@@ -19,7 +19,7 @@ function scrollToTop() {
 export function ApiPageActions({ label }: { label?: string }) {
   const { t } = useTranslation();
   return (
-    <div className="max-md:bg-background max-md:border-border fixed right-4 bottom-4 z-20 flex items-center max-md:rounded-lg max-md:border max-md:p-1 max-md:shadow-sm md:right-14 md:bottom-0 md:h-14 md:px-2">
+    <div className="phone:bg-background phone:border-border phone:rounded-lg phone:border phone:p-1 phone:shadow-sm md:not-short:right-14 md:not-short:bottom-0 md:not-short:h-14 md:not-short:px-2 fixed right-4 bottom-4 z-20 flex items-center">
       <FluidHoverControls
         compact
         label={label ?? t("apiActions.label")}

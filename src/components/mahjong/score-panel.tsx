@@ -1,15 +1,21 @@
 import { Button } from "@rutopio/ui/button";
+import {
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+} from "@rutopio/ui/drawer";
 import { ScrollArea } from "@rutopio/ui/scroll-area";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-
+import { PlayersControl } from "@/components/mahjong/players-control";
 import {
   ScoreConditions,
   type TileStyle,
 } from "@/components/mahjong/score-conditions";
 import { TileSvg } from "@/components/mahjong/tile-svg";
 import { RollingNumber } from "@/components/ui/rolling-number";
-import { allowedConditions, type Score } from "@/lib/score";
+import { allowedConditions, type Conditions, type Score } from "@/lib/score";
 import {
   countCopies,
   type HandProblem,
@@ -70,7 +76,7 @@ function Payment({
       key={index}
       className={cn(
         "text-quiet text-base wrap-anywhere",
-        isHuge(score) && "max-md:text-sm"
+        isHuge(score) && "phone:text-sm"
       )}
     >
       <NumberPhrase {...line} />
@@ -139,24 +145,24 @@ function ScoreSummary({
   const isYakuman = countsAsYakuman(score);
 
   return (
-    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2.5 max-md:gap-x-3 max-md:py-1">
+    <div className="phone:gap-x-3 phone:py-1 flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2.5">
       <p
         className={cn(
           "text-3xl font-bold tracking-tight wrap-anywhere",
           // Longer numbers would push the payment onto a line of its own.
           score.total < 10n ** 6n &&
-            "md:text-4xl xl:text-[2.75rem] xl:leading-none",
-          isHuge(score) && "max-md:text-lg max-md:leading-6"
+            "md:not-short:text-4xl xl:text-[2.75rem] xl:leading-none",
+          isHuge(score) && "phone:text-lg phone:leading-6"
         )}
       >
         <NumberPhrase
           phrase="score.points"
           value={score.total}
           // Leaves room for the payment beside it in narrow panes.
-          unitClassName="text-base tracking-normal max-md:font-semibold md:max-lg:text-[length:inherit] xl:text-[length:inherit]"
+          unitClassName="text-base tracking-normal phone:font-semibold md:not-short:max-lg:text-[length:inherit] xl:text-[length:inherit]"
         />
       </p>
-      <div className="flex min-w-0 flex-1 basis-44 flex-col gap-0.5 text-right md:basis-52 lg:max-xl:basis-36">
+      <div className="md:not-short:basis-52 lg:not-short:max-xl:basis-36 flex min-w-0 flex-1 basis-44 flex-col gap-0.5 text-right">
         <p className="flex flex-wrap items-center justify-end gap-x-2 text-base font-semibold">
           <span className="text-quiet text-base font-medium">
             {t(closed ? "score.closedHand" : "score.openHand")}
@@ -190,7 +196,7 @@ function ScoreDetails({
   const rawFu = countRawFu(score);
 
   return (
-    <div className="divide-border flex flex-col divide-y @lg:flex-1 @lg:flex-row @lg:divide-x @lg:divide-y-0">
+    <div className="divide-border @lg:not-short:flex-1 @lg:not-short:flex-row @lg:not-short:divide-x @lg:not-short:divide-y-0 flex flex-col divide-y">
       <Breakdown
         title={t("score.yakuList")}
         total={!isYakuman && <Han value={score.han} />}
@@ -253,6 +259,8 @@ interface ScorePanelProps extends TileStyle {
   settings: ScoreSettings;
   onSettingsChange: (settings: ScoreSettings) => void;
   onReset: () => void;
+  isPhone?: boolean;
+  onPlayersChange: (players: Players) => void;
 }
 
 export function ScorePanel({
@@ -260,9 +268,12 @@ export function ScorePanel({
   settings,
   onSettingsChange,
   onReset,
+  isPhone,
+  onPlayersChange,
   ...style
 }: ScorePanelProps) {
   const { t } = useTranslation();
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [showsAllConditions, setShowsAllConditions] = useState(false);
   const { conditions } = settings;
   const { picks, rows, row, outcome, problem } = scoreInput(input, settings);
@@ -273,6 +284,37 @@ export function ScorePanel({
     "tiles" in issue
       ? t(`score.problem.${issue.type}`, { tiles: issue.tiles })
       : t(`score.problem.${issue.type}`);
+
+  const conditionProps = {
+    ...style,
+    conditions,
+    onChange: (next: Conditions) => pick({ conditions: next }),
+    showsAll: showsAllConditions,
+    onShowAllChange: setShowsAllConditions,
+    handCopies: countCopies(rows[row] ?? ""),
+    isOpen: hasCalls(rows[row] ?? ""),
+    allowedWith: outcome
+      ? (change: Partial<Conditions>) =>
+          allowedConditions(outcome.hand, outcome.winningTile, {
+            ...conditions,
+            ...change,
+          })
+      : null,
+  };
+  const result = outcome?.score ? (
+    <ScoreSummary
+      score={outcome.score}
+      closed={outcome.hand.melds.every((meld) => meld.concealed)}
+      deposits={conditions.riichiSticks * 1000}
+      players={conditions.players}
+    />
+  ) : (
+    <Problem>
+      {problem
+        ? describe(problem)
+        : outcome?.problem && t(`score.problem.${outcome.problem}`)}
+    </Problem>
+  );
 
   return (
     // Every number here changes with the hand and conditions.
@@ -285,20 +327,7 @@ export function ScorePanel({
         // conditions does not move what is below.
         className="border-border relative z-10 flex min-h-[97px] shrink-0 flex-col justify-center border-b"
       >
-        {outcome?.score ? (
-          <ScoreSummary
-            score={outcome.score}
-            closed={outcome.hand.melds.every((meld) => meld.concealed)}
-            deposits={conditions.riichiSticks * 1000}
-            players={conditions.players}
-          />
-        ) : (
-          <Problem>
-            {problem
-              ? describe(problem)
-              : outcome?.problem && t(`score.problem.${outcome.problem}`)}
-          </Problem>
-        )}
+        {result}
       </section>
 
       {/* Pulled up a pixel, under the line of the points, so that two lines
@@ -337,47 +366,63 @@ export function ScorePanel({
               )}
             </div>
 
-            {/* Pinned to the bottom where that leaves room for the details. Phones
-                show it first, right under the points it changes. */}
-            <div
-              className={cn(
-                "bg-background border-border bottom-0 z-10 mt-auto border-t max-md:order-first max-md:mt-0 max-md:border-b",
-                showsAllConditions
-                  ? "[@container_(min-width:24rem)_and_(min-height:20rem)]:md:sticky [@container_(min-width:32rem)_and_(min-height:15.75rem)]:md:sticky"
-                  : "[@container_(min-width:24rem)_and_(min-height:18rem)]:md:sticky [@container_(min-width:32rem)_and_(min-height:13.5rem)]:md:sticky"
-              )}
-            >
-              <ScoreConditions
-                conditions={conditions}
-                onChange={(next) => pick({ conditions: next })}
-                showsAll={showsAllConditions}
-                onShowAllChange={setShowsAllConditions}
-                handCopies={countCopies(rows[row] ?? "")}
-                isOpen={hasCalls(rows[row] ?? "")}
-                allowedWith={
-                  outcome
-                    ? (change) =>
-                        allowedConditions(outcome.hand, outcome.winningTile, {
-                          ...conditions,
-                          ...change,
-                        })
-                    : null
-                }
-                {...style}
-              />
-              <div className="border-border border-t p-4 md:hidden">
-                <Button
-                  variant="outline"
-                  className="h-10 w-full text-base font-semibold"
-                  onClick={onReset}
-                >
-                  {t("score.reset")}
-                </Button>
+            {!isPhone && (
+              // Pinned to the bottom where that leaves room for the details.
+              <div
+                className={cn(
+                  "bg-background border-border bottom-0 z-10 mt-auto border-t",
+                  showsAllConditions
+                    ? "[@container_(min-width:24rem)_and_(min-height:20rem)]:md:not-short:sticky [@container_(min-width:32rem)_and_(min-height:15.75rem)]:md:not-short:sticky"
+                    : "[@container_(min-width:24rem)_and_(min-height:18rem)]:md:not-short:sticky [@container_(min-width:32rem)_and_(min-height:13.5rem)]:md:not-short:sticky"
+                )}
+              >
+                <ScoreConditions {...conditionProps} />
               </div>
-            </div>
+            )}
           </div>
         </ScrollArea>
       </div>
+
+      {isPhone && (
+        <>
+          <div className="border-border shrink-0 border-t">
+            <ScoreConditions
+              {...conditionProps}
+              onMore={() => setIsSheetOpen(true)}
+            />
+          </div>
+          <Drawer open={isSheetOpen} onOpenChange={setIsSheetOpen}>
+            <DrawerContent>
+              <DrawerHeader className="border-border border-b p-0 tabular-nums">
+                <DrawerTitle className="sr-only">
+                  {t("score.conditions")}
+                </DrawerTitle>
+                {/* What the changes come to. */}
+                <div className="flex min-h-[97px] flex-col justify-center text-left">
+                  {result}
+                </div>
+              </DrawerHeader>
+              <div className="@container flex min-h-0 flex-col overflow-y-auto overscroll-contain tabular-nums [--border:var(--hairline)]">
+                <ScoreConditions {...conditionProps} showsAll isSheet />
+                <div className="border-border flex flex-col gap-3 border-t p-4">
+                  <PlayersControl
+                    className="flex h-11 w-full *:w-full"
+                    players={conditions.players}
+                    onPlayersChange={onPlayersChange}
+                  />
+                  <Button
+                    variant="outline"
+                    className="h-11 w-full text-base font-semibold"
+                    onClick={onReset}
+                  >
+                    {t("score.reset")}
+                  </Button>
+                </div>
+              </div>
+            </DrawerContent>
+          </Drawer>
+        </>
+      )}
     </div>
   );
 }

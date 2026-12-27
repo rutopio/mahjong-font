@@ -1,5 +1,10 @@
 {
   "ui": {
+    "input": "入力",
+    "save": "保存",
+    "editText": "文字で編集",
+    "more": "その他",
+    "placeCaret": "カーソルを {{tile}} の横に移動",
     "mahjongPreview": "麻雀牌の表示",
     "downloadFont": "フォントをダウンロード",
     "monochromeFont": "白黒フォント",

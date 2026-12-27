@@ -57,7 +57,7 @@ const LIMIT_RULES: ReadonlySet<keyof Rules> = new Set([
 const focusClass =
   "focus-visible:ring-ring/50 outline-none focus-visible:ring-[3px]";
 const stepClass = cn(
-  "hover:bg-accent active:bg-foreground/10 flex size-8 items-center justify-center rounded-md transition-colors active:duration-0 disabled:pointer-events-none disabled:opacity-40",
+  "hover:bg-accent active:bg-foreground/10 phone:-my-2 phone:size-11 flex size-8 items-center justify-center rounded-md transition-colors active:duration-0 disabled:pointer-events-none disabled:opacity-40",
   focusClass
 );
 
@@ -152,7 +152,7 @@ function ToggleCell({
         aria-disabled={disabled}
         className={cn(
           cellClass,
-          "min-h-17 items-center justify-center",
+          "phone:min-h-14 min-h-17 items-center justify-center",
           disabled && "cursor-default hover:bg-transparent"
         )}
         onClick={() => {
@@ -166,15 +166,17 @@ function ToggleCell({
         )}
         <span
           className={cn(
-            "max-w-full items-center justify-center gap-x-2.5 gap-y-0.5 text-center text-base md:gap-x-4",
-            isSquare ? "grid grid-cols-2 md:gap-x-2.5" : "flex flex-wrap"
+            "md:not-short:gap-x-4 max-w-full items-center justify-center gap-x-2.5 gap-y-0.5 text-center text-base",
+            isSquare
+              ? "md:not-short:gap-x-2.5 grid grid-cols-2"
+              : "flex flex-wrap"
           )}
         >
           {options.map((option, index) => (
             <span
               key={option}
               className={cn(
-                "grid min-w-0 wrap-anywhere transition-colors max-md:py-1",
+                "phone:py-1 grid min-w-0 wrap-anywhere transition-colors",
                 index === selected ? "font-bold" : "font-normal",
                 (index !== selected || disabled) && "text-quiet",
                 disabled && "opacity-60"
@@ -278,7 +280,7 @@ function Option({
 }: Omit<CheckOption, "key">) {
   const id = useId();
   return (
-    <div className="flex items-center gap-2 max-md:gap-3 md:py-1.5">
+    <div className="phone:gap-3 md:not-short:py-1.5 flex items-center gap-2">
       <Checkbox
         id={id}
         checked={checked && !disabled}
@@ -288,7 +290,7 @@ function Option({
       <label
         htmlFor={id}
         className={cn(
-          "text-base font-medium max-md:grow max-md:py-2.5",
+          "phone:grow phone:py-2.5 text-base font-medium",
           disabled ? "text-muted-foreground/60" : "cursor-pointer"
         )}
       >
@@ -499,6 +501,10 @@ interface ScoreConditionsProps extends TileStyle {
   /** Whether short panes show the less used conditions too. */
   showsAll: boolean;
   onShowAllChange: (showsAll: boolean) => void;
+  /** Phones: only what changes with every hand, and a button for the rest. */
+  onMore?: () => void;
+  /** Phones: everything, without that button. */
+  isSheet?: boolean;
 }
 
 export function ScoreConditions({
@@ -509,6 +515,8 @@ export function ScoreConditions({
   isOpen,
   showsAll,
   onShowAllChange,
+  onMore,
+  isSheet,
   ...style
 }: ScoreConditionsProps) {
   const { t } = useTranslation();
@@ -593,9 +601,74 @@ export function ScoreConditions({
       t("score.rules"),
   ].filter((label) => typeof label === "string");
 
+  const everyHand = (
+    <>
+      <ToggleCell
+        label={t("score.win")}
+        options={[t("score.tsumo"), t("score.ron")]}
+        selected={tsumo ? 0 : 1}
+        onSelect={() => set({ tsumo: !tsumo })}
+      />
+      <ToggleCell
+        label={t("score.seat")}
+        options={[t("score.dealer"), t("score.nonDealer")]}
+        selected={isDealer ? 0 : 1}
+        onSelect={() => set({ seatWind: isDealer ? 1 : 0 })}
+      />
+      <ToggleCell
+        label={t("score.yaku.riichi")}
+        options={[
+          t("score.none"),
+          t("score.yaku.riichi"),
+          t("score.doubleRiichi"),
+        ]}
+        selected={canRiichi ? RIICHI.indexOf(riichi) : 0}
+        disabled={!canRiichi}
+        hint={t("score.openNoRiichi")}
+        onSelect={(index) => set({ riichi: RIICHI[index] ?? "none" })}
+      />
+    </>
+  );
+
+  if (onMore) {
+    const others = [
+      ...changed,
+      ...chosen(situations).map((option) => option.label),
+      conditions.doraIndicators.length > 0 && t("score.doraIndicators"),
+      hasRiichi &&
+        conditions.uraIndicators.length > 0 &&
+        t("score.uraIndicators"),
+    ].filter((label) => typeof label === "string");
+    return (
+      <section aria-label={t("score.conditions")} className="overflow-hidden">
+        <div className="short:grid-cols-[1.1fr_0.9fr_1.8fr_1.4fr] short:**:[button]:px-1.5 -mr-px -mb-px grid grid-cols-2">
+          {everyHand}
+          <Cell>
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              className={cn(cellClass, "min-h-14 justify-center")}
+              onClick={onMore}
+            >
+              <CellContent
+                label={t("score.moreConditions")}
+                value={
+                  <span className="line-clamp-1">
+                    {others.join(" / ") || t("score.none")}
+                  </span>
+                }
+                icon={<CaretUpIcon />}
+              />
+            </button>
+          </Cell>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section aria-label={t("score.conditions")} className="overflow-hidden">
-      <div className="-mr-px -mb-px grid grid-cols-2 @sm:grid-cols-3 @lg:grid-cols-4">
+      <div className="@lg:not-short:grid-cols-4 -mr-px -mb-px grid grid-cols-2 @sm:grid-cols-3">
         <div className={extraClass}>
           <ToggleCell
             label={t("score.scoring")}
@@ -616,30 +689,7 @@ export function ScoreConditions({
             }
           />
         </div>
-        <ToggleCell
-          label={t("score.win")}
-          options={[t("score.tsumo"), t("score.ron")]}
-          selected={tsumo ? 0 : 1}
-          onSelect={() => set({ tsumo: !tsumo })}
-        />
-        <ToggleCell
-          label={t("score.seat")}
-          options={[t("score.dealer"), t("score.nonDealer")]}
-          selected={isDealer ? 0 : 1}
-          onSelect={() => set({ seatWind: isDealer ? 1 : 0 })}
-        />
-        <ToggleCell
-          label={t("score.yaku.riichi")}
-          options={[
-            t("score.none"),
-            t("score.yaku.riichi"),
-            t("score.doubleRiichi"),
-          ]}
-          selected={canRiichi ? RIICHI.indexOf(riichi) : 0}
-          disabled={!canRiichi}
-          hint={t("score.openNoRiichi")}
-          onSelect={(index) => set({ riichi: RIICHI[index] ?? "none" })}
-        />
+        {everyHand}
         <div className={extraClass}>
           {/* Games run east and south, with west as overtime; never north. */}
           <ToggleCell
@@ -723,7 +773,7 @@ export function ScoreConditions({
             options={rules}
           />
         </div>
-        <div className={cn("hidden", compact.toggle)}>
+        <div className={cn("hidden", !isSheet && compact.toggle)}>
           <Cell isWide={showsAll}>
             <button
               type="button"

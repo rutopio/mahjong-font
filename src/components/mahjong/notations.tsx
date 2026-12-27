@@ -74,7 +74,7 @@ export function Notations({ theme }: { theme: string }) {
   return (
     <div className="divide-border @container flex flex-col divide-y [&_:is(td,th):first-child]:pl-4 [&_:is(td,th):last-child]:pr-4">
       <div>
-        <div className="hidden @lg:block">
+        <div className="@lg:not-short:block hidden">
           <Table>
             <TableHeader>
               <TableRow>
@@ -97,7 +97,7 @@ export function Notations({ theme }: { theme: string }) {
           </Table>
         </div>
 
-        <div className="block @lg:hidden">
+        <div className="@lg:not-short:hidden block">
           {notationItems.map((item, index) => (
             <div
               key={item.titleKey}

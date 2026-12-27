@@ -1,5 +1,10 @@
 {
   "ui": {
+    "input": "Entrada",
+    "save": "Guardar",
+    "editText": "Texto",
+    "more": "Más",
+    "placeCaret": "Mover el cursor junto a {{tile}}",
     "mahjongPreview": "Vista previa de fichas de mahjong",
     "downloadFont": "Descargar fuente",
     "monochromeFont": "Fichas monocromo",

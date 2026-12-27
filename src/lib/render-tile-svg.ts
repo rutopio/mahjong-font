@@ -45,6 +45,14 @@ export interface GlyphBox {
   height: number;
 }
 
+/** Where the glyphs of a line start and end, for a cursor between them. */
+interface RowPens {
+  /** The top of the line. */
+  y: number;
+  /** Before the first glyph and after every one. */
+  stops: number[];
+}
+
 /** Tile content as a positioned <g>, plus its total box size in font units. */
 export interface TilesContent {
   /** The `<g>` group with all tiles, already flipped to y-down svg space. */
@@ -55,6 +63,7 @@ export interface TilesContent {
   maxRowHeight: number;
   /** The glyphs of every line, gaps included. */
   boxes: GlyphBox[][];
+  pens: RowPens[];
 }
 
 export function buildTilesContent({
@@ -86,6 +95,7 @@ export function buildTilesContent({
   const rows: {
     groups: string;
     glyphs: { x: number; bounds: readonly number[] }[];
+    stops: number[];
     minX: number;
     maxX: number;
     minY: number;
@@ -103,6 +113,7 @@ export function buildTilesContent({
     let overlap = 0;
     const groups: string[] = [];
     const placed: { x: number; bounds: readonly number[] }[] = [];
+    const stops = [0];
 
     for (const name of glyphs) {
       const advance = advances[name] ?? DEFAULT_ADVANCE;
@@ -134,10 +145,12 @@ export function buildTilesContent({
         overlap = Math.max(overlap, bxMax - bxMin - advance);
       }
       x += advance;
+      stops.push(x);
     }
     rows.push({
       groups: groups.join(""),
       glyphs: placed,
+      stops,
       minX,
       maxX,
       minY,
@@ -155,11 +168,13 @@ export function buildTilesContent({
 
   // Keep padding around the image; tile outlines overlap between adjacent rows.
   let y = MARGIN;
+  const pens: RowPens[] = [];
   let previousOverlap = 0;
   const boxes: GlyphBox[][] = [];
   const inner = rows
     .map((row) => {
       if (!row.groups) {
+        pens.push({ y, stops: [MARGIN] });
         y += fallbackRowHeight;
         previousOverlap = 0;
         boxes.push([]);
@@ -170,6 +185,7 @@ export function buildTilesContent({
       const x = MARGIN - row.minX;
       const group = `<g transform="translate(${x} ${y + row.maxY}) scale(1 -1)">${row.groups}</g>`;
       const baseline = y + row.maxY;
+      pens.push({ y, stops: row.stops.map((stop) => x + stop) });
       boxes.push(
         row.glyphs.map(
           ({ x: left, bounds: [x0 = 0, y0 = 0, x1 = 0, y1 = 0] }) => ({
@@ -187,7 +203,7 @@ export function buildTilesContent({
     .join("");
   const height = y + MARGIN;
 
-  return { inner, width, height, maxRowHeight: fallbackRowHeight, boxes };
+  return { inner, width, height, maxRowHeight: fallbackRowHeight, boxes, pens };
 }
 
 export function renderTilesSvgContent(content: TilesContent): string {

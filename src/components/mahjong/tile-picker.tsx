@@ -11,14 +11,14 @@ const MODIFIABLE_TILE_AT_END = /(?:0[mpsz]|[1-9][mps]|[1-7]z|5[mps]\*)$/i;
 // On phones the five rows share the height of the pane.
 // Cells have no border: the 1px gaps of the table show through as its lines.
 const CELL_CLASS =
-  "bg-background hover:bg-accent active:bg-foreground/10 *:transition-transform *:duration-150 *:ease-out active:*:scale-[0.96] active:duration-0 focus-visible:ring-ring/50 flex h-[clamp(2.5rem,(100cqh-4px)/5,3.75rem)] min-w-0 items-center justify-center transition-colors duration-150 outline-none focus-visible:ring-[3px] focus-visible:ring-inset md:h-16";
+  "bg-background hover:bg-accent active:bg-foreground/10 *:transition-transform *:duration-150 *:ease-out active:*:scale-[0.96] active:duration-0 focus-visible:ring-ring/50 flex h-[clamp(2.5rem,(100cqh-4px)/5,3.75rem)] min-w-0 items-center justify-center transition-colors duration-150 outline-none focus-visible:ring-[3px] focus-visible:ring-inset md:not-short:h-16";
 const CONTROL_CELL_CLASS = cn(
   CELL_CLASS,
-  "text-foreground disabled:bg-background aria-pressed:bg-accent flex-col gap-1.5 disabled:cursor-not-allowed disabled:*:opacity-40 max-md:gap-0.5"
+  "text-foreground disabled:bg-background aria-pressed:bg-accent phone:gap-0.5 flex-col gap-1.5 disabled:cursor-not-allowed disabled:*:opacity-40"
 );
 const ROW_CLASS = "grid w-full grid-cols-10 gap-px";
 const CONTROL_LABEL_CLASS =
-  "text-center text-[11px] leading-tight wrap-anywhere max-md:text-[9px] max-md:leading-none max-md:tracking-tight max-[22rem]:text-[8px] lg:max-xl:text-xs xl:text-sm";
+  "text-center text-[11px] leading-tight wrap-anywhere phone:text-[9px] phone:leading-none phone:tracking-tight max-[22rem]:text-[8px] lg:not-short:max-xl:text-xs xl:text-sm";
 const ROWS = [
   { labelKey: "tilePicker.honors", suit: "z", count: 7 },
   { labelKey: "tilePicker.characters", suit: "m", count: 9 },
@@ -65,7 +65,7 @@ function TileButton({
       disabled={disabled || isUsedUp}
       className={cn(
         CELL_CLASS,
-        "disabled:bg-background p-0.5 disabled:cursor-not-allowed disabled:*:opacity-20 md:p-1.5"
+        "disabled:bg-background md:not-short:p-1.5 p-0.5 disabled:cursor-not-allowed disabled:*:opacity-20"
       )}
       onClick={() => onSelect(tile)}
     >
@@ -113,7 +113,7 @@ function NotationButton({
     >
       <span
         aria-hidden="true"
-        className="font-mono text-lg leading-none max-md:text-sm max-md:leading-none"
+        className="phone:text-sm phone:leading-none font-mono text-lg leading-none"
       >
         {symbol}
       </span>
@@ -225,7 +225,7 @@ export function TilePicker({
       />
       <ActionButton
         icon={
-          <BackspaceIcon className="size-5 max-md:size-4" aria-hidden="true" />
+          <BackspaceIcon className="phone:size-4 size-5" aria-hidden="true" />
         }
         label={t("tilePicker.removeLast")}
         shortLabel={t("tilePicker.removeLastShort")}
@@ -234,7 +234,7 @@ export function TilePicker({
       />
       <ActionButton
         icon={
-          <KeyReturnIcon className="size-5 max-md:size-4" aria-hidden="true" />
+          <KeyReturnIcon className="phone:size-4 size-5" aria-hidden="true" />
         }
         label={t("tilePicker.newLine")}
         shortLabel={t("tilePicker.newLine")}
@@ -247,7 +247,7 @@ export function TilePicker({
   return (
     <section aria-label={t("tilePicker.title")} className="flex w-full">
       {/* Its full height from the start, as the rows arrive one by one. */}
-      <div className="border-border bg-hairline flex w-full flex-col gap-px md:min-h-[calc(20rem+6px)] md:overflow-hidden md:rounded-md md:border md:shadow-xs">
+      <div className="border-border bg-hairline md:not-short:min-h-[calc(20rem+6px)] md:not-short:overflow-hidden md:not-short:rounded-md md:not-short:border md:not-short:shadow-xs flex w-full flex-col gap-px">
         {ROWS.map((row) => (
           <fieldset
             key={row.suit}

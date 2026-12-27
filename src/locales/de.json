@@ -1,5 +1,10 @@
 {
   "ui": {
+    "input": "Eingabe",
+    "save": "Speichern",
+    "editText": "Text",
+    "more": "Mehr",
+    "placeCaret": "Cursor neben {{tile}} setzen",
     "mahjongPreview": "Mahjong-Steine Vorschau",
     "downloadFont": "Schrift herunterladen",
     "monochromeFont": "Schwarz-Weiß-Steine",

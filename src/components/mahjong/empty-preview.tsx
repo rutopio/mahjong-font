@@ -31,19 +31,19 @@ export function EmptyPreview({
   const { values } = yakuExamples[players];
 
   return (
-    <div className="flex w-full flex-1 flex-col items-center justify-center gap-6 text-center max-md:gap-3">
+    <div className="phone:gap-3 flex w-full flex-1 flex-col items-center justify-center gap-6 text-center">
       <p className="text-base text-pretty">{t("ui.emptyHint")}</p>
       <div className="flex w-full flex-col items-center gap-3">
-        <p className="text-muted-foreground text-base max-md:sr-only">
+        <p className="text-muted-foreground phone:sr-only text-base">
           {t("ui.emptyExamples")}
         </p>
-        <div className="flex w-full max-w-sm gap-2 max-md:flex-wrap max-md:justify-center md:flex-col">
+        <div className="phone:flex-wrap phone:justify-center md:not-short:flex-col flex w-full max-w-sm gap-2">
           {STARTERS.map((key) => (
             <Button
               key={key}
               type="button"
               variant="outline"
-              className="h-auto flex-col gap-2 px-4 py-2 text-base md:py-3"
+              className="md:not-short:py-3 h-auto flex-col gap-2 px-4 py-2 text-base"
               onClick={() => onSelect(key)}
             >
               {t(key).replace(PARENTHETICAL_SUFFIX_RE, "")}
@@ -51,7 +51,7 @@ export function EmptyPreview({
                 text={expandMahjongNotation(values[key] ?? "")}
                 theme={theme}
                 tileColor={tileColor}
-                className="max-md:hidden [&>svg]:h-7! [&>svg]:w-auto! [&>svg]:max-w-full"
+                className="phone:hidden [&>svg]:h-7! [&>svg]:w-auto! [&>svg]:max-w-full"
               />
             </Button>
           ))}

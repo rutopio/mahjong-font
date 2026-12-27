@@ -1,5 +1,10 @@
 {
   "ui": {
+    "input": "Input",
+    "save": "Save",
+    "editText": "Edit text",
+    "more": "More",
+    "placeCaret": "Move the cursor next to {{tile}}",
     "mahjongPreview": "Mahjong tile preview",
     "downloadFont": "Download Font",
     "monochromeFont": "Monochrome Version",
