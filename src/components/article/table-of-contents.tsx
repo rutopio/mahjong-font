@@ -74,12 +74,9 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
   return (
     <div className="xl:not-short:block absolute inset-y-0 left-full ml-8 hidden w-48">
       <nav
-        aria-labelledby="toc-title"
+        aria-label={t("ui.onThisPage")}
         className="sticky top-0 flex h-[calc(100dvh-7rem)] flex-col pt-12"
       >
-        <p id="toc-title" className="pb-2 text-base font-semibold">
-          {t("ui.onThisPage")}
-        </p>
         <ScrollArea
           className="min-h-0 flex-1 [&>[data-slot=scroll-area-scrollbar]]:hidden"
           scrollFade
