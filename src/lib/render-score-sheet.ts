@@ -45,6 +45,8 @@ const DEFAULT_SCALE = 2;
 /** Stories are read on phones, where the whole canvas is small. */
 const STORY_SCALE = 1.5;
 const GAP = 32;
+/** Sets the hand apart from its points. */
+const HAND_GAP = 64;
 const MAX_TILE_HEIGHT = 120;
 const SMALL_TILE_HEIGHT = 26;
 const MIN_SCALE = 0.3;
@@ -172,7 +174,7 @@ export function renderScoreSheet({
       MAX_TILE_HEIGHT / hand.maxRowHeight
     );
     let inner = `<g transform="scale(${handScale})">${hand.inner}</g>`;
-    let y = hand.height * handScale + GAP;
+    let y = hand.height * handScale + HAND_GAP;
 
     // Without a ceiling points can run to dozens of digits.
     const pointsWidth = widthOf(sheet.points, POINTS_SIZE, 700);
