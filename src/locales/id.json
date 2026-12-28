@@ -374,7 +374,8 @@
     "customHeading": "Warna sendiri",
     "custom": "Untuk warna lain, ganti warna nomor 3, yaitu warna utama batu, dengan override-colors.",
     "downloadsNote": "Pakai .otf untuk dipasang dan .woff2 untuk web.",
-    "downloadsHeading": "Unduhan"
+    "downloadsHeading": "Unduhan",
+    "licenseHeading": "Lisensi font"
   },
   "mudazumo": {
     "title": "Susunan tergila dari Mudazumo Naki Kaikaku",

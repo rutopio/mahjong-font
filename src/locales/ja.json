@@ -374,7 +374,8 @@
     "customHeading": "好きな色を使う",
     "custom": "内蔵の配色にない色は、override-colors で 3 番の色（牌の基本色）を置き換えて指定します。",
     "downloadsNote": "インストールには .otf、ウェブには .woff2 を使います。",
-    "downloadsHeading": "ダウンロード"
+    "downloadsHeading": "ダウンロード",
+    "licenseHeading": "フォントのライセンス"
   },
   "mudazumo": {
     "title": "ムダヅモ無き改革の珍牌譜",

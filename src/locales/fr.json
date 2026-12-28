@@ -374,7 +374,8 @@
     "customHeading": "Votre propre couleur",
     "custom": "Pour toute autre couleur, remplacez avec override-colors la couleur numéro 3, la couleur principale des tuiles.",
     "downloadsNote": ".otf pour installer, .woff2 pour le web.",
-    "downloadsHeading": "Téléchargements"
+    "downloadsHeading": "Téléchargements",
+    "licenseHeading": "Licence de la police"
   },
   "mudazumo": {
     "title": "Les mains délirantes de Mudazumo Naki Kaikaku",

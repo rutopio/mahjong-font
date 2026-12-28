@@ -374,7 +374,8 @@
     "customHeading": "Eigene Farbe",
     "custom": "Für jede andere Farbe ersetzt du mit override-colors die Farbe Nummer 3, die Hauptfarbe der Steine.",
     "downloadsNote": ".otf zum Installieren, .woff2 fürs Web.",
-    "downloadsHeading": "Downloads"
+    "downloadsHeading": "Downloads",
+    "licenseHeading": "Schriftlizenz"
   },
   "mudazumo": {
     "title": "Die verrücktesten Hände aus Mudazumo Naki Kaikaku",

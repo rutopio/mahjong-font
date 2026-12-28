@@ -45,7 +45,7 @@
     "exportCanvas": "Canvasverhouding",
     "exportScore": "Punten toevoegen",
     "exportDownload": "Downloaden",
-    "exportCopyImage": "Afbeelding kopiëren",
+    "exportCopyImage": "Kopieer beeld",
     "exportLayoutHintDefault": "Exporteert op de werkelijke grootte van het diagram.",
     "exportLayoutHintStory": "Ideaal voor Instagram- en TikTok-Stories.",
     "exportLayoutHintSquare": "Ideaal voor Instagram-berichten.",
@@ -374,7 +374,8 @@
     "customHeading": "Uw eigen kleur",
     "custom": "Vervang voor elke andere kleur met override-colors kleur nummer 3, de hoofdkleur van de stenen.",
     "downloadsNote": "Gebruik .otf om te installeren en .woff2 voor het web.",
-    "downloadsHeading": "Downloads"
+    "downloadsHeading": "Downloads",
+    "licenseHeading": "Lettertypelicentie"
   },
   "mudazumo": {
     "title": "De bizarste handen uit Mudazumo Naki Kaikaku",

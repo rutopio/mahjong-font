@@ -374,7 +374,8 @@
     "customHeading": "Your own color",
     "custom": "For any other color, replace color number 3, the main color of the tiles, with override-colors.",
     "downloadsNote": "Use .otf to install and .woff2 for the web.",
-    "downloadsHeading": "Downloads"
+    "downloadsHeading": "Downloads",
+    "licenseHeading": "Font license"
   },
   "mudazumo": {
     "title": "The outlandish hands of Mudazumo Naki Kaikaku",

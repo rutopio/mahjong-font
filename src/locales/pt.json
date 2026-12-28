@@ -374,7 +374,8 @@
     "customHeading": "A sua própria cor",
     "custom": "Para qualquer outra cor, substitua com override-colors a cor número 3, a cor principal das peças.",
     "downloadsNote": "Use .otf para instalar e .woff2 para a web.",
-    "downloadsHeading": "Transferências"
+    "downloadsHeading": "Transferências",
+    "licenseHeading": "Licença da fonte"
   },
   "mudazumo": {
     "title": "As mãos mais absurdas de Mudazumo Naki Kaikaku",

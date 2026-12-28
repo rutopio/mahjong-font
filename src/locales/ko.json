@@ -374,7 +374,8 @@
     "customHeading": "원하는 색 사용",
     "custom": "내장 색상에 없는 색은 override-colors로 3번 색(패의 기본색)을 바꿔 지정합니다.",
     "downloadsNote": "설치에는 .otf, 웹에는 .woff2를 사용합니다.",
-    "downloadsHeading": "다운로드"
+    "downloadsHeading": "다운로드",
+    "licenseHeading": "글꼴 라이선스"
   },
   "mudazumo": {
     "title": "무다즈모 없는 개혁의 기상천외한 패보",

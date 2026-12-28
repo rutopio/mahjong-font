@@ -374,7 +374,8 @@
     "customHeading": "自訂顏色",
     "custom": "想用內建以外的顏色時，用 override-colors 替換第 3 號色，也就是牌的主色。",
     "downloadsNote": "安裝用 .otf，網頁用 .woff2。",
-    "downloadsHeading": "下載"
+    "downloadsHeading": "下載",
+    "licenseHeading": "字型授權"
   },
   "mudazumo": {
     "title": "小泉麻將傳說的奇葩牌譜",

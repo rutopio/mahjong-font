@@ -374,7 +374,8 @@
     "customHeading": "Tu propio color",
     "custom": "Para cualquier otro color, sustituye con override-colors el color número 3, el principal de las fichas.",
     "downloadsNote": "Usa .otf para instalar y .woff2 para la web.",
-    "downloadsHeading": "Descargas"
+    "downloadsHeading": "Descargas",
+    "licenseHeading": "Licencia de la fuente"
   },
   "mudazumo": {
     "title": "Las manos más disparatadas de Mudazumo Naki Kaikaku",

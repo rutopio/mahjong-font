@@ -374,7 +374,8 @@
     "customHeading": "Màu của riêng bạn",
     "custom": "Với màu khác, hãy dùng override-colors để thay màu số 3, tức màu chính của quân bài.",
     "downloadsNote": "Dùng .otf để cài đặt và .woff2 cho web.",
-    "downloadsHeading": "Tải về"
+    "downloadsHeading": "Tải về",
+    "licenseHeading": "Giấy phép phông chữ"
   },
   "mudazumo": {
     "title": "Những tay bài kỳ quặc trong Mudazumo Naki Kaikaku",

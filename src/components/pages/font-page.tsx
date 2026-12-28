@@ -132,16 +132,6 @@ export function FontPage() {
               </li>
             ))}
           </ul>
-          <p>
-            <a
-              href={`${GITHUB_REPO_URL}/blob/HEAD/LICENSE-FONT`}
-              className={linkClass}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t("about.fontLicense")}
-            </a>
-          </p>
         </ArticleSection>
 
         <ArticleSection
@@ -209,6 +199,25 @@ export function FontPage() {
           <Tiles color={CUSTOM_COLOR} />
           <Code>{CUSTOM_CODE}</Code>
         </ArticleSection>
+
+        <ArticleSection
+          heading={
+            <ArticleHeading id="license">
+              {t("font.licenseHeading")}
+            </ArticleHeading>
+          }
+        >
+          <p>
+            <a
+              href={`${GITHUB_REPO_URL}/blob/HEAD/LICENSE-FONT`}
+              className={linkClass}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              SIL Open Font License 1.1
+            </a>
+          </p>
+        </ArticleSection>
       </Article>
       <TableOfContents
         items={[
@@ -217,6 +226,7 @@ export function FontPage() {
           { id: "web", label: t("font.webHeading"), depth: 2 },
           { id: "colors", label: t("font.colorsHeading"), depth: 2 },
           { id: "custom-color", label: t("font.customHeading"), depth: 2 },
+          { id: "license", label: t("font.licenseHeading"), depth: 2 },
         ]}
       />
       <ApiPageActions label={t("font.actionsLabel")} />
