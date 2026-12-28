@@ -83,6 +83,12 @@ test("a hand folds into rows, and many lines stay as they are", () => {
     rowsText(layoutRows("23m99p 1111z- 222s-")),
     "2m3m9p9p \n1z1z1z1z- \n2s2s2s-"
   );
+  // The winning tile does not end up on a row of its own, unlike other tiles.
+  assert.equal(
+    rowsText(layoutRows("444m222s7z 44z-4z 99m-9m 7z")),
+    "4m4m4m2s2s2s7z \n4z4z-4z 9m9m-9m 7z"
+  );
+  assert.equal(rowsText(layoutRows("123456789m")), "1m2m3m4m5m6m7m8m\n9m");
   const lines = Array(4).fill("1m2m3m4m5m6m7m8m9m1p").join("\n");
   assert.equal(rowsText(layoutRows(lines)), lines);
 });

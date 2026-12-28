@@ -8,11 +8,12 @@ import {
   TableRow,
 } from "@rutopio/ui/table";
 import type { TFunction } from "i18next";
+import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { TileSvg } from "@/components/mahjong/tile-svg";
 import type { NotationItem } from "@/lib/constants";
 import { notationExamples, notationItems } from "@/lib/constants";
-import { expandMahjongNotation } from "@/lib/mahjong-notation";
+import { expandMahjongNotation, splitNotation } from "@/lib/mahjong-notation";
 import { cn } from "@/lib/utils";
 
 /** Marks where the badges go in a translated sentence. */
@@ -138,11 +139,19 @@ export function Notations({ theme }: { theme: string }) {
           <TableBody>
             {notationExamples.map((example) => (
               <TableRow key={example.notation}>
-                <TableCell className="font-semibold text-pretty whitespace-normal">
+                <TableCell className="font-semibold text-pretty wrap-break-word hyphens-auto whitespace-normal">
                   {t(example.combination)}
                 </TableCell>
-                <TableCell className="font-mono wrap-anywhere whitespace-normal">
-                  {example.notation}
+                <TableCell className="font-mono whitespace-normal">
+                  {/* Lines only break between tiles. */}
+                  {splitNotation(example.notation).map(({ text, start }) => (
+                    <Fragment key={start}>
+                      <span className={cn(text.trim() && "whitespace-nowrap")}>
+                        {text}
+                      </span>
+                      <wbr />
+                    </Fragment>
+                  ))}
                 </TableCell>
                 <TableCell>
                   <TileSvg

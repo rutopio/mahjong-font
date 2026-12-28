@@ -23,6 +23,8 @@ interface TileRow {
 
 /** In tiles, which leaves them wide enough to press on a small phone. */
 const ROW_WIDTH = 8;
+/** A last tile that is set apart may go this far, to not end up alone. */
+const LAST_TILE_WIDTH = 9;
 /** With more rows than this, the height makes tiles smaller than the width. */
 const MAX_ROWS = 5;
 const SIDEWAYS_RE = /[-=]/;
@@ -79,9 +81,12 @@ const totalWidth = (tokens: TileToken[]) =>
 function foldLine(tokens: TileToken[]): TileToken[][] {
   const rows: TileToken[][] = [];
   let row: TileToken[] = [];
-  for (const token of tokens) {
+  const last = tokens.map((token) => token.isTile).lastIndexOf(true);
+  for (const [index, token] of tokens.entries()) {
+    const isSetApart = index === last && !tokens[index - 1]?.isTile;
+    const limit = isSetApart ? LAST_TILE_WIDTH : ROW_WIDTH;
     // A gap at the end of a row takes no room.
-    if (token.isTile && totalWidth(row) + widthOf(token) > ROW_WIDTH) {
+    if (token.isTile && totalWidth(row) + widthOf(token) > limit) {
       // Keep called tiles together where a gap is near.
       const gap = row
         .map((item) => item.hasGlyph && !item.isTile)
