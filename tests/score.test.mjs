@@ -543,14 +543,14 @@ test("the preview sets the winning tile apart from the rest of the hand", () => 
       [...digits].map((digit) => digit + suit).join("")
     );
   for (const [input, win, expected] of [
-    ["123m 456p 789s 111z 22z", null, "123m456p789s1112z 2z"],
-    ["1112345678999m_2m", null, "1112345678999m 2m"],
+    ["123m 456p 789s 111z 22z", null, "123m456p789s1112z_2z"],
+    ["1112345678999m_2m", null, "1112345678999m_2m"],
     // The old winning tile goes back into the hand.
-    ["1112345678999m_2m", "5m", "1112234678999m 5m"],
-    ["777m234888p4568s_8s", "7m", "77m234888p45688s 7m"],
+    ["1112345678999m_2m", "5m", "1112234678999m_5m"],
+    ["777m234888p4568s_8s", "7m", "77m234888p45688s_7m"],
     // Red fives and melds stay as written; suits always come in one order.
-    ["234m66345s* 567p 2p-34p", "2m", "34m567p345s*66s 2p-34p 2m"],
-    ["0110z 0220z 0330z 0440z 6z_6z", null, "6z 0110z 0220z 0330z 0440z 6z"],
+    ["234m66345s* 567p 2p-34p", "2m", "34m567p345s*66s 2p-34p_2m"],
+    ["0110z 0220z 0330z 0440z 6z_6z", null, "6z 0110z 0220z 0330z 0440z_6z"],
     // Incomplete hands are shown as typed.
     ["123m 45p", null, "123m 45p"],
   ]) {
@@ -560,7 +560,7 @@ test("the preview sets the winning tile apart from the rest of the hand", () => 
   const row = "1112345678999m_2m";
   assert.equal(
     arrange(`${row}\n${row}`, "5m", 1),
-    expand("1112345678999m 2m\n1112234678999m 5m")
+    expand("1112345678999m_2m\n1112234678999m_5m")
   );
 });
 
@@ -655,12 +655,12 @@ test("a loose tile moves within its hand and the winning tile stays", () => {
   const settings = { ...INITIAL_SCORE_SETTINGS };
   const hand = "1z456p234m678s55s1z 1z";
   const [sorted] = arrangeRows(hand, settings);
-  assert.equal(sorted.text, "2m3m4m4p5p6p5s5s6s7s8s1z1z 1z");
+  assert.equal(sorted.text, "2m3m4m4p5p6p5s5s6s7s8s1z1z_1z");
   const [written] = arrangeRows(hand, settings, false);
-  assert.equal(written.text, "1z4p5p6p2m3m4m6s7s8s5s5s1z 1z");
+  assert.equal(written.text, "1z4p5p6p2m3m4m6s7s8s5s5s1z_1z");
 
   const moved = moveLooseTile(hand, settings, true, 0, 0, 2);
-  assert.equal(moved.input, "3m4m2m4p5p6p5s5s6s7s8s1z1z 1z");
+  assert.equal(moved.input, "3m4m2m4p5p6p5s5s6s7s8s1z1z_1z");
   assert.equal(arrangeRows(moved.input, moved, false)[0].text, moved.input);
 
   // A pick for another row and the other rows themselves are kept.
@@ -669,7 +669,7 @@ test("a loose tile moves within its hand and the winning tile stays", () => {
   const next = moveLooseTile(two, picked, true, 0, 12, 0);
   assert.equal(
     next.input,
-    "1z2m3m4m4p5p6p5s5s6s7s8s1z 1z\n111m222m333m444m5m 5m"
+    "1z2m3m4m4p5p6p5s5s6s7s8s1z_1z\n111m222m333m444m5m 5m"
   );
   assert.deepEqual([next.row, next.winningTile], [1, 0]);
 });
