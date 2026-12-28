@@ -8,6 +8,7 @@ import {
 import { ScrollArea } from "@rutopio/ui/scroll-area";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import { PlayersControl } from "@/components/mahjong/players-control";
 import {
   ScoreConditions,
@@ -144,6 +145,19 @@ function ScoreSummary({
   const { t } = useTranslation();
   const isYakuman = countsAsYakuman(score);
 
+  const copyPoints = async () => {
+    // Digits only, ready for a spreadsheet or another calculator.
+    const digits = String(score.total);
+    try {
+      await navigator.clipboard.writeText(digits);
+      toast.success(t("ui.codeCopied"), {
+        description: <span className="wrap-anywhere">{digits}</span>,
+      });
+    } catch {
+      toast.error(t("imgApi.copyFailed"));
+    }
+  };
+
   return (
     <div className="phone:gap-x-3 phone:py-1 flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2.5">
       <p
@@ -155,12 +169,20 @@ function ScoreSummary({
           isHuge(score) && "phone:text-lg phone:leading-6"
         )}
       >
-        <NumberPhrase
-          phrase="score.points"
-          value={score.total}
-          // Leaves room for the payment beside it in narrow panes.
-          unitClassName="text-base tracking-normal phone:font-semibold md:not-short:max-lg:text-[length:inherit] xl:text-[length:inherit]"
-        />
+        <button
+          type="button"
+          title={t("ui.copyImageShort")}
+          // The margins make up for the padding, so the number stays in line.
+          className="hover:bg-foreground/8 active:bg-foreground/12 focus-visible:outline-ring -mx-2 block cursor-pointer rounded-md px-2 text-left transition-colors focus-visible:outline-2"
+          onClick={copyPoints}
+        >
+          <NumberPhrase
+            phrase="score.points"
+            value={score.total}
+            // Leaves room for the payment beside it in narrow panes.
+            unitClassName="text-base tracking-normal phone:font-semibold md:not-short:max-lg:text-[length:inherit] xl:text-[length:inherit]"
+          />
+        </button>
       </p>
       <div className="md:not-short:basis-52 lg:not-short:max-xl:basis-36 flex min-w-0 flex-1 basis-44 flex-col gap-0.5 text-right">
         <p className="flex flex-wrap items-center justify-end gap-x-2 text-base font-semibold">
