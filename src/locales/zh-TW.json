@@ -36,10 +36,10 @@
     "showRedIndicator": "顯示赤牌指示",
     "keyboard": "鍵盤",
     "dice": "骰子",
-    "saveAsImage": "儲存為圖片",
+    "saveAndShare": "儲存與分享",
     "savePng": "儲存為 PNG",
     "saveSvg": "儲存為 SVG",
-    "saveDescription": "選擇檔案格式與畫布比例，即可下載或複製。",
+    "saveDescription": "選擇格式與比例後下載，或把連結分享出去。",
     "exportFormat": "檔案格式",
     "exportBackground": "背景顏色",
     "exportCanvas": "畫布比例",
@@ -102,8 +102,7 @@
     "shareOnThreads": "分享到 Threads",
     "linkCopied": "連結已複製到剪貼簿",
     "shareTitle": "分享這個頁面",
-    "shareDescription": "選擇分享方式，或複製連結。",
-    "copied": "已複製"
+    "shareDescription": "選擇分享方式，或複製連結。"
   },
   "tilePicker": {
     "usedUp": "4 張都已用完",

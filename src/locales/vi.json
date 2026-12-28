@@ -36,10 +36,10 @@
     "showRedIndicator": "Hiện dấu quân đỏ",
     "keyboard": "Bàn phím",
     "dice": "Xúc xắc",
-    "saveAsImage": "Lưu thành ảnh",
+    "saveAndShare": "Lưu và chia sẻ",
     "savePng": "Lưu dưới dạng PNG",
     "saveSvg": "Lưu dưới dạng SVG",
-    "saveDescription": "Chọn định dạng và tỷ lệ canvas, rồi tải về hoặc sao chép.",
+    "saveDescription": "Chọn định dạng và tỉ lệ để tải về, hoặc chia sẻ liên kết.",
     "exportFormat": "Định dạng tệp",
     "exportBackground": "Màu nền",
     "exportCanvas": "Tỷ lệ canvas",
@@ -102,8 +102,7 @@
     "shareOnThreads": "Chia sẻ trên Threads",
     "linkCopied": "Đã sao chép liên kết",
     "shareTitle": "Chia sẻ trang này",
-    "shareDescription": "Chọn cách chia sẻ hoặc sao chép liên kết.",
-    "copied": "Đã sao chép"
+    "shareDescription": "Chọn cách chia sẻ hoặc sao chép liên kết."
   },
   "tilePicker": {
     "usedUp": "đã dùng hết bốn quân",

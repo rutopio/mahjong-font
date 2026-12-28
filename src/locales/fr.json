@@ -36,10 +36,10 @@
     "showRedIndicator": "Marquer les 5 rouges",
     "keyboard": "Clavier",
     "dice": "Dés",
-    "saveAsImage": "Enregistrer en image",
+    "saveAndShare": "Enregistrer et partager",
     "savePng": "Enregistrer en PNG",
     "saveSvg": "Enregistrer en SVG",
-    "saveDescription": "Choisissez un format et un ratio de canevas, puis téléchargez ou copiez.",
+    "saveDescription": "Choisissez un format et un ratio à télécharger, ou partagez le lien.",
     "exportFormat": "Format de fichier",
     "exportBackground": "Couleur de fond",
     "exportCanvas": "Ratio du canevas",
@@ -102,8 +102,7 @@
     "shareOnThreads": "Partager sur Threads",
     "linkCopied": "Lien copié dans le presse-papiers",
     "shareTitle": "Partager cette page",
-    "shareDescription": "Choisissez le mode de partage ou copiez le lien.",
-    "copied": "Copié"
+    "shareDescription": "Choisissez le mode de partage ou copiez le lien."
   },
   "tilePicker": {
     "usedUp": "les quatre sont utilisées",

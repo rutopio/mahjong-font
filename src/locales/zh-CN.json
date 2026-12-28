@@ -36,10 +36,10 @@
     "showRedIndicator": "显示赤牌标记",
     "keyboard": "键盘",
     "dice": "骰子",
-    "saveAsImage": "保存为图片",
+    "saveAndShare": "保存与分享",
     "savePng": "保存为 PNG",
     "saveSvg": "保存为 SVG",
-    "saveDescription": "选择文件格式与画布比例，即可下载或复制。",
+    "saveDescription": "选择格式与比例后下载，或把链接分享出去。",
     "exportFormat": "文件格式",
     "exportBackground": "背景颜色",
     "exportCanvas": "画布比例",
@@ -102,8 +102,7 @@
     "shareOnThreads": "分享到 Threads",
     "linkCopied": "链接已复制到剪贴板",
     "shareTitle": "分享这个页面",
-    "shareDescription": "选择分享方式，或复制链接。",
-    "copied": "已复制"
+    "shareDescription": "选择分享方式，或复制链接。"
   },
   "tilePicker": {
     "usedUp": "4 张都已用完",

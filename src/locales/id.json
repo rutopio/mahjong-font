@@ -36,10 +36,10 @@
     "showRedIndicator": "Tandai lima merah",
     "keyboard": "Papan tombol",
     "dice": "Dadu",
-    "saveAsImage": "Simpan sebagai gambar",
+    "saveAndShare": "Simpan & bagikan",
     "savePng": "Simpan sebagai PNG",
     "saveSvg": "Simpan sebagai SVG",
-    "saveDescription": "Pilih format file dan rasio kanvas, lalu unduh atau salin.",
+    "saveDescription": "Pilih format dan rasio untuk mengunduh, atau bagikan tautannya.",
     "exportFormat": "Format file",
     "exportBackground": "Warna latar",
     "exportCanvas": "Rasio kanvas",
@@ -102,8 +102,7 @@
     "shareOnThreads": "Bagikan di Threads",
     "linkCopied": "Tautan disalin ke papan klip",
     "shareTitle": "Bagikan halaman ini",
-    "shareDescription": "Pilih cara berbagi atau salin tautan.",
-    "copied": "Disalin"
+    "shareDescription": "Pilih cara berbagi atau salin tautan."
   },
   "tilePicker": {
     "usedUp": "keempatnya sudah dipakai",

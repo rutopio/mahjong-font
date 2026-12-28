@@ -36,10 +36,10 @@
     "showRedIndicator": "Marcar cincos vermelhos",
     "keyboard": "Teclado",
     "dice": "Dados",
-    "saveAsImage": "Guardar como imagem",
+    "saveAndShare": "Guardar e partilhar",
     "savePng": "Guardar como PNG",
     "saveSvg": "Guardar como SVG",
-    "saveDescription": "Escolha um formato e proporção de tela, depois descarregue ou copie.",
+    "saveDescription": "Escolha o formato e a proporção para descarregar, ou partilhe a ligação.",
     "exportFormat": "Formato do ficheiro",
     "exportBackground": "Cor de fundo",
     "exportCanvas": "Proporção de tela",
@@ -102,8 +102,7 @@
     "shareOnThreads": "Partilhar no Threads",
     "linkCopied": "Ligação copiada para a área de transferência",
     "shareTitle": "Partilhar esta página",
-    "shareDescription": "Escolha como partilhar ou copie a ligação.",
-    "copied": "Copiado"
+    "shareDescription": "Escolha como partilhar ou copie a ligação."
   },
   "tilePicker": {
     "usedUp": "as quatro já estão em uso",

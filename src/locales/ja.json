@@ -36,10 +36,10 @@
     "showRedIndicator": "赤牌の目印を表示",
     "keyboard": "キーボード",
     "dice": "サイコロ",
-    "saveAsImage": "画像として保存",
+    "saveAndShare": "保存・共有",
     "savePng": "PNG として保存",
     "saveSvg": "SVG として保存",
-    "saveDescription": "形式とキャンバスサイズを選び、ダウンロードまたはコピーします。",
+    "saveDescription": "形式と比率を選んでダウンロードするか、リンクを共有できます。",
     "exportFormat": "ファイル形式",
     "exportBackground": "背景色",
     "exportCanvas": "キャンバスサイズ",
@@ -102,8 +102,7 @@
     "shareOnThreads": "Threads でシェア",
     "linkCopied": "リンクがクリップボードにコピーされました",
     "shareTitle": "このページをシェア",
-    "shareDescription": "シェア方法を選択するか、リンクをコピーします。",
-    "copied": "コピーしました"
+    "shareDescription": "シェア方法を選択するか、リンクをコピーします。"
   },
   "tilePicker": {
     "usedUp": "4枚使用済み",

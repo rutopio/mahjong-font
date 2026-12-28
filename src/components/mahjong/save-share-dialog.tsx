@@ -1,4 +1,12 @@
-import { CopyIcon, DownloadSimpleIcon } from "@phosphor-icons/react";
+import {
+  CopyIcon,
+  DownloadSimpleIcon,
+  FacebookLogoIcon,
+  LinkIcon,
+  ShareNetworkIcon,
+  ThreadsLogoIcon,
+  XLogoIcon,
+} from "@phosphor-icons/react";
 import { Button } from "@rutopio/ui/button";
 import {
   Dialog,
@@ -29,6 +37,14 @@ import { BACKGROUND_PRESETS, parseBackground } from "@/lib/image-background";
 import { encodeImageTilePath } from "@/lib/image-input";
 import type { ScoreSheet } from "@/lib/score-sheet";
 import {
+  canShareNatively,
+  copyLink,
+  shareNatively,
+  shareToFacebook,
+  shareToThreads,
+  shareToX,
+} from "@/lib/share-link";
+import {
   buildExportSvg,
   copyExport,
   downloadExport,
@@ -39,14 +55,30 @@ import {
 import { encodeToQuery } from "@/lib/url-state";
 import { cn } from "@/lib/utils";
 
-interface SaveImageDialogProps {
+interface SaveShareDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   text: string;
   theme: string;
   tileColor: string;
   scoreSheet?: ScoreSheet;
+  /** The address that opens the same tiles here. */
+  getPageUrl: () => string;
 }
+
+const SITES = [
+  {
+    labelKey: "share.shareOnFacebook",
+    Icon: FacebookLogoIcon,
+    share: shareToFacebook,
+  },
+  { labelKey: "share.shareOnX", Icon: XLogoIcon, share: shareToX },
+  {
+    labelKey: "share.shareOnThreads",
+    Icon: ThreadsLogoIcon,
+    share: shareToThreads,
+  },
+];
 
 const layoutRadioClass =
   "h-auto flex-col gap-1.5 py-3 [&_svg:not([class*='size-'])]:size-6";
@@ -209,14 +241,15 @@ function ExportCanvasPreview({
   );
 }
 
-export function SaveImageDialog({
+export function SaveShareDialog({
   open,
   onOpenChange,
   text,
   theme,
   tileColor,
   scoreSheet,
-}: SaveImageDialogProps) {
+  getPageUrl,
+}: SaveShareDialogProps) {
   const { t } = useTranslation();
   const layoutId = useId();
   const layoutHintId = useId();
@@ -250,7 +283,7 @@ export function SaveImageDialog({
     try {
       await downloadExport(exportOpts, format, filename);
     } catch {
-      toast.error(t("ui.saveAsImage"));
+      toast.error(t("ui.saveAndShare"));
     }
   };
 
@@ -281,7 +314,7 @@ export function SaveImageDialog({
   const handleCopyImageLink = async () => {
     const url = getImageApiUrl();
     try {
-      await navigator.clipboard.writeText(url);
+      await copyLink(url);
       toast.success(t("ui.imageLinkCopied"), { description: url });
     } catch {
       toast.error(t("imgApi.copyFailed"));
@@ -292,7 +325,7 @@ export function SaveImageDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="flex h-[min(760px,calc(100dvh-2rem))] flex-col gap-4 overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle>{t("ui.saveAsImage")}</DialogTitle>
+          <DialogTitle>{t("ui.saveAndShare")}</DialogTitle>
           <DialogDescription>{t("ui.saveDescription")}</DialogDescription>
         </DialogHeader>
 
@@ -412,24 +445,54 @@ export function SaveImageDialog({
           <Button
             type="button"
             variant="outline"
-            className="hidden min-w-0 flex-1 gap-2 sm:inline-flex"
+            className="hidden min-w-fit flex-1 gap-2 sm:inline-flex"
             onClick={handleCopyImage}
           >
             <CopyIcon aria-hidden="true" />
             {t("ui.exportCopyImage")}
           </Button>
-          {/* The image URL can only draw the tiles. */}
-          {!sheet && (
-            <Button
-              type="button"
-              variant="outline"
-              className="hidden min-w-0 flex-1 gap-2 sm:inline-flex"
-              onClick={handleCopyImageLink}
-            >
-              <CopyIcon aria-hidden="true" />
-              <span className="truncate">{t("ui.copyTileImageUrl")}</span>
-            </Button>
-          )}
+          <div className="flex gap-2 max-sm:w-full">
+            {/* The image URL can only draw the tiles. */}
+            {!sheet && (
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                className="hidden sm:inline-flex"
+                aria-label={t("ui.copyTileImageUrl")}
+                title={t("ui.copyTileImageUrl")}
+                onClick={handleCopyImageLink}
+              >
+                <LinkIcon aria-hidden="true" />
+              </Button>
+            )}
+            {canShareNatively() ? (
+              <Button
+                type="button"
+                variant="outline"
+                className="flex-1 gap-2 sm:flex-none"
+                onClick={() => shareNatively(t("ui.toolTitle"), getPageUrl())}
+              >
+                <ShareNetworkIcon aria-hidden="true" />
+                {t("share.share")}
+              </Button>
+            ) : (
+              SITES.map(({ labelKey, Icon, share }) => (
+                <Button
+                  key={labelKey}
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  className="flex-1 sm:flex-none"
+                  aria-label={t(labelKey)}
+                  title={t(labelKey)}
+                  onClick={() => share(getPageUrl())}
+                >
+                  <Icon aria-hidden="true" />
+                </Button>
+              ))
+            )}
+          </div>
         </div>
       </DialogContent>
     </Dialog>

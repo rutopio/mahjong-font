@@ -36,10 +36,10 @@
     "showRedIndicator": "Rode vijven markeren",
     "keyboard": "Toetsenbord",
     "dice": "Dobbelstenen",
-    "saveAsImage": "Opslaan als afbeelding",
+    "saveAndShare": "Opslaan en delen",
     "savePng": "Opslaan als PNG",
     "saveSvg": "Opslaan als SVG",
-    "saveDescription": "Kies een formaat en canvasverhouding, download of kopieer vervolgens.",
+    "saveDescription": "Kies een formaat en verhouding om te downloaden, of deel de link.",
     "exportFormat": "Bestandsformaat",
     "exportBackground": "Achtergrondkleur",
     "exportCanvas": "Canvasverhouding",
@@ -102,8 +102,7 @@
     "shareOnThreads": "Delen op Threads",
     "linkCopied": "Link gekopieerd naar klembord",
     "shareTitle": "Deze pagina delen",
-    "shareDescription": "Kies een manier om te delen of kopieer de link.",
-    "copied": "Gekopieerd"
+    "shareDescription": "Kies een manier om te delen of kopieer de link."
   },
   "tilePicker": {
     "usedUp": "alle vier gebruikt",

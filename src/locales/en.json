@@ -36,10 +36,10 @@
     "showRedIndicator": "Mark red fives",
     "keyboard": "Keyboard",
     "dice": "Dice",
-    "saveAsImage": "Save as Image",
+    "saveAndShare": "Save & share",
     "savePng": "Save as PNG",
     "saveSvg": "Save as SVG",
-    "saveDescription": "Pick a file format and canvas size, then download or copy.",
+    "saveDescription": "Choose a format and ratio to download, or share the link.",
     "exportFormat": "File format",
     "exportBackground": "Background color",
     "exportCanvas": "Canvas size",
@@ -102,8 +102,7 @@
     "shareOnThreads": "Share on Threads",
     "linkCopied": "Link copied to clipboard",
     "shareTitle": "Share this page",
-    "shareDescription": "Choose how to share, or copy the link.",
-    "copied": "Copied"
+    "shareDescription": "Choose how to share, or copy the link."
   },
   "tilePicker": {
     "usedUp": "all four are used",

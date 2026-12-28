@@ -36,10 +36,10 @@
     "showRedIndicator": "Marcar cincos rojos",
     "keyboard": "Teclado",
     "dice": "Dados",
-    "saveAsImage": "Guardar como imagen",
+    "saveAndShare": "Guardar y compartir",
     "savePng": "Guardar como PNG",
     "saveSvg": "Guardar como SVG",
-    "saveDescription": "Elige un formato y una proporción de lienzo, luego descarga o copia.",
+    "saveDescription": "Elige formato y proporción para descargar, o comparte el enlace.",
     "exportFormat": "Formato de archivo",
     "exportBackground": "Color de fondo",
     "exportCanvas": "Proporción del lienzo",
@@ -102,8 +102,7 @@
     "shareOnThreads": "Compartir en Threads",
     "linkCopied": "Enlace copiado al portapapeles",
     "shareTitle": "Compartir esta página",
-    "shareDescription": "Elige cómo compartir o copia el enlace.",
-    "copied": "Copiado"
+    "shareDescription": "Elige cómo compartir o copia el enlace."
   },
   "tilePicker": {
     "usedUp": "las cuatro ya están en uso",

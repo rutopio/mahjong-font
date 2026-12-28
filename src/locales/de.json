@@ -36,10 +36,10 @@
     "showRedIndicator": "Rote Fünfen markieren",
     "keyboard": "Tastatur",
     "dice": "Würfel",
-    "saveAsImage": "Als Bild speichern",
+    "saveAndShare": "Speichern & teilen",
     "savePng": "Als PNG speichern",
     "saveSvg": "Als SVG speichern",
-    "saveDescription": "Wähle ein Format und ein Seitenverhältnis, dann lade herunter oder kopiere.",
+    "saveDescription": "Wähle Format und Seitenverhältnis zum Herunterladen oder teile den Link.",
     "exportFormat": "Dateiformat",
     "exportBackground": "Hintergrundfarbe",
     "exportCanvas": "Seitenverhältnis",
@@ -102,8 +102,7 @@
     "shareOnThreads": "Auf Threads teilen",
     "linkCopied": "Link in die Zwischenablage kopiert",
     "shareTitle": "Diese Seite teilen",
-    "shareDescription": "Wähle eine Teilen-Methode oder kopiere den Link.",
-    "copied": "Kopiert"
+    "shareDescription": "Wähle eine Teilen-Methode oder kopiere den Link."
   },
   "tilePicker": {
     "usedUp": "alle vier verwendet",

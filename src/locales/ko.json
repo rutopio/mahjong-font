@@ -36,10 +36,10 @@
     "showRedIndicator": "적패 표시",
     "keyboard": "키보드",
     "dice": "주사위",
-    "saveAsImage": "이미지로 저장",
+    "saveAndShare": "저장 및 공유",
     "savePng": "PNG로 저장",
     "saveSvg": "SVG로 저장",
-    "saveDescription": "파일 형식과 캔버스 비율을 선택한 후 다운로드하거나 복사하세요.",
+    "saveDescription": "형식과 비율을 골라 내려받거나 링크를 공유하세요.",
     "exportFormat": "파일 형식",
     "exportBackground": "배경색",
     "exportCanvas": "캔버스 비율",
@@ -102,8 +102,7 @@
     "shareOnThreads": "Threads에 공유",
     "linkCopied": "링크가 클립보드에 복사되었습니다",
     "shareTitle": "이 페이지 공유",
-    "shareDescription": "공유 방법을 선택하거나 링크를 복사하세요.",
-    "copied": "복사됨"
+    "shareDescription": "공유 방법을 선택하거나 링크를 복사하세요."
   },
   "tilePicker": {
     "usedUp": "4장 모두 사용됨",
