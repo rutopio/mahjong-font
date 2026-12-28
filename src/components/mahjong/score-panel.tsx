@@ -158,7 +158,13 @@ function Breakdown({
 }: {
   title: string;
   total: React.ReactNode;
-  items: { key: string; label: React.ReactNode; value: React.ReactNode }[];
+  items: {
+    key: string;
+    label: React.ReactNode;
+    value: React.ReactNode;
+    /** What pressing the row copies. */
+    text: string;
+  }[];
 }) {
   return (
     <div className="min-w-0 flex-1">
@@ -167,20 +173,22 @@ function Breakdown({
         <span>{total}</span>
       </h2>
       <ul className="flex flex-col px-4 py-2 text-base">
-        {items.map(({ key, label, value }) => (
+        {items.map(({ key, label, value, text }) => (
           // As tall as a row with tiles, so that all rows are evenly spaced.
-          <li
-            key={key}
-            className="flex min-h-7 items-center justify-between gap-4"
-          >
-            <span className="flex min-w-0 items-center gap-2">
-              <span
-                aria-hidden="true"
-                className="size-1 shrink-0 rounded-full bg-neutral-400"
-              />
-              {label}
-            </span>
-            <span className="text-quiet shrink-0">{value}</span>
+          <li key={key}>
+            <CopyButton
+              text={text}
+              className="-mx-2 flex min-h-7 w-[calc(100%+1rem)] items-center justify-between gap-4 px-2 text-left"
+            >
+              <span className="flex min-w-0 items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="size-1 shrink-0 rounded-full bg-neutral-400"
+                />
+                {label}
+              </span>
+              <span className="text-quiet shrink-0">{value}</span>
+            </CopyButton>
           </li>
         ))}
       </ul>
@@ -264,13 +272,18 @@ function ScoreDetails({
   const isMasked = useContext(MaskContext);
   const isYakuman = countsAsYakuman(score);
   const rawFu = countRawFu(score);
+  const format = new Intl.NumberFormat(i18n.language);
+  const yakuman = (times: number) =>
+    times > 1
+      ? t("score.multipleYakuman", { times })
+      : t("score.limit.yakuman");
   const className =
     "divide-border @lg:not-short:flex-1 @lg:not-short:flex-row @lg:not-short:divide-x @lg:not-short:divide-y-0 flex flex-col divide-y";
 
   if (isMasked) {
     // Always as many rows, whatever the hand is worth.
     const rows = (value: React.ReactNode) =>
-      MASKED_ROWS.map((key) => ({ key, label: MASK, value }));
+      MASKED_ROWS.map((key) => ({ key, label: MASK, value, text: "" }));
     return (
       <div className={className}>
         <Breakdown
@@ -295,13 +308,13 @@ function ScoreDetails({
         items={score.yaku.map((item) => ({
           key: item.key,
           label: t(item.key),
-          value: !isYakuman ? (
-            <Han value={item.han} />
-          ) : item.han > 13 ? (
-            t("score.multipleYakuman", { times: item.han / 13 })
-          ) : (
-            t("score.limit.yakuman")
-          ),
+          value: isYakuman ? yakuman(item.han / 13) : <Han value={item.han} />,
+          text: [
+            t(item.key),
+            isYakuman
+              ? yakuman(item.han / 13)
+              : t("score.han", { value: format.format(item.han) }),
+          ].join(" "),
         }))}
       />
       {!isYakuman && (
@@ -335,6 +348,13 @@ function ScoreDetails({
               </>
             ),
             value: <Fu value={item.fu} />,
+            text: [
+              t(`score.fuItem.${item.type}`),
+              item.tiles,
+              t("score.fu", { value: format.format(item.fu) }),
+            ]
+              .filter(Boolean)
+              .join(" "),
           }))}
         />
       )}
