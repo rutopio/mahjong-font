@@ -66,11 +66,6 @@ function Hand({ hand }: { hand: MudazumoHand }) {
     t,
     i18n.language
   );
-  const total =
-    hand.points && new Intl.NumberFormat(i18n.language).format(hand.points);
-  const points = total
-    ? t("score.points", { points: total, value: total })
-    : sheet.points;
   const query = encodePageQuery({ input: hand.tiles, theme, tileColor }, param);
   const player = readsKanji(lang) ? hand.player.ja : hand.player.en;
 
@@ -102,7 +97,7 @@ function Hand({ hand }: { hand: MudazumoHand }) {
       </div>
       <div className="text-base tabular-nums">
         <p>
-          <strong className="wrap-anywhere">{points}</strong>{" "}
+          <strong className="wrap-anywhere">{sheet.points}</strong>{" "}
           <span className="text-quiet">{sheet.summary[0]}</span>
         </p>
         <p className="text-quiet text-pretty">

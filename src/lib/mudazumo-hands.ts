@@ -24,8 +24,6 @@ export interface MudazumoHand {
   /** Points settings as in a link, without the tab and the rules. */
   score: string;
   rules?: keyof typeof RULES;
-  /** The manga's own total, where it is not what the calculator says. */
-  points?: bigint;
   /** Has a text in `mudazumo.notes`. */
   note?: boolean;
 }
@@ -63,9 +61,8 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         english: "Beginning of the Cosmos",
         player: KOIZUMI,
         tiles: "5555z 5555z 5555z 5z-555z 55z",
-        score: "rinshan.d7z7z7z7z",
+        score: "s1.rinshan.d7z7z7z7z",
         rules: "koizumi",
-        points: 90865195024359483499283685761351700n,
         note: true,
       },
       {

@@ -30,7 +30,11 @@ const hands = Array.from(MUDAZUMO_GROUPS, ({ hands }) => [...hands]).flat();
 
 // Total points and yaku on record; the points are missing where no source has them.
 const RECORD = {
-  genesis: [null, "suukantsu tsuiso rinshan haku sananko dora"],
+  // 200 more than in the manga, which does not round each payment up.
+  genesis: [
+    90865195024359483499283685761351900n,
+    "suukantsu tsuiso rinshan haku sananko dora",
+  ],
   yggdrasil: [null, "tsuiso ryuiso"],
   nirvana: [null, "suanko chinroo"],
   hatsuHatsu: [null, "hatsu honiso"],
@@ -102,7 +106,8 @@ test("the manga's hands score the yaku and points on record", () => {
     );
     for (const name of yaku.split(" "))
       assert.ok(names.includes(name), `${hand.id} lacks ${name}: ${names}`);
-    if (points) assert.equal(Number(outcome.score.total), points, hand.id);
+    if (points)
+      assert.equal(BigInt(outcome.score.total), BigInt(points), hand.id);
   }
 });
 
