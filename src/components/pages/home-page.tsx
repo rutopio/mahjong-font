@@ -456,7 +456,8 @@ export function HomePage() {
             {/* In the corner of the preview, or in the navbar of phones. */}
             <div
               className={cn(
-                "phone:fixed phone:top-0 phone:right-2 phone:z-20 phone:h-12 flex min-w-fit flex-1 items-center justify-end",
+                // Isolated, or the button would cover the menus of the navbar.
+                "phone:fixed phone:top-0 phone:right-2 phone:z-20 phone:h-12 isolate flex min-w-fit flex-1 items-center justify-end",
                 !input && "md:not-short:hidden"
               )}
             >
@@ -619,7 +620,7 @@ export function HomePage() {
       {(hasScorePane || isScoreTab) && (
         <div
           className={cn(
-            "phone:hidden fixed right-14 bottom-0 z-20 flex h-14 items-center px-2",
+            "phone:hidden fixed right-14 bottom-0 z-10 flex h-14 items-center px-2",
             // Before the screen is known: only wide ones show the points.
             !isScoreTab && "max-lg:hidden"
           )}
