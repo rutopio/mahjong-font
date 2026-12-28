@@ -22,15 +22,7 @@ import { useIsNarrowViewport } from "@rutopio/ui/use-is-narrow-viewport";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { TileSvg } from "@/components/mahjong/tile-svg";
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-  CommandSeparator,
-} from "@/components/ui/command";
+import { SearchList } from "@/components/ui/search-list";
 import { yakuExamples } from "@/lib/constants";
 import { expandMahjongNotation } from "@/lib/mahjong-notation";
 import type { Players } from "@/lib/score-hand";
@@ -43,72 +35,59 @@ interface TileStyle {
   tileColor: string;
 }
 
-function YakuCommandList({
+function YakuList({
   players,
   theme,
   tileColor,
   onSelect,
-  commandClassName,
-  listClassName,
+  className,
   scrollArea = false,
 }: TileStyle & {
   players: Players;
   onSelect: (item: string) => void;
-  commandClassName?: string;
-  listClassName?: string;
+  className?: string;
   scrollArea?: boolean;
 }) {
   const { t } = useTranslation();
   const examples = yakuExamples[players];
-  const list = (
-    <CommandList className={listClassName} scrollable={!scrollArea}>
-      <CommandEmpty>{t("ui.noYakuFound")}</CommandEmpty>
-      {examples.groups.map((group, index) => (
-        <div key={group.labelKey}>
-          {index > 0 && (
-            <CommandSeparator className={scrollArea ? "mx-0" : undefined} />
-          )}
-          <CommandGroup
-            heading={t(group.labelKey)}
-            className="p-2 **:[[cmdk-group-heading]]:px-3 **:[[cmdk-group-heading]]:pt-3 **:[[cmdk-group-heading]]:pb-2 **:[[cmdk-group-items]]:flex **:[[cmdk-group-items]]:flex-col **:[[cmdk-group-items]]:gap-1"
-          >
-            {group.items.map((item) => (
-              <CommandItem
-                key={item}
-                value={t(item)}
-                className="flex-col items-start gap-2.5 px-3 py-3"
-                onSelect={() => onSelect(item)}
-              >
-                {t(item)}
-                <TileSvg
-                  text={expandMahjongNotation(examples.values[item] ?? "")}
-                  theme={theme}
-                  tileColor={tileColor}
-                  className="w-full [&>svg]:h-auto [&>svg]:max-h-8 [&>svg]:w-auto [&>svg]:max-w-full"
-                />
-              </CommandItem>
-            ))}
-          </CommandGroup>
-        </div>
-      ))}
-    </CommandList>
-  );
   return (
-    <Command className={commandClassName}>
-      <CommandInput placeholder={t("ui.searchYaku")} />
-      {scrollArea ? (
-        <ScrollArea
-          className="h-auto max-h-[60dvh] [&_[data-orientation=horizontal]]:hidden"
-          viewportClassName="max-h-[60dvh]"
-          scrollFade
-          overscrollContain
-        >
-          {list}
-        </ScrollArea>
-      ) : (
-        list
+    <SearchList
+      className={className}
+      label={t("ui.examples")}
+      placeholder={t("ui.searchYaku")}
+      emptyText={t("ui.noYakuFound")}
+      groups={examples.groups.map((group) => ({
+        id: group.labelKey,
+        heading: t(group.labelKey),
+        items: group.items.map((item) => ({ id: item, label: t(item) })),
+      }))}
+      onSelect={onSelect}
+      renderItem={(item) => (
+        <>
+          {item.label}
+          <TileSvg
+            text={expandMahjongNotation(examples.values[item.id] ?? "")}
+            theme={theme}
+            tileColor={tileColor}
+            className="w-full [&>svg]:h-auto [&>svg]:max-h-8 [&>svg]:w-auto [&>svg]:max-w-full"
+          />
+        </>
       )}
-    </Command>
+      wrapList={
+        scrollArea
+          ? (list) => (
+              <ScrollArea
+                className="h-auto max-h-[60dvh] [&_[data-orientation=horizontal]]:hidden"
+                viewportClassName="max-h-[60dvh]"
+                scrollFade
+                overscrollContain
+              >
+                {list}
+              </ScrollArea>
+            )
+          : undefined
+      }
+    />
   );
 }
 
@@ -166,12 +145,11 @@ export function YakuSelector({
               </DrawerDescription>
             </DrawerHeader>
             <div className="overflow-auto p-2">
-              <YakuCommandList
+              <YakuList
                 players={players}
                 theme={theme}
                 tileColor={tileColor}
-                commandClassName="bg-background"
-                listClassName="max-h-none"
+                className="bg-background"
                 onSelect={(item) => {
                   onOptionChange(item);
                   setOpen(false);
@@ -199,7 +177,7 @@ export function YakuSelector({
             {t("ui.examples")}
           </DialogDescription>
         </DialogHeader>
-        <YakuCommandList
+        <YakuList
           players={players}
           theme={theme}
           tileColor={tileColor}

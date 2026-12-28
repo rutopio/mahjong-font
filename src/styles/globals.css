@@ -1,6 +1,5 @@
 @source "../../node_modules/@rutopio/ui/dist";
 @import "tailwindcss";
-@import "tw-animate-css";
 @import "@rutopio/ui/globals.css";
 @import "@rutopio/ui/neutral-theme.css";
 @import "@rutopio/ui/article.css";
