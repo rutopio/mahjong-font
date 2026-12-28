@@ -75,37 +75,34 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
     <div className="xl:not-short:block absolute inset-y-0 left-full ml-8 hidden w-48">
       <nav
         aria-label={t("ui.onThisPage")}
-        className="sticky top-0 flex h-[calc(100dvh-7rem)] flex-col pt-12"
+        className="sticky top-0 flex h-[calc(100dvh-7rem)] flex-col py-12"
       >
         <ScrollArea
           className="min-h-0 flex-1 [&>[data-slot=scroll-area-scrollbar]]:hidden"
           scrollFade
         >
-          {/* The space below is not part of the line. */}
-          <div className="pb-6">
-            <ul
-              ref={listRef}
-              className="border-border ml-px flex flex-col border-l"
-            >
-              {items.map(({ id, label, depth, lang }) => (
-                <li key={id}>
-                  <a
-                    href={`#${id}`}
-                    onClick={() => {
-                      followed.current = { id };
-                      setCurrent(id);
-                    }}
-                    lang={lang}
-                    data-depth={depth}
-                    aria-current={id === current ? "location" : undefined}
-                    className="text-quiet hover:text-foreground focus-visible:outline-ring aria-[current]:text-foreground aria-[current]:border-foreground -ml-px block border-l-2 border-transparent py-1 pr-3 pl-3 text-sm leading-5 wrap-anywhere transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 data-[depth=3]:pl-6"
-                  >
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ul
+            ref={listRef}
+            className="border-border ml-px flex flex-col border-l"
+          >
+            {items.map(({ id, label, depth, lang }) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  onClick={() => {
+                    followed.current = { id };
+                    setCurrent(id);
+                  }}
+                  lang={lang}
+                  data-depth={depth}
+                  aria-current={id === current ? "location" : undefined}
+                  className="text-quiet hover:text-foreground focus-visible:outline-ring aria-[current]:text-foreground aria-[current]:border-foreground -ml-px block border-l-2 border-transparent py-1 pr-3 pl-3 text-sm leading-5 wrap-anywhere transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 data-[depth=3]:pl-6"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </ScrollArea>
       </nav>
     </div>

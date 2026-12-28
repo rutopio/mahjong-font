@@ -164,6 +164,7 @@ export function Header() {
                     )}
                   >
                     {item.label}
+                    <ArrowUpRightIcon aria-hidden="true" />
                   </a>
                 );
               }
