@@ -45,6 +45,9 @@ export function ActionButtons({
   const [isOpen, setIsOpen] = useState(false);
   const [wasOpened, setWasOpened] = useState(false);
 
+  // Too much beside the hints of the narrower previews.
+  const isLong = t("ui.saveAndShare").length > 10;
+
   const shareUrl = () => {
     if (!isRearranged) return window.location.href;
     const url = new URL(window.location.href);
@@ -74,8 +77,14 @@ export function ActionButtons({
           onClick={openDialog}
         >
           <DownloadSimpleIcon aria-hidden="true" />
-          <span className="phone:hidden">{t("ui.saveAndShare")}</span>
-          <span className="phone:inline hidden">{t("ui.save")}</span>
+          <span className={cn("phone:hidden", isLong && "max-xl:hidden")}>
+            {t("ui.saveAndShare")}
+          </span>
+          <span
+            className={cn("phone:inline hidden", isLong && "max-xl:inline")}
+          >
+            {t("ui.save")}
+          </span>
         </Button>
 
         {/* Phones: straight to the share sheet of the system. */}

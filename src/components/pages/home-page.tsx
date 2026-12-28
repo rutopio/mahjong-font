@@ -417,60 +417,49 @@ export function HomePage() {
               </Button>
             </div>
           )}
-          {input && !showsLongLine && (
-            <div
-              className={cn(
-                // A second line goes up into free space, so the hand stays put.
-                "md:not-short:h-7 flex flex-wrap content-end items-center justify-center gap-2 text-sm",
-                (!isHand || isWide === undefined) && "phone:hidden"
-              )}
-            >
-              <p className={cn(hintClass, isHand && "max-[359px]:hidden")}>
-                {isHand ? (
-                  <CursorClickIcon className="size-4 shrink-0" aria-hidden />
-                ) : (
-                  <HandGrabbingIcon className="size-4 shrink-0" aria-hidden />
+          {/* The hints stay in the middle while the button leaves them room. */}
+          <div className="phone:contents flex w-full items-end gap-2">
+            <div className="phone:hidden flex-1" />
+            {input && !showsLongLine && (
+              <div
+                className={cn(
+                  // A second line goes up into free space, so the hand stays put.
+                  "md:not-short:h-9 md:not-short:pb-1 flex min-w-0 flex-wrap content-end items-center justify-center gap-2 text-sm",
+                  (!isHand || isWide === undefined) && "phone:hidden"
                 )}
-                {isHand ? t("score.pickWinningTile") : t("ui.dragTiles")}
-              </p>
-              {isHand && (
-                // biome-ignore lint/a11y/noLabelWithoutControl: the checkbox is inside
-                <label
-                  className={cn(
-                    hintClass,
-                    "hover:bg-foreground/8 phone:min-h-9 cursor-pointer transition-colors select-none"
+              >
+                <p className={cn(hintClass, isHand && "max-[359px]:hidden")}>
+                  {isHand ? (
+                    <CursorClickIcon className="size-4 shrink-0" aria-hidden />
+                  ) : (
+                    <HandGrabbingIcon className="size-4 shrink-0" aria-hidden />
                   )}
-                >
-                  <Checkbox checked={autoSort} onCheckedChange={setAutoSort} />
-                  {t("score.autoSort")}
-                </label>
-              )}
-            </div>
-          )}
-
-          <div className="contents">
-            {/* In the top page margin; stacked, between the reset and save
-                buttons at the bottom. */}
-            <div
-              className={cn(
-                "md:not-short:fixed md:not-short:max-lg:bottom-0 md:not-short:max-lg:left-[38%] lg:not-short:top-0 md:not-short:z-20 md:not-short:flex md:not-short:h-14 hidden items-center gap-2 px-2",
-                styleFit.place
-              )}
-            >
-              <div className={styleFit.button}>
-                <StylePopover {...styleProps} />
-              </div>
-              <div className={cn("flex items-center gap-2", styleFit.controls)}>
-                <ThemeSelector {...styleProps} />
-              </div>
-            </div>
-            {hasScorePane && (
-              <div className="lg:not-short:flex fixed bottom-0 left-1/2 z-20 hidden h-14 items-center px-2">
-                {resetButton}
+                  {isHand ? t("score.pickWinningTile") : t("ui.dragTiles")}
+                </p>
+                {isHand && (
+                  // biome-ignore lint/a11y/noLabelWithoutControl: the checkbox is inside
+                  <label
+                    className={cn(
+                      hintClass,
+                      "hover:bg-foreground/8 phone:min-h-9 cursor-pointer transition-colors select-none"
+                    )}
+                  >
+                    <Checkbox
+                      checked={autoSort}
+                      onCheckedChange={setAutoSort}
+                    />
+                    {t("score.autoSort")}
+                  </label>
+                )}
               </div>
             )}
-            {/* In the bottom page margin, or in the navbar of phones. */}
-            <div className="phone:top-0 phone:right-2 phone:h-12 phone:gap-0 phone:bottom-auto phone:px-0 fixed right-14 bottom-0 z-20 flex h-14 items-center px-2">
+            {/* In the corner of the preview, or in the navbar of phones. */}
+            <div
+              className={cn(
+                "phone:fixed phone:top-0 phone:right-2 phone:z-20 phone:h-12 flex min-w-fit flex-1 items-center justify-end",
+                !input && "md:not-short:hidden"
+              )}
+            >
               <Button
                 type="button"
                 variant="ghost"
@@ -496,6 +485,20 @@ export function HomePage() {
                   <LanguageMenu className="size-11 rounded-lg [&_svg]:size-5" />
                 </div>
               </ActionButtons>
+            </div>
+          </div>
+          {/* In the top page margin; stacked, in the one at the bottom. */}
+          <div
+            className={cn(
+              "md:not-short:fixed md:not-short:max-lg:bottom-0 md:not-short:max-lg:left-[38%] lg:not-short:top-0 md:not-short:z-20 md:not-short:flex md:not-short:h-14 hidden items-center gap-2 px-2",
+              styleFit.place
+            )}
+          >
+            <div className={styleFit.button}>
+              <StylePopover {...styleProps} />
+            </div>
+            <div className={cn("flex items-center gap-2", styleFit.controls)}>
+              <ThemeSelector {...styleProps} />
             </div>
           </div>
         </div>
@@ -613,8 +616,14 @@ export function HomePage() {
       )}
 
       {/* In the bottom page margin; without one, the panel has its own button. */}
-      {isScoreTab && (
-        <div className="phone:hidden fixed bottom-0 left-14 z-20 flex h-14 items-center px-2">
+      {(hasScorePane || isScoreTab) && (
+        <div
+          className={cn(
+            "phone:hidden fixed right-14 bottom-0 z-20 flex h-14 items-center px-2",
+            // Before the screen is known: only wide ones show the points.
+            !isScoreTab && "max-lg:hidden"
+          )}
+        >
           {resetButton}
         </div>
       )}
