@@ -100,8 +100,8 @@ const yakuSource: {
       },
       {
         name: "sankantsu",
-        notation: "567s99m_0880m 222p-2p= 3s-333s",
-        three: "567s99m_0110m 222p-2p= 3s-333s",
+        notation: "567s99m 0880m 222p-2p= 3s-333s",
+        three: "567s99m 0110m 222p-2p= 3s-333s",
       },
       {
         name: "shosangen",
@@ -120,8 +120,8 @@ const yakuSource: {
       },
       {
         name: "toitoi",
-        notation: "444m222s7z_4z4z-4z 99m-9m_7z",
-        three: "444p222s7z_4z4z-4z 99m-9m_7z",
+        notation: "444m222s7z 4z4z-4z 99m-9m_7z",
+        three: "444p222s7z 4z4z-4z 99m-9m_7z",
       },
       { name: "sananko", notation: "111m111p444p34s11z_5s*" },
       {
@@ -129,7 +129,7 @@ const yakuSource: {
         notation: "11m44m88m99m44p22s4z_4z",
         three: "11m99m44p88p22s66s4z_4z",
       },
-      { name: "honro", notation: "666z222z999s1m_1p-11p_1m" },
+      { name: "honro", notation: "666z222z999s1m 1p-11p_1m" },
     ],
   },
   {
@@ -162,8 +162,8 @@ const yakuSource: {
       { name: "suanko", notation: "111m111p444p333s1z_1z" },
       {
         name: "suukantsu",
-        notation: "44s_2m-22m2m 222p2p- 22s2s-2s 555z5z-",
-        three: "44s_9m-99m9m 222p2p- 22s2s-2s 555z5z-",
+        notation: "44s 2m-22m2m 222p2p- 22s2s-2s 555z5z-",
+        three: "44s 9m-99m9m 222p2p- 22s2s-2s 555z5z-",
       },
       {
         name: "daisangen",

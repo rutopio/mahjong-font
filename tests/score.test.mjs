@@ -485,7 +485,7 @@ test("melds, winning tile and unreadable hands", () => {
         )
       : { ...problem };
   };
-  assert.deepEqual(read("567s99m_0880m 222p-2p= 3s-333s"), [
+  assert.deepEqual(read("567s99m 0880m 222p-2p= 3s-333s"), [
     "concealed quad",
     "quad",
     "quad",
