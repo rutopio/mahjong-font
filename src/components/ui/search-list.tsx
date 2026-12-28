@@ -10,6 +10,7 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 import { commandScore } from "@/lib/command-score";
+import { foldKanji } from "@/lib/kanji-variants";
 import { cn } from "@/lib/utils";
 
 interface SearchItem {
@@ -26,10 +27,14 @@ interface SearchGroup {
 /** The groups with only the items that match, the best match first. */
 export function searchGroups(groups: SearchGroup[], query: string) {
   if (!query) return groups;
+  const foldedQuery = foldKanji(query);
   return groups.map((group) => ({
     ...group,
     items: group.items
-      .map((item) => ({ item, score: commandScore(item.label, query) }))
+      .map((item) => ({
+        item,
+        score: commandScore(foldKanji(item.label), foldedQuery),
+      }))
       .filter(({ score }) => score > 0)
       .sort((a, b) => b.score - a.score)
       .map(({ item }) => item),
