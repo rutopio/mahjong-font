@@ -61,24 +61,23 @@ const Fu = ({ value }: { value: number }) => (
   <NumberPhrase phrase="score.fu" value={value} />
 );
 
-/** Copies the digits alone, ready for a spreadsheet or another calculator. */
-function CopyPoints({
-  value,
+function CopyButton({
+  text,
   className,
   children,
 }: {
-  value: number | bigint;
+  /** Points as digits alone, ready for a spreadsheet. */
+  text: string;
   /** Negative margins make up for the padding, so the number stays in line. */
   className: string;
   children: React.ReactNode;
 }) {
   const { t } = useTranslation();
   const copy = async () => {
-    const digits = String(value);
     try {
-      await navigator.clipboard.writeText(digits);
+      await navigator.clipboard.writeText(text);
       toast.success(t("ui.codeCopied"), {
-        description: <span className="wrap-anywhere">{digits}</span>,
+        description: <span className="wrap-anywhere">{text}</span>,
       });
     } catch {
       toast.error(t("imgApi.copyFailed"));
@@ -119,7 +118,10 @@ function Payment({
         isHuge(score) && "phone:text-sm"
       )}
     >
-      <CopyPoints value={line.value} className="-mx-1.5 px-1.5 text-right">
+      <CopyButton
+        text={String(line.value)}
+        className="-mx-1.5 px-1.5 text-right"
+      >
         <NumberPhrase {...line} />
         {deposits > 0 && index === lines.length - 1 && (
           <>
@@ -127,7 +129,7 @@ function Payment({
             <NumberPhrase phrase="score.deposits" value={deposits} />
           </>
         )}
-      </CopyPoints>
+      </CopyButton>
     </p>
   ));
 }
@@ -183,8 +185,13 @@ function ScoreSummary({
   deposits: number;
   players: Players;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const isYakuman = countsAsYakuman(score);
+  const format = new Intl.NumberFormat(i18n.language);
+  const hanAndFu = [
+    t("score.han", { value: format.format(score.han) }),
+    t("score.fu", { value: format.format(score.fu) }),
+  ].join(" ");
 
   return (
     <div className="phone:gap-x-3 phone:py-1 flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2.5">
@@ -197,14 +204,14 @@ function ScoreSummary({
           isHuge(score) && "phone:text-lg phone:leading-6"
         )}
       >
-        <CopyPoints value={score.total} className="-mx-2 px-2 text-left">
+        <CopyButton text={String(score.total)} className="-mx-2 px-2 text-left">
           <NumberPhrase
             phrase="score.points"
             value={score.total}
             // Leaves room for the payment beside it in narrow panes.
             unitClassName="text-base tracking-normal phone:font-semibold md:not-short:max-lg:text-[length:inherit] xl:text-[length:inherit]"
           />
-        </CopyPoints>
+        </CopyButton>
       </p>
       <div className="md:not-short:basis-52 lg:not-short:max-xl:basis-36 flex min-w-0 flex-1 basis-44 flex-col gap-0.5 text-right">
         <p className="flex flex-wrap items-center justify-end gap-x-2 text-base font-semibold">
@@ -212,9 +219,9 @@ function ScoreSummary({
             {t(closed ? "score.closedHand" : "score.openHand")}
           </span>
           {!isYakuman && (
-            <span>
+            <CopyButton text={hanAndFu} className="-mx-1.5 px-1.5">
               <Han value={score.han} /> <Fu value={score.fu} />
-            </span>
+            </CopyButton>
           )}
           {score.limit !== "none" && (
             <span className="bg-secondary text-secondary-foreground -my-0.5 rounded-md px-2 py-0.5">
