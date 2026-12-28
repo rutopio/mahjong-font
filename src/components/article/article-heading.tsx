@@ -17,7 +17,10 @@ export function ArticleHeading({
   const handleCopySectionLink = () => {
     void copySectionLink(
       id,
-      () => toast.success(t("imgApi.copied")),
+      () =>
+        toast.success(t("imgApi.copied"), {
+          description: new URL(`#${id}`, window.location.href).href,
+        }),
       () => toast.error(t("imgApi.copyFailed"))
     );
   };

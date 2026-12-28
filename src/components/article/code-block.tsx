@@ -10,9 +10,16 @@ export function CodeBlock({ children }: { children: ReactNode }) {
   const codeRef = useRef<HTMLElement>(null);
 
   const copy = async () => {
+    const code = codeRef.current?.textContent ?? "";
     try {
-      await navigator.clipboard.writeText(codeRef.current?.textContent ?? "");
-      toast.success(t("ui.codeCopied"));
+      await navigator.clipboard.writeText(code);
+      toast.success(t("ui.codeCopied"), {
+        description: (
+          <code className="line-clamp-8 font-mono wrap-anywhere whitespace-pre-wrap">
+            {code}
+          </code>
+        ),
+      });
     } catch {
       toast.error(t("imgApi.copyFailed"));
     }
@@ -30,7 +37,8 @@ export function CodeBlock({ children }: { children: ReactNode }) {
         type="button"
         variant="ghost"
         size="icon-sm"
-        className="m-1.5 size-9 shrink-0"
+        // The usual hover color is the one behind the code.
+        className="hover:bg-foreground/8 active:bg-foreground/12 m-1.5 size-9 shrink-0"
         aria-label={t("ui.copyImageShort")}
         title={t("ui.copyImageShort")}
         onClick={copy}
