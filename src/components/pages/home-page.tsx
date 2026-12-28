@@ -644,23 +644,29 @@ export function HomePage() {
             !isScoreTab && "max-lg:hidden"
           )}
         >
-          <Button
-            type="button"
-            variant="ghost"
-            className="h-9 w-11 rounded-lg [&_svg]:size-5"
-            aria-label={t(showsScore ? "score.hide" : "score.show")}
-            title={t(showsScore ? "score.hide" : "score.show")}
-            onClick={() => {
-              setShowsScore(!showsScore);
-              writeShowScore(!showsScore);
-            }}
+          <FluidHoverControls
+            compact
+            label={t("score.tab")}
+            className="base-site-header-actions"
           >
-            {showsScore ? (
-              <EyeIcon aria-hidden="true" />
-            ) : (
-              <EyeSlashIcon aria-hidden="true" />
-            )}
-          </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              className="h-9 w-11 rounded-lg [&_svg]:size-5"
+              aria-label={t(showsScore ? "score.hide" : "score.show")}
+              title={t(showsScore ? "score.hide" : "score.show")}
+              onClick={() => {
+                setShowsScore(!showsScore);
+                writeShowScore(!showsScore);
+              }}
+            >
+              {showsScore ? (
+                <EyeIcon aria-hidden="true" />
+              ) : (
+                <EyeSlashIcon aria-hidden="true" />
+              )}
+            </Button>
+          </FluidHoverControls>
         </div>
       )}
     </div>

@@ -64,6 +64,9 @@ export function Header() {
     <SiteHeader
       className={cn(
         barClass,
+        // The language sits in the square where the margins meet, opposite the
+        // logo. The whole group moves, as its hover background is placed in it.
+        "md:not-short:[&_.base-site-header-actions]:fixed md:not-short:[&_.base-site-header-actions]:top-2.5 md:not-short:[&_.base-site-header-actions]:right-1.5",
         // The generator puts its own buttons at the right end.
         isHome && "phone:[&>nav]:justify-start phone:[&>nav]:gap-0"
       )}
@@ -196,8 +199,7 @@ export function Header() {
         </>
       }
       actions={
-        // In the square where the margins meet, opposite the logo.
-        <div className="md:not-short:fixed md:not-short:top-0 md:not-short:right-0 md:not-short:size-14 md:not-short:justify-center flex items-center">
+        <div className="flex items-center">
           <LanguageMenu
             className={cn(
               // As much space around the icon as around the text buttons.
