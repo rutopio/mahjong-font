@@ -105,6 +105,8 @@ export function HomePage() {
     selectedOption,
     players,
     setPlayers,
+    isFree: isFreeChosen,
+    setFree,
     panel: chosenPanel,
     setPanel,
     settings,
@@ -128,6 +130,9 @@ export function HomePage() {
     ? chosenPanel === "notation"
     : isWide && chosenPanel === "score";
   const panel = isElsewhere ? "keyboard" : chosenPanel;
+  const isFree = isFreeChosen && isWide !== false;
+  // The prerendered page is laid out for two columns.
+  const hasScorePane = isWide !== false && !isFree;
   const scoreSettings = forPlayers(settings, players);
   const [selection, setSelection] = useState<NotationSelection | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -197,14 +202,15 @@ export function HomePage() {
   const cursorEnd = selection?.end ?? cursorStart;
 
   // A line is one hand, and a real set of tiles has four of each.
-  const { koizumi } = scoreSettings.conditions.rules;
+  // Free pictures may show any number.
+  const anyCopies = isFree || scoreSettings.conditions.rules.koizumi;
   const caretLine =
     (input
       .slice(0, cursorStart)
       .split(/[\r\n]/)
       .at(-1) ?? "") + (input.slice(cursorEnd).split(/[\r\n]/)[0] ?? "");
   const usedUp = new Set(
-    koizumi
+    anyCopies
       ? []
       : countCopies(caretLine).flatMap((count, kind) =>
           count >= MAX_COPIES ? [tileNotation(kind)] : []
@@ -214,8 +220,7 @@ export function HomePage() {
   // While scoring, the hand is shown, saved and shared with its winning tile
   // set apart.
   const isScoreTab = panel === "score";
-  // The prerendered page is laid out for two columns.
-  const isScoring = isScoreTab || isWide !== false;
+  const isScoring = isScoreTab || hasScorePane;
   const arrangedRows = isScoring
     ? arrangeRows(input, scoreSettings, autoSort)
     : [];
@@ -341,7 +346,12 @@ export function HomePage() {
 
       <section
         aria-label={t("ui.mahjongPreview")}
-        className="bg-table phone:px-4 phone:py-3 short:pb-17 lg:not-short:col-start-2 lg:not-short:row-start-1 lg:not-short:max-h-[calc((100dvh-7rem)/2)] flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto overscroll-contain p-4"
+        className={cn(
+          "bg-table phone:px-4 phone:py-3 short:pb-17 lg:not-short:col-start-2 lg:not-short:row-start-1 flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto overscroll-contain p-4",
+          hasScorePane
+            ? "lg:not-short:max-h-[calc((100dvh-7rem)/2)]"
+            : "lg:not-short:row-span-2"
+        )}
       >
         <div className="phone:gap-3 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center gap-4">
           {input ? (
@@ -382,6 +392,7 @@ export function HomePage() {
             </>
           ) : (
             <EmptyPreview
+              isCompact={hasScorePane}
               players={players}
               theme={theme}
               tileColor={tileColor}
@@ -443,7 +454,9 @@ export function HomePage() {
             {/* Under the preview; one button where the names do not fit there.
                 Stacked, it goes between the reset and save buttons. */}
             <div className="md:not-short:fixed md:not-short:bottom-0 md:not-short:left-[38%] md:not-short:z-20 md:not-short:flex md:not-short:h-14 lg:not-short:left-1/2 hidden items-center gap-2 px-2">
-              <div className="lg:not-short:block hidden">{resetButton}</div>
+              {hasScorePane && (
+                <div className="lg:not-short:block hidden">{resetButton}</div>
+              )}
               <div className={cn("hidden", styleFit.button)}>
                 <StylePopover {...styleProps} />
               </div>
@@ -501,7 +514,7 @@ export function HomePage() {
             onInputChange={handleInputChange}
             textareaRef={textareaRef}
             caret={cursorEnd}
-            extraCopies={koizumi ? [] : findExtraCopies(input)}
+            extraCopies={anyCopies ? [] : findExtraCopies(input)}
             onSelectionChange={(start, end) => setSelection({ start, end })}
             panel={panel}
             hasScoreTab={!isWide}
@@ -510,6 +523,15 @@ export function HomePage() {
             styleProps={styleProps}
             players={players}
             onPlayersChange={handlePlayersChange}
+            isFree={isFree}
+            onFree={
+              isWide === false
+                ? undefined
+                : () => {
+                    setSelection(null);
+                    setFree();
+                  }
+            }
             selectedOption={selectedOption}
             onOptionChange={(value) => {
               setSelection(null);
@@ -572,7 +594,7 @@ export function HomePage() {
         </div>
       </Tabs.Root>
 
-      {isWide !== false && (
+      {hasScorePane && (
         <section
           aria-label={t("score.tab")}
           className="border-border lg:not-short:flex relative col-start-2 row-start-2 hidden min-h-0 flex-col border-t"

@@ -54,6 +54,8 @@ function readAutoSort() {
 /** What undo brings back; colors and tabs are quick to change by hand. */
 interface Snapshot {
   input: string;
+  /** Tiles as a picture, without points; only two columns offer it. */
+  isFree: boolean;
   players: Players;
   settings: ScoreSettings;
   savedRules: SavedRules;
@@ -96,13 +98,14 @@ function readState(search: string, panel?: InputPanel): GeneratorState {
   const isBrowser = typeof window !== "undefined";
   const tiles = isBrowser ? readTiles(search) : decodeFromQuery("");
   const savedRules = isBrowser ? readSavedRules() : {};
-  const { isScoring, players, settings } = decodeScore(
+  const { isScoring, isFree, players, settings } = decodeScore(
     readScoreParam(search) ?? "",
     tiles.input,
     { ...INITIAL_SCORE_SETTINGS.conditions.rules, ...savedRules }
   );
   return {
     ...tiles,
+    isFree,
     players,
     settings,
     savedRules,
@@ -113,11 +116,15 @@ function readState(search: string, panel?: InputPanel): GeneratorState {
 
 export const scoreParamOf = ({
   panel,
+  isFree,
   players,
   settings,
   input,
 }: GeneratorState) =>
-  encodeScore({ isScoring: panel === "score", players, settings }, input);
+  encodeScore(
+    { isScoring: panel === "score", isFree, players, settings },
+    input
+  );
 
 // `showsPoints` says that the points are in view whichever tab is open.
 // A shared URL's explicit theme and rules take priority over saved preferences.
@@ -125,6 +132,7 @@ export function useMahjongState(showsPoints = false) {
   const navigate = useNavigate();
   const [state, setState] = useState(getInitialState);
   const { input, theme, tileColor, players, settings, panel, autoSort } = state;
+  const { isFree } = state;
   const [past, setPast] = useState<Snapshot[]>([]);
   const [future, setFuture] = useState<Snapshot[]>([]);
   const lastTyped = useRef(0);
@@ -137,6 +145,7 @@ export function useMahjongState(showsPoints = false) {
 
   const current: Snapshot = {
     input,
+    isFree,
     players,
     settings,
     savedRules: state.savedRules,
@@ -183,7 +192,10 @@ export function useMahjongState(showsPoints = false) {
     lastTyped.current = 0;
     // Show the points when nothing else changes, or undo would seem to do nothing.
     const isScoreOnly =
-      !showsPoints && snapshot.input === input && snapshot.players === players;
+      !showsPoints &&
+      snapshot.input === input &&
+      snapshot.isFree === isFree &&
+      snapshot.players === players;
     update({ ...snapshot, panel: isScoreOnly ? "score" : panel });
   };
 
@@ -256,16 +268,23 @@ export function useMahjongState(showsPoints = false) {
     setInput(exampleInput(value, players));
   /** An example becomes its counterpart; a hand of the user's own stays. */
   const setPlayers = (next: Players) => {
-    if (next === players) return;
+    if (next === players) {
+      if (isFree) edit({ isFree: false });
+      return;
+    }
     const counterpart =
       selectedOption in yakuExamples[next].values
         ? selectedOption
         : "yaku.one_han.tanyao";
     edit({
+      isFree: false,
       players: next,
       input: selectedOption ? exampleInput(counterpart, next) : input,
     });
   };
+
+  /** Every tile is in play, and the text stays as it is. */
+  const setFree = () => edit({ isFree: true, players: 4 });
 
   return {
     input,
@@ -277,6 +296,8 @@ export function useMahjongState(showsPoints = false) {
     selectedOption,
     players,
     setPlayers,
+    isFree,
+    setFree,
     panel,
     setPanel,
     settings,

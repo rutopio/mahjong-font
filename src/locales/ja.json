@@ -247,7 +247,8 @@
   "players": {
     "label": "対局人数",
     "four": "四人",
-    "three": "三人"
+    "three": "三人",
+    "free": "自由"
   },
   "score": {
     "tab": "点数",

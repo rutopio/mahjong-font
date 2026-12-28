@@ -247,7 +247,8 @@
   "players": {
     "label": "Jumlah pemain",
     "four": "4P",
-    "three": "3P"
+    "three": "3P",
+    "free": "Bebas"
   },
   "score": {
     "tab": "Poin",

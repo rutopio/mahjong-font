@@ -99,6 +99,9 @@ interface InputSectionProps {
   selectedOption: string;
   onOptionChange: (value: string) => void;
   panel: InputPanel;
+  isFree: boolean;
+  /** Undefined where free editing is not offered. */
+  onFree?: () => void;
   /** Whether the points are a tab, rather than always in view. */
   hasScoreTab: boolean;
   canUndo: boolean;
@@ -119,6 +122,8 @@ export function InputSection({
   onOptionChange,
   panel,
   hasScoreTab,
+  isFree,
+  onFree,
   canUndo,
   onUndo,
 }: InputSectionProps) {
@@ -372,6 +377,8 @@ export function InputSection({
               earlyAction="players"
               players={players}
               onPlayersChange={onPlayersChange}
+              isFree={isFree}
+              onFree={onFree}
             />
           </div>
           <YakuSelector
@@ -392,11 +399,12 @@ export function InputSection({
             variant="ghost"
             className="phone:hidden md:not-short:px-3 -mr-2 ml-auto h-9 shrink-0 px-2 text-base"
             aria-keyshortcuts="Meta+Z Control+Z"
+            title={t("ui.undo")}
             disabled={!canUndo}
             onClick={onUndo}
           >
             <ArrowUUpLeftIcon aria-hidden="true" />
-            {t("ui.undo")}
+            <span className="lg:max-[75rem]:sr-only">{t("ui.undo")}</span>
           </Button>
         </div>
         {/* Beside the result, the tabs sit in the bottom page margin; on phones

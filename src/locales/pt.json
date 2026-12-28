@@ -247,7 +247,8 @@
   "players": {
     "label": "Número de jogadores",
     "four": "4J",
-    "three": "3J"
+    "three": "3J",
+    "free": "Livre"
   },
   "score": {
     "tab": "Pontos",

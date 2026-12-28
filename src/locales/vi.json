@@ -247,7 +247,8 @@
   "players": {
     "label": "Số người chơi",
     "four": "4P",
-    "three": "3P"
+    "three": "3P",
+    "free": "Tự do"
   },
   "score": {
     "tab": "Điểm",

@@ -6,6 +6,9 @@ import type { Players } from "@/lib/score-hand";
 interface PlayersControlProps {
   players: Players;
   onPlayersChange: (players: Players) => void;
+  isFree?: boolean;
+  /** Offers to edit freely, without the rules of a game. */
+  onFree?: () => void;
   earlyAction?: string;
   className?: string;
 }
@@ -13,6 +16,8 @@ interface PlayersControlProps {
 export function PlayersControl({
   players,
   onPlayersChange,
+  isFree = false,
+  onFree,
   ...props
 }: PlayersControlProps) {
   const { t } = useTranslation();
@@ -23,9 +28,13 @@ export function PlayersControl({
       options={[
         { value: "4", label: t("players.four") },
         { value: "3", label: t("players.three") },
+        ...(onFree ? [{ value: "free", label: t("players.free") }] : []),
       ]}
-      value={players === 3 ? "3" : "4"}
-      onValueChange={(value) => onPlayersChange(value === "3" ? 3 : 4)}
+      value={isFree ? "free" : String(players)}
+      onValueChange={(value) => {
+        if (value === "free") onFree?.();
+        else onPlayersChange(value === "3" ? 3 : 4);
+      }}
       {...props}
     />
   );

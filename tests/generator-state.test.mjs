@@ -435,6 +435,32 @@ test("quick typing is one undo step, clearing is its own", async () => {
   }
 });
 
+test("free editing keeps the text, is shared by link and can be undone", async () => {
+  const window = new Window({
+    url: "https://mahjong.chingru.com/?tile=1m9m&theme=color&score=p3",
+  });
+  const { root, latest, act } = await mountGenerator(window);
+  assert.equal(latest.state.isFree, false);
+  await act((s) => s.setFree());
+  assert.deepEqual(
+    [latest.state.isFree, latest.state.players, latest.state.input],
+    [true, 4, "1m9m"]
+  );
+  assert.match(window.location.search, /score=free\./);
+  await act((s) => s.undo());
+  assert.deepEqual([latest.state.isFree, latest.state.players], [false, 3]);
+  await act((s) => s.redo());
+  await act((s) => s.setPlayers(4));
+  assert.equal(latest.state.isFree, false);
+  await React.act(() => root.unmount());
+
+  window.history.replaceState(null, "", "/?tile=1m&score=free");
+  const linked = await mountGenerator(window);
+  assert.equal(linked.latest.state.isFree, true);
+  await React.act(() => linked.root.unmount());
+  await window.happyDOM.abort();
+});
+
 test("the koizumi mode is shared by link but not remembered", async () => {
   const window = new Window({
     url: "https://mahjong.chingru.com/?tile=1m&theme=color",

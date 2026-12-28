@@ -13,6 +13,8 @@ import { INITIAL_SCORE_SETTINGS, type ScoreSettings } from "./score-input";
 export interface SharedScore {
   /** Whether the points tab is open. */
   isScoring: boolean;
+  /** Whether the tiles are only a picture, without points. */
+  isFree: boolean;
   players: Players;
   settings: ScoreSettings;
 }
@@ -42,7 +44,7 @@ const MAX_KITA = 4;
 
 /** Undefined when there is nothing to share beyond the tiles. */
 export function encodeScore(
-  { isScoring, players, settings }: SharedScore,
+  { isScoring, isFree, players, settings }: SharedScore,
   input: string
 ): string | undefined {
   const { conditions } = settings;
@@ -52,6 +54,7 @@ export function encodeScore(
   };
 
   if (isScoring) tokens.push("tab");
+  if (isFree) tokens.push("free");
   if (players === 3) tokens.push("p3");
   if (!conditions.tsumo) tokens.push("ron");
   for (const flag of FLAGS) if (conditions[flag]) tokens.push(flag);
@@ -123,6 +126,7 @@ export function decodeScore(
   const winningTile = readTiles(read(/^w([1-9][mpsz])$/) ?? "", players)[0];
   return {
     isScoring: has("tab"),
+    isFree: has("free"),
     players,
     settings: {
       input,

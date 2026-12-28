@@ -247,7 +247,8 @@
   "players": {
     "label": "Aantal spelers",
     "four": "4P",
-    "three": "3P"
+    "three": "3P",
+    "free": "Vrij"
   },
   "score": {
     "tab": "Punten",

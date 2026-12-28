@@ -247,7 +247,8 @@
   "players": {
     "label": "대국 인원",
     "four": "4인",
-    "three": "3인"
+    "three": "3인",
+    "free": "자유"
   },
   "score": {
     "tab": "점수",
