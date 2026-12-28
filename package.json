@@ -4,6 +4,7 @@
   "author": "ChingRu <hello@chingru.com>",
   "license": "MIT",
   "private": true,
+  "type": "module",
   "packageManager": "pnpm@12.18.0",
   "scripts": {
     "test": "node --experimental-vm-modules --test tests/*.test.mjs",

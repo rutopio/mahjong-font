@@ -107,20 +107,22 @@ Vite splits it into one download per theme and tile orientation
   Re-run after changing the source fonts:
 
   ```
-  pip install fonttools
+  pip install -r scripts/requirements-fonts.txt
   python3 scripts/extract-tiles.py
   ```
 
-- Web fonts: Inter and Paper Mono are served from `public/fonts/`. CJK fonts
-  are imported from Fontsource packages in `src/styles/fonts.css` and bundled
-  by Vite.
+- Web fonts: Inter, Paper Mono and the Noto Sans subsets for Chinese and
+  Japanese are served from `public/fonts/` and declared in `src/styles/`.
+  `python scripts/optimize-fonts.py` rebuilds them.
 
 ## Image API
 
 Add a tile string to the URL path to generate an embeddable image. The response
-is SVG by default; use `format=png` or `format=jpg` for raster output. The tile
-path is required (up to 512 characters). `theme`, `color`, `size`, and `format`
-fall back to their defaults when omitted.
+is SVG by default; use `format=png` or `format=jpg` for raster output, or end
+the tile string with an extension, as in `/img/1m2m3m.png`. The tile path is
+required (up to 512 characters). The query parameters fall back to their
+defaults when omitted. `HEAD` requests, `ETag` revalidation and cross-origin
+reads (CORS) are supported.
 SVG keeps the selected canvas's intrinsic dimensions. PNG and JPG preserve its
 proportions and are scaled down only when they exceed 4 million pixels. The
 `story`, `square`, and `wide` raster sizes remain 1080×1920, 1080×1080, and
@@ -136,7 +138,9 @@ https://mahjong.chingru.com/img/<tile>?theme=color&color=AA7942&size=default
 | `theme`   | query    | `color \| color-dots \| mono` | `color`  | `color-dots` shows red-five markers; `mono` is monochrome. |
 | `color`   | query    | `string` (hex)  | `AA7942` | Main tile color, six-digit hex without `#`. Applies to both color themes. |
 | `size`    | query    | `default \| story \| square \| wide` | `default` | Canvas aspect ratio; `default` matches the diagram’s natural size (same as **Default** in the save dialog). |
-| `format`  | query    | `png \| jpg`    | SVG      | Omit for SVG. PNG/JPG use the selected canvas layout, capped at 4 million pixels. |
+| `w`       | query    | integer (px)    | natural size | Output width, 16 to 4096; the height follows. |
+| `format`  | query    | `svg \| png \| jpg` | `svg` | PNG and JPG use the selected canvas layout, capped at 4 million pixels. |
+| `bg`      | query    | `string` (hex)  | none     | Background, six-digit hex without `#`. Omitted: transparent for SVG and PNG, white for JPG. |
 
 For example:
 
@@ -156,7 +160,7 @@ get the matching image. Both URLs use `~` for a new row. See the
 
 Static files served from `public/` for crawlers and agents:
 
-- [`robots.txt`](public/robots.txt): allows all crawlers, points to the sitemap.
+- [`robots.txt`](public/robots.txt): allows all crawlers except on `/og` and `/img/`, points to the sitemap.
 - [`sitemap.xml`](public/sitemap.xml): lists the page routes across all locales, with hreflang alternates.
 - [`llms.txt`](public/llms.txt): project and Image API overview for LLMs,
   following the [llms.txt](https://llmstxt.org/) convention.
@@ -186,7 +190,7 @@ The two color fonts hold the tile colors of the site's color picker as palettes
 
 Features, palettes and the version are defined in `fonts/Riichi-Mahjong.glyphs`.
 `python scripts/build-font-features.py` compiles them into the built fonts when
-no outline has changed (`pip install "fonttools[woff]"`).
+no outline has changed (it needs `scripts/requirements-fonts.txt`).
 
 ## License
 
@@ -211,7 +215,7 @@ Use Node.js 26.13.0 (`nvm use`) and pnpm 12.18.0, as pinned in
 | `pnpm dev` | Start the Vite development server. |
 | `pnpm build` | Run `check`, create the production output in `dist/`, then write the HTML of every localized page (`scripts/prerender.mjs`). |
 | `pnpm format` | Format code, organize imports and apply safe Biome lint fixes. |
-| `pnpm check` | Check formatting, lint rules, and types for the browser and Pages Functions. |
+| `pnpm check` | Check formatting, lint rules, types for the browser and Pages Functions, and the repository conventions (`scripts/verify-repository-conventions.mjs`). |
 | `pnpm test` | Run the Node test suite. |
 | `pnpm preview` | Serve the existing production build locally. |
 | `pnpm preview:cf` | Build and run the local Cloudflare Pages runtime with Functions support. |
@@ -224,5 +228,4 @@ Use `pnpm preview:cf` when testing server routes; `pnpm preview` serves the
 static build only.
 
 `pnpm-workspace.yaml` records dependency overrides and the security advisories
-they address. Remove the `seroval` override when upstream dependencies resolve
-a version compatible with `seroval-plugins`.
+they address. Remove an override once `pnpm audit` stays clean without it.

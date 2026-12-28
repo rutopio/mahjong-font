@@ -164,9 +164,6 @@ settings:
 
 overrides:
   esbuild@<0.28.1: '>=0.28.1 <0.29.0'
-  fflate@>=0.7.0 <0.7.5: 0.7.5
-  katex@<0.18.2: 0.19.1
-  seroval@^1: 1.8.0
 
 importers:
 
@@ -1933,7 +1930,7 @@ packages:
     resolution: {integrity: sha512-96vBb12rDvPPwdKUgWw1op3fGq8AVBFOr0IllbnM72yR5J9WWXF18cQ4g1XfDO7HCyh2dt70P3XdtyRayP8FWg==}
     engines: {node: '>=20'}
     peerDependencies:
-      seroval: 1.8.0
+      seroval: ^1.8.0
 
   seroval@1.8.0:
     resolution: {integrity: sha512-W5N4cMPc58lypAsScCmhGTyZxNZ6gPHvLHtMqtyvDFpfyNDsH1QjU0nI9Lr34+Q5ZLPsWeqOhkgTY5XtaPVQ4A==}

@@ -9,5 +9,11 @@
 /fonts/PaperMono%5Bwght%5D.woff2
   Cache-Control: public, max-age=31536000, immutable
 
+# The CSS requests these with a version as well.
+/fonts/ui/noto-jp-static.woff2
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/ui/noto-tc-static.woff2
+  Cache-Control: public, max-age=31536000, immutable
+
 # HTML keeps the Pages default (max-age=0, must-revalidate): it names hashed
 # assets that disappear with the next deployment, so it must never be stale.

@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
-import { tilesPartsPlugin } from "./scripts/tiles-parts-plugin";
+import { tilesPartsPlugin } from "./scripts/tiles-parts-plugin.ts";
 import type { TilesData } from "./src/lib/tiles-data";
 
 // Vite does not run Pages Functions, so mirror the Image API during development.
@@ -12,11 +12,17 @@ import type { TilesData } from "./src/lib/tiles-data";
 // pipeline (not jiti), so it is loaded lazily via server.ssrLoadModule.
 function imgBadgePlugin(): Plugin {
   const data = JSON.parse(
-    readFileSync(path.resolve(__dirname, "src/data/tiles-data.json"), "utf8")
+    readFileSync(
+      path.resolve(import.meta.dirname, "src/data/tiles-data.json"),
+      "utf8"
+    )
   ) as TilesData;
   const wasmModule = new Uint8Array(
     readFileSync(
-      path.resolve(__dirname, "node_modules/@resvg/resvg-wasm/index_bg.wasm")
+      path.resolve(
+        import.meta.dirname,
+        "node_modules/@resvg/resvg-wasm/index_bg.wasm"
+      )
     )
   );
 
@@ -108,6 +114,6 @@ export default defineConfig({
     fontPreloadPlugin(),
   ],
   resolve: {
-    alias: { "@": path.resolve(__dirname, "./src") },
+    alias: { "@": path.resolve(import.meta.dirname, "./src") },
   },
 });
