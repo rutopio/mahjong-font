@@ -33,6 +33,7 @@ async function scoreModules(window) {
     ),
     "@/lib/score-input": input,
     "@/lib/last-page": await libSource("last-page.ts", {}, { window }),
+    "@/lib/locale": await libSource("locale.ts"),
     "@/lib/score-url": await libSource("score-url.ts", {
       "./score": score,
       "./score-hand": hand,
@@ -98,6 +99,19 @@ test("a first visit without a query string syncs the default state into the URL"
     assert.equal(params.get("tile"), urlState.decodeFromQuery("").input);
     assert.ok(params.get("theme"));
     assert.equal(window.location.hash, "#top");
+
+    // The back button changes the address before the generator is gone.
+    window.history.replaceState(null, "", "/zh_tw/mudazumo");
+    await React.act(() =>
+      root.render(
+        React.createElement(Probe, {
+          key: "leaving",
+          useValue: useMahjongState,
+          publish: () => {},
+        })
+      )
+    );
+    assert.equal(window.location.search, "");
   } finally {
     await React.act(() => root.unmount());
     await window.happyDOM.abort();

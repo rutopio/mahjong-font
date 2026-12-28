@@ -1,6 +1,6 @@
 import { Article, ArticleSection } from "@rutopio/ui/article";
 import { PageIntro } from "@rutopio/ui/page-intro";
-import { ClientOnly } from "@tanstack/react-router";
+import { ClientOnly, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { ArticleHeading } from "@/components/article/article-heading";
 import { TableOfContents } from "@/components/article/table-of-contents";
@@ -115,13 +115,14 @@ function Hand({ hand }: { hand: MudazumoHand }) {
         <p className="text-pretty">{t(`mudazumo.notes.${hand.id}`)}</p>
       )}
       <p>
-        <a
-          href={`${withLocale("/", lang)}?${query}`}
+        <Link
+          to={withLocale("/", lang)}
+          search={Object.fromEntries(new URLSearchParams(query))}
           className={linkClass}
           aria-label={`${t("mudazumo.open")}: ${hand.name}`}
         >
           {t("mudazumo.open")}
-        </a>
+        </Link>
       </p>
     </li>
   );

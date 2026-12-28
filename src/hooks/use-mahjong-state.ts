@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import type { InputPanel } from "@/components/mahjong/input-section";
 import { yakuExamples } from "@/lib/constants";
 import { readLastPage, rememberPage } from "@/lib/last-page";
+import { stripLocale } from "@/lib/locale";
 import { expandMahjongNotation } from "@/lib/mahjong-notation";
 import {
   readSavedRules,
@@ -216,7 +217,9 @@ export function useMahjongState(showsPoints = false) {
   };
 
   useMountEffect(() => {
-    syncUrl(state, false);
+    // Leaving with the back button mounts the page once more under the address
+    // of the next one, which is not ours to change.
+    if (stripLocale(window.location.pathname) === "/") syncUrl(state, false);
   });
 
   const setInput = (value: string) => {
