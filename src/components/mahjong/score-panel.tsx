@@ -274,7 +274,6 @@ export function ScorePanel({
 }: ScorePanelProps) {
   const { t } = useTranslation();
   const [isSheetOpen, setIsSheetOpen] = useState(false);
-  const [showsAllConditions, setShowsAllConditions] = useState(false);
   const { conditions } = settings;
   const { picks, rows, row, outcome, problem } = scoreInput(input, settings);
   const pick = (change: Partial<ScoreSettings>) =>
@@ -289,8 +288,6 @@ export function ScorePanel({
     ...style,
     conditions,
     onChange: (next: Conditions) => pick({ conditions: next }),
-    showsAll: showsAllConditions,
-    onShowAllChange: setShowsAllConditions,
     handCopies: countCopies(rows[row] ?? ""),
     isOpen: hasCalls(rows[row] ?? ""),
     allowedWith: outcome
@@ -334,48 +331,46 @@ export function ScorePanel({
           never stack there. */}
       <div className="@container [container-type:size] isolate -mt-px flex min-h-0 flex-1 flex-col">
         <ScrollArea className="flex-1" fill overscrollContain>
-          <div className="flex min-h-full flex-col">
-            <div className="divide-border flex flex-1 flex-col divide-y">
-              {outcome?.score && (
-                <ScoreDetails score={outcome.score} {...style} />
-              )}
+          <div className="flex h-full flex-col">
+            {/* Only the details scroll, until two of their lines no longer fit
+                above the conditions; then all of it does. */}
+            <ScrollArea className="phone:min-h-0 min-h-22 flex-1" fill>
+              <div className="divide-border flex min-h-full flex-col divide-y">
+                {outcome?.score && (
+                  <ScoreDetails score={outcome.score} {...style} />
+                )}
 
-              {rows.length > 1 && (
-                <div className="flex flex-col gap-2 p-4">
-                  <h2 className="text-muted-foreground text-base font-medium">
-                    {t("score.pickRow")}
-                  </h2>
-                  <div className="flex flex-col gap-1">
-                    {rows.map((text, index) => (
-                      <button
-                        // biome-ignore lint/suspicious/noArrayIndexKey: rows can repeat
-                        key={index}
-                        type="button"
-                        aria-pressed={index === row}
-                        className={cn(
-                          "hover:bg-accent focus-visible:ring-ring/50 truncate rounded-md px-3 py-1.5 text-left font-mono text-base transition-colors outline-none focus-visible:ring-[3px]",
-                          index === row && "bg-accent font-semibold"
-                        )}
-                        onClick={() => pick({ row: index, winningTile: null })}
-                      >
-                        {index + 1}. {text}
-                      </button>
-                    ))}
+                {rows.length > 1 && (
+                  <div className="flex flex-col gap-2 p-4">
+                    <h2 className="text-muted-foreground text-base font-medium">
+                      {t("score.pickRow")}
+                    </h2>
+                    <div className="flex flex-col gap-1">
+                      {rows.map((text, index) => (
+                        <button
+                          // biome-ignore lint/suspicious/noArrayIndexKey: rows can repeat
+                          key={index}
+                          type="button"
+                          aria-pressed={index === row}
+                          className={cn(
+                            "hover:bg-accent focus-visible:ring-ring/50 truncate rounded-md px-3 py-1.5 text-left font-mono text-base transition-colors outline-none focus-visible:ring-[3px]",
+                            index === row && "bg-accent font-semibold"
+                          )}
+                          onClick={() =>
+                            pick({ row: index, winningTile: null })
+                          }
+                        >
+                          {index + 1}. {text}
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              )}
-            </div>
+                )}
+              </div>
+            </ScrollArea>
 
             {!isPhone && (
-              // Pinned to the bottom where that leaves room for the details.
-              <div
-                className={cn(
-                  "bg-background border-border bottom-0 z-10 mt-auto border-t",
-                  showsAllConditions
-                    ? "[@container_(min-width:24rem)_and_(min-height:20rem)]:md:not-short:sticky [@container_(min-width:32rem)_and_(min-height:15.75rem)]:md:not-short:sticky"
-                    : "[@container_(min-width:24rem)_and_(min-height:18rem)]:md:not-short:sticky [@container_(min-width:32rem)_and_(min-height:13.5rem)]:md:not-short:sticky"
-                )}
-              >
+              <div className="border-border shrink-0 border-t">
                 <ScoreConditions {...conditionProps} />
               </div>
             )}
@@ -403,7 +398,7 @@ export function ScorePanel({
                 </div>
               </DrawerHeader>
               <div className="@container flex min-h-0 flex-col overflow-y-auto overscroll-contain tabular-nums [--border:var(--hairline)]">
-                <ScoreConditions {...conditionProps} showsAll isSheet />
+                <ScoreConditions {...conditionProps} />
                 <div className="border-border flex flex-col gap-3 border-t p-4">
                   <PlayersControl
                     className="flex h-11 w-full *:w-full"

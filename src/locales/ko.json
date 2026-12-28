@@ -256,7 +256,6 @@
     "result": "계산 결과",
     "conditions": "계산 조건",
     "moreConditions": "조건 더 보기",
-    "fewerConditions": "조건 접기",
     "reset": "기본값으로 되돌리기",
     "points": "{{points}}점",
     "han": "{{value}}판",

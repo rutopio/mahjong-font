@@ -476,17 +476,6 @@ function IndicatorsCell({
   );
 }
 
-// Short panes keep the less used conditions behind a button, so that the yaku
-// and fu stay readable. The variants are in globals.css.
-const COMPACT_FOUR = {
-  extra: "compact-four:hidden",
-  toggle: "compact-four:contents",
-};
-const COMPACT_THREE = {
-  extra: "compact-three:hidden",
-  toggle: "compact-three:contents",
-};
-
 interface ScoreConditionsProps extends TileStyle {
   conditions: Conditions;
   onChange: (conditions: Conditions) => void;
@@ -498,13 +487,8 @@ interface ScoreConditionsProps extends TileStyle {
   handCopies: number[];
   /** Whether it has called tiles, valid or not. */
   isOpen: boolean;
-  /** Whether short panes show the less used conditions too. */
-  showsAll: boolean;
-  onShowAllChange: (showsAll: boolean) => void;
   /** Phones: only what changes with every hand, and a button for the rest. */
   onMore?: () => void;
-  /** Phones: everything, without that button. */
-  isSheet?: boolean;
 }
 
 export function ScoreConditions({
@@ -513,10 +497,7 @@ export function ScoreConditions({
   allowedWith,
   handCopies,
   isOpen,
-  showsAll,
-  onShowAllChange,
   onMore,
-  isSheet,
   ...style
 }: ScoreConditionsProps) {
   const { t } = useTranslation();
@@ -586,8 +567,6 @@ export function ScoreConditions({
   const chosen = (options: CheckOption[]) =>
     options.filter((option) => option.checked && !option.disabled);
 
-  const compact = isThree ? COMPACT_THREE : COMPACT_FOUR;
-  const extraClass = cn("contents", !showsAll && compact.extra);
   const defaults = DEFAULT_CONDITIONS.rules;
   const changed = [
     noLimit && t(koizumi ? "score.koizumi" : "score.noLimit"),
@@ -669,59 +648,51 @@ export function ScoreConditions({
   return (
     <section aria-label={t("score.conditions")} className="overflow-hidden">
       <div className="@lg:not-short:grid-cols-4 -mr-px -mb-px grid grid-cols-2 @sm:grid-cols-3">
-        <div className={extraClass}>
-          <ToggleCell
-            label={t("score.scoring")}
-            options={[
-              t("score.standard"),
-              t("score.noLimit"),
-              t("score.koizumi"),
-            ]}
-            selected={koizumi ? 2 : noLimit ? 1 : 0}
-            onSelect={(mode) =>
-              set({
-                rules: {
-                  ...conditions.rules,
-                  noLimit: mode > 0,
-                  koizumi: mode === 2,
-                },
-              })
-            }
-          />
-        </div>
+        <ToggleCell
+          label={t("score.scoring")}
+          options={[
+            t("score.standard"),
+            t("score.noLimit"),
+            t("score.koizumi"),
+          ]}
+          selected={koizumi ? 2 : noLimit ? 1 : 0}
+          onSelect={(mode) =>
+            set({
+              rules: {
+                ...conditions.rules,
+                noLimit: mode > 0,
+                koizumi: mode === 2,
+              },
+            })
+          }
+        />
         {everyHand}
-        <div className={extraClass}>
-          {/* Games run east and south, with west as overtime; never north. */}
-          <ToggleCell
-            label={t("score.roundWind")}
-            showLabel
-            options={winds.slice(0, 3)}
-            selected={conditions.roundWind}
-            onSelect={(roundWind) => set({ roundWind })}
-          />
-        </div>
-        <div className={cn("contents", isThree && extraClass)}>
-          {/* East is the dealer's seat, so this and the dealer cell move together. */}
-          <ToggleCell
-            label={t("score.seatWind")}
-            showLabel
-            options={winds.slice(0, conditions.players)}
-            selected={seatWind}
-            onSelect={(wind) => set({ seatWind: wind })}
-          />
-        </div>
-        <div className={extraClass}>
-          <CounterCell
-            label={t("score.honba")}
-            value={conditions.honba}
-            onChange={(honba) => set({ honba })}
-          />
-          <CounterCell
-            label={t("score.riichiSticks")}
-            value={conditions.riichiSticks}
-            onChange={(riichiSticks) => set({ riichiSticks })}
-          />
-        </div>
+        {/* Games run east and south, with west as overtime; never north. */}
+        <ToggleCell
+          label={t("score.roundWind")}
+          showLabel
+          options={winds.slice(0, 3)}
+          selected={conditions.roundWind}
+          onSelect={(roundWind) => set({ roundWind })}
+        />
+        {/* East is the dealer's seat, so this and the dealer cell move together. */}
+        <ToggleCell
+          label={t("score.seatWind")}
+          showLabel
+          options={winds.slice(0, conditions.players)}
+          selected={seatWind}
+          onSelect={(wind) => set({ seatWind: wind })}
+        />
+        <CounterCell
+          label={t("score.honba")}
+          value={conditions.honba}
+          onChange={(honba) => set({ honba })}
+        />
+        <CounterCell
+          label={t("score.riichiSticks")}
+          value={conditions.riichiSticks}
+          onChange={(riichiSticks) => set({ riichiSticks })}
+        />
         <ChecksCell
           label={t("score.situation")}
           value={
@@ -758,48 +729,18 @@ export function ScoreConditions({
             onChange={(kita) => set({ kita })}
           />
         )}
-        <div className={extraClass}>
-          {/* Alone in its row with the extra cell, whatever the column count. */}
-          <ChecksCell
-            label={t("score.rules")}
-            isWide={isThree}
-            value={
-              isThree
-                ? chosen(rules)
-                    .map((option) => option.label)
-                    .join(" / ") || t("score.none")
-                : `${chosen(rules).length} / ${rules.length}`
-            }
-            options={rules}
-          />
-        </div>
-        <div className={cn("hidden", !isSheet && compact.toggle)}>
-          <Cell isWide={showsAll}>
-            <button
-              type="button"
-              aria-expanded={showsAll}
-              className={cn(
-                cellClass,
-                showsAll && "flex-row items-center justify-center py-1.5"
-              )}
-              onClick={() => onShowAllChange(!showsAll)}
-            >
-              {showsAll ? (
-                <span className="flex items-center gap-2 text-base font-semibold">
-                  {t("score.fewerConditions")}
-                  <CaretUpIcon className="size-3.5" aria-hidden="true" />
-                </span>
-              ) : (
-                <CellContent
-                  label={t("score.moreConditions")}
-                  // What is hidden must not change the points unnoticed.
-                  value={changed.join(" / ") || (isThree ? "+6" : "+5")}
-                  icon={<CaretDownIcon />}
-                />
-              )}
-            </button>
-          </Cell>
-        </div>
+        <ChecksCell
+          label={t("score.rules")}
+          isWide={isThree}
+          value={
+            isThree
+              ? chosen(rules)
+                  .map((option) => option.label)
+                  .join(" / ") || t("score.none")
+              : `${chosen(rules).length} / ${rules.length}`
+          }
+          options={rules}
+        />
       </div>
     </section>
   );

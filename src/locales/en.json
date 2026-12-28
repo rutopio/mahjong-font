@@ -256,7 +256,6 @@
     "result": "Result",
     "conditions": "Conditions",
     "moreConditions": "More conditions",
-    "fewerConditions": "Fewer conditions",
     "reset": "Reset to defaults",
     "points": "{{points}} points",
     "han": "{{value}} han",

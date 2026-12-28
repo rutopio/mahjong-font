@@ -256,7 +256,6 @@
     "result": "計算結果",
     "conditions": "計算條件",
     "moreConditions": "更多條件",
-    "fewerConditions": "收起條件",
     "reset": "恢復預設",
     "points": "{{points}} 點",
     "han": "{{value}} 飜",
