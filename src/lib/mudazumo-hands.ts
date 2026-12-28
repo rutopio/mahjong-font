@@ -24,8 +24,6 @@ export interface MudazumoHand {
   /** Points settings as in a link, without the tab and the rules. */
   score: string;
   rules?: keyof typeof RULES;
-  /** Has a text in `mudazumo.notes`. */
-  note?: boolean;
 }
 
 export interface MudazumoGroup {
@@ -63,7 +61,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         tiles: "5555z 5555z 5555z 5z-555z 55z",
         score: "s1.rinshan.d7z7z7z7z",
         rules: "koizumi",
-        note: true,
       },
       {
         id: "yggdrasil",
@@ -73,7 +70,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         tiles: "66666666666z 6z-66z",
         score: "ron.s1",
         rules: "koizumi",
-        note: true,
       },
       {
         id: "nirvana",
@@ -83,7 +79,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         tiles: "11111111111111p",
         score: "ron.s1",
         rules: "koizumi",
-        note: true,
       },
       {
         id: "hatsuHatsu",
@@ -93,7 +88,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         tiles: "234s678s88s666666z",
         score: "ron.s1.w8s",
         rules: "koizumi",
-        note: true,
       },
       {
         id: "finalRisingSun",
@@ -103,7 +97,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         tiles: "19m19p19s1234567z_9s",
         score: "ron.s1.w9s",
         rules: "double",
-        note: true,
       },
       {
         id: "emeraldGreen",
@@ -112,7 +105,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         player: KOIZUMI,
         tiles: "22334s666s888s66z_4s",
         score: "s1.w4s",
-        note: true,
       },
     ],
   },
@@ -127,7 +119,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         tiles: "19m19p19s1234567z_1p",
         score: "s1.w1p",
         rules: "double",
-        note: true,
       },
       {
         id: "balticFleet",
@@ -137,7 +128,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         tiles: "2222s 4444s 6666s 9s-999s 77s",
         score: "ron.s1.d1s3s3s5s8s.h1",
         rules: "noLimit",
-        note: true,
       },
       {
         id: "siberianExpress",
@@ -155,7 +145,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         player: BENEDICT,
         tiles: "666777z222m3m 5z-555z _3m",
         score: "s1.rinshan.w3m",
-        note: true,
       },
       {
         id: "logos",
@@ -164,7 +153,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         player: BENEDICT,
         tiles: "111555666z77z44z_4z",
         score: "ron.s1.w4z",
-        note: true,
       },
       {
         id: "thousandWinds",
@@ -174,7 +162,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         tiles: "1z-11z 2z-22z 3z-33z 4z-44z 2p_2p",
         score: "ron.s1.w2p",
         rules: "double",
-        note: true,
       },
       {
         id: "doubleThousandWinds",
@@ -192,7 +179,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         player: WAGNER,
         tiles: "2m-222m 3p-333p 8s-888s 7777z 9m_9m",
         score: "ron.s1.w9m",
-        note: true,
       },
       {
         id: "gungnir",
@@ -201,7 +187,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         player: HITLER,
         tiles: "6z-666z 5555z 7z-77z 333z4z_4z",
         score: "ron.w4z",
-        note: true,
       },
       {
         id: "powerOfDreams",
@@ -210,7 +195,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         player: KOIZUMI,
         tiles: "2233445566778s_8s",
         score: "ron.s1.riichi.u4s.w8s",
-        note: true,
       },
       {
         id: "yaltaOne",
@@ -254,7 +238,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         tiles: "1z-11z 2z-22z 3z-33z 44z55p_4z",
         score: "ron.s1.w4z",
         rules: "double",
-        note: true,
       },
       {
         id: "littleWind",
@@ -287,7 +270,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         player: INUI,
         tiles: "222m888m555p33s77s_7s",
         score: "s1.w7s",
-        note: true,
       },
       {
         id: "noseDiveTwo",
@@ -304,7 +286,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         player: SKORZENY,
         tiles: "1112345678999p_2p",
         score: "ron.s1.riichi.w2p",
-        note: true,
       },
     ],
   },
@@ -326,7 +307,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         player: MENGELE,
         tiles: "1122445577889p_9p",
         score: "ron.s1.w9p",
-        note: true,
       },
       {
         id: "twins",
@@ -359,7 +339,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         player: BUSH,
         tiles: "333m333p333s78s99m_6s",
         score: "ron.s1.riichi.ippatsu.d2m.w6s",
-        note: true,
       },
       {
         id: "dDay",
@@ -376,7 +355,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         player: BUSH,
         tiles: "2p-34p 5p-67p 8p-88p 34p99p_5p",
         score: "s1.w5p",
-        note: true,
       },
       {
         id: "apocalypseSevenPairs",
@@ -449,7 +427,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         player: { ja: "ウィンストン・チャーチル", en: "Winston Churchill" },
         tiles: "444m444p444s67m99p_8m",
         score: "ron.s1.w8m",
-        note: true,
       },
       {
         id: "valkyrie",
@@ -466,7 +443,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         player: { ja: "鳩山ユキヲ", en: "Yukio Hatoyama" },
         tiles: "777m777p777s45m66s_3m",
         score: "ron.s1.d6m3m.w3m",
-        note: true,
       },
       {
         id: "lastChance",
@@ -483,7 +459,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         player: SANADA,
         tiles: "234m345p678s99m55z_5z",
         score: "ron.s1.riichi.ippatsu.w5z",
-        note: true,
       },
       {
         id: "cutieBlossom",
@@ -492,7 +467,6 @@ export const MUDAZUMO_GROUPS: MudazumoGroup[] = [
         player: USAGI,
         tiles: "234m567p88s45s 6666m _3s",
         score: "s1.rinshan.w3s",
-        note: true,
       },
       {
         id: "revolutionaryBlossom",

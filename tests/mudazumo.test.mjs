@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { loadSource } from "./helpers/load-source.mjs";
 
@@ -109,14 +108,4 @@ test("the manga's hands score the yaku and points on record", () => {
     if (points)
       assert.equal(BigInt(outcome.score.total), BigInt(points), hand.id);
   }
-});
-
-test("every note of the manga page belongs to a hand", async () => {
-  const { mudazumo } = JSON.parse(
-    await readFile(new URL("../src/locales/ja.json", import.meta.url))
-  );
-  assert.deepEqual(
-    Object.keys(mudazumo.notes),
-    hands.filter(({ note }) => note).map(({ id }) => id)
-  );
 });

@@ -106,9 +106,6 @@ function Hand({ hand }: { hand: MudazumoHand }) {
             .join(" · ")}
         </p>
       </div>
-      {hand.note && (
-        <p className="text-pretty">{t(`mudazumo.notes.${hand.id}`)}</p>
-      )}
       <p>
         <Link
           to={withLocale("/", lang)}
