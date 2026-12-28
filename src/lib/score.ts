@@ -133,12 +133,7 @@ export interface FuItem {
 }
 
 export type Limit =
-  | "none"
-  | "mangan"
-  | "haneman"
-  | "baiman"
-  | "sanbaiman"
-  | "yakuman";
+  "none" | "mangan" | "haneman" | "baiman" | "sanbaiman" | "yakuman";
 
 /** Bigint because hands without a limit outgrow what a number holds exactly. */
 export type Payment =

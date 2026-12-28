@@ -207,7 +207,7 @@ The font files are licensed under the [SIL Open Font License, Version 1.1](./LIC
 
 ## Development toolchain
 
-Use Node.js 26.13.0 (`nvm use`) and pnpm 12.18.0, as pinned in
+Use Node.js 26.13.0 (`nvm use`) and pnpm 12.31.0, as pinned in
 `.nvmrc` and `package.json`. Install with `pnpm install --frozen-lockfile`.
 
 | Command | Purpose |

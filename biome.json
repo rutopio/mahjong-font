@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.6/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -80,7 +80,6 @@
   "tailwind": {
     "attributes": ["className", "class"],
     "mergeFunctions": ["cn", "cx"],
-    "variantFunctions": ["cva"],
-    "stylesheet": "./src/styles/globals.css"
+    "variantFunctions": ["cva"]
   }
 }
