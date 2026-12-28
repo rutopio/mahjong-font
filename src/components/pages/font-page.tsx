@@ -110,7 +110,7 @@ export function FontPage() {
             {fontDownloads.map((font) => (
               <li
                 key={font.labelKey}
-                className="flex max-w-none flex-col gap-3 py-5"
+                className="flex max-w-none! flex-col gap-3 py-5"
               >
                 <h3 className="flex flex-wrap items-center gap-2 text-base font-bold">
                   {t(font.labelKey)}
