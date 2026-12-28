@@ -99,6 +99,8 @@ interface InputSectionProps {
   selectedOption: string;
   onOptionChange: (value: string) => void;
   panel: InputPanel;
+  /** Whether the points are a tab, rather than always in view. */
+  hasScoreTab: boolean;
   canUndo: boolean;
   onUndo: () => void;
 }
@@ -116,6 +118,7 @@ export function InputSection({
   selectedOption,
   onOptionChange,
   panel,
+  hasScoreTab,
   canUndo,
   onUndo,
 }: InputSectionProps) {
@@ -400,7 +403,11 @@ export function InputSection({
             they are a bar at the bottom of the screen. */}
         <div className="phone:border-border phone:bg-frame short:right-1/2 phone:fixed phone:left-0 phone:right-0 phone:bottom-0 phone:z-20 phone:h-14 phone:border-t lg:not-short:fixed lg:not-short:bottom-0 lg:not-short:left-14 lg:not-short:z-20 lg:not-short:flex lg:not-short:h-14 lg:not-short:items-center lg:not-short:px-2">
           <SegmentedTabs
-            aria-label={`${t("ui.keyboard")} / ${t("notation.notation")} / ${t("score.tab")}`}
+            aria-label={[
+              t("ui.keyboard"),
+              t("notation.notation"),
+              ...(hasScoreTab ? [t("score.tab")] : []),
+            ].join(" / ")}
             earlyAction="tab"
             itemClassName="px-2 sm:px-3"
             options={[
@@ -428,13 +435,21 @@ export function InputSection({
                   />
                 ),
               },
-              {
-                value: "score",
-                label: t("score.tab"),
-                icon: (
-                  <CalculatorIcon className={tabIconClass} aria-hidden="true" />
-                ),
-              },
+              ...(hasScoreTab
+                ? [
+                    {
+                      value: "score" as const,
+                      label: t("score.tab"),
+                      className: "lg:not-short:hidden",
+                      icon: (
+                        <CalculatorIcon
+                          className={tabIconClass}
+                          aria-hidden="true"
+                        />
+                      ),
+                    },
+                  ]
+                : []),
             ]}
           />
         </div>

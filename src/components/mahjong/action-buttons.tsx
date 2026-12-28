@@ -154,8 +154,12 @@ export function ActionButtons({
           }}
         >
           <DownloadSimpleIcon aria-hidden="true" />
-          <span className="phone:hidden">{t("ui.saveAsImage")}</span>
-          <span className="phone:inline hidden">{t("ui.save")}</span>
+          <span className="phone:hidden lg:max-[75rem]:hidden">
+            {t("ui.saveAsImage")}
+          </span>
+          <span className="phone:inline hidden lg:max-[75rem]:inline">
+            {t("ui.save")}
+          </span>
         </Button>
 
         <Button

@@ -21,7 +21,7 @@
   }
 }
 
-/* Phones either way up; use-is-phone.ts has the same query. */
+/* Phones either way up; use-media-query.ts has the same query. */
 @custom-variant phone {
   @media (width < 48rem), (height < 27rem) {
     @slot;

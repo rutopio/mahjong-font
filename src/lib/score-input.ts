@@ -93,7 +93,7 @@ export function arrangeRows(
 ): ArrangedRow[] {
   const { rows, row, picks } = scoreInput(input, settings);
   if (rows.length === 0) return [{ text: expandMahjongNotation(input) }];
-  return rows.map((written, index) => {
+  const arranged = rows.map((written, index) => {
     const { outcome } = scoreRow(
       written,
       index === row ? picks.winningTile : null,
@@ -104,6 +104,10 @@ export function arrangeRows(
     const { text, loose } = arrangeHand(hand, winningTile, sorted);
     return { text, hand: { loose, winningTile } };
   });
+  // Without a hand the text stays as it was written, empty lines included.
+  return arranged.some(({ hand }) => hand)
+    ? arranged
+    : [{ text: expandMahjongNotation(input) }];
 }
 
 /** Moves a loose tile of a complete hand; the hand is written as it is shown. */

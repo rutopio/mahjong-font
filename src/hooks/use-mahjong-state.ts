@@ -119,8 +119,9 @@ export const scoreParamOf = ({
 }: GeneratorState) =>
   encodeScore({ isScoring: panel === "score", players, settings }, input);
 
+// `showsPoints` says that the points are in view whichever tab is open.
 // A shared URL's explicit theme and rules take priority over saved preferences.
-export function useMahjongState() {
+export function useMahjongState(showsPoints = false) {
   const navigate = useNavigate();
   const [state, setState] = useState(getInitialState);
   const { input, theme, tileColor, players, settings, panel, autoSort } = state;
@@ -182,7 +183,7 @@ export function useMahjongState() {
     lastTyped.current = 0;
     // Show the points when nothing else changes, or undo would seem to do nothing.
     const isScoreOnly =
-      snapshot.input === input && snapshot.players === players;
+      !showsPoints && snapshot.input === input && snapshot.players === players;
     update({ ...snapshot, panel: isScoreOnly ? "score" : panel });
   };
 
@@ -285,6 +286,8 @@ export function useMahjongState() {
     setAutoSort,
     setTileOrder,
     scoreParam: scoreParamOf(state),
+    /** For links that open the points on phones too. */
+    pointsParam: scoreParamOf({ ...state, panel: "score" }),
     theme,
     setTheme,
     setRedIndicator,
