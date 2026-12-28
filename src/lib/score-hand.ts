@@ -354,12 +354,11 @@ export function arrangeHand(
     .map((kind, index) => ({ kind, index }))
     .filter(({ index }) => index !== winner)
     .sort((a, b) => (sorted ? a.kind - b.kind : 0));
-  const held = [
+  const text = [
     loose.map(({ index }) => hand.written.concealed[index]).join(""),
     ...hand.written.melds,
+    ...(winner < 0 ? [] : [hand.written.concealed[winner]]),
   ].join(" ");
-  // The wider gap sets the winning tile apart from the melds.
-  const text = winner < 0 ? held : `${held}_${hand.written.concealed[winner]}`;
   return { text, loose: loose.map(({ kind }) => kind) };
 }
 

@@ -11,7 +11,7 @@ const THEME_INTERNAL_MAP: Record<string, string> = {
   "colorful-dots": "color-dots",
 };
 
-const DEFAULT_INPUT = "7m7m7m2p3p4p8p8p8p4s5s6s8s_8s";
+const DEFAULT_INPUT = "7m7m7m2p3p4p8p8p8p4s5s6s8s 8s";
 const DEFAULT_THEME = "colorful";
 const HEX_COLOR = /^[0-9a-f]{6}$/i;
 

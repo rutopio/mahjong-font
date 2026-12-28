@@ -230,8 +230,8 @@
     "explainOfAnKan": "使用 {{tiles}} 表記裏牌：兩張蓋住、兩張露出，赤牌寫在露出的位置。",
     "face-down": "裏向",
     "explainOfFaceDown": "在後面加上驚嘆號「!」，表記蓋住但仍知道是哪一張的牌，計算點數時也會算進去。例如：",
-    "explainOfSpace": "使用空格 (space) 表記半張牌寬的小間隔，適合用來分開各組面子和副露。",
-    "explainOfBigGap": "使用底線 (_) 表記一整張牌寬的大間隔，適合用來隔開和了牌。",
+    "explainOfSpace": "使用空格 (space) 表記半張牌寬的小間隔。一般都用這種，由左到右分開手牌、副露與和了牌。",
+    "explainOfBigGap": "使用底線 (_) 表記一整張牌寬的大間隔，只在需要特別區分時使用。",
     "combination": "組合",
     "display": "表示",
     "manzu-examples": "萬子",
@@ -239,7 +239,7 @@
     "souzu-fuuro-examples": "索子 & 副露",
     "zipai-ka-kan-examples": "字牌 & 加槓",
     "zipai-an-kan-examples": "字牌 & 暗槓",
-    "big-gap-examples": "使用大間隔",
+    "big-gap-examples": "大間隔",
     "dice-examples": "骰子"
   },
   "players": {
