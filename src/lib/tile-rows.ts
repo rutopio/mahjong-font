@@ -1,4 +1,4 @@
-// Lays a hand out over several rows for narrow screens and keeps track of which
+// Folds lines longer than a hand for narrow screens and keeps track of which
 // characters of the notation each tile came from.
 
 import { splitNotation } from "@/lib/mahjong-notation";
@@ -21,10 +21,10 @@ interface TileRow {
   tokens: TileToken[];
 }
 
-/** In tiles, which leaves them wide enough to press on a small phone. */
-const ROW_WIDTH = 8;
-/** A last tile that is set apart may go this far, to not end up alone. */
-const LAST_TILE_WIDTH = 9;
+/** Of longer lines, in tiles: about as many as most hands have. */
+const ROW_WIDTH = 16;
+/** The widest hand, four quads and a pair, still fits in one row. */
+const HAND_WIDTH = 27;
 /** With more rows than this, the height makes tiles smaller than the width. */
 const MAX_ROWS = 5;
 const SIDEWAYS_RE = /[-=]/;
@@ -79,14 +79,12 @@ const totalWidth = (tokens: TileToken[]) =>
   tokens.reduce((sum, token) => sum + widthOf(token), 0);
 
 function foldLine(tokens: TileToken[]): TileToken[][] {
+  if (totalWidth(tokens) <= HAND_WIDTH) return [tokens];
   const rows: TileToken[][] = [];
   let row: TileToken[] = [];
-  const last = tokens.map((token) => token.isTile).lastIndexOf(true);
-  for (const [index, token] of tokens.entries()) {
-    const isSetApart = index === last && !tokens[index - 1]?.isTile;
-    const limit = isSetApart ? LAST_TILE_WIDTH : ROW_WIDTH;
+  for (const token of tokens) {
     // A gap at the end of a row takes no room.
-    if (token.isTile && totalWidth(row) + widthOf(token) > limit) {
+    if (token.isTile && totalWidth(row) + widthOf(token) > ROW_WIDTH) {
       // Keep called tiles together where a gap is near.
       const gap = row
         .map((item) => item.hasGlyph && !item.isTile)

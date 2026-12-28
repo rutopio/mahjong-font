@@ -74,32 +74,35 @@ test("tokens match the written out text and its glyphs", () => {
   }
 });
 
-test("a hand folds into rows, and many lines stay as they are", () => {
+const LONG_LINE = "1m2m3m4m5m6m7m8m9m1p2p3p4p5p6p7p8p9p1s2s3s4s5s6s7s8s9s_1z";
+
+test("a hand stays in one row and longer lines fold", () => {
+  for (const hand of [
+    "1m2m3m4p5p6p7s8s9s1z1z2z2z 2z",
+    "4s 2m-2m2m2m= 3m-3m3m3m= 4m-4m4m4m= 5m-5m5m5m= 4s",
+  ]) {
+    assert.equal(rowsText(layoutRows(hand)), hand);
+  }
   assert.equal(
-    rowsText(layoutRows("123m456p789s1122z_2z")),
-    "1m2m3m4p5p6p7s8s\n9s1z1z2z2z_2z"
+    rowsText(layoutRows(LONG_LINE)),
+    "1m2m3m4m5m6m7m8m9m1p2p3p4p5p6p7p\n8p9p1s2s3s4s5s6s7s8s9s_1z"
   );
+  // Called tiles stay together.
   assert.equal(
-    rowsText(layoutRows("23m99p 1111z- 222s-")),
-    "2m3m9p9p \n1z1z1z1z- \n2s2s2s-"
+    rowsText(layoutRows("123456789m123p 1111z- 123456789s 2z")),
+    "1m2m3m4m5m6m7m8m9m1p2p3p \n1z1z1z1z- 1s2s3s4s5s6s7s8s9s 2z"
   );
-  // The winning tile does not end up on a row of its own, unlike other tiles.
-  assert.equal(
-    rowsText(layoutRows("444m222s7z 44z-4z 99m-9m 7z")),
-    "4m4m4m2s2s2s7z \n4z4z-4z 9m9m-9m 7z"
-  );
-  assert.equal(rowsText(layoutRows("123456789m")), "1m2m3m4m5m6m7m8m\n9m");
-  const lines = Array(4).fill("1m2m3m4m5m6m7m8m9m1p").join("\n");
+  const lines = Array(4).fill(LONG_LINE).join("\n");
   assert.equal(rowsText(layoutRows(lines)), lines);
 });
 
 test("winning tiles and the cursor follow their tiles to the new rows", () => {
-  const rows = layoutRows("1m2m3m4p5p6p7s8s9s1z1z2z2z_2z");
-  assert.deepEqual(plain(placeInRows(rows, 0, 8)), { line: 1, glyph: 0 });
-  assert.deepEqual(plain(placeInRows(rows, 0, -1)), { line: 1, glyph: 6 });
+  const rows = layoutRows(LONG_LINE);
+  assert.deepEqual(plain(placeInRows(rows, 0, 16)), { line: 1, glyph: 0 });
+  assert.deepEqual(plain(placeInRows(rows, 0, -1)), { line: 1, glyph: 12 });
   assert.deepEqual(plain(caretInRows(rows, 0)), { line: 0, glyph: 0 });
-  assert.deepEqual(plain(caretInRows(rows, 16)), { line: 0, glyph: 8 });
-  assert.deepEqual(plain(caretInRows(rows, 29)), { line: 1, glyph: 7 });
+  assert.deepEqual(plain(caretInRows(rows, 32)), { line: 0, glyph: 16 });
+  assert.deepEqual(plain(caretInRows(rows, 57)), { line: 1, glyph: 13 });
   assert.deepEqual(plain(caretInRows(layoutRows("1m\n"), 3)), {
     line: 1,
     glyph: 0,

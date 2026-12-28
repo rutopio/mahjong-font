@@ -24,7 +24,7 @@ interface PhonePreviewProps {
   onCaretChange: (next: { value: string; caret: number }) => void;
 }
 
-/** The hand over several rows, so that tiles are large enough to press. */
+/** A hand in one row; only longer lines go on in the next one. */
 export function PhonePreview({
   text,
   theme,
