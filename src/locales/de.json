@@ -7,6 +7,7 @@
     "placeCaret": "Cursor neben {{tile}} setzen",
     "dragTiles": "Steine zum Umordnen ziehen",
     "moveTile": "Stein {{index}}, mit den Pfeiltasten links und rechts verschieben",
+    "moveMeld": "Offene Gruppe {{index}}, mit den Pfeiltasten links und rechts verschieben",
     "mahjongPreview": "Mahjong-Steine Vorschau",
     "monochromeFont": "Schwarz-Weiß-Steine",
     "colorfulFont": "Farbige Steine",

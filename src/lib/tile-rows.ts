@@ -200,6 +200,41 @@ export function moveTile(
   return { value: before + text(rest.slice(index)), caret: before.length };
 }
 
+/** Tiles that belong together, the first one counted without the gaps. */
+export interface TileRun {
+  first: number;
+  count: number;
+}
+
+export const moveItem = <Item>(items: Item[], from: number, to: number) => {
+  const next = [...items];
+  next.splice(to, 0, ...next.splice(from, 1));
+  return next;
+};
+
+/** Moves one of these runs to the place of another; what is between them stays. */
+export function moveRun(
+  source: string,
+  runs: TileRun[],
+  from: number,
+  to: number
+): string {
+  const tokens = tokenize(source);
+  const tiles = tokens.filter(({ isTile }) => isTile);
+  const text = (part: TileToken[]) => part.map((token) => token.text).join("");
+  const slots = runs.map(({ first, count }) =>
+    tiles.slice(first, first + count)
+  );
+  const next = moveItem(slots, from, to);
+  return text(
+    tokens.flatMap((token) => {
+      const slot = slots.findIndex((run) => run.includes(token));
+      if (slot < 0) return [token];
+      return slots[slot]?.[0] === token ? (next[slot] ?? []) : [];
+    })
+  );
+}
+
 /** The line and the place in it of every tile, gaps counted. */
 export function placeTiles(source: string): { line: number; glyph: number }[] {
   let line = 0;

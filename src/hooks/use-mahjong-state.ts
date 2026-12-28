@@ -258,8 +258,13 @@ export function useMahjongState(showsPoints = false) {
     });
   const setAutoSort = (value: boolean) => edit({ autoSort: value });
   /** An order of the user's own, which sorting would undo at once. */
-  const setTileOrder = (next: ScoreSettings) =>
-    edit({ input: next.input, settings: next, autoSort: false });
+  /** Loose tiles put in order by hand would be sorted back at once. */
+  const setTileOrder = (next: ScoreSettings, keepsSorting: boolean) =>
+    edit({
+      input: next.input,
+      settings: next,
+      ...(!keepsSorting && { autoSort: false }),
+    });
   const resetScore = () =>
     edit({ settings: INITIAL_SCORE_SETTINGS, savedRules: {} });
 

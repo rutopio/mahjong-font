@@ -7,6 +7,7 @@
     "placeCaret": "Placer le curseur près de {{tile}}",
     "dragTiles": "Faites glisser les tuiles pour les déplacer",
     "moveTile": "Tuile {{index}}, à déplacer avec les flèches gauche et droite",
+    "moveMeld": "Combinaison {{index}}, à déplacer avec les flèches gauche et droite",
     "mahjongPreview": "Aperçu des tuiles de mahjong",
     "monochromeFont": "Tuiles monochrome",
     "colorfulFont": "Tuiles en couleur",

@@ -10,7 +10,7 @@ import {
   readRows,
   type TileKind,
 } from "./score-hand";
-import { moveTile } from "./tile-rows";
+import { moveItem, moveTile } from "./tile-rows";
 
 export interface ScoreSettings {
   conditions: Conditions;
@@ -82,7 +82,12 @@ export function scoreInput(input: string, settings: ScoreSettings) {
 interface ArrangedRow {
   text: string;
   /** What the row's tiles are; undefined unless it is a complete hand. */
-  hand?: { loose: TileKind[]; winningTile: TileKind };
+  hand?: {
+    loose: TileKind[];
+    /** As they are written, between the loose tiles and the winning one. */
+    melds: string[];
+    winningTile: TileKind;
+  };
 }
 
 /** The rows with every complete hand laid out around its winning tile. */
@@ -101,8 +106,8 @@ export function arrangeRows(
     );
     if (!outcome) return { text: expandMahjongNotation(written) };
     const { hand, winningTile } = outcome;
-    const { text, loose } = arrangeHand(hand, winningTile, sorted);
-    return { text, hand: { loose, winningTile } };
+    const { text, ...parts } = arrangeHand(hand, winningTile, sorted);
+    return { text, hand: { ...parts, winningTile } };
   });
   // Without a hand the text stays as it was written, empty lines included.
   return arranged.some(({ hand }) => hand)
@@ -110,20 +115,18 @@ export function arrangeRows(
     : [{ text: expandMahjongNotation(input) }];
 }
 
-/** Moves a loose tile of a complete hand; the hand is written as it is shown. */
-export function moveLooseTile(
+/** Changes a complete hand, which is written as it is shown. */
+function rewriteHand(
   input: string,
   settings: ScoreSettings,
   sorted: boolean,
   line: number,
-  from: number,
-  to: number
+  rewrite: (text: string) => string
 ): ScoreSettings {
   const { rows, picks } = scoreInput(input, settings);
   const shown = arrangeRows(input, settings, sorted)[line];
   if (!shown?.hand) return settings;
-  // The loose tiles come first, so they count from the start of the row.
-  const { value } = moveTile(shown.text, from, to);
+  const value = rewrite(shown.text);
   const next =
     rows.length === 1
       ? value
@@ -136,6 +139,36 @@ export function moveLooseTile(
       picks.row === line ? shown.hand.winningTile : picks.winningTile,
   };
 }
+
+type HandMove = [
+  input: string,
+  settings: ScoreSettings,
+  sorted: boolean,
+  line: number,
+  from: number,
+  to: number,
+];
+
+export const moveLooseTile = (
+  ...[input, settings, sorted, line, from, to]: HandMove
+) =>
+  rewriteHand(
+    input,
+    settings,
+    sorted,
+    line,
+    // The loose tiles come first, so they count from the start of the row.
+    (text) => moveTile(text, from, to).value
+  );
+
+/** Melds only trade places with each other. */
+export const moveMeld = (
+  ...[input, settings, sorted, line, from, to]: HandMove
+) =>
+  rewriteHand(input, settings, sorted, line, (text) =>
+    // Gaps are nowhere but between the loose tiles, melds and winning tile.
+    moveItem(text.split(" "), from + 1, to + 1).join(" ")
+  );
 
 export function arrangeInput(input: string, settings: ScoreSettings): string {
   return arrangeRows(input, settings)

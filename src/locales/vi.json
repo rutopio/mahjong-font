@@ -7,6 +7,7 @@
     "placeCaret": "Đưa con trỏ đến cạnh {{tile}}",
     "dragTiles": "Kéo quân để đổi vị trí",
     "moveTile": "Quân {{index}}, di chuyển bằng phím mũi tên trái và phải",
+    "moveMeld": "Nhóm bài mở {{index}}, di chuyển bằng phím mũi tên trái và phải",
     "mahjongPreview": "Xem trước quân mạt chược",
     "monochromeFont": "Quân đen trắng",
     "colorfulFont": "Quân màu",

@@ -7,6 +7,7 @@
     "placeCaret": "Move the cursor next to {{tile}}",
     "dragTiles": "Drag tiles to rearrange them",
     "moveTile": "Tile {{index}}, move with the left and right arrow keys",
+    "moveMeld": "Meld {{index}}, move with the left and right arrow keys",
     "mahjongPreview": "Mahjong tile preview",
     "monochromeFont": "Monochrome Version",
     "colorfulFont": "Colorful Version",

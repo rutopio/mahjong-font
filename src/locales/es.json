@@ -7,6 +7,7 @@
     "placeCaret": "Mover el cursor junto a {{tile}}",
     "dragTiles": "Arrastra las fichas para reordenarlas",
     "moveTile": "Ficha {{index}}, se mueve con las flechas izquierda y derecha",
+    "moveMeld": "Grupo abierto {{index}}, se mueve con las flechas izquierda y derecha",
     "mahjongPreview": "Vista previa de fichas de mahjong",
     "monochromeFont": "Fichas monocromo",
     "colorfulFont": "Fichas a color",

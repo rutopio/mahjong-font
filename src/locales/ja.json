@@ -7,6 +7,7 @@
     "placeCaret": "カーソルを {{tile}} の横に移動",
     "dragTiles": "牌をドラッグして並べ替えられます",
     "moveTile": "{{index}} 枚目の牌、左右の矢印キーで移動",
+    "moveMeld": "{{index}} 組目の副露、左右の矢印キーで移動",
     "mahjongPreview": "麻雀牌の表示",
     "monochromeFont": "白黒フォント",
     "colorfulFont": "彩色フォント",

@@ -13,13 +13,18 @@ const scorer = await source("score.ts", { "./score-hand": reader });
 const tileRows = await source("tile-rows.ts", {
   "@/lib/mahjong-notation": notation,
 });
-const { arrangeInput, arrangeRows, moveLooseTile, INITIAL_SCORE_SETTINGS } =
-  await source("score-input.ts", {
-    "./mahjong-notation": notation,
-    "./score": scorer,
-    "./score-hand": reader,
-    "./tile-rows": tileRows,
-  });
+const {
+  arrangeInput,
+  arrangeRows,
+  moveLooseTile,
+  moveMeld,
+  INITIAL_SCORE_SETTINGS,
+} = await source("score-input.ts", {
+  "./mahjong-notation": notation,
+  "./score": scorer,
+  "./score-hand": reader,
+  "./tile-rows": tileRows,
+});
 const { yakuExamples } = await source("constants.ts");
 const { DEFAULT_CONDITIONS, scoreBestHand } = scorer;
 
@@ -672,6 +677,27 @@ test("a loose tile moves within its hand and the winning tile stays", () => {
     "1z2m3m4m4p5p6p5s5s6s7s8s1z 1z\n111m222m333m444m5m 5m"
   );
   assert.deepEqual([next.row, next.winningTile], [1, 0]);
+});
+
+test("melds move as a whole and leave the score alone", () => {
+  const hand = "4s4s 2m-2m2m 2p2p2p2p- 5z5z5z- 3s3s3s-";
+  const settings = { ...INITIAL_SCORE_SETTINGS, input: hand };
+  const [before] = arrangeRows(hand, settings);
+  assert.equal(before.text, "4s 2m-2m2m 2p2p2p2p- 5z5z5z- 3s3s3s- 4s");
+  const moved = moveMeld(hand, settings, true, 0, 0, 2);
+  assert.equal(moved.input, "4s 2p2p2p2p- 5z5z5z- 2m-2m2m 3s3s3s- 4s");
+  assert.equal(arrangeRows(moved.input, moved)[0].text, moved.input);
+  const back = moveMeld(moved.input, moved, true, 0, 2, 0);
+  assert.equal(back.input, before.text);
+  assert.deepEqual(summary(score(moved.input)), summary(score(hand)));
+  // What the preview draws while a meld is dragged.
+  const runs = [
+    { first: 1, count: 3 },
+    { first: 4, count: 4 },
+    { first: 8, count: 3 },
+    { first: 11, count: 3 },
+  ];
+  assert.equal(tileRows.moveRun(before.text, runs, 0, 2), moved.input);
 });
 
 test("tiles that three players do not use are named once each", () => {

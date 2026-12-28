@@ -29,6 +29,7 @@ import { ScorePanel } from "@/components/mahjong/score-panel";
 import { StylePopover } from "@/components/mahjong/style-popover";
 import { ThemeSelector } from "@/components/mahjong/theme-selector";
 import { TilePicker } from "@/components/mahjong/tile-picker";
+import type { TileTarget } from "@/components/mahjong/tile-svg";
 import { LanguageMenu } from "@/components/navigation/language-menu";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useLang } from "@/hooks/use-lang";
@@ -58,6 +59,7 @@ import {
   arrangeRows,
   forPlayers,
   moveLooseTile,
+  moveMeld,
   scoreInput,
 } from "@/lib/score-input";
 import { buildScoreSheet } from "@/lib/score-sheet";
@@ -245,6 +247,28 @@ export function HomePage() {
       t,
       i18n.language
     );
+  /** Melds move as a whole, in a group of their own for each line. */
+  const meldTargets = (
+    looseCount: number,
+    melds: string[],
+    line: number
+  ): TileTarget[] => {
+    if (melds.length < 2) return [];
+    let glyph = looseCount;
+    return melds.map((meld, place) => {
+      const span = placeTiles(meld).length;
+      const target = {
+        line,
+        // After a gap.
+        glyph: glyph + 1,
+        span,
+        order: { group: ~line, place },
+        label: t("ui.moveMeld", { index: place + 1 }),
+      };
+      glyph += span + 1;
+      return target;
+    });
+  };
   // Pressing a loose tile of a complete hand makes it the winning tile.
   const winningTileTargets = arrangedRows.flatMap(({ hand }, line) => {
     if (!hand) return [];
@@ -264,6 +288,7 @@ export function HomePage() {
     });
     return [
       ...hand.loose.map((kind, glyph) => target(kind, glyph, false)),
+      ...meldTargets(hand.loose.length, hand.melds, line),
       target(hand.winningTile, -1, true),
     ];
   });
@@ -281,8 +306,12 @@ export function HomePage() {
   const handleMove = (group: number, from: number, to: number) => {
     if (isHand) {
       setSelection(null);
+      const isMeld = group < 0;
+      const move = isMeld ? moveMeld : moveLooseTile;
+      const line = isMeld ? ~group : group;
       setTileOrder(
-        moveLooseTile(input, scoreSettings, autoSort, group, from, to)
+        move(input, scoreSettings, autoSort, line, from, to),
+        isMeld
       );
     } else {
       applyKeyboardEdit(moveTile(input, from, to));

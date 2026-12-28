@@ -7,6 +7,7 @@
     "placeCaret": "Cursor naast {{tile}} zetten",
     "dragTiles": "Sleep stenen om ze te verplaatsen",
     "moveTile": "Steen {{index}}, verplaats met de pijltoetsen links en rechts",
+    "moveMeld": "Open set {{index}}, verplaats met de pijltoetsen links en rechts",
     "mahjongPreview": "Mahjong-stenen voorbeeld",
     "monochromeFont": "Zwart-wit stenen",
     "colorfulFont": "Gekleurde stenen",

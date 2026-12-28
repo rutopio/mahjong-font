@@ -7,6 +7,7 @@
     "placeCaret": "将光标移到 {{tile}} 旁",
     "dragTiles": "拖动牌可以换位置",
     "moveTile": "第 {{index}} 张牌，可用左右方向键移动",
+    "moveMeld": "第 {{index}} 组副露，可用左右方向键移动",
     "mahjongPreview": "麻雀牌预览",
     "monochromeFont": "黑白麻雀牌",
     "colorfulFont": "彩色麻雀牌",

@@ -348,7 +348,7 @@ export function arrangeHand(
   hand: Hand,
   winningTile: TileKind,
   sorted = true
-): { text: string; loose: TileKind[] } {
+): { text: string; loose: TileKind[]; melds: string[] } {
   const winner = hand.concealed.lastIndexOf(winningTile);
   const loose = hand.concealed
     .map((kind, index) => ({ kind, index }))
@@ -359,7 +359,11 @@ export function arrangeHand(
     ...hand.written.melds,
     ...(winner < 0 ? [] : [hand.written.concealed[winner]]),
   ].join(" ");
-  return { text, loose: loose.map(({ kind }) => kind) };
+  return {
+    text,
+    loose: loose.map(({ kind }) => kind),
+    melds: hand.written.melds,
+  };
 }
 
 /** The rows that can be scored, or the whole text when it is one hand. */

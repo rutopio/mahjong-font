@@ -16,7 +16,7 @@ import {
   renderTilesSvgContent,
   type TilesContent,
 } from "@/lib/render-tile-svg";
-import { moveTile, placeTiles } from "@/lib/tile-rows";
+import { moveItem, moveRun, moveTile, placeTiles } from "@/lib/tile-rows";
 import { loadTilesData, readTilesData } from "@/lib/tiles-data";
 import { cn } from "@/lib/utils";
 
@@ -25,6 +25,8 @@ export interface TileTarget {
   line: number;
   /** Negative counts from the end of the line. */
   glyph: number;
+  /** How many glyphs from there belong to it, one if left out. */
+  span?: number;
   label: string;
   pressed?: boolean;
   /** Which half was pressed; the keyboard counts as after. */
@@ -52,6 +54,19 @@ function distanceTo(box: GlyphBox, x: number, y: number) {
     Math.max(box.x - x, 0, x - box.x - box.width),
     Math.max(box.y - y, 0, y - box.y - box.height)
   );
+}
+
+/** One box around all of them. */
+function joinBoxes(boxes: GlyphBox[]): GlyphBox | undefined {
+  if (boxes.length < 2) return boxes[0];
+  const x = Math.min(...boxes.map((box) => box.x));
+  const y = Math.min(...boxes.map((box) => box.y));
+  return {
+    x,
+    y,
+    width: Math.max(...boxes.map((box) => box.x + box.width)) - x,
+    height: Math.max(...boxes.map((box) => box.y + box.height)) - y,
+  };
 }
 
 interface TileSvgProps {
@@ -94,10 +109,11 @@ function TileSvgContent({
   const pressRef = useRef<{ x: number; y: number } | null>(null);
   const wasDraggedRef = useRef(false);
   const [dragging, setDragging] = useState<Drag | null>(null);
-  /** A dropped tile on its way from the pointer to its new place. */
+  /** Dropped tiles on their way from the pointer to their new place. */
   const [landing, setLanding] = useState<
     | (Omit<Drag, "over" | "target"> & {
-        tile: number;
+        first: number;
+        count: number;
       })
     | null
   >(null);
@@ -124,26 +140,59 @@ function TileSvgContent({
   const drag = dragging?.text === text ? dragging : null;
   const settling = landing?.text === text ? landing : null;
   const places = drag || settling ? placeTiles(text) : [];
-  const boxOf = (target: TileTarget) =>
-    content?.boxes[target.line]?.at(target.glyph);
+  const boxOf = ({ line, glyph, span = 1 }: TileTarget) => {
+    const boxes = content?.boxes[line];
+    const box = boxes?.at(glyph);
+    return span > 1 ? joinBoxes(boxes?.slice(glyph, glyph + span) ?? []) : box;
+  };
   /** Counted among all tiles of the picture. */
   const tileOf = (target: TileTarget) =>
     placeTiles(text).findIndex(
       ({ line, glyph }) => line === target.line && glyph === target.glyph
     );
 
+  /** The text and the order of its tiles after `target` goes to `over`. */
+  const movedTo = (target: TileTarget, over: TileTarget) => {
+    const tiles = placeTiles(text).map((_, index) => index);
+    const from = tileOf(target);
+    const to = tileOf(over);
+    if (from === to) return { text, order: tiles };
+    if (!(target.span && target.order && over.order)) {
+      return {
+        text: moveTile(text, from, to).value,
+        order: moveItem(tiles, from, to),
+      };
+    }
+    const runs = (targets ?? [])
+      .filter(({ order }) => order?.group === target.order?.group)
+      .map((other) => ({ first: tileOf(other), count: other.span ?? 1 }));
+    const [first, last] = [runs[0], runs.at(-1)];
+    const start = first?.first ?? 0;
+    const end = last ? last.first + last.count : 0;
+    const { place } = target.order;
+    return {
+      text: moveRun(text, runs, place, over.order.place),
+      // Between the runs are gaps only.
+      order: [
+        ...tiles.slice(0, start),
+        ...moveItem(runs, place, over.order.place).flatMap((run) =>
+          tiles.slice(run.first, run.first + run.count)
+        ),
+        ...tiles.slice(end),
+      ],
+    };
+  };
+
   /** How far each tile, by its line and glyph, is from its place in the text. */
   const shifts = new Map<string, { x: number; y: number }>();
   let slot: { x: number; y: number } | undefined;
-  let landingTile = -1;
+  let landingFirst = -1;
   if (drag && content) {
     const from = tileOf(drag.target);
-    const to = tileOf(drag.over);
-    const order = places.map((_, index) => index);
-    order.splice(to, 0, ...order.splice(from, 1));
-    const next = from === to ? text : moveTile(text, from, to).value;
+    const { text: next, order } = movedTo(drag.target, drag.over);
+    const count = drag.target.span ?? 1;
     const moved =
-      from === to
+      next === text
         ? content
         : buildTilesContent({ text: next, theme, tileColor, data });
     const nextPlaces = placeTiles(next);
@@ -154,20 +203,22 @@ function TileSvgContent({
       const b = place && moved?.boxes[place.line]?.[place.glyph];
       if (!(a && b)) return;
       const shift = { x: b.x - a.x, y: b.y - a.y };
+      const isLifted = tile >= from && tile < from + count;
       if (tile === from) slot = shift;
       shifts.set(
         `${old.line}:${old.glyph}`,
-        tile === from ? { x: drag.x, y: drag.y } : shift
+        isLifted ? { x: drag.x, y: drag.y } : shift
       );
     });
-    landingTile = to;
+    landingFirst = order.indexOf(from);
   }
-  const lifted = drag ? places[tileOf(drag.target)] : undefined;
-  const landed = settling ? places[settling.tile] : undefined;
-
-  const moving = lifted ?? landed;
+  const movingFirst = drag ? tileOf(drag.target) : (settling?.first ?? 0);
+  const movingCount = drag ? (drag.target.span ?? 1) : (settling?.count ?? 0);
+  const moving = places.slice(movingFirst, movingFirst + movingCount);
   const isMoving = (place: { line: number; glyph: number }) =>
-    place.line === moving?.line && place.glyph === moving.glyph;
+    moving.some(
+      ({ line, glyph }) => line === place.line && glyph === place.glyph
+    );
 
   const startDrag = (event: PointerEvent<SVGRectElement>) => {
     wasDraggedRef.current = false;
@@ -216,11 +267,10 @@ function TileSvgContent({
     if (!(drag && slot && isDropped)) return;
     const { target, over } = drag;
     if (!(target.order && over.order)) return;
-    const from = tileOf(target);
     setLanding({
-      text:
-        from === landingTile ? text : moveTile(text, from, landingTile).value,
-      tile: landingTile,
+      text: movedTo(target, over).text,
+      first: landingFirst,
+      count: target.span ?? 1,
       x: drag.x - slot.x,
       y: drag.y - slot.y,
     });
@@ -260,10 +310,8 @@ function TileSvgContent({
               // The one that moves goes over the others.
               .sort((a, b) => Number(isMoving(a)) - Number(isMoving(b)))
               .map(({ x, y, paths, line, glyph }) => {
-                const isLifted =
-                  lifted?.line === line && lifted.glyph === glyph;
-                const isLanding =
-                  landed?.line === line && landed.glyph === glyph;
+                const isLifted = Boolean(drag) && isMoving({ line, glyph });
+                const isLanding = !drag && isMoving({ line, glyph });
                 const shift = shifts.get(`${line}:${glyph}`);
                 const box = content.boxes[line]?.[glyph];
                 return (
@@ -305,72 +353,89 @@ function TileSvgContent({
             />
           )}
           {targets?.map((target) => {
-            const { line, glyph, label, pressed, order, onPress } = target;
+            const { line, glyph, span, label, pressed, order, onPress } =
+              target;
             const isMovable = order && onMove;
-            const box = content.boxes[line]?.at(glyph);
+            const box = boxOf(target);
             return (
               box && (
-                // biome-ignore lint/a11y/useSemanticElements: HTML buttons cannot be placed in an SVG
-                <rect
+                <g
                   key={
                     order ? `${order.group}/${order.place}` : `${line}:${glyph}`
                   }
-                  data-place={order && `${order.group}/${order.place}`}
-                  {...box}
-                  rx={60}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={label}
-                  aria-pressed={pressed}
-                  aria-keyshortcuts={
-                    isMovable ? "ArrowLeft ArrowRight" : undefined
-                  }
-                  className={cn(
-                    "focus-visible:stroke-ring cursor-pointer fill-transparent stroke-transparent [stroke-width:40] transition-[fill] outline-none",
-                    !drag && "hover:fill-foreground/10",
-                    isMovable && !onPress && "cursor-grab",
-                    drag && "cursor-grabbing"
-                  )}
-                  onPointerDown={isMovable && startDrag}
-                  onPointerMove={
-                    isMovable && ((event) => continueDrag(event, target))
-                  }
-                  onPointerUp={() => endDrag(true)}
-                  onPointerCancel={() => endDrag(false)}
-                  onClick={(event) => {
-                    // A drag ends with a click too.
-                    if (!onPress || wasDraggedRef.current) return;
-                    const { left, width } =
-                      event.currentTarget.getBoundingClientRect();
-                    onPress(
-                      event.clientX < left + width / 2 ? "before" : "after"
-                    );
-                  }}
-                  onKeyDown={(event) => {
-                    if (event.key === "Escape" && drag) {
-                      event.preventDefault();
-                      endDrag(false);
-                      return;
+                >
+                  {/* biome-ignore lint/a11y/useSemanticElements: HTML buttons cannot be placed in an SVG */}
+                  <rect
+                    data-place={order && `${order.group}/${order.place}`}
+                    {...box}
+                    rx={60}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={label}
+                    aria-pressed={pressed}
+                    aria-keyshortcuts={
+                      isMovable ? "ArrowLeft ArrowRight" : undefined
                     }
-                    const step =
-                      { ArrowLeft: -1, ArrowRight: 1 }[event.key] ?? 0;
-                    if (step && isMovable && !drag) {
-                      event.preventDefault();
-                      const next = svgRef.current?.querySelector<SVGElement>(
-                        `[data-place="${order.group}/${order.place + step}"]`
+                    className={cn(
+                      "focus-visible:stroke-ring peer cursor-pointer fill-transparent stroke-transparent [stroke-width:40] transition-[fill] outline-none",
+                      !drag && !span && "hover:fill-foreground/10",
+                      isMovable && !onPress && "cursor-grab",
+                      drag && "cursor-grabbing"
+                    )}
+                    onPointerDown={isMovable && startDrag}
+                    onPointerMove={
+                      isMovable && ((event) => continueDrag(event, target))
+                    }
+                    onPointerUp={() => endDrag(true)}
+                    onPointerCancel={() => endDrag(false)}
+                    onClick={(event) => {
+                      // A drag ends with a click too.
+                      if (!onPress || wasDraggedRef.current) return;
+                      const { left, width } =
+                        event.currentTarget.getBoundingClientRect();
+                      onPress(
+                        event.clientX < left + width / 2 ? "before" : "after"
                       );
-                      if (!next) return;
-                      onMove(order.group, order.place, order.place + step);
-                      // The tile will be drawn there.
-                      next.focus();
-                      return;
-                    }
-                    if (event.key !== "Enter" && event.key !== " ") return;
-                    if (!onPress) return;
-                    event.preventDefault();
-                    onPress("after");
-                  }}
-                />
+                    }}
+                    onKeyDown={(event) => {
+                      if (event.key === "Escape" && drag) {
+                        event.preventDefault();
+                        endDrag(false);
+                        return;
+                      }
+                      const step =
+                        { ArrowLeft: -1, ArrowRight: 1 }[event.key] ?? 0;
+                      if (step && isMovable && !drag) {
+                        event.preventDefault();
+                        const next = svgRef.current?.querySelector<SVGElement>(
+                          `[data-place="${order.group}/${order.place + step}"]`
+                        );
+                        if (!next) return;
+                        onMove(order.group, order.place, order.place + step);
+                        // The tile will be drawn there.
+                        next.focus();
+                        return;
+                      }
+                      if (event.key !== "Enter" && event.key !== " ") return;
+                      if (!onPress) return;
+                      event.preventDefault();
+                      onPress("after");
+                    }}
+                  />
+                  {/* Only the tiles: one that lies on its side leaves a corner free. */}
+                  {span &&
+                    !drag &&
+                    content.boxes[line]
+                      ?.slice(glyph, glyph + span)
+                      .map((tile) => (
+                        <rect
+                          key={tile.x}
+                          {...tile}
+                          rx={60}
+                          className="peer-hover:fill-foreground/10 pointer-events-none fill-transparent transition-[fill]"
+                        />
+                      ))}
+                </g>
               )
             );
           })}
