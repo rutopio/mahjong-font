@@ -167,7 +167,7 @@ Static files served from `public/` for crawlers and agents:
 
 ## Download fonts
 
-See [Releases](https://github.com/rutopio/mahjong-font/releases).
+See the [font page](https://mahjong.chingru.com/en/font) or [Releases](https://github.com/rutopio/mahjong-font/releases).
 
 Suits can be grouped: `123m` draws the same tiles as `1m2m3m`. The tiles are
 required ligatures (`rlig`), so they stay tiles with letter spacing or with

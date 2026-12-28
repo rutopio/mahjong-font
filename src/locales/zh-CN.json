@@ -8,7 +8,6 @@
     "dragTiles": "拖动牌可以换位置",
     "moveTile": "第 {{index}} 张牌，可用左右方向键移动",
     "mahjongPreview": "麻雀牌预览",
-    "downloadFont": "下载字体",
     "monochromeFont": "黑白麻雀牌",
     "colorfulFont": "彩色麻雀牌",
     "colorfulDotsFont": "彩色麻雀牌（赤五带点）",
@@ -63,6 +62,7 @@
     "imageCopyFailed": "无法复制图片",
     "navHome": "制作",
     "navImageApi": "Image API",
+    "navFont": "字体",
     "navMudazumo": "小泉传说",
     "navAbout": "关于",
     "navMenu": "导航菜单",
@@ -83,10 +83,8 @@
     "apiPrefix": "如果要在网页中嵌入牌图，可以使用",
     "apiLink": "Image API",
     "apiSuffix": "。",
+    "fontLink": "下载字体与配色说明",
     "sourceHeading": "源代码",
-    "downloadsHeading": "下载",
-    "fontColorsHeading": "字体配色",
-    "fontColors": "彩色字体内置 11 种牌色。在 CSS 中把 base-palette 设为下方的编号即可切换（默认为 0）。其他软件可能只会显示默认的颜色。",
     "licenseHeading": "许可证",
     "fontLicense": "字体：SIL Open Font License 1.1",
     "codeLicense": "代码：MIT License"
@@ -363,6 +361,21 @@
       "ura_dora": "裏宝牌",
       "kita": "拔北"
     }
+  },
+  "font": {
+    "title": "字体",
+    "actionsLabel": "字体页面操作",
+    "intro": "三款 OpenType 字体，输入牌谱文字就会变成麻将牌。可以安装到电脑使用，也可以嵌入网页。",
+    "useHeading": "安装与使用",
+    "use": "安装 .otf 后，在支持 OpenType 连字的软件中选用这款字体，直接输入牌谱即可。同花色可以合并书写，例如 123m 等于 1m2m3m。",
+    "webHeading": "在网页使用",
+    "web": "下载 .woff2，和网页放在同一个网站，再用 CSS 加载。黑白字体的颜色会跟随文字颜色（color）。",
+    "colorsHeading": "内置配色",
+    "colors": "两款彩色字体内置 11 种牌色。选一个颜色，下方的 CSS 会随之更新。其他软件可能只会显示默认的 0 号。",
+    "customHeading": "自定义颜色",
+    "custom": "想用内置以外的颜色时，用 override-colors 替换第 3 号色，也就是牌的主色。",
+    "downloadsNote": "安装用 .otf，网页用 .woff2。",
+    "downloadsHeading": "下载"
   },
   "mudazumo": {
     "title": "小泉麻将传说的奇葩牌谱",

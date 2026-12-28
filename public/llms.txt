@@ -111,5 +111,6 @@ https://mahjong.chingru.com/img/123m456p_5z?theme=color&color=AA7942&size=defaul
 
 - [Playground](https://mahjong.chingru.com/): Interactive tile editor.
 - [Mudazumo hands](https://mahjong.chingru.com/mudazumo): The outlandish named hands of the manga Mudazumo Naki Kaikaku, with yaku and points.
+- [Font](https://mahjong.chingru.com/font): Downloads, installation, web embedding and the CSS color palettes of the fonts.
 - [Image API docs](https://mahjong.chingru.com/api): Live examples and the parameter reference.
 - [Font releases](https://github.com/rutopio/mahjong-font/releases): Download the OpenType/woff2 fonts.

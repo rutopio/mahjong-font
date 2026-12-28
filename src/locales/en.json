@@ -8,7 +8,6 @@
     "dragTiles": "Drag tiles to rearrange them",
     "moveTile": "Tile {{index}}, move with the left and right arrow keys",
     "mahjongPreview": "Mahjong tile preview",
-    "downloadFont": "Download Font",
     "monochromeFont": "Monochrome Version",
     "colorfulFont": "Colorful Version",
     "colorfulDotsFont": "Colorful (Red Five Dots)",
@@ -63,6 +62,7 @@
     "imageCopyFailed": "Could not copy image",
     "navHome": "Generator",
     "navImageApi": "Image API",
+    "navFont": "Font",
     "navMudazumo": "Mudazumo",
     "navAbout": "About",
     "navMenu": "Navigation menu",
@@ -83,10 +83,8 @@
     "apiPrefix": "To embed a tile diagram on a web page, use the ",
     "apiLink": "Image API",
     "apiSuffix": ".",
+    "fontLink": "Download the fonts and see their colors",
     "sourceHeading": "Source Code",
-    "downloadsHeading": "Downloads",
-    "fontColorsHeading": "Font colors",
-    "fontColors": "The color fonts hold 11 tile colors. In CSS, set base-palette to one of these numbers to switch (0 is the default). Other apps may only show the default color.",
     "licenseHeading": "License",
     "fontLicense": "Font: SIL Open Font License 1.1",
     "codeLicense": "Code: MIT License"
@@ -363,6 +361,21 @@
       "ura_dora": "Ura-dora",
       "kita": "North dora"
     }
+  },
+  "font": {
+    "title": "Font",
+    "actionsLabel": "Font page actions",
+    "intro": "Three OpenType fonts that turn notation into mahjong tiles as you type. Install them on your computer or embed them in a web page.",
+    "useHeading": "Install and use",
+    "use": "Install the .otf file, choose the font in an app that supports OpenType ligatures, and type the notation. Tiles of one suit can share a letter: 123m is the same as 1m2m3m.",
+    "webHeading": "Use on a web page",
+    "web": "Download the .woff2 file, host it on your own site and load it with CSS. The monochrome font follows the text color.",
+    "colorsHeading": "Built-in colors",
+    "colors": "The two color fonts hold 11 tile colors. Pick one and the CSS below follows. Other apps may only show the default, number 0.",
+    "customHeading": "Your own color",
+    "custom": "For any other color, replace color number 3, the main color of the tiles, with override-colors.",
+    "downloadsNote": "Use .otf to install and .woff2 for the web.",
+    "downloadsHeading": "Downloads"
   },
   "mudazumo": {
     "title": "The outlandish hands of Mudazumo Naki Kaikaku",

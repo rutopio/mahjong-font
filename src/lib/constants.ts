@@ -31,21 +31,27 @@ export const languages: LanguageOption[] = [
 interface FontDownload {
   /** i18n key for the font label. */
   labelKey: string;
+  /** The generator theme that draws the same tiles. */
+  theme: string;
+  /** Without the extension: there is an .otf and a .woff2 of each. */
   url: string;
 }
 
 export const fontDownloads: FontDownload[] = [
   {
     labelKey: "ui.monochromeFont",
-    url: `${FONT_DOWNLOAD_BASE_URL}/Riichi-Mahjong-Monochrome.otf`,
+    theme: "monochrome",
+    url: `${FONT_DOWNLOAD_BASE_URL}/Riichi-Mahjong-Monochrome`,
   },
   {
     labelKey: "ui.colorfulFont",
-    url: `${FONT_DOWNLOAD_BASE_URL}/Riichi-Mahjong-Colorful.otf`,
+    theme: "colorful",
+    url: `${FONT_DOWNLOAD_BASE_URL}/Riichi-Mahjong-Colorful`,
   },
   {
     labelKey: "ui.colorfulDotsFont",
-    url: `${FONT_DOWNLOAD_BASE_URL}/Riichi-Mahjong-Colorful-Dots.otf`,
+    theme: "colorful-dots",
+    url: `${FONT_DOWNLOAD_BASE_URL}/Riichi-Mahjong-Colorful-Dots`,
   },
 ];
 

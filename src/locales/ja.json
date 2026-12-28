@@ -8,7 +8,6 @@
     "dragTiles": "牌をドラッグして並べ替えられます",
     "moveTile": "{{index}} 枚目の牌、左右の矢印キーで移動",
     "mahjongPreview": "麻雀牌の表示",
-    "downloadFont": "フォントをダウンロード",
     "monochromeFont": "白黒フォント",
     "colorfulFont": "彩色フォント",
     "colorfulDotsFont": "彩色フォント（赤五に点付き）",
@@ -63,6 +62,7 @@
     "imageCopyFailed": "画像をコピーできませんでした",
     "navHome": "作成",
     "navImageApi": "Image API",
+    "navFont": "フォント",
     "navMudazumo": "ムダヅモ",
     "navAbout": "概要",
     "navMenu": "ナビゲーションメニュー",
@@ -83,10 +83,8 @@
     "apiPrefix": "ウェブページに牌図を埋め込むには、",
     "apiLink": "Image API",
     "apiSuffix": " を利用できます。",
+    "fontLink": "フォントのダウンロードと配色",
     "sourceHeading": "ソースコード",
-    "downloadsHeading": "ダウンロード",
-    "fontColorsHeading": "フォントの配色",
-    "fontColors": "カラーフォントには 11 色の牌の配色が入っています。CSS の base-palette に下の番号を指定すると切り替わります（既定は 0）。CSS 以外では、既定の色だけで表示されるアプリもあります。",
     "licenseHeading": "ライセンス",
     "fontLicense": "フォント：SIL Open Font License 1.1",
     "codeLicense": "コード：MIT License"
@@ -363,6 +361,21 @@
       "ura_dora": "裏ドラ",
       "kita": "抜きドラ"
     }
+  },
+  "font": {
+    "title": "フォント",
+    "actionsLabel": "フォントページの操作",
+    "intro": "牌譜の文字を入力すると麻雀牌になる OpenType フォントです。3 種類あり、パソコンにインストールしても、ウェブページに埋め込んでも使えます。",
+    "useHeading": "インストールと使い方",
+    "use": ".otf をインストールし、OpenType の合字に対応したアプリでこのフォントを選んで牌譜を入力します。同じ種類の牌はまとめて書けます。例：123m は 1m2m3m と同じです。",
+    "webHeading": "ウェブページで使う",
+    "web": ".woff2 をダウンロードして自分のサイトに置き、CSS で読み込みます。白黒フォントの色は文字色（color）に従います。",
+    "colorsHeading": "内蔵の配色",
+    "colors": "カラーフォント 2 種類には 11 色の配色が入っています。色を選ぶと、下の CSS も切り替わります。CSS 以外では、既定の 0 番だけで表示されるアプリもあります。",
+    "customHeading": "好きな色を使う",
+    "custom": "内蔵の配色にない色は、override-colors で 3 番の色（牌の基本色）を置き換えて指定します。",
+    "downloadsNote": "インストールには .otf、ウェブには .woff2 を使います。",
+    "downloadsHeading": "ダウンロード"
   },
   "mudazumo": {
     "title": "ムダヅモ無き改革の珍牌譜",

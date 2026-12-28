@@ -650,6 +650,222 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mahjong.chingru.com/font</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/font"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/font"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/font"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/font"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/font"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahjong.chingru.com/fr/font"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahjong.chingru.com/de/font"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahjong.chingru.com/es/font"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mahjong.chingru.com/pt/font"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mahjong.chingru.com/nl/font"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mahjong.chingru.com/id/font"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mahjong.chingru.com/vi/font"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/font"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mahjong.chingru.com/en/font</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/font"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/font"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/font"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/font"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/font"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahjong.chingru.com/fr/font"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahjong.chingru.com/de/font"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahjong.chingru.com/es/font"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mahjong.chingru.com/pt/font"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mahjong.chingru.com/nl/font"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mahjong.chingru.com/id/font"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mahjong.chingru.com/vi/font"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/font"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mahjong.chingru.com/zh_tw/font</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/font"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/font"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/font"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/font"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/font"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahjong.chingru.com/fr/font"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahjong.chingru.com/de/font"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahjong.chingru.com/es/font"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mahjong.chingru.com/pt/font"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mahjong.chingru.com/nl/font"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mahjong.chingru.com/id/font"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mahjong.chingru.com/vi/font"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/font"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mahjong.chingru.com/zh_cn/font</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/font"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/font"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/font"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/font"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/font"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahjong.chingru.com/fr/font"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahjong.chingru.com/de/font"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahjong.chingru.com/es/font"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mahjong.chingru.com/pt/font"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mahjong.chingru.com/nl/font"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mahjong.chingru.com/id/font"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mahjong.chingru.com/vi/font"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/font"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mahjong.chingru.com/ko/font</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/font"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/font"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/font"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/font"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/font"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahjong.chingru.com/fr/font"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahjong.chingru.com/de/font"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahjong.chingru.com/es/font"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mahjong.chingru.com/pt/font"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mahjong.chingru.com/nl/font"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mahjong.chingru.com/id/font"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mahjong.chingru.com/vi/font"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/font"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mahjong.chingru.com/fr/font</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/font"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/font"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/font"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/font"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/font"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahjong.chingru.com/fr/font"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahjong.chingru.com/de/font"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahjong.chingru.com/es/font"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mahjong.chingru.com/pt/font"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mahjong.chingru.com/nl/font"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mahjong.chingru.com/id/font"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mahjong.chingru.com/vi/font"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/font"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mahjong.chingru.com/de/font</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/font"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/font"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/font"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/font"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/font"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahjong.chingru.com/fr/font"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahjong.chingru.com/de/font"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahjong.chingru.com/es/font"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mahjong.chingru.com/pt/font"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mahjong.chingru.com/nl/font"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mahjong.chingru.com/id/font"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mahjong.chingru.com/vi/font"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/font"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mahjong.chingru.com/es/font</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/font"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/font"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/font"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/font"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/font"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahjong.chingru.com/fr/font"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahjong.chingru.com/de/font"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahjong.chingru.com/es/font"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mahjong.chingru.com/pt/font"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mahjong.chingru.com/nl/font"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mahjong.chingru.com/id/font"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mahjong.chingru.com/vi/font"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/font"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mahjong.chingru.com/pt/font</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/font"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/font"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/font"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/font"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/font"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahjong.chingru.com/fr/font"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahjong.chingru.com/de/font"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahjong.chingru.com/es/font"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mahjong.chingru.com/pt/font"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mahjong.chingru.com/nl/font"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mahjong.chingru.com/id/font"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mahjong.chingru.com/vi/font"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/font"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mahjong.chingru.com/nl/font</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/font"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/font"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/font"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/font"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/font"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahjong.chingru.com/fr/font"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahjong.chingru.com/de/font"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahjong.chingru.com/es/font"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mahjong.chingru.com/pt/font"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mahjong.chingru.com/nl/font"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mahjong.chingru.com/id/font"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mahjong.chingru.com/vi/font"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/font"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mahjong.chingru.com/id/font</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/font"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/font"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/font"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/font"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/font"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahjong.chingru.com/fr/font"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahjong.chingru.com/de/font"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahjong.chingru.com/es/font"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mahjong.chingru.com/pt/font"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mahjong.chingru.com/nl/font"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mahjong.chingru.com/id/font"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mahjong.chingru.com/vi/font"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/font"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mahjong.chingru.com/vi/font</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/font"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/font"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mahjong.chingru.com/zh_tw/font"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mahjong.chingru.com/zh_cn/font"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://mahjong.chingru.com/ko/font"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahjong.chingru.com/fr/font"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahjong.chingru.com/de/font"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahjong.chingru.com/es/font"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mahjong.chingru.com/pt/font"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mahjong.chingru.com/nl/font"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mahjong.chingru.com/id/font"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://mahjong.chingru.com/vi/font"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahjong.chingru.com/font"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mahjong.chingru.com/mudazumo</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://mahjong.chingru.com/mudazumo"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mahjong.chingru.com/en/mudazumo"/>

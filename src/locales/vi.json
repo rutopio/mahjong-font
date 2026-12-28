@@ -8,7 +8,6 @@
     "dragTiles": "Kéo quân để đổi vị trí",
     "moveTile": "Quân {{index}}, di chuyển bằng phím mũi tên trái và phải",
     "mahjongPreview": "Xem trước quân mạt chược",
-    "downloadFont": "Tải phông chữ",
     "monochromeFont": "Quân đen trắng",
     "colorfulFont": "Quân màu",
     "colorfulDotsFont": "Quân màu (năm đỏ có chấm)",
@@ -63,6 +62,7 @@
     "imageCopyFailed": "Không thể sao chép hình ảnh",
     "navHome": "Tạo bài",
     "navImageApi": "Image API",
+    "navFont": "Phông chữ",
     "navMudazumo": "Mudazumo",
     "navAbout": "Giới thiệu",
     "navMenu": "Menu điều hướng",
@@ -83,10 +83,8 @@
     "apiPrefix": "Để nhúng sơ đồ quân bài vào trang web, hãy sử dụng ",
     "apiLink": "Image API",
     "apiSuffix": ".",
+    "fontLink": "Tải phông chữ và xem màu sắc",
     "sourceHeading": "Mã nguồn",
-    "downloadsHeading": "Tải về",
-    "fontColorsHeading": "Màu phông chữ",
-    "fontColors": "Phông chữ màu có sẵn 11 màu quân bài. Trong CSS, đặt base-palette thành một trong các số dưới đây để đổi màu (mặc định là 0). Ứng dụng khác có thể chỉ hiển thị màu mặc định.",
     "licenseHeading": "Giấy phép",
     "fontLicense": "Phông chữ: SIL Open Font License 1.1",
     "codeLicense": "Mã nguồn: MIT License"
@@ -363,6 +361,21 @@
       "ura_dora": "Ura-dora",
       "kita": "Dora Bắc"
     }
+  },
+  "font": {
+    "title": "Phông chữ",
+    "actionsLabel": "Thao tác trang phông chữ",
+    "intro": "Ba phông chữ OpenType biến ký hiệu thành quân mạt chược ngay khi gõ. Bạn có thể cài trên máy tính hoặc nhúng vào trang web.",
+    "useHeading": "Cài đặt và sử dụng",
+    "use": "Cài tệp .otf, chọn phông chữ này trong ứng dụng hỗ trợ chữ ghép OpenType rồi gõ ký hiệu. Các quân cùng chất có thể viết gộp: 123m giống như 1m2m3m.",
+    "webHeading": "Dùng trên trang web",
+    "web": "Tải tệp .woff2, đặt trên trang web của bạn rồi nạp bằng CSS. Phông chữ đen trắng theo màu của văn bản (color).",
+    "colorsHeading": "Màu có sẵn",
+    "colors": "Hai phông chữ màu có sẵn 11 màu quân bài. Chọn một màu, đoạn CSS bên dưới sẽ đổi theo. Ứng dụng khác có thể chỉ hiển thị màu mặc định, số 0.",
+    "customHeading": "Màu của riêng bạn",
+    "custom": "Với màu khác, hãy dùng override-colors để thay màu số 3, tức màu chính của quân bài.",
+    "downloadsNote": "Dùng .otf để cài đặt và .woff2 cho web.",
+    "downloadsHeading": "Tải về"
   },
   "mudazumo": {
     "title": "Những tay bài kỳ quặc trong Mudazumo Naki Kaikaku",

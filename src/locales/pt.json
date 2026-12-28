@@ -8,7 +8,6 @@
     "dragTiles": "Arraste as peças para as reordenar",
     "moveTile": "Peça {{index}}, mova com as setas esquerda e direita",
     "mahjongPreview": "Pré-visualização de peças de mahjong",
-    "downloadFont": "Descarregar fonte",
     "monochromeFont": "Peças a preto e branco",
     "colorfulFont": "Peças coloridas",
     "colorfulDotsFont": "Peças coloridas (cincos vermelhos com ponto)",
@@ -63,6 +62,7 @@
     "imageCopyFailed": "Não foi possível copiar a imagem",
     "navHome": "Editor",
     "navImageApi": "Image API",
+    "navFont": "Fonte",
     "navMudazumo": "Mudazumo",
     "navAbout": "Sobre",
     "navMenu": "Menu de navegação",
@@ -83,10 +83,8 @@
     "apiPrefix": "Para incorporar diagramas de peças numa página web, utilize a ",
     "apiLink": "Image API",
     "apiSuffix": ".",
+    "fontLink": "Descarregar as fontes e ver as cores",
     "sourceHeading": "Código-fonte",
-    "downloadsHeading": "Transferências",
-    "fontColorsHeading": "Cores da fonte",
-    "fontColors": "As fontes coloridas incluem 11 cores de peça. Em CSS, defina base-palette com um destes números para trocar (0 é o padrão). Outros programas podem mostrar apenas a cor padrão.",
     "licenseHeading": "Licença",
     "fontLicense": "Fonte: SIL Open Font License 1.1",
     "codeLicense": "Código: MIT License"
@@ -363,6 +361,21 @@
       "ura_dora": "Ura-dora",
       "kita": "Dora do norte"
     }
+  },
+  "font": {
+    "title": "Fonte",
+    "actionsLabel": "Ações da página da fonte",
+    "intro": "Três fontes OpenType que transformam a notação em peças de mahjong enquanto escreve. Pode instalá-las no computador ou incorporá-las numa página web.",
+    "useHeading": "Instalar e usar",
+    "use": "Instale o ficheiro .otf, escolha a fonte numa aplicação compatível com ligaduras OpenType e escreva a notação. As peças do mesmo naipe podem ser agrupadas: 123m equivale a 1m2m3m.",
+    "webHeading": "Usar numa página web",
+    "web": "Descarregue o ficheiro .woff2, aloje-o no seu próprio site e carregue-o com CSS. A fonte a preto e branco segue a cor do texto (color).",
+    "colorsHeading": "Cores incluídas",
+    "colors": "As duas fontes coloridas incluem 11 cores de peça. Escolha uma e o CSS abaixo muda também. Outros programas podem mostrar apenas a predefinida, o número 0.",
+    "customHeading": "A sua própria cor",
+    "custom": "Para qualquer outra cor, substitua com override-colors a cor número 3, a cor principal das peças.",
+    "downloadsNote": "Use .otf para instalar e .woff2 para a web.",
+    "downloadsHeading": "Transferências"
   },
   "mudazumo": {
     "title": "As mãos mais absurdas de Mudazumo Naki Kaikaku",

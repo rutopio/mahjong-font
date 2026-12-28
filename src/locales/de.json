@@ -8,7 +8,6 @@
     "dragTiles": "Steine zum Umordnen ziehen",
     "moveTile": "Stein {{index}}, mit den Pfeiltasten links und rechts verschieben",
     "mahjongPreview": "Mahjong-Steine Vorschau",
-    "downloadFont": "Schrift herunterladen",
     "monochromeFont": "Schwarz-Weiß-Steine",
     "colorfulFont": "Farbige Steine",
     "colorfulDotsFont": "Farbige Steine (rote Fünfen markiert)",
@@ -63,6 +62,7 @@
     "imageCopyFailed": "Bild konnte nicht kopiert werden",
     "navHome": "Editor",
     "navImageApi": "Image API",
+    "navFont": "Schrift",
     "navMudazumo": "Mudazumo",
     "navAbout": "Über",
     "navMenu": "Navigationsmenü",
@@ -83,10 +83,8 @@
     "apiPrefix": "Um ein Steindiagramm in eine Webseite einzubetten, verwende die ",
     "apiLink": "Image API",
     "apiSuffix": ".",
+    "fontLink": "Schriften herunterladen und Farben ansehen",
     "sourceHeading": "Quellcode",
-    "downloadsHeading": "Downloads",
-    "fontColorsHeading": "Schriftfarben",
-    "fontColors": "Die farbigen Schriften enthalten 11 Steinfarben. In CSS wechselst du sie, indem du base-palette auf eine dieser Nummern setzt (Standard ist 0). Andere Programme zeigen eventuell nur die Standardfarbe.",
     "licenseHeading": "Lizenz",
     "fontLicense": "Schrift: SIL Open Font License 1.1",
     "codeLicense": "Code: MIT License"
@@ -363,6 +361,21 @@
       "ura_dora": "Ura-Dora",
       "kita": "Nordziegel-Dora"
     }
+  },
+  "font": {
+    "title": "Schrift",
+    "actionsLabel": "Aktionen der Schriftseite",
+    "intro": "Drei OpenType-Schriften, die Notation beim Tippen in Mahjong-Steine verwandeln. Du kannst sie auf dem Computer installieren oder in eine Webseite einbinden.",
+    "useHeading": "Installieren und verwenden",
+    "use": "Installiere die .otf-Datei, wähle die Schrift in einem Programm mit OpenType-Ligaturen und tippe die Notation. Steine einer Farbe lassen sich zusammenfassen: 123m entspricht 1m2m3m.",
+    "webHeading": "Auf einer Webseite verwenden",
+    "web": "Lade die .woff2-Datei herunter, lege sie auf deine eigene Website und binde sie per CSS ein. Die schwarz-weiße Schrift übernimmt die Textfarbe (color).",
+    "colorsHeading": "Eingebaute Farben",
+    "colors": "Die zwei farbigen Schriften enthalten 11 Steinfarben. Wähle eine aus, und das CSS darunter passt sich an. Andere Programme zeigen eventuell nur den Standard, Nummer 0.",
+    "customHeading": "Eigene Farbe",
+    "custom": "Für jede andere Farbe ersetzt du mit override-colors die Farbe Nummer 3, die Hauptfarbe der Steine.",
+    "downloadsNote": ".otf zum Installieren, .woff2 fürs Web.",
+    "downloadsHeading": "Downloads"
   },
   "mudazumo": {
     "title": "Die verrücktesten Hände aus Mudazumo Naki Kaikaku",

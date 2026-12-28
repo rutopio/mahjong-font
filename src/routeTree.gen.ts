@@ -13,6 +13,7 @@ import { Route as Char123LocaleChar125RouteRouteImport } from './routes/{-$local
 import { Route as Char123LocaleChar125IndexRouteImport } from './routes/{-$locale}/index'
 import { Route as Char123LocaleChar125AboutIndexRouteImport } from './routes/{-$locale}/about/index'
 import { Route as Char123LocaleChar125ApiIndexRouteImport } from './routes/{-$locale}/api/index'
+import { Route as Char123LocaleChar125FontIndexRouteImport } from './routes/{-$locale}/font/index'
 import { Route as Char123LocaleChar125MudazumoIndexRouteImport } from './routes/{-$locale}/mudazumo/index'
 
 const Char123LocaleChar125RouteRoute =
@@ -39,6 +40,12 @@ const Char123LocaleChar125ApiIndexRoute =
     path: '/api/',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
+const Char123LocaleChar125FontIndexRoute =
+  Char123LocaleChar125FontIndexRouteImport.update({
+    id: '/font/',
+    path: '/font/',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
 const Char123LocaleChar125MudazumoIndexRoute =
   Char123LocaleChar125MudazumoIndexRouteImport.update({
     id: '/mudazumo/',
@@ -51,12 +58,14 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
   '/{-$locale}/about/': typeof Char123LocaleChar125AboutIndexRoute
   '/{-$locale}/api/': typeof Char123LocaleChar125ApiIndexRoute
+  '/{-$locale}/font/': typeof Char123LocaleChar125FontIndexRoute
   '/{-$locale}/mudazumo/': typeof Char123LocaleChar125MudazumoIndexRoute
 }
 export interface FileRoutesByTo {
   '/{-$locale}': typeof Char123LocaleChar125IndexRoute
   '/{-$locale}/about': typeof Char123LocaleChar125AboutIndexRoute
   '/{-$locale}/api': typeof Char123LocaleChar125ApiIndexRoute
+  '/{-$locale}/font': typeof Char123LocaleChar125FontIndexRoute
   '/{-$locale}/mudazumo': typeof Char123LocaleChar125MudazumoIndexRoute
 }
 export interface FileRoutesById {
@@ -65,6 +74,7 @@ export interface FileRoutesById {
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
   '/{-$locale}/about/': typeof Char123LocaleChar125AboutIndexRoute
   '/{-$locale}/api/': typeof Char123LocaleChar125ApiIndexRoute
+  '/{-$locale}/font/': typeof Char123LocaleChar125FontIndexRoute
   '/{-$locale}/mudazumo/': typeof Char123LocaleChar125MudazumoIndexRoute
 }
 export interface FileRouteTypes {
@@ -74,12 +84,14 @@ export interface FileRouteTypes {
     | '/{-$locale}/'
     | '/{-$locale}/about/'
     | '/{-$locale}/api/'
+    | '/{-$locale}/font/'
     | '/{-$locale}/mudazumo/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/{-$locale}'
     | '/{-$locale}/about'
     | '/{-$locale}/api'
+    | '/{-$locale}/font'
     | '/{-$locale}/mudazumo'
   id:
     | '__root__'
@@ -87,6 +99,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/'
     | '/{-$locale}/about/'
     | '/{-$locale}/api/'
+    | '/{-$locale}/font/'
     | '/{-$locale}/mudazumo/'
   fileRoutesById: FileRoutesById
 }
@@ -124,6 +137,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LocaleChar125ApiIndexRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
+    '/{-$locale}/font/': {
+      id: '/{-$locale}/font/'
+      path: '/font'
+      fullPath: '/{-$locale}/font/'
+      preLoaderRoute: typeof Char123LocaleChar125FontIndexRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
     '/{-$locale}/mudazumo/': {
       id: '/{-$locale}/mudazumo/'
       path: '/mudazumo'
@@ -138,6 +158,7 @@ interface Char123LocaleChar125RouteRouteChildren {
   Char123LocaleChar125IndexRoute: typeof Char123LocaleChar125IndexRoute
   Char123LocaleChar125AboutIndexRoute: typeof Char123LocaleChar125AboutIndexRoute
   Char123LocaleChar125ApiIndexRoute: typeof Char123LocaleChar125ApiIndexRoute
+  Char123LocaleChar125FontIndexRoute: typeof Char123LocaleChar125FontIndexRoute
   Char123LocaleChar125MudazumoIndexRoute: typeof Char123LocaleChar125MudazumoIndexRoute
 }
 
@@ -146,6 +167,7 @@ const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChil
     Char123LocaleChar125IndexRoute: Char123LocaleChar125IndexRoute,
     Char123LocaleChar125AboutIndexRoute: Char123LocaleChar125AboutIndexRoute,
     Char123LocaleChar125ApiIndexRoute: Char123LocaleChar125ApiIndexRoute,
+    Char123LocaleChar125FontIndexRoute: Char123LocaleChar125FontIndexRoute,
     Char123LocaleChar125MudazumoIndexRoute:
       Char123LocaleChar125MudazumoIndexRoute,
   }

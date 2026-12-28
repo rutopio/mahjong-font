@@ -8,7 +8,6 @@
     "dragTiles": "Arrastra las fichas para reordenarlas",
     "moveTile": "Ficha {{index}}, se mueve con las flechas izquierda y derecha",
     "mahjongPreview": "Vista previa de fichas de mahjong",
-    "downloadFont": "Descargar fuente",
     "monochromeFont": "Fichas monocromo",
     "colorfulFont": "Fichas a color",
     "colorfulDotsFont": "Fichas a color (cincos rojos marcados)",
@@ -63,6 +62,7 @@
     "imageCopyFailed": "No se pudo copiar la imagen",
     "navHome": "Editor",
     "navImageApi": "Image API",
+    "navFont": "Fuente",
     "navMudazumo": "Mudazumo",
     "navAbout": "Acerca de",
     "navMenu": "Menú de navegación",
@@ -83,10 +83,8 @@
     "apiPrefix": "Para incrustar un diagrama en una página web, usa la ",
     "apiLink": "Image API",
     "apiSuffix": ".",
+    "fontLink": "Descargar las fuentes y ver sus colores",
     "sourceHeading": "Código fuente",
-    "downloadsHeading": "Descargas",
-    "fontColorsHeading": "Colores de la fuente",
-    "fontColors": "Las fuentes en color incluyen 11 colores de ficha. En CSS, asigna a base-palette uno de estos números para cambiarlo (0 es el predeterminado). Otras aplicaciones pueden mostrar solo el color predeterminado.",
     "licenseHeading": "Licencia",
     "fontLicense": "Fuente: SIL Open Font License 1.1",
     "codeLicense": "Código: MIT License"
@@ -363,6 +361,21 @@
       "ura_dora": "Ura-dora",
       "kita": "Dora de norte"
     }
+  },
+  "font": {
+    "title": "Fuente",
+    "actionsLabel": "Acciones de la página de la fuente",
+    "intro": "Tres fuentes OpenType que convierten la notación en fichas de mahjong al escribir. Puedes instalarlas en el ordenador o insertarlas en una página web.",
+    "useHeading": "Instalar y usar",
+    "use": "Instala el archivo .otf, elige la fuente en una aplicación compatible con ligaduras OpenType y escribe la notación. Las fichas de un mismo palo pueden agruparse: 123m equivale a 1m2m3m.",
+    "webHeading": "Usar en una página web",
+    "web": "Descarga el archivo .woff2, alójalo en tu propio sitio y cárgalo con CSS. La fuente monocroma sigue el color del texto (color).",
+    "colorsHeading": "Colores incluidos",
+    "colors": "Las dos fuentes en color incluyen 11 colores de ficha. Elige uno y el CSS de abajo cambiará. Otras aplicaciones pueden mostrar solo el predeterminado, el número 0.",
+    "customHeading": "Tu propio color",
+    "custom": "Para cualquier otro color, sustituye con override-colors el color número 3, el principal de las fichas.",
+    "downloadsNote": "Usa .otf para instalar y .woff2 para la web.",
+    "downloadsHeading": "Descargas"
   },
   "mudazumo": {
     "title": "Las manos más disparatadas de Mudazumo Naki Kaikaku",

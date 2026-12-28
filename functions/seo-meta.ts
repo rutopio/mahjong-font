@@ -13,7 +13,7 @@ export type Lang =
   | "nl"
   | "id"
   | "vi";
-export type Page = "home" | "api" | "about" | "mudazumo";
+export type Page = "home" | "api" | "font" | "about" | "mudazumo";
 
 export interface RouteMeta {
   lang: Lang;
@@ -39,6 +39,11 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
       description:
         "牌譜を URL のパスに入れるだけで、そのまま埋め込める SVG 画像が得られます。配色テーマと色の省略時は既定値が適用されます。",
     },
+    font: {
+      title: "フォント | 麻雀牌図作成ツール",
+      description:
+        "OpenType 麻雀牌フォント 3 種類をダウンロード。インストール方法、ウェブへの埋め込み、CSS での 11 色の切り替えも説明します。",
+    },
     about: {
       title: "このツールについて | 麻雀牌図作成ツール",
       description:
@@ -60,6 +65,11 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
       title: "Image API | Mahjong Tile Image Generator",
       description:
         "Put a tile string in the URL path to get an SVG image you can embed directly. Omitted theme and color parameters use their defaults.",
+    },
+    font: {
+      title: "Font | Mahjong Tile Image Generator",
+      description:
+        "Download three OpenType mahjong fonts, and see how to install them, embed them in a web page and switch between 11 tile colors in CSS.",
     },
     about: {
       title: "About | Mahjong Tile Image Generator",
@@ -84,6 +94,11 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
       description:
         "把牌譜放進網址路徑就能得到一張可直接內嵌的 SVG 圖片。配色主題與顏色省略時會套用預設值。",
     },
+    font: {
+      title: "字型 | 麻將牌圖產生器",
+      description:
+        "下載三款 OpenType 麻將字型，並了解如何安裝、嵌入網頁，以及用 CSS 切換 11 種牌色。",
+    },
     about: {
       title: "關於 | 麻將牌圖產生器",
       description: "Mahjong Font 能用牌譜文字製作彩色或黑白麻將牌圖。",
@@ -104,6 +119,11 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
       title: "Image API | 麻将牌图生成器",
       description:
         "把牌谱放进网址路径就能得到一张可直接内嵌的 SVG 图片。配色主题与颜色省略时会套用默认值。",
+    },
+    font: {
+      title: "字体 | 麻将牌图生成器",
+      description:
+        "下载三款 OpenType 麻将字体，并了解如何安装、嵌入网页，以及用 CSS 切换 11 种牌色。",
     },
     about: {
       title: "关于 | 麻将牌图生成器",
@@ -126,6 +146,11 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
       description:
         "패보를 URL 경로에 넣으면 바로 삽입할 수 있는 SVG 이미지를 얻을 수 있습니다. 테마와 색상을 생략하면 기본값이 적용됩니다.",
     },
+    font: {
+      title: "글꼴 | 마작패 이미지 제작 도구",
+      description:
+        "OpenType 마작 글꼴 3종을 내려받고, 설치와 웹페이지 삽입, CSS로 11가지 패 색상을 바꾸는 방법을 알아보세요.",
+    },
     about: {
       title: "소개 | 마작패 이미지 제작 도구",
       description:
@@ -147,6 +172,11 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
       title: "Image API | Générateur d'images de tuiles de mahjong",
       description:
         "Insérez une notation de tuiles dans le chemin URL pour obtenir une image SVG intégrable. Les paramètres omis utilisent les valeurs par défaut.",
+    },
+    font: {
+      title: "Police | Générateur d'images de tuiles de mahjong",
+      description:
+        "Téléchargez trois polices OpenType de mahjong et découvrez comment les installer, les intégrer à une page web et changer parmi 11 couleurs de tuiles en CSS.",
     },
     about: {
       title: "À propos | Générateur d'images de tuiles de mahjong",
@@ -171,6 +201,11 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
       description:
         "Geben Sie eine Steinnotation im URL-Pfad ein, um ein einbettbares SVG-Bild zu erhalten. Fehlende Parameter verwenden Standardwerte.",
     },
+    font: {
+      title: "Schrift | Mahjong-Stein-Bildgenerator",
+      description:
+        "Drei OpenType-Mahjong-Schriften herunterladen, installieren, in Webseiten einbinden und per CSS zwischen 11 Steinfarben wechseln.",
+    },
     about: {
       title: "Über | Mahjong-Stein-Bildgenerator",
       description:
@@ -193,6 +228,11 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
       title: "Image API | Generador de imágenes de fichas de mahjong",
       description:
         "Introduce una notación de fichas en la ruta URL para obtener una imagen SVG incrustable. Los parámetros omitidos usan valores predeterminados.",
+    },
+    font: {
+      title: "Fuente | Generador de imágenes de fichas de mahjong",
+      description:
+        "Descarga tres fuentes OpenType de mahjong y descubre cómo instalarlas, insertarlas en una web y cambiar entre 11 colores de ficha con CSS.",
     },
     about: {
       title: "Acerca de | Generador de imágenes de fichas de mahjong",
@@ -217,6 +257,11 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
       description:
         "Insira uma notação de peças no caminho do URL para obter uma imagem SVG incorporável. Parâmetros omitidos utilizam valores predefinidos.",
     },
+    font: {
+      title: "Fonte | Gerador de imagens de peças de mahjong",
+      description:
+        "Descarregue três fontes OpenType de mahjong e veja como instalá-las, incorporá-las numa página web e alternar entre 11 cores de peça com CSS.",
+    },
     about: {
       title: "Sobre | Gerador de imagens de peças de mahjong",
       description:
@@ -239,6 +284,11 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
       title: "Image API | Mahjong-stenen afbeeldinggenerator",
       description:
         "Voeg een steennotatie toe aan het URL-pad om een insluitbare SVG-afbeelding te krijgen. Weggelaten parameters gebruiken standaardwaarden.",
+    },
+    font: {
+      title: "Lettertype | Mahjong-stenen afbeeldinggenerator",
+      description:
+        "Download drie OpenType-mahjonglettertypen en lees hoe u ze installeert, op een webpagina gebruikt en met CSS wisselt tussen 11 steenkleuren.",
     },
     about: {
       title: "Over | Mahjong-stenen afbeeldinggenerator",
@@ -263,6 +313,11 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
       description:
         "Masukkan notasi batu di jalur URL untuk mendapatkan gambar SVG yang bisa disematkan. Parameter yang dihilangkan menggunakan nilai default.",
     },
+    font: {
+      title: "Font | Pembuat Gambar Batu Mahjong",
+      description:
+        "Unduh tiga font mahjong OpenType, serta lihat cara memasang, menyematkannya di halaman web, dan mengganti 11 warna batu dengan CSS.",
+    },
     about: {
       title: "Tentang | Pembuat Gambar Batu Mahjong",
       description:
@@ -285,6 +340,11 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
       title: "Image API | Công cụ tạo hình quân mạt chược",
       description:
         "Nhập chuỗi ký hiệu vào đường dẫn URL để nhận hình ảnh SVG có thể nhúng. Các tham số bỏ qua sẽ dùng giá trị mặc định.",
+    },
+    font: {
+      title: "Phông chữ | Công cụ tạo hình quân mạt chược",
+      description:
+        "Tải ba phông chữ mạt chược OpenType, xem cách cài đặt, nhúng vào trang web và đổi giữa 11 màu quân bài bằng CSS.",
     },
     about: {
       title: "Giới thiệu | Công cụ tạo hình quân mạt chược",
@@ -400,7 +460,7 @@ export function resolveRoute(pathname: string): RouteMeta {
     }
   }
   const page =
-    (["api", "about", "mudazumo"] as const).find(
+    (["api", "font", "about", "mudazumo"] as const).find(
       (name) => bare === `/${name}`
     ) ?? "home";
   return { lang, page, path: pathFor(lang, page) };

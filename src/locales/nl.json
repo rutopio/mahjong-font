@@ -8,7 +8,6 @@
     "dragTiles": "Sleep stenen om ze te verplaatsen",
     "moveTile": "Steen {{index}}, verplaats met de pijltoetsen links en rechts",
     "mahjongPreview": "Mahjong-stenen voorbeeld",
-    "downloadFont": "Lettertype downloaden",
     "monochromeFont": "Zwart-wit stenen",
     "colorfulFont": "Gekleurde stenen",
     "colorfulDotsFont": "Gekleurde stenen (rode vijven met punt)",
@@ -63,6 +62,7 @@
     "imageCopyFailed": "Afbeelding kan niet worden gekopieerd",
     "navHome": "Editor",
     "navImageApi": "Image API",
+    "navFont": "Lettertype",
     "navMudazumo": "Mudazumo",
     "navAbout": "Over",
     "navMenu": "Navigatiemenu",
@@ -83,10 +83,8 @@
     "apiPrefix": "Gebruik de ",
     "apiLink": "Image API",
     "apiSuffix": " om steendiagrammen in een webpagina in te sluiten.",
+    "fontLink": "Lettertypen downloaden en kleuren bekijken",
     "sourceHeading": "Broncode",
-    "downloadsHeading": "Downloads",
-    "fontColorsHeading": "Letterkleuren",
-    "fontColors": "De gekleurde lettertypen bevatten 11 steenkleuren. Stel in CSS base-palette in op een van deze nummers om te wisselen (0 is de standaard). Andere programma’s tonen mogelijk alleen de standaardkleur.",
     "licenseHeading": "Licentie",
     "fontLicense": "Lettertype: SIL Open Font License 1.1",
     "codeLicense": "Code: MIT License"
@@ -363,6 +361,21 @@
       "ura_dora": "Ura-dora",
       "kita": "Noord-dora"
     }
+  },
+  "font": {
+    "title": "Lettertype",
+    "actionsLabel": "Acties op de lettertypepagina",
+    "intro": "Drie OpenType-lettertypen die notatie tijdens het typen in mahjongstenen veranderen. Installeer ze op uw computer of gebruik ze op een webpagina.",
+    "useHeading": "Installeren en gebruiken",
+    "use": "Installeer het .otf-bestand, kies het lettertype in een programma dat OpenType-ligaturen ondersteunt en typ de notatie. Stenen van één soort kunnen worden samengevoegd: 123m is hetzelfde als 1m2m3m.",
+    "webHeading": "Op een webpagina gebruiken",
+    "web": "Download het .woff2-bestand, plaats het op uw eigen site en laad het met CSS. Het zwart-witte lettertype volgt de tekstkleur (color).",
+    "colorsHeading": "Ingebouwde kleuren",
+    "colors": "De twee gekleurde lettertypen bevatten 11 steenkleuren. Kies er een en de CSS hieronder verandert mee. Andere programma’s tonen mogelijk alleen de standaard, nummer 0.",
+    "customHeading": "Uw eigen kleur",
+    "custom": "Vervang voor elke andere kleur met override-colors kleur nummer 3, de hoofdkleur van de stenen.",
+    "downloadsNote": "Gebruik .otf om te installeren en .woff2 voor het web.",
+    "downloadsHeading": "Downloads"
   },
   "mudazumo": {
     "title": "De bizarste handen uit Mudazumo Naki Kaikaku",

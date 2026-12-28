@@ -1,12 +1,9 @@
 import {
   ArrowUpRightIcon,
   CheckIcon,
-  FileArrowDownIcon,
   GithubLogoIcon,
   ListIcon,
 } from "@phosphor-icons/react";
-import { ActionMenu } from "@rutopio/ui/action-menu";
-import { Badge } from "@rutopio/ui/badge";
 import { buttonVariants } from "@rutopio/ui/button";
 import { HeaderNavigation, SiteHeader } from "@rutopio/ui/site-header";
 import { useIsNarrowViewport } from "@rutopio/ui/use-is-narrow-viewport";
@@ -14,15 +11,13 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { LanguageMenu } from "@/components/navigation/language-menu";
 import { useLang } from "@/hooks/use-lang";
-import { FONT_VERSION, fontDownloads, GITHUB_REPO_URL } from "@/lib/constants";
+import { GITHUB_REPO_URL } from "@/lib/constants";
 import { type Locale, stripLocale, withLocale } from "@/lib/locale";
 import { textActionClass } from "@/lib/text-action";
 import { cn } from "@/lib/utils";
 
 const TRAILING_SLASH_RE = /\/$/;
 
-/** The font menu, which sits among the page links on wide screens. */
-const DOWNLOAD_ID = "download";
 const GITHUB_ID = "github";
 const GITHUB_LABEL: Record<Locale, string> = {
   ja: "GitHub リポジトリ（新しいタブで開く）",
@@ -46,13 +41,6 @@ const barClass =
 const drawerItemClass =
   "text-foreground focus-visible:outline-ring flex min-h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-base focus-visible:outline-2";
 
-/** GitHub serves release files as attachments, so the page stays open. */
-function downloadFont(url: string) {
-  const link = document.createElement("a");
-  link.href = url;
-  link.click();
-}
-
 export function Header() {
   const { t } = useTranslation();
   const pathname = useLocation({ select: (l) => l.pathname });
@@ -61,12 +49,14 @@ export function Header() {
     stripLocale(pathname).replace(TRAILING_SLASH_RE, "") || "/";
   const isHome = currentPage === "/";
   const isApi = currentPage === "/api";
+  const isFont = currentPage === "/font";
   const isAbout = currentPage === "/about";
   const isMudazumo = currentPage === "/mudazumo";
   const isNarrowViewport = useIsNarrowViewport();
   // The generator has buttons of its own in its place.
   const pageTitle =
     (isApi && t("ui.navImageApi")) ||
+    (isFont && t("ui.navFont")) ||
     (isAbout && t("ui.navAbout")) ||
     (isMudazumo && t("ui.navMudazumo"));
 
@@ -113,6 +103,12 @@ export function Header() {
                 active: isApi,
               },
               {
+                id: "font",
+                label: t("ui.navFont"),
+                href: withLocale("/font", language),
+                active: isFont,
+              },
+              {
                 id: "mudazumo",
                 label: t("ui.navMudazumo"),
                 href: withLocale("/mudazumo", language),
@@ -123,12 +119,6 @@ export function Header() {
                 label: t("ui.navAbout"),
                 href: withLocale("/about", language),
                 active: isAbout,
-              },
-              {
-                id: DOWNLOAD_ID,
-                label: t("ui.downloadFont"),
-                href: "",
-                active: false,
               },
               {
                 id: GITHUB_ID,
@@ -142,53 +132,6 @@ export function Header() {
             menuIcon={<ListIcon aria-hidden="true" />}
             selectedIcon={<CheckIcon aria-hidden="true" />}
             renderLink={(item, props) => {
-              if (item.id === DOWNLOAD_ID) {
-                // Only the drawer passes onClick; it lists the fonts right away.
-                const { onClick: closeDrawer } = props;
-                return closeDrawer ? (
-                  <section
-                    aria-label={item.label}
-                    className="border-border mt-3 flex flex-col gap-1 border-t pt-4"
-                  >
-                    <h3 className="text-muted-foreground px-3 pb-1 text-base">
-                      {item.label}
-                    </h3>
-                    {fontDownloads.map((font) => (
-                      <button
-                        key={font.labelKey}
-                        type="button"
-                        className={drawerItemClass}
-                        onClick={() => {
-                          closeDrawer();
-                          downloadFont(font.url);
-                        }}
-                      >
-                        <FileArrowDownIcon
-                          className="size-5"
-                          aria-hidden="true"
-                        />
-                        <span className="flex-1">{t(font.labelKey)}</span>
-                        <Badge variant="secondary">v{FONT_VERSION}</Badge>
-                      </button>
-                    ))}
-                  </section>
-                ) : (
-                  <ActionMenu
-                    align="start"
-                    label={t("ui.downloadFont")}
-                    trigger={t("ui.downloadFont")}
-                    triggerClassName={textActionClass}
-                    items={fontDownloads.map((font) => ({
-                      id: font.labelKey,
-                      label: t(font.labelKey),
-                      trailing: (
-                        <Badge variant="secondary">v{FONT_VERSION}</Badge>
-                      ),
-                      onSelect: () => downloadFont(font.url),
-                    }))}
-                  />
-                );
-              }
               if (item.id === GITHUB_ID) {
                 return props.onClick ? (
                   <div className="border-border mt-3 border-t pt-4">

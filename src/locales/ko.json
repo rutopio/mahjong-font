@@ -8,7 +8,6 @@
     "dragTiles": "패를 끌어서 순서를 바꿀 수 있습니다",
     "moveTile": "{{index}}번째 패, 좌우 화살표 키로 이동",
     "mahjongPreview": "마작패 미리보기",
-    "downloadFont": "폰트 다운로드",
     "monochromeFont": "흑백 마작패",
     "colorfulFont": "컬러 마작패",
     "colorfulDotsFont": "컬러 마작패 (적오 표시)",
@@ -63,6 +62,7 @@
     "imageCopyFailed": "이미지를 복사할 수 없습니다",
     "navHome": "제작",
     "navImageApi": "Image API",
+    "navFont": "글꼴",
     "navMudazumo": "무다즈모",
     "navAbout": "소개",
     "navMenu": "내비게이션 메뉴",
@@ -83,10 +83,8 @@
     "apiPrefix": "웹 페이지에 패보 이미지를 삽입하려면 ",
     "apiLink": "Image API",
     "apiSuffix": "를 이용할 수 있습니다.",
+    "fontLink": "글꼴 다운로드 및 색상 안내",
     "sourceHeading": "소스 코드",
-    "downloadsHeading": "다운로드",
-    "fontColorsHeading": "글꼴 색상",
-    "fontColors": "컬러 글꼴에는 11가지 패 색상이 들어 있습니다. CSS에서 base-palette를 아래 번호로 지정하면 바뀝니다(기본값은 0). 다른 앱에서는 기본 색상만 표시될 수 있습니다.",
     "licenseHeading": "라이선스",
     "fontLicense": "폰트: SIL Open Font License 1.1",
     "codeLicense": "코드: MIT License"
@@ -363,6 +361,21 @@
       "ura_dora": "뒷도라",
       "kita": "북 도라"
     }
+  },
+  "font": {
+    "title": "글꼴",
+    "actionsLabel": "글꼴 페이지 작업",
+    "intro": "표기를 입력하면 마작패로 바뀌는 OpenType 글꼴 3종입니다. 컴퓨터에 설치하거나 웹페이지에 넣어 사용할 수 있습니다.",
+    "useHeading": "설치 및 사용",
+    "use": ".otf를 설치한 뒤 OpenType 합자를 지원하는 앱에서 이 글꼴을 선택하고 표기를 입력하세요. 같은 종류의 패는 묶어 쓸 수 있습니다. 예: 123m은 1m2m3m과 같습니다.",
+    "webHeading": "웹페이지에서 사용",
+    "web": ".woff2를 내려받아 같은 사이트에 두고 CSS로 불러옵니다. 흑백 글꼴의 색은 글자 색(color)을 따릅니다.",
+    "colorsHeading": "내장 색상",
+    "colors": "컬러 글꼴 2종에는 11가지 패 색상이 들어 있습니다. 색을 고르면 아래 CSS도 바뀝니다. 다른 앱에서는 기본값인 0번만 표시될 수 있습니다.",
+    "customHeading": "원하는 색 사용",
+    "custom": "내장 색상에 없는 색은 override-colors로 3번 색(패의 기본색)을 바꿔 지정합니다.",
+    "downloadsNote": "설치에는 .otf, 웹에는 .woff2를 사용합니다.",
+    "downloadsHeading": "다운로드"
   },
   "mudazumo": {
     "title": "무다즈모 없는 개혁의 기상천외한 패보",

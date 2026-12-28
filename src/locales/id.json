@@ -8,7 +8,6 @@
     "dragTiles": "Seret batu untuk mengubah urutannya",
     "moveTile": "Batu {{index}}, pindahkan dengan tombol panah kiri dan kanan",
     "mahjongPreview": "Pratinjau batu mahjong",
-    "downloadFont": "Unduh font",
     "monochromeFont": "Batu hitam-putih",
     "colorfulFont": "Batu berwarna",
     "colorfulDotsFont": "Batu berwarna (lima merah bertitik)",
@@ -63,6 +62,7 @@
     "imageCopyFailed": "Gagal menyalin gambar",
     "navHome": "Editor",
     "navImageApi": "Image API",
+    "navFont": "Font",
     "navMudazumo": "Mudazumo",
     "navAbout": "Tentang",
     "navMenu": "Menu navigasi",
@@ -83,10 +83,8 @@
     "apiPrefix": "Untuk menyematkan diagram batu di halaman web, gunakan ",
     "apiLink": "Image API",
     "apiSuffix": ".",
+    "fontLink": "Unduh font dan lihat warnanya",
     "sourceHeading": "Kode sumber",
-    "downloadsHeading": "Unduhan",
-    "fontColorsHeading": "Warna font",
-    "fontColors": "Font berwarna memuat 11 warna batu. Di CSS, atur base-palette ke salah satu nomor ini untuk menggantinya (bawaannya 0). Aplikasi lain mungkin hanya menampilkan warna bawaan.",
     "licenseHeading": "Lisensi",
     "fontLicense": "Font: SIL Open Font License 1.1",
     "codeLicense": "Kode: MIT License"
@@ -363,6 +361,21 @@
       "ura_dora": "Ura-dora",
       "kita": "Dora utara"
     }
+  },
+  "font": {
+    "title": "Font",
+    "actionsLabel": "Tindakan halaman font",
+    "intro": "Tiga font OpenType yang mengubah notasi menjadi batu mahjong saat diketik. Pasang di komputer atau sematkan di halaman web.",
+    "useHeading": "Memasang dan memakai",
+    "use": "Pasang berkas .otf, pilih font ini di aplikasi yang mendukung ligatur OpenType, lalu ketik notasinya. Batu sejenis dapat digabung: 123m sama dengan 1m2m3m.",
+    "webHeading": "Memakai di halaman web",
+    "web": "Unduh berkas .woff2, simpan di situs Anda sendiri, lalu muat dengan CSS. Font hitam-putih mengikuti warna teks (color).",
+    "colorsHeading": "Warna bawaan",
+    "colors": "Dua font berwarna memuat 11 warna batu. Pilih satu dan CSS di bawah ikut berubah. Aplikasi lain mungkin hanya menampilkan warna bawaan, nomor 0.",
+    "customHeading": "Warna sendiri",
+    "custom": "Untuk warna lain, ganti warna nomor 3, yaitu warna utama batu, dengan override-colors.",
+    "downloadsNote": "Pakai .otf untuk dipasang dan .woff2 untuk web.",
+    "downloadsHeading": "Unduhan"
   },
   "mudazumo": {
     "title": "Susunan tergila dari Mudazumo Naki Kaikaku",
