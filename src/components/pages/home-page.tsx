@@ -4,6 +4,8 @@ import {
   ArrowUUpLeftIcon,
   CircleNotchIcon,
   CursorClickIcon,
+  EyeIcon,
+  EyeSlashIcon,
   HandGrabbingIcon,
 } from "@phosphor-icons/react";
 import { Button } from "@rutopio/ui/button";
@@ -59,6 +61,7 @@ import {
   scoreInput,
 } from "@/lib/score-input";
 import { buildScoreSheet } from "@/lib/score-sheet";
+import { readShowScore, writeShowScore } from "@/lib/score-visibility";
 import { textActionClass } from "@/lib/text-action";
 import { moveTile, placeTiles } from "@/lib/tile-rows";
 import { cn } from "@/lib/utils";
@@ -131,6 +134,9 @@ export function HomePage() {
   const isFree = isFreeChosen && isWide !== false;
   // The prerendered page is laid out for two columns.
   const hasScorePane = isWide !== false && !isFree;
+  const [showsScore, setShowsScore] = useState(readShowScore);
+  // Phones have no margin for the switch, and the points on a tab of their own.
+  const isScoreMasked = !showsScore && isPhone === false;
   const scoreSettings = forPlayers(settings, players);
   const [selection, setSelection] = useState<NotationSelection | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -321,6 +327,7 @@ export function HomePage() {
       theme={theme}
       tileColor={tileColor}
       isPhone={isPhone}
+      isMasked={isScoreMasked}
       onPlayersChange={handlePlayersChange}
     />
   );
@@ -475,7 +482,8 @@ export function HomePage() {
               <ActionButtons
                 text={resultText}
                 isRearranged={isScoring}
-                scoreSheet={scoreSheet}
+                // Points that are hidden stay out of the picture as well.
+                scoreSheet={isScoreMasked ? undefined : scoreSheet}
                 scoreParam={isWide && scoreSheet ? pointsParam : scoreParam}
                 theme={theme}
                 tileColor={tileColor}
@@ -626,6 +634,33 @@ export function HomePage() {
           )}
         >
           {resetButton}
+        </div>
+      )}
+      {/* In the square where the margins meet, below the language. */}
+      {(hasScorePane || isScoreTab) && (
+        <div
+          className={cn(
+            "phone:hidden fixed right-0 bottom-0 z-10 flex size-14 items-center justify-center",
+            !isScoreTab && "max-lg:hidden"
+          )}
+        >
+          <Button
+            type="button"
+            variant="ghost"
+            className="h-9 w-11 rounded-lg [&_svg]:size-5"
+            aria-label={t(showsScore ? "score.hide" : "score.show")}
+            title={t(showsScore ? "score.hide" : "score.show")}
+            onClick={() => {
+              setShowsScore(!showsScore);
+              writeShowScore(!showsScore);
+            }}
+          >
+            {showsScore ? (
+              <EyeIcon aria-hidden="true" />
+            ) : (
+              <EyeSlashIcon aria-hidden="true" />
+            )}
+          </Button>
         </div>
       )}
     </div>

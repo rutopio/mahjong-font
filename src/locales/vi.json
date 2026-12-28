@@ -254,6 +254,8 @@
     "conditions": "Điều kiện",
     "moreConditions": "Điều kiện khác",
     "reset": "Khôi phục mặc định",
+    "hide": "Che điểm",
+    "show": "Hiện điểm",
     "points": "{{points}} điểm",
     "han": "{{value}} han",
     "fu": "{{value}} fu",

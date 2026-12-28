@@ -254,6 +254,8 @@
     "conditions": "Kondisi",
     "moreConditions": "Kondisi lain",
     "reset": "Atur ulang",
+    "hide": "Sembunyikan poin",
+    "show": "Tampilkan poin",
     "points": "{{points}} poin",
     "han": "{{value}} han",
     "fu": "{{value}} fu",

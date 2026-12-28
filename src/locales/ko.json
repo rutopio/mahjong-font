@@ -254,6 +254,8 @@
     "conditions": "계산 조건",
     "moreConditions": "조건 더 보기",
     "reset": "기본값으로 되돌리기",
+    "hide": "점수 숨기기",
+    "show": "점수 표시",
     "points": "{{points}}점",
     "han": "{{value}}판",
     "fu": "{{value}}부",

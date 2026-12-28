@@ -254,6 +254,8 @@
     "conditions": "Voorwaarden",
     "moreConditions": "Meer voorwaarden",
     "reset": "Standaard herstellen",
+    "hide": "Punten verbergen",
+    "show": "Punten tonen",
     "points": "{{points}} punten",
     "han": "{{value}} han",
     "fu": "{{value}} fu",

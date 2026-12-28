@@ -254,6 +254,8 @@
     "conditions": "計算条件",
     "moreConditions": "その他の条件",
     "reset": "初期設定に戻す",
+    "hide": "点数を隠す",
+    "show": "点数を表示",
     "points": "{{points}}点",
     "han": "{{value}}飜",
     "fu": "{{value}}符",

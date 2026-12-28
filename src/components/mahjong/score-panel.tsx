@@ -6,7 +6,7 @@ import {
   DrawerTitle,
 } from "@rutopio/ui/drawer";
 import { ScrollArea } from "@rutopio/ui/scroll-area";
-import { useState } from "react";
+import { createContext, useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { PlayersControl } from "@/components/mahjong/players-control";
@@ -29,6 +29,13 @@ import { cn } from "@/lib/utils";
 
 const SLOT = "\uFFFC";
 
+/** Stands in for a number, and says nothing about how long it is. */
+const MASK = "****";
+const MASKED_ROWS = ["first", "second", "third"];
+
+/** Whether everything that gives the points away is masked. */
+const MaskContext = createContext(false);
+
 /** A translated phrase around one number, which rolls when it changes. */
 function NumberPhrase({
   phrase,
@@ -40,6 +47,7 @@ function NumberPhrase({
   unitClassName?: string;
 }) {
   const { t, i18n } = useTranslation();
+  const isMasked = useContext(MaskContext);
   // The phrases name their number either way.
   const [before, after = ""] = t(phrase, { points: SLOT, value: SLOT }).split(
     SLOT
@@ -47,7 +55,11 @@ function NumberPhrase({
   return (
     <>
       {before}
-      <RollingNumber value={value} locale={i18n.language} />
+      {isMasked ? (
+        <span className="font-mono leading-[calc(1lh-2px)]">{MASK}</span>
+      ) : (
+        <RollingNumber value={value} locale={i18n.language} />
+      )}
       {/* The unit stays on the line of its number. */}
       <span className={unitClassName}>{after.replace(/^ /, "\u00A0")}</span>
     </>
@@ -73,6 +85,7 @@ function CopyButton({
   children: React.ReactNode;
 }) {
   const { t } = useTranslation();
+  const isMasked = useContext(MaskContext);
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(text);
@@ -84,6 +97,9 @@ function CopyButton({
     }
   };
 
+  if (isMasked) {
+    return <span className={cn("block min-w-0", className)}>{children}</span>;
+  }
   return (
     <button
       type="button"
@@ -108,6 +124,7 @@ function Payment({
   deposits: number;
   players: Players;
 }) {
+  const isMasked = useContext(MaskContext);
   const lines = paymentLines(score, players);
   return lines.map((line, index) => (
     <p
@@ -115,7 +132,7 @@ function Payment({
       key={index}
       className={cn(
         "text-quiet flex justify-end text-base wrap-anywhere",
-        isHuge(score) && "phone:text-sm"
+        !isMasked && isHuge(score) && "phone:text-sm"
       )}
     >
       <CopyButton
@@ -186,7 +203,8 @@ function ScoreSummary({
   players: Players;
 }) {
   const { t, i18n } = useTranslation();
-  const isYakuman = countsAsYakuman(score);
+  const isMasked = useContext(MaskContext);
+  const isYakuman = !isMasked && countsAsYakuman(score);
   const format = new Intl.NumberFormat(i18n.language);
   const hanAndFu = [
     t("score.han", { value: format.format(score.han) }),
@@ -199,9 +217,9 @@ function ScoreSummary({
         className={cn(
           "text-3xl font-bold tracking-tight wrap-anywhere",
           // Longer numbers would push the payment onto a line of its own.
-          score.total < 10n ** 6n &&
+          (isMasked || score.total < 10n ** 6n) &&
             "md:not-short:text-4xl xl:text-[2.75rem] xl:leading-none",
-          isHuge(score) && "phone:text-lg phone:leading-6"
+          !isMasked && isHuge(score) && "phone:text-lg phone:leading-6"
         )}
       >
         <CopyButton text={String(score.total)} className="-mx-2 px-2 text-left">
@@ -223,7 +241,7 @@ function ScoreSummary({
               <Han value={score.han} /> <Fu value={score.fu} />
             </CopyButton>
           )}
-          {score.limit !== "none" && (
+          {!isMasked && score.limit !== "none" && (
             <span className="bg-secondary text-secondary-foreground -my-0.5 rounded-md px-2 py-0.5">
               {score.yakuman > 1
                 ? t("score.multipleYakuman", { times: score.yakuman })
@@ -243,11 +261,34 @@ function ScoreDetails({
   tileColor,
 }: TileStyle & { score: Score }) {
   const { t, i18n } = useTranslation();
+  const isMasked = useContext(MaskContext);
   const isYakuman = countsAsYakuman(score);
   const rawFu = countRawFu(score);
+  const className =
+    "divide-border @lg:not-short:flex-1 @lg:not-short:flex-row @lg:not-short:divide-x @lg:not-short:divide-y-0 flex flex-col divide-y";
+
+  if (isMasked) {
+    // Always as many rows, whatever the hand is worth.
+    const rows = (value: React.ReactNode) =>
+      MASKED_ROWS.map((key) => ({ key, label: MASK, value }));
+    return (
+      <div className={className}>
+        <Breakdown
+          title={t("score.yakuList")}
+          total={<Han value={0} />}
+          items={rows(<Han value={0} />)}
+        />
+        <Breakdown
+          title={t("score.fuList")}
+          total={<Fu value={0} />}
+          items={rows(<Fu value={0} />)}
+        />
+      </div>
+    );
+  }
 
   return (
-    <div className="divide-border @lg:not-short:flex-1 @lg:not-short:flex-row @lg:not-short:divide-x @lg:not-short:divide-y-0 flex flex-col divide-y">
+    <div className={className}>
       <Breakdown
         title={t("score.yakuList")}
         total={!isYakuman && <Han value={score.han} />}
@@ -311,6 +352,8 @@ interface ScorePanelProps extends TileStyle {
   onSettingsChange: (settings: ScoreSettings) => void;
   onReset: () => void;
   isPhone?: boolean;
+  /** Shows the hand's worth as asterisks. */
+  isMasked?: boolean;
   onPlayersChange: (players: Players) => void;
 }
 
@@ -320,6 +363,7 @@ export function ScorePanel({
   onSettingsChange,
   onReset,
   isPhone,
+  isMasked = false,
   onPlayersChange,
   ...style
 }: ScorePanelProps) {
@@ -366,109 +410,111 @@ export function ScorePanel({
 
   return (
     // Every number here changes with the hand and conditions.
-    <div className="flex min-h-0 flex-1 flex-col tabular-nums">
-      {/* The points stay in view while the details and conditions scroll. */}
-      <section
-        aria-label={t("score.result")}
-        aria-live="polite"
-        // Holds the three lines of a split payment, so that changing the
-        // conditions does not move what is below.
-        className="border-border relative z-10 flex min-h-[97px] shrink-0 flex-col justify-center border-b"
-      >
-        {result}
-      </section>
+    <MaskContext value={isMasked}>
+      <div className="flex min-h-0 flex-1 flex-col tabular-nums">
+        {/* The points stay in view while the details and conditions scroll. */}
+        <section
+          aria-label={t("score.result")}
+          aria-live="polite"
+          // Holds the three lines of a split payment, so that changing the
+          // conditions does not move what is below.
+          className="border-border relative z-10 flex min-h-[97px] shrink-0 flex-col justify-center border-b"
+        >
+          {result}
+        </section>
 
-      {/* Pulled up a pixel, under the line of the points, so that two lines
+        {/* Pulled up a pixel, under the line of the points, so that two lines
           never stack there. */}
-      <div className="@container [container-type:size] isolate -mt-px flex min-h-0 flex-1 flex-col">
-        <ScrollArea className="flex-1" fill overscrollContain>
-          <div className="flex h-full flex-col">
-            {/* Only the details scroll, until two of their lines no longer fit
+        <div className="@container [container-type:size] isolate -mt-px flex min-h-0 flex-1 flex-col">
+          <ScrollArea className="flex-1" fill overscrollContain>
+            <div className="flex h-full flex-col">
+              {/* Only the details scroll, until two of their lines no longer fit
                 above the conditions; then all of it does. */}
-            <ScrollArea className="phone:min-h-0 min-h-22 flex-1" fill>
-              <div className="divide-border flex min-h-full flex-col divide-y">
-                {outcome?.score && (
-                  <ScoreDetails score={outcome.score} {...style} />
-                )}
+              <ScrollArea className="phone:min-h-0 min-h-22 flex-1" fill>
+                <div className="divide-border flex min-h-full flex-col divide-y">
+                  {outcome?.score && (
+                    <ScoreDetails score={outcome.score} {...style} />
+                  )}
 
-                {rows.length > 1 && (
-                  <div className="flex flex-col gap-2 p-4">
-                    <h2 className="text-muted-foreground text-base font-medium">
-                      {t("score.pickRow")}
-                    </h2>
-                    <div className="flex flex-col gap-1">
-                      {rows.map((text, index) => (
-                        <button
-                          // biome-ignore lint/suspicious/noArrayIndexKey: rows can repeat
-                          key={index}
-                          type="button"
-                          aria-pressed={index === row}
-                          className={cn(
-                            "hover:bg-accent focus-visible:ring-ring/50 truncate rounded-md px-3 py-1.5 text-left font-mono text-base transition-colors outline-none focus-visible:ring-[3px]",
-                            index === row && "bg-accent font-semibold"
-                          )}
-                          onClick={() =>
-                            pick({ row: index, winningTile: null })
-                          }
-                        >
-                          {index + 1}. {text}
-                        </button>
-                      ))}
+                  {rows.length > 1 && (
+                    <div className="flex flex-col gap-2 p-4">
+                      <h2 className="text-muted-foreground text-base font-medium">
+                        {t("score.pickRow")}
+                      </h2>
+                      <div className="flex flex-col gap-1">
+                        {rows.map((text, index) => (
+                          <button
+                            // biome-ignore lint/suspicious/noArrayIndexKey: rows can repeat
+                            key={index}
+                            type="button"
+                            aria-pressed={index === row}
+                            className={cn(
+                              "hover:bg-accent focus-visible:ring-ring/50 truncate rounded-md px-3 py-1.5 text-left font-mono text-base transition-colors outline-none focus-visible:ring-[3px]",
+                              index === row && "bg-accent font-semibold"
+                            )}
+                            onClick={() =>
+                              pick({ row: index, winningTile: null })
+                            }
+                          >
+                            {index + 1}. {text}
+                          </button>
+                        ))}
+                      </div>
                     </div>
+                  )}
+                </div>
+              </ScrollArea>
+
+              {!isPhone && (
+                <div className="border-border shrink-0 border-t">
+                  <ScoreConditions {...conditionProps} />
+                </div>
+              )}
+            </div>
+          </ScrollArea>
+        </div>
+
+        {isPhone && (
+          <>
+            <div className="border-border shrink-0 border-t">
+              <ScoreConditions
+                {...conditionProps}
+                onMore={() => setIsSheetOpen(true)}
+              />
+            </div>
+            <Drawer open={isSheetOpen} onOpenChange={setIsSheetOpen}>
+              <DrawerContent>
+                <DrawerHeader className="border-border border-b p-0 tabular-nums">
+                  <DrawerTitle className="sr-only">
+                    {t("score.conditions")}
+                  </DrawerTitle>
+                  {/* What the changes come to. */}
+                  <div className="flex min-h-[97px] flex-col justify-center text-left">
+                    {result}
                   </div>
-                )}
-              </div>
-            </ScrollArea>
-
-            {!isPhone && (
-              <div className="border-border shrink-0 border-t">
-                <ScoreConditions {...conditionProps} />
-              </div>
-            )}
-          </div>
-        </ScrollArea>
+                </DrawerHeader>
+                <div className="@container flex min-h-0 flex-col overflow-y-auto overscroll-contain tabular-nums [--border:var(--hairline)]">
+                  <ScoreConditions {...conditionProps} />
+                  <div className="border-border flex flex-col gap-3 border-t p-4">
+                    <PlayersControl
+                      className="flex h-11 w-full *:w-full"
+                      players={conditions.players}
+                      onPlayersChange={onPlayersChange}
+                    />
+                    <Button
+                      variant="outline"
+                      className="h-11 w-full text-base font-semibold"
+                      onClick={onReset}
+                    >
+                      {t("score.reset")}
+                    </Button>
+                  </div>
+                </div>
+              </DrawerContent>
+            </Drawer>
+          </>
+        )}
       </div>
-
-      {isPhone && (
-        <>
-          <div className="border-border shrink-0 border-t">
-            <ScoreConditions
-              {...conditionProps}
-              onMore={() => setIsSheetOpen(true)}
-            />
-          </div>
-          <Drawer open={isSheetOpen} onOpenChange={setIsSheetOpen}>
-            <DrawerContent>
-              <DrawerHeader className="border-border border-b p-0 tabular-nums">
-                <DrawerTitle className="sr-only">
-                  {t("score.conditions")}
-                </DrawerTitle>
-                {/* What the changes come to. */}
-                <div className="flex min-h-[97px] flex-col justify-center text-left">
-                  {result}
-                </div>
-              </DrawerHeader>
-              <div className="@container flex min-h-0 flex-col overflow-y-auto overscroll-contain tabular-nums [--border:var(--hairline)]">
-                <ScoreConditions {...conditionProps} />
-                <div className="border-border flex flex-col gap-3 border-t p-4">
-                  <PlayersControl
-                    className="flex h-11 w-full *:w-full"
-                    players={conditions.players}
-                    onPlayersChange={onPlayersChange}
-                  />
-                  <Button
-                    variant="outline"
-                    className="h-11 w-full text-base font-semibold"
-                    onClick={onReset}
-                  >
-                    {t("score.reset")}
-                  </Button>
-                </div>
-              </div>
-            </DrawerContent>
-          </Drawer>
-        </>
-      )}
-    </div>
+    </MaskContext>
   );
 }

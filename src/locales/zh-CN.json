@@ -254,6 +254,8 @@
     "conditions": "计算条件",
     "moreConditions": "更多条件",
     "reset": "恢复默认",
+    "hide": "隐藏点数",
+    "show": "显示点数",
     "points": "{{points}} 点",
     "han": "{{value}} 飜",
     "fu": "{{value}} 符",

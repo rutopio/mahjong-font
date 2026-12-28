@@ -254,6 +254,8 @@
     "conditions": "Condiciones",
     "moreConditions": "Más condiciones",
     "reset": "Restablecer",
+    "hide": "Ocultar puntos",
+    "show": "Mostrar puntos",
     "points": "{{points}} puntos",
     "han": "{{value}} han",
     "fu": "{{value}} fu",
