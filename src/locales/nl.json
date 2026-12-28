@@ -22,6 +22,7 @@
     "wrapLines": "Regel afbreken",
     "unknownNotation": "Niet herkend: {{text}}",
     "extraCopies": "Meer dan vier dezelfde: {{tiles}}",
+    "notInThree": "Niet gebruikt met drie spelers: {{tiles}}",
     "codeCopied": "Naar het klembord gekopieerd",
     "undo": "Herstel",
     "examples": "Voorbeelden...",

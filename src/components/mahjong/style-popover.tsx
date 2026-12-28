@@ -28,7 +28,6 @@ export function StylePopover(props: ComponentProps<typeof ThemeSelector>) {
       </PopoverTrigger>
       <PopoverContent
         aria-label={t("ui.style")}
-        side="top"
         align="start"
         className="w-auto max-w-(--available-width) flex-row flex-wrap items-center gap-2"
       >

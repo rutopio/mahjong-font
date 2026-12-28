@@ -260,29 +260,14 @@ export function useMahjongState(showsPoints = false) {
   const resetScore = () =>
     edit({ settings: INITIAL_SCORE_SETTINGS, savedRules: {} });
 
-  const exampleInput = (key: string, count: Players) => {
-    const example = yakuExamples[count].values[key];
-    return example === undefined ? input : expandMahjongNotation(example);
+  const handleOptionChange = (key: string) => {
+    const example = yakuExamples[players].values[key];
+    if (example !== undefined) setInput(expandMahjongNotation(example));
   };
-  const handleOptionChange = (value: string) =>
-    setInput(exampleInput(value, players));
-  /** An example becomes its counterpart; a hand of the user's own stays. */
+  /** The tiles stay; those that do not fit are pointed out instead. */
   const setPlayers = (next: Players) => {
-    if (next === players) {
-      if (isFree) edit({ isFree: false });
-      return;
-    }
-    const counterpart =
-      selectedOption in yakuExamples[next].values
-        ? selectedOption
-        : "yaku.one_han.tanyao";
-    edit({
-      isFree: false,
-      players: next,
-      input: selectedOption ? exampleInput(counterpart, next) : input,
-    });
+    if (next !== players || isFree) edit({ isFree: false, players: next });
   };
-
   /** Every tile is in play, and the text stays as it is. */
   const setFree = () => edit({ isFree: true, players: 4 });
 

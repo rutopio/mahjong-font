@@ -22,6 +22,7 @@
     "wrapLines": "自動で改行",
     "unknownNotation": "認識できません：{{text}}",
     "extraCopies": "5枚以上あります：{{tiles}}",
+    "notInThree": "三人麻雀では使いません：{{tiles}}",
     "codeCopied": "クリップボードにコピーしました",
     "undo": "元に戻す",
     "examples": "使用例...",

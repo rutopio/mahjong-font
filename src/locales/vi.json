@@ -22,6 +22,7 @@
     "wrapLines": "Tự xuống dòng",
     "unknownNotation": "Không nhận ra: {{text}}",
     "extraCopies": "Hơn bốn quân giống nhau: {{tiles}}",
+    "notInThree": "Không dùng khi chơi ba người: {{tiles}}",
     "codeCopied": "Đã sao chép vào bảng nhớ tạm",
     "undo": "Hoàn tác",
     "examples": "Ví dụ...",

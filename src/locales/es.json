@@ -22,6 +22,7 @@
     "wrapLines": "Dividir línea",
     "unknownNotation": "No reconocido: {{text}}",
     "extraCopies": "Más de cuatro iguales: {{tiles}}",
+    "notInThree": "No se usan con tres jugadores: {{tiles}}",
     "codeCopied": "Copiado al portapapeles",
     "undo": "Deshacer",
     "examples": "Ejemplos...",

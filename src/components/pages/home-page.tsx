@@ -46,6 +46,7 @@ import {
 import {
   countCopies,
   findExtraCopies,
+  findTilesOutOfPlay,
   MAX_COPIES,
   type Players,
   type TileKind,
@@ -71,24 +72,21 @@ const quietPanelClass = cn(panelClass, "[--border:var(--hairline)]");
 const hintClass =
   "bg-foreground/4 text-quiet flex items-center gap-1.5 rounded-full px-3 py-1 text-center";
 
-/** From which width half the bottom margin holds all the tile styles. */
-const FITS_EARLY = { button: "max-xl:block", controls: "max-xl:hidden" };
-const FITS_LATER = {
-  button: "max-[1520px]:block",
-  controls: "max-[1520px]:hidden",
+/**
+ * Where the tile styles go in the top page margin: at the middle, above the
+ * reset button, or at its end where the navigation reaches past the middle.
+ */
+const BESIDE_SHORT_NAV = {
+  place: "lg:not-short:max-[1080px]:right-14 min-[1080px]:not-short:left-1/2",
+  button: "lg:hidden",
+  controls: "max-lg:hidden",
 };
-const FITS_LAST = {
-  button: "max-[1780px]:block",
-  controls: "max-[1780px]:hidden",
+const BESIDE_LONG_NAV = {
+  place: "lg:not-short:max-[1380px]:right-14 min-[1380px]:not-short:left-1/2",
+  button: "min-[1160px]:hidden",
+  controls: "max-[1160px]:hidden",
 };
-/** By how long the names of the styles and buttons are. */
-const STYLE_FIT: Partial<Record<Locale, typeof FITS_EARLY>> = {
-  "zh-CN": FITS_EARLY,
-  "zh-TW": FITS_EARLY,
-  ko: FITS_EARLY,
-  en: FITS_LATER,
-  ja: FITS_LATER,
-};
+const SHORT_NAV: ReadonlySet<Locale> = new Set(["ko", "zh-CN", "zh-TW"]);
 
 export function HomePage() {
   const isPhone = useIsPhone();
@@ -305,7 +303,7 @@ export function HomePage() {
     );
   }
 
-  const styleFit = STYLE_FIT[lang] ?? FITS_LAST;
+  const styleFit = SHORT_NAV.has(lang) ? BESIDE_SHORT_NAV : BESIDE_LONG_NAV;
   const styleProps = {
     theme,
     onThemeChange: setTheme,
@@ -339,9 +337,9 @@ export function HomePage() {
   );
 
   return (
-    // Two columns share their rows, about 1:3, so that the lines meet; the
+    // Two columns share their rows, about 1:2, so that the lines meet; the
     // first grows if the input or the preview needs it.
-    <div className="lg:not-short:grid lg:not-short:grid-cols-2 lg:not-short:grid-rows-[minmax(25%,auto)_minmax(0,1fr)] short:flex-row flex min-h-0 w-full flex-1 flex-col">
+    <div className="lg:not-short:grid lg:not-short:grid-cols-2 lg:not-short:grid-rows-[minmax(33.333%,auto)_minmax(0,1fr)] short:flex-row flex min-h-0 w-full flex-1 flex-col">
       <h1 className="sr-only">{t("ui.toolTitle")}</h1>
 
       <section
@@ -451,19 +449,26 @@ export function HomePage() {
           )}
 
           <div className="contents">
-            {/* Under the preview; one button where the names do not fit there.
-                Stacked, it goes between the reset and save buttons. */}
-            <div className="md:not-short:fixed md:not-short:bottom-0 md:not-short:left-[38%] md:not-short:z-20 md:not-short:flex md:not-short:h-14 lg:not-short:left-1/2 hidden items-center gap-2 px-2">
-              {hasScorePane && (
-                <div className="lg:not-short:block hidden">{resetButton}</div>
+            {/* In the top page margin; stacked, between the reset and save
+                buttons at the bottom. */}
+            <div
+              className={cn(
+                "md:not-short:fixed md:not-short:max-lg:bottom-0 md:not-short:max-lg:left-[38%] lg:not-short:top-0 md:not-short:z-20 md:not-short:flex md:not-short:h-14 hidden items-center gap-2 px-2",
+                styleFit.place
               )}
-              <div className={cn("hidden", styleFit.button)}>
+            >
+              <div className={styleFit.button}>
                 <StylePopover {...styleProps} />
               </div>
               <div className={cn("flex items-center gap-2", styleFit.controls)}>
                 <ThemeSelector {...styleProps} />
               </div>
             </div>
+            {hasScorePane && (
+              <div className="lg:not-short:flex fixed bottom-0 left-1/2 z-20 hidden h-14 items-center px-2">
+                {resetButton}
+              </div>
+            )}
             {/* In the bottom page margin, or in the navbar of phones. */}
             <div className="phone:top-0 phone:right-2 phone:h-12 phone:gap-0 phone:bottom-auto phone:px-0 fixed right-14 bottom-0 z-20 flex h-14 items-center px-2">
               <Button
@@ -515,6 +520,7 @@ export function HomePage() {
             textareaRef={textareaRef}
             caret={cursorEnd}
             extraCopies={anyCopies ? [] : findExtraCopies(input)}
+            outOfPlay={findTilesOutOfPlay(input, players)}
             onSelectionChange={(start, end) => setSelection({ start, end })}
             panel={panel}
             hasScoreTab={!isWide}

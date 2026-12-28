@@ -22,6 +22,7 @@
     "wrapLines": "자동 줄바꿈",
     "unknownNotation": "인식할 수 없음: {{text}}",
     "extraCopies": "4장을 넘는 패: {{tiles}}",
+    "notInThree": "3인 마작에서 쓰지 않는 패: {{tiles}}",
     "codeCopied": "클립보드에 복사했습니다",
     "undo": "실행 취소",
     "examples": "사용 예시...",

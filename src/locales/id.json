@@ -22,6 +22,7 @@
     "wrapLines": "Pecah baris",
     "unknownNotation": "Tidak dikenali: {{text}}",
     "extraCopies": "Lebih dari empat yang sama: {{tiles}}",
+    "notInThree": "Tidak dipakai untuk tiga pemain: {{tiles}}",
     "codeCopied": "Disalin ke papan klip",
     "undo": "Urungkan",
     "examples": "Contoh...",

@@ -22,6 +22,7 @@
     "wrapLines": "自动换行",
     "unknownNotation": "无法识别：{{text}}",
     "extraCopies": "超过 4 张：{{tiles}}",
+    "notInThree": "三人麻将不使用：{{tiles}}",
     "codeCopied": "已复制到剪贴板",
     "undo": "复原",
     "examples": "使用示例...",

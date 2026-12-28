@@ -673,3 +673,11 @@ test("a loose tile moves within its hand and the winning tile stays", () => {
   );
   assert.deepEqual([next.row, next.winningTile], [1, 0]);
 });
+
+test("tiles that three players do not use are named once each", () => {
+  const { findTilesOutOfPlay, tileNotation } = reader;
+  const named = (text, players) =>
+    [...findTilesOutOfPlay(text, players)].map(tileNotation);
+  assert.deepEqual(named("1m2m2m5m*9m5p\n8m-7z", 3), ["2m", "5m", "8m"]);
+  assert.deepEqual(named("1m2m2m5m*9m5p", 4), []);
+});

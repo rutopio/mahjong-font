@@ -252,14 +252,17 @@ export function Header() {
         </>
       }
       actions={
-        <LanguageMenu
-          className={cn(
-            // As much space around the icon as around the text buttons.
-            !isNarrowViewport && "h-9 w-11 rounded-lg [&_svg]:size-5",
-            // The generator has it among its own buttons there.
-            isHome && "phone:hidden"
-          )}
-        />
+        // In the square where the margins meet, opposite the logo.
+        <div className="md:not-short:fixed md:not-short:top-0 md:not-short:right-0 md:not-short:size-14 md:not-short:justify-center flex items-center">
+          <LanguageMenu
+            className={cn(
+              // As much space around the icon as around the text buttons.
+              !isNarrowViewport && "h-9 w-11 rounded-lg [&_svg]:size-5",
+              // The generator has it among its own buttons there.
+              isHome && "phone:hidden"
+            )}
+          />
+        </div>
       }
     />
   );

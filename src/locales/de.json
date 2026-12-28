@@ -22,6 +22,7 @@
     "wrapLines": "Umbrechen",
     "unknownNotation": "Nicht erkannt: {{text}}",
     "extraCopies": "Mehr als vier gleiche: {{tiles}}",
+    "notInThree": "Zu dritt nicht im Spiel: {{tiles}}",
     "codeCopied": "In die Zwischenablage kopiert",
     "undo": "Rückgängig",
     "examples": "Beispiele...",

@@ -427,6 +427,13 @@ test("quick typing is one undo step, clearing is its own", async () => {
     await act((s) => s.setPlayers(3));
     await act((s) => s.undo());
     assert.equal(latest.state.players, 4);
+    // Even an example stays, whether or not three players can hold it.
+    await act((s) => s.handleOptionChange("yaku.one_han.tanyao"));
+    const { input } = latest.state;
+    await act((s) => s.setPlayers(3));
+    assert.deepEqual([latest.state.players, latest.state.input], [3, input]);
+    await act((s) => s.undo());
+    await act((s) => s.undo());
     await act((s) => s.undo());
     assert.equal(latest.state.input, "");
   } finally {

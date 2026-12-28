@@ -132,6 +132,15 @@ export function findExtraCopies(text: string): TileKind[] {
   return [...new Set(extra)].sort((a, b) => a - b);
 }
 
+/** The kinds that this many players do not use. */
+export const findTilesOutOfPlay = (
+  text: string,
+  players: Players
+): TileKind[] =>
+  countCopies(text).flatMap((count, kind) =>
+    count > 0 && !isTileInPlay(kind, players) ? [kind] : []
+  );
+
 /** Read exactly these tiles as one meld, if they are written as one. */
 function readMeld(tokens: Token[]): Meld | null {
   const kinds = tokens

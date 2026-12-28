@@ -93,6 +93,8 @@ interface InputSectionProps {
   caret: number;
   /** Tiles that a line has more than four of. */
   extraCopies: TileKind[];
+  /** Tiles that the chosen number of players does not use. */
+  outOfPlay: readonly TileKind[];
   players: Players;
   onPlayersChange: (players: Players) => void;
   styleProps: TileStyleProps;
@@ -115,6 +117,7 @@ export function InputSection({
   onSelectionChange,
   caret,
   extraCopies,
+  outOfPlay,
   players,
   onPlayersChange,
   styleProps,
@@ -337,6 +340,10 @@ export function InputSection({
           extraCopies.length > 0 &&
             t("ui.extraCopies", {
               tiles: extraCopies.map(tileNotation).join(" "),
+            }),
+          outOfPlay.length > 0 &&
+            t("ui.notInThree", {
+              tiles: outOfPlay.map(tileNotation).join(" "),
             }),
         ]
           .filter(Boolean)

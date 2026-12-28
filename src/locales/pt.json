@@ -22,6 +22,7 @@
     "wrapLines": "Quebrar linha",
     "unknownNotation": "Não reconhecido: {{text}}",
     "extraCopies": "Mais de quatro iguais: {{tiles}}",
+    "notInThree": "Não usadas com três jogadores: {{tiles}}",
     "codeCopied": "Copiado para a área de transferência",
     "undo": "Desfazer",
     "examples": "Exemplos...",
