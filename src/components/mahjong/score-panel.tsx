@@ -61,6 +61,45 @@ const Fu = ({ value }: { value: number }) => (
   <NumberPhrase phrase="score.fu" value={value} />
 );
 
+/** Copies the digits alone, ready for a spreadsheet or another calculator. */
+function CopyPoints({
+  value,
+  className,
+  children,
+}: {
+  value: number | bigint;
+  /** Negative margins make up for the padding, so the number stays in line. */
+  className: string;
+  children: React.ReactNode;
+}) {
+  const { t } = useTranslation();
+  const copy = async () => {
+    const digits = String(value);
+    try {
+      await navigator.clipboard.writeText(digits);
+      toast.success(t("ui.codeCopied"), {
+        description: <span className="wrap-anywhere">{digits}</span>,
+      });
+    } catch {
+      toast.error(t("imgApi.copyFailed"));
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      title={t("ui.copyImageShort")}
+      className={cn(
+        "hover:bg-foreground/8 active:bg-foreground/12 focus-visible:outline-ring block min-w-0 cursor-pointer rounded-md transition-colors focus-visible:outline-2",
+        className
+      )}
+      onClick={copy}
+    >
+      {children}
+    </button>
+  );
+}
+
 function Payment({
   score,
   deposits,
@@ -76,17 +115,19 @@ function Payment({
       // biome-ignore lint/suspicious/noArrayIndexKey: the number of a line rolls on when who pays changes
       key={index}
       className={cn(
-        "text-quiet text-base wrap-anywhere",
+        "text-quiet flex justify-end text-base wrap-anywhere",
         isHuge(score) && "phone:text-sm"
       )}
     >
-      <NumberPhrase {...line} />
-      {deposits > 0 && index === lines.length - 1 && (
-        <>
-          {" + "}
-          <NumberPhrase phrase="score.deposits" value={deposits} />
-        </>
-      )}
+      <CopyPoints value={line.value} className="-mx-1.5 px-1.5 text-right">
+        <NumberPhrase {...line} />
+        {deposits > 0 && index === lines.length - 1 && (
+          <>
+            {" + "}
+            <NumberPhrase phrase="score.deposits" value={deposits} />
+          </>
+        )}
+      </CopyPoints>
     </p>
   ));
 }
@@ -145,19 +186,6 @@ function ScoreSummary({
   const { t } = useTranslation();
   const isYakuman = countsAsYakuman(score);
 
-  const copyPoints = async () => {
-    // Digits only, ready for a spreadsheet or another calculator.
-    const digits = String(score.total);
-    try {
-      await navigator.clipboard.writeText(digits);
-      toast.success(t("ui.codeCopied"), {
-        description: <span className="wrap-anywhere">{digits}</span>,
-      });
-    } catch {
-      toast.error(t("imgApi.copyFailed"));
-    }
-  };
-
   return (
     <div className="phone:gap-x-3 phone:py-1 flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2.5">
       <p
@@ -169,20 +197,14 @@ function ScoreSummary({
           isHuge(score) && "phone:text-lg phone:leading-6"
         )}
       >
-        <button
-          type="button"
-          title={t("ui.copyImageShort")}
-          // The margins make up for the padding, so the number stays in line.
-          className="hover:bg-foreground/8 active:bg-foreground/12 focus-visible:outline-ring -mx-2 block cursor-pointer rounded-md px-2 text-left transition-colors focus-visible:outline-2"
-          onClick={copyPoints}
-        >
+        <CopyPoints value={score.total} className="-mx-2 px-2 text-left">
           <NumberPhrase
             phrase="score.points"
             value={score.total}
             // Leaves room for the payment beside it in narrow panes.
             unitClassName="text-base tracking-normal phone:font-semibold md:not-short:max-lg:text-[length:inherit] xl:text-[length:inherit]"
           />
-        </button>
+        </CopyPoints>
       </p>
       <div className="md:not-short:basis-52 lg:not-short:max-xl:basis-36 flex min-w-0 flex-1 basis-44 flex-col gap-0.5 text-right">
         <p className="flex flex-wrap items-center justify-end gap-x-2 text-base font-semibold">
