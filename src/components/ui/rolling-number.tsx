@@ -51,7 +51,8 @@ export function RollingNumber({
   return (
     <span
       className={cn(
-        "relative inline-flex max-w-full flex-wrap items-baseline tabular-nums",
+        // A little less than the line, which the other baseline would stretch.
+        "relative inline-flex max-w-full flex-wrap items-baseline font-mono leading-[calc(1lh-2px)]",
         className
       )}
     >
@@ -61,7 +62,8 @@ export function RollingNumber({
       </span>
       {piecesOf(parts).map(({ key, digit, text }) =>
         digit === null ? (
-          <span key={key} aria-hidden="true" className="select-none">
+          // Separators as wide as a digit would pull the number apart.
+          <span key={key} aria-hidden="true" className="font-sans select-none">
             {text}
           </span>
         ) : (
