@@ -10,10 +10,12 @@ import {
   renderExportSvg,
 } from "./render-export-svg";
 import {
+  DIGITS_FAMILY,
   type MeasureText,
   renderScoreSheet,
   SCORE_TEXT_STYLE,
 } from "./render-score-sheet";
+import { DIGITS_FONT_URL } from "./score-digits-font";
 import type { ScoreSheet } from "./score-sheet";
 import { loadTilesData } from "./tiles-data";
 
@@ -49,6 +51,20 @@ export interface ExportOptions {
   backgroundColor?: string;
   /** Draws this hand with its points instead of `text`. */
   sheet?: ScoreSheet;
+}
+
+let digitsFont: Promise<unknown> | undefined;
+/** The text can only be measured once its digits are there. */
+function loadDigitsFont() {
+  digitsFont ??= (async () => {
+    const font = new FontFace(DIGITS_FAMILY, `url(${DIGITS_FONT_URL})`, {
+      weight: "400 700",
+    });
+    document.fonts.add(await font.load());
+  })().catch(() => {
+    // The digits of the next font will do.
+  });
+  return digitsFont;
 }
 
 let measuringText: SVGTextElement | undefined;
@@ -87,6 +103,7 @@ export async function buildExportSvg(
 ): Promise<string> {
   const background = parseBackground(backgroundColor);
   if (sheet) {
+    await loadDigitsFont();
     const shown = [
       sheet.text,
       ...sheet.tables.flatMap(({ items }) => items.map(({ tiles }) => tiles)),

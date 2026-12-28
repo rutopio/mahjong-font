@@ -12,6 +12,7 @@ const { renderScoreSheet } = await loadSource(
           square: { width: 1080, height: 1080 },
         },
       },
+      "./score-digits-font": { DIGITS_FONT_URL: "data:font/woff2;base64,AA" },
       "./render-tile-svg": {
         buildTilesContent: ({ text }) =>
           text && {
@@ -57,6 +58,14 @@ test("a saved score lists every row and escapes its text", () => {
   assert.equal(svg.match(/>Item \d+</g).length, 80);
   assert.match(svg, /Closed &lt;hand&gt;/);
   assert.match(svg, /Pays &amp; loses/);
+});
+
+test("the picture carries its own digits", () => {
+  const svg = render();
+  const [, family] = svg.match(
+    /<style>@font-face\{font-family:"([^"]+)";src:url\(data:font\/woff2;/
+  );
+  assert.ok(svg.includes(`font-family="'${family}',system-ui,`));
 });
 
 test("a long score shrinks to stay inside a fixed canvas", () => {

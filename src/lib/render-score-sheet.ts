@@ -1,8 +1,10 @@
 // Draws a hand with its points as a table. The text uses system fonts, because
-// a picture made from an SVG cannot load the fonts of the page.
+// a picture made from an SVG cannot load the fonts of the page. Only the digits
+// of Paper Mono are small enough to go inside it.
 
 import { EXPORT_LAYOUT_SIZE, type ExportLayout } from "./render-export-svg";
 import { buildTilesContent } from "./render-tile-svg";
+import { DIGITS_FONT_URL } from "./score-digits-font";
 import type { ScoreSheet, ScoreTable } from "./score-sheet";
 import type { TilesData } from "./tiles-data";
 
@@ -34,6 +36,9 @@ const JAPANESE_FONTS = "'Hiragino Sans','Yu Gothic','Noto Sans JP'";
 
 /** Every digit is equally wide; the text is measured with it too. */
 export const SCORE_TEXT_STYLE = "font-variant-numeric:tabular-nums";
+
+/** Has digits only; everything else falls through to the next font. */
+export const DIGITS_FAMILY = "Paper Mono Digits";
 
 const DEFAULT_WIDTH = 1200;
 const PADDING = 64;
@@ -79,7 +84,7 @@ export function renderScoreSheet({
   const hand = buildTilesContent({ text: sheet.text, theme, tileColor, data });
   if (!hand) return null;
 
-  const family = `system-ui,-apple-system,'Segoe UI',Roboto,${HAN_FONTS[sheet.language] ?? JAPANESE_FONTS},sans-serif`;
+  const family = `'${DIGITS_FAMILY}',system-ui,-apple-system,'Segoe UI',Roboto,${HAN_FONTS[sheet.language] ?? JAPANESE_FONTS},sans-serif`;
   const color = background && isDark(background) ? "#ffffff" : "#171717";
   const widthOf = (text: string, size = TEXT_SIZE, weight = 400) =>
     measure(text, size, weight, family);
@@ -250,6 +255,7 @@ export function renderScoreSheet({
     `<svg xmlns="http://www.w3.org/2000/svg" ` +
     `viewBox="0 0 ${canvasWidth} ${canvasHeight}" ` +
     `width="${canvasWidth * density}" height="${canvasHeight * density}">` +
+    `<style>@font-face{font-family:"${DIGITS_FAMILY}";src:url(${DIGITS_FONT_URL}) format("woff2");font-weight:400 700}</style>` +
     `<g transform="translate(${PADDING} ${offsetY}) scale(${scale})" fill="${color}" font-family="${family}" style="${SCORE_TEXT_STYLE}">` +
     `${content.inner}</g></svg>`
   );
