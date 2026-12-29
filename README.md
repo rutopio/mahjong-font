@@ -273,7 +273,8 @@ Vite splits it into one download per theme and tile orientation
 
 Static files served from `public/` for crawlers and agents:
 
-- [`robots.txt`](public/robots.txt): allows all crawlers except on `/og` and `/img/`, points to the sitemap.
+- [`robots.txt`](public/robots.txt): keeps crawlers off `/og` and `/img/`, but lets the
+  link previews of X and Facebook read `/og`; points to the sitemap.
 - [`sitemap.xml`](public/sitemap.xml): lists the page routes across all locales, with hreflang alternates.
 - [`llms.txt`](public/llms.txt): project and Image API overview for LLMs,
   following the [llms.txt](https://llmstxt.org/) convention.

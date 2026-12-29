@@ -1,6 +1,12 @@
 User-agent: bingbot
 Crawl-delay: 10
 
+# Link previews need the picture of a shared page.
+User-agent: Twitterbot
+User-agent: facebookexternalhit
+Allow: /
+Disallow: /img/
+
 User-agent: *
 Allow: /
 Disallow: /og
