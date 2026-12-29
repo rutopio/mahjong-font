@@ -1,7 +1,13 @@
 // Build-time entry: `vite build --ssr`, run by scripts/prerender.mjs.
 import { createMemoryHistory } from "@tanstack/react-router";
 import { prerender } from "react-dom/static.edge";
-import { HREFLANG, LANGS, type Page, pathFor } from "../functions/seo-meta";
+import {
+  HREFLANG,
+  LANGS,
+  type Page,
+  pathFor,
+  structuredData,
+} from "../functions/seo-meta";
 import { App, createAppRouter } from "./app";
 import i18n, { loadLanguage } from "./lib/i18n";
 import { expandMahjongNotation } from "./lib/mahjong-notation";
@@ -18,6 +24,8 @@ export const routes = LANGS.flatMap((lang) =>
     htmlLang: HREFLANG[lang],
   }))
 );
+
+export { structuredData };
 
 export const defaultQuery = encodeToQuery(decodeFromQuery(""));
 

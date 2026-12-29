@@ -6,6 +6,7 @@ import { build } from "vite";
 
 const DIST = resolve("dist");
 const SERVER = resolve("node_modules/.cache/prerender");
+const ORIGIN = "https://mahjong.chingru.com";
 const NARROW_HOOK_RE = /use-is-narrow-viewport\.js$/;
 const HEADER_RE = /<header[\s\S]*?<\/header>/;
 
@@ -36,7 +37,7 @@ await build({
     },
   ],
 });
-const { routes, renderRoute, defaultQuery } = await import(
+const { routes, renderRoute, defaultQuery, structuredData } = await import(
   pathToFileURL(`${SERVER}/prerender.mjs`).href
 );
 const template = await readFile(`${DIST}/index.html`, "utf8");
@@ -102,10 +103,15 @@ for (const route of routes) {
     .replace("__IS_HOME__", String(isHome))
     .replace("__DEFAULT_QUERY__", defaultQuery)
     .replace("__TILE_CHUNKS__", JSON.stringify(tileChunks));
+  const data = structuredData(ORIGIN, route);
   const head = [
     "<style>html[data-restoring] :is(main,footer){visibility:hidden}</style>",
     `<link rel="modulepreload" crossorigin href="${chunkUrl(new RegExp(`locales/${route.lang}\\.json$`))}">`,
-  ].join("");
+    data &&
+      `<script type="application/ld+json">${JSON.stringify(data).replaceAll("<", "\\u003c")}</script>`,
+  ]
+    .filter(Boolean)
+    .join("");
   let html = replaceOnce(template, "</head>", `${head}</head>`);
   html = replaceOnce(
     html,

@@ -38,7 +38,7 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
     api: {
       title: "Image API | 麻雀牌図作成・点数計算ツール",
       description:
-        "牌譜を URL のパスに入れるだけで、そのまま埋め込める SVG 画像が得られます。配色テーマと色の省略時は既定値が適用されます。",
+        "牌譜を URL に入れるだけで、埋め込める麻雀牌図を SVG・PNG・JPG で取得できます。配色、比率、幅、背景色も指定できます。",
     },
     font: {
       title: "フォント | 麻雀牌図作成・点数計算ツール",
@@ -65,7 +65,7 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
     api: {
       title: "Image API | Mahjong Hand Diagrams and Score Calculator",
       description:
-        "Put a tile string in the URL path to get an SVG image you can embed directly. Omitted theme and color parameters use their defaults.",
+        "Put a tile string in a URL to get a mahjong hand as an SVG, PNG or JPG image to embed. Set its colors, proportions, width and background.",
     },
     font: {
       title: "Font | Mahjong Hand Diagrams and Score Calculator",
@@ -93,7 +93,7 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
     api: {
       title: "Image API | 麻將牌圖與點數計算",
       description:
-        "把牌譜放進網址路徑就能得到一張可直接內嵌的 SVG 圖片。配色主題與顏色省略時會套用預設值。",
+        "把牌譜放進網址，就能得到可直接嵌入的 SVG、PNG 或 JPG 麻將牌圖，並可指定配色、比例、寬度與背景色。",
     },
     font: {
       title: "字型 | 麻將牌圖與點數計算",
@@ -120,7 +120,7 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
     api: {
       title: "Image API | 麻将牌图与点数计算",
       description:
-        "把牌谱放进网址路径就能得到一张可直接内嵌的 SVG 图片。配色主题与颜色省略时会套用默认值。",
+        "把牌谱放进网址，就能得到可直接嵌入的 SVG、PNG 或 JPG 麻将牌图，并可指定配色、比例、宽度与背景色。",
     },
     font: {
       title: "字体 | 麻将牌图与点数计算",
@@ -148,7 +148,7 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
     api: {
       title: "Image API | 마작 패보 제작·점수 계산 도구",
       description:
-        "패보를 URL 경로에 넣으면 바로 삽입할 수 있는 SVG 이미지를 얻을 수 있습니다. 테마와 색상을 생략하면 기본값이 적용됩니다.",
+        "패보를 URL에 넣으면 바로 삽입할 수 있는 SVG, PNG, JPG 마작패 이미지를 얻을 수 있습니다. 색상, 비율, 너비, 배경색도 지정할 수 있습니다.",
     },
     font: {
       title: "글꼴 | 마작 패보 제작·점수 계산 도구",
@@ -176,7 +176,7 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
     api: {
       title: "Image API | Diagrammes et calcul de points de mahjong",
       description:
-        "Insérez une notation de tuiles dans le chemin URL pour obtenir une image SVG intégrable. Les paramètres omis utilisent les valeurs par défaut.",
+        "Placez une notation dans une URL pour obtenir une main de mahjong en SVG, PNG ou JPG à intégrer. Couleurs, proportions, largeur et fond sont réglables.",
     },
     font: {
       title: "Police | Diagrammes et calcul de points de mahjong",
@@ -204,7 +204,7 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
     api: {
       title: "Image API | Mahjong-Hände zeichnen und Punkte berechnen",
       description:
-        "Geben Sie eine Steinnotation im URL-Pfad ein, um ein einbettbares SVG-Bild zu erhalten. Fehlende Parameter verwenden Standardwerte.",
+        "Eine Notation in der URL ergibt eine Mahjong-Hand als SVG, PNG oder JPG zum Einbetten. Farben, Seitenverhältnis, Breite und Hintergrund sind wählbar.",
     },
     font: {
       title: "Schrift | Mahjong-Hände zeichnen und Punkte berechnen",
@@ -232,7 +232,7 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
     api: {
       title: "Image API | Diagramas y calculadora de puntos de mahjong",
       description:
-        "Introduce una notación de fichas en la ruta URL para obtener una imagen SVG incrustable. Los parámetros omitidos usan valores predeterminados.",
+        "Pon una notación en una URL y obtén una mano de mahjong en SVG, PNG o JPG para insertar. Puedes elegir colores, proporción, ancho y fondo.",
     },
     font: {
       title: "Fuente | Diagramas y calculadora de puntos de mahjong",
@@ -260,7 +260,7 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
     api: {
       title: "Image API | Diagramas e calculadora de pontos de mahjong",
       description:
-        "Insira uma notação de peças no caminho do URL para obter uma imagem SVG incorporável. Parâmetros omitidos utilizam valores predefinidos.",
+        "Coloque uma notação num URL e obtenha uma mão de mahjong em SVG, PNG ou JPG para incorporar. Pode escolher cores, proporção, largura e fundo.",
     },
     font: {
       title: "Fonte | Diagramas e calculadora de pontos de mahjong",
@@ -288,7 +288,7 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
     api: {
       title: "Image API | Mahjonghanden tekenen en punten berekenen",
       description:
-        "Voeg een steennotatie toe aan het URL-pad om een insluitbare SVG-afbeelding te krijgen. Weggelaten parameters gebruiken standaardwaarden.",
+        "Zet een notatie in een URL en krijg een mahjonghand als SVG, PNG of JPG om in te sluiten. Kleuren, verhouding, breedte en achtergrond zijn instelbaar.",
     },
     font: {
       title: "Lettertype | Mahjonghanden tekenen en punten berekenen",
@@ -316,7 +316,7 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
     api: {
       title: "Image API | Diagram dan Kalkulator Poin Mahjong",
       description:
-        "Masukkan notasi batu di jalur URL untuk mendapatkan gambar SVG yang bisa disematkan. Parameter yang dihilangkan menggunakan nilai default.",
+        "Masukkan notasi ke URL untuk mendapatkan gambar susunan mahjong SVG, PNG, atau JPG yang bisa disematkan. Warna, rasio, lebar, dan latar dapat diatur.",
     },
     font: {
       title: "Font | Diagram dan Kalkulator Poin Mahjong",
@@ -344,7 +344,7 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
     api: {
       title: "Image API | Vẽ bài và tính điểm mạt chược",
       description:
-        "Nhập chuỗi ký hiệu vào đường dẫn URL để nhận hình ảnh SVG có thể nhúng. Các tham số bỏ qua sẽ dùng giá trị mặc định.",
+        "Đặt chuỗi ký hiệu vào URL để nhận hình bài mạt chược dạng SVG, PNG hoặc JPG có thể nhúng. Có thể chọn màu, tỉ lệ, chiều rộng và màu nền.",
     },
     font: {
       title: "Phông chữ | Vẽ bài và tính điểm mạt chược",
@@ -473,4 +473,43 @@ export function resolveRoute(pathname: string): RouteMeta {
 
 export function metaFor(route: RouteMeta): Copy {
   return COPY[route.lang][route.page];
+}
+
+const SITE_NAME = COPY.en.home.title;
+
+/** What the site is, for search engines; only its home pages say so. */
+export function structuredData(
+  origin: string,
+  { lang, page, path }: RouteMeta
+) {
+  if (page !== "home") return null;
+  const { title, description } = COPY[lang].home;
+  const name = title.split(" | ")[0];
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${origin}/#website`,
+        url: `${origin}/`,
+        name: SITE_NAME,
+        alternateName: COPY.ja.home.title.split(" | ")[0],
+        inLanguage: LANGS.map((code) => HREFLANG[code]),
+      },
+      {
+        "@type": "WebApplication",
+        "@id": `${origin}${path}#app`,
+        url: `${origin}${path}`,
+        name,
+        description,
+        inLanguage: HREFLANG[lang],
+        applicationCategory: "GameApplication",
+        operatingSystem: "Any",
+        browserRequirements: "Requires JavaScript",
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+        isPartOf: { "@id": `${origin}/#website` },
+      },
+    ],
+  };
 }
