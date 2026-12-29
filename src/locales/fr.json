@@ -13,7 +13,7 @@
     "colorfulFont": "Tuiles en couleur",
     "colorfulDotsFont": "Tuiles en couleur (cinq rouges pointés)",
     "language": "Langue",
-    "toolTitle": "Générateur d'images de tuiles de mahjong",
+    "toolTitle": "Diagrammes et calcul de points de mahjong",
     "placeholder": "Ajoutez des sauts de ligne pour afficher plusieurs rangées de tuiles...",
     "clearInput": "Tout effacer",
     "emptyHint": "Saisissez une main ou utilisez le clavier : les tuiles s’affichent ici",

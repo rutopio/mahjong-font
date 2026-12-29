@@ -13,7 +13,7 @@
     "colorfulFont": "컬러 마작패",
     "colorfulDotsFont": "컬러 마작패 (적오 표시)",
     "language": "언어",
-    "toolTitle": "마작패 이미지 제작 도구",
+    "toolTitle": "마작 패보 제작·점수 계산 도구",
     "placeholder": "줄바꿈으로 패보를 여러 줄로 표시할 수 있습니다...",
     "clearInput": "입력 모두 지우기",
     "emptyHint": "패보를 입력하거나 키를 누르면 여기에 패 그림이 표시됩니다",

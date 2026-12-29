@@ -1,6 +1,6 @@
 {
-  "name": "麻雀牌図作成ツール | Mahjong Tile Image Generator",
-  "short_name": "麻雀牌図作成ツール",
+  "name": "麻雀牌図作成・点数計算ツール | Mahjong Hand Diagrams and Score Calculator",
+  "short_name": "麻雀牌図・点数計算",
   "start_url": ".",
   "icons": [
     {

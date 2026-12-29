@@ -13,7 +13,7 @@
     "colorfulFont": "彩色フォント",
     "colorfulDotsFont": "彩色フォント（赤五に点付き）",
     "language": "言語",
-    "toolTitle": "麻雀牌図作成ツール",
+    "toolTitle": "麻雀牌図作成・点数計算ツール",
     "placeholder": "改行すると牌譜を複数行で表示できます...",
     "clearInput": "入力をすべて消去",
     "emptyHint": "牌譜を入力するかキーを押すと、ここに牌図が表示されます",

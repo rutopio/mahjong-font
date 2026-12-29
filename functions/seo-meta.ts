@@ -30,332 +30,335 @@ interface Copy {
 const COPY: Record<Lang, Record<Page, Copy>> = {
   ja: {
     home: {
-      title: "麻雀牌図作成ツール | Mahjong Tile Image Generator",
+      title:
+        "麻雀牌図作成・点数計算ツール | Mahjong Hand Diagrams and Score Calculator",
       description:
-        "牌譜から美しい麻雀牌の画像を作成。モノクロとカラーのテーマに対応し、OpenType 機能付きフォントで描画します。",
+        "牌譜を入力するだけで、麻雀の牌図を作成し、役・飜数・符・点数を計算できます。四人麻雀と三人麻雀に対応し、画像の保存や共有もできます。",
     },
     api: {
-      title: "Image API | 麻雀牌図作成ツール",
+      title: "Image API | 麻雀牌図作成・点数計算ツール",
       description:
         "牌譜を URL のパスに入れるだけで、そのまま埋め込める SVG 画像が得られます。配色テーマと色の省略時は既定値が適用されます。",
     },
     font: {
-      title: "フォント | 麻雀牌図作成ツール",
+      title: "フォント | 麻雀牌図作成・点数計算ツール",
       description:
         "OpenType 麻雀牌フォント 3 種類をダウンロード。インストール方法、ウェブへの埋め込み、CSS での 11 色の切り替えも説明します。",
     },
     about: {
-      title: "このツールについて | 麻雀牌図作成ツール",
+      title: "このツールについて | 麻雀牌図作成・点数計算ツール",
       description:
         "短い文字列で麻雀の牌図を作成し、点数を計算できるサイトです。",
     },
     mudazumo: {
-      title: "ムダヅモ無き改革の珍牌譜 | 麻雀牌図作成ツール",
+      title: "ムダヅモ無き改革の珍牌譜 | 麻雀牌図作成・点数計算ツール",
       description:
         "漫画『ムダヅモ無き改革』の珍しい牌譜を、牌図・役・点数付きで紹介。点数計算機でも開けます。",
     },
   },
   en: {
     home: {
-      title: "Mahjong Tile Image Generator",
+      title: "Mahjong Hand Diagrams and Score Calculator",
       description:
-        "Create beautiful mahjong tile images with customizable notation. Supports monochrome and colorful themes.",
+        "Type a hand to draw its tiles and calculate its yaku, han, fu and points, for four or three players. Save it as an image or share the link.",
     },
     api: {
-      title: "Image API | Mahjong Tile Image Generator",
+      title: "Image API | Mahjong Hand Diagrams and Score Calculator",
       description:
         "Put a tile string in the URL path to get an SVG image you can embed directly. Omitted theme and color parameters use their defaults.",
     },
     font: {
-      title: "Font | Mahjong Tile Image Generator",
+      title: "Font | Mahjong Hand Diagrams and Score Calculator",
       description:
         "Download three OpenType mahjong fonts, and see how to install them, embed them in a web page and switch between 11 tile colors in CSS.",
     },
     about: {
-      title: "About | Mahjong Tile Image Generator",
+      title: "About | Mahjong Hand Diagrams and Score Calculator",
       description:
         "A platform for drawing riichi mahjong hands and calculating their points, all from a short line of notation.",
     },
     mudazumo: {
       title:
-        "The outlandish hands of Mudazumo Naki Kaikaku | Mahjong Tile Image Generator",
+        "The outlandish hands of Mudazumo Naki Kaikaku | Mahjong Hand Diagrams and Score Calculator",
       description:
         "The most outlandish hands of the manga Mudazumo Naki Kaikaku, with tiles, yaku and points, ready to open in the calculator.",
     },
   },
   "zh-TW": {
     home: {
-      title: "麻將牌圖產生器 | Mahjong Tile Image Generator",
+      title: "麻將牌圖與點數計算 | Mahjong Hand Diagrams and Score Calculator",
       description:
-        "用牌譜製作精美的麻將牌圖。支援單色與彩色主題，以 OpenType 機能字型描繪。",
+        "輸入牌譜就能畫出麻將牌圖，並計算役種、飜數、符數與點數。支援四人與三人麻將，也能儲存成圖片或分享連結。",
     },
     api: {
-      title: "Image API | 麻將牌圖產生器",
+      title: "Image API | 麻將牌圖與點數計算",
       description:
         "把牌譜放進網址路徑就能得到一張可直接內嵌的 SVG 圖片。配色主題與顏色省略時會套用預設值。",
     },
     font: {
-      title: "字型 | 麻將牌圖產生器",
+      title: "字型 | 麻將牌圖與點數計算",
       description:
         "下載三款 OpenType 麻將字型，並了解如何安裝、嵌入網頁，以及用 CSS 切換 11 種牌色。",
     },
     about: {
-      title: "關於 | 麻將牌圖產生器",
+      title: "關於 | 麻將牌圖與點數計算",
       description:
         "這是一個繪製麻將牌譜圖並計算點數的平台，用簡短的牌譜文字就能完成。",
     },
     mudazumo: {
-      title: "小泉麻將傳說的奇葩牌譜 | 麻將牌圖產生器",
+      title: "小泉麻將傳說的奇葩牌譜 | 麻將牌圖與點數計算",
       description:
         "收集漫畫《ムダヅモ無き改革》的奇葩牌譜，附牌圖、役種與點數，並可用計算機開啟。",
     },
   },
   "zh-CN": {
     home: {
-      title: "麻将牌图生成器 | Mahjong Tile Image Generator",
+      title: "麻将牌图与点数计算 | Mahjong Hand Diagrams and Score Calculator",
       description:
-        "用牌谱制作精美的麻将牌图。支持单色与彩色主题，以 OpenType 机能字体描绘。",
+        "输入牌谱就能画出麻将牌图，并计算役种、飜数、符数与点数。支持四人与三人麻将，也能保存成图片或分享链接。",
     },
     api: {
-      title: "Image API | 麻将牌图生成器",
+      title: "Image API | 麻将牌图与点数计算",
       description:
         "把牌谱放进网址路径就能得到一张可直接内嵌的 SVG 图片。配色主题与颜色省略时会套用默认值。",
     },
     font: {
-      title: "字体 | 麻将牌图生成器",
+      title: "字体 | 麻将牌图与点数计算",
       description:
         "下载三款 OpenType 麻将字体，并了解如何安装、嵌入网页，以及用 CSS 切换 11 种牌色。",
     },
     about: {
-      title: "关于 | 麻将牌图生成器",
+      title: "关于 | 麻将牌图与点数计算",
       description:
         "这是一个绘制麻将牌谱图并计算点数的平台，用简短的牌谱文字就能完成。",
     },
     mudazumo: {
-      title: "小泉麻将传说的奇葩牌谱 | 麻将牌图生成器",
+      title: "小泉麻将传说的奇葩牌谱 | 麻将牌图与点数计算",
       description:
         "收集漫画《ムダヅモ無き改革》的奇葩牌谱，附牌图、役种与点数，并可用计算器打开。",
     },
   },
   ko: {
     home: {
-      title: "마작패 이미지 제작 도구 | Mahjong Tile Image Generator",
+      title:
+        "마작 패보 제작·점수 계산 도구 | Mahjong Hand Diagrams and Score Calculator",
       description:
-        "패보로 아름다운 마작패 이미지를 제작합니다. 흑백과 컬러 테마를 지원하며, OpenType 기능이 탑재된 폰트로 렌더링합니다.",
+        "패보를 입력하면 마작패 그림을 그리고 역, 판수, 부수와 점수를 계산합니다. 4인·3인 마작을 지원하며 이미지로 저장하거나 링크로 공유할 수 있습니다.",
     },
     api: {
-      title: "Image API | 마작패 이미지 제작 도구",
+      title: "Image API | 마작 패보 제작·점수 계산 도구",
       description:
         "패보를 URL 경로에 넣으면 바로 삽입할 수 있는 SVG 이미지를 얻을 수 있습니다. 테마와 색상을 생략하면 기본값이 적용됩니다.",
     },
     font: {
-      title: "글꼴 | 마작패 이미지 제작 도구",
+      title: "글꼴 | 마작 패보 제작·점수 계산 도구",
       description:
         "OpenType 마작 글꼴 3종을 내려받고, 설치와 웹페이지 삽입, CSS로 11가지 패 색상을 바꾸는 방법을 알아보세요.",
     },
     about: {
-      title: "소개 | 마작패 이미지 제작 도구",
+      title: "소개 | 마작 패보 제작·점수 계산 도구",
       description:
         "짧은 패보 문자열로 마작 패보를 그리고 점수를 계산하는 플랫폼입니다.",
     },
     mudazumo: {
-      title: "무다즈모 없는 개혁의 기상천외한 패보 | 마작패 이미지 제작 도구",
+      title:
+        "무다즈모 없는 개혁의 기상천외한 패보 | 마작 패보 제작·점수 계산 도구",
       description:
         "만화 《무다즈모 없는 개혁》의 기상천외한 패보를 패 그림, 역, 점수와 함께 소개합니다. 점수 계산기로도 열 수 있습니다.",
     },
   },
   fr: {
     home: {
-      title: "Générateur d'images de tuiles de mahjong",
+      title: "Diagrammes et calcul de points de mahjong",
       description:
-        "Créez de belles images de tuiles de mahjong à partir de notations personnalisables. Thèmes monochrome et couleur disponibles.",
+        "Saisissez une main pour dessiner ses tuiles et calculer ses yaku, han, fu et points, à quatre ou trois joueurs. Enregistrez-la en image ou partagez le lien.",
     },
     api: {
-      title: "Image API | Générateur d'images de tuiles de mahjong",
+      title: "Image API | Diagrammes et calcul de points de mahjong",
       description:
         "Insérez une notation de tuiles dans le chemin URL pour obtenir une image SVG intégrable. Les paramètres omis utilisent les valeurs par défaut.",
     },
     font: {
-      title: "Police | Générateur d'images de tuiles de mahjong",
+      title: "Police | Diagrammes et calcul de points de mahjong",
       description:
         "Téléchargez trois polices OpenType de mahjong et découvrez comment les installer, les intégrer à une page web et changer parmi 11 couleurs de tuiles en CSS.",
     },
     about: {
-      title: "À propos | Générateur d'images de tuiles de mahjong",
+      title: "À propos | Diagrammes et calcul de points de mahjong",
       description:
         "Une plateforme pour dessiner des mains de riichi mahjong et en calculer les points, à partir d'une courte ligne de notation.",
     },
     mudazumo: {
       title:
-        "Les mains délirantes de Mudazumo Naki Kaikaku | Générateur d'images de tuiles de mahjong",
+        "Les mains délirantes de Mudazumo Naki Kaikaku | Diagrammes et calcul de points de mahjong",
       description:
         "Les mains les plus délirantes du manga Mudazumo Naki Kaikaku, avec tuiles, yaku et points, à ouvrir dans le calculateur.",
     },
   },
   de: {
     home: {
-      title: "Mahjong-Stein-Bildgenerator",
+      title: "Mahjong-Hände zeichnen und Punkte berechnen",
       description:
-        "Erstellen Sie schöne Mahjong-Stein-Bilder mit anpassbarer Notation. Unterstützt monochrome und farbige Designs.",
+        "Gib eine Hand ein, um ihre Steine zu zeichnen und Yaku, Han, Fu und Punkte zu berechnen, für vier oder drei Spieler. Als Bild speichern oder als Link teilen.",
     },
     api: {
-      title: "Image API | Mahjong-Stein-Bildgenerator",
+      title: "Image API | Mahjong-Hände zeichnen und Punkte berechnen",
       description:
         "Geben Sie eine Steinnotation im URL-Pfad ein, um ein einbettbares SVG-Bild zu erhalten. Fehlende Parameter verwenden Standardwerte.",
     },
     font: {
-      title: "Schrift | Mahjong-Stein-Bildgenerator",
+      title: "Schrift | Mahjong-Hände zeichnen und Punkte berechnen",
       description:
         "Drei OpenType-Mahjong-Schriften herunterladen, installieren, in Webseiten einbinden und per CSS zwischen 11 Steinfarben wechseln.",
     },
     about: {
-      title: "Über | Mahjong-Stein-Bildgenerator",
+      title: "Über | Mahjong-Hände zeichnen und Punkte berechnen",
       description:
         "Eine Plattform, die Riichi-Mahjong-Hände zeichnet und ihre Punkte berechnet, aus einer kurzen Zeile Notation.",
     },
     mudazumo: {
       title:
-        "Die verrücktesten Hände aus Mudazumo Naki Kaikaku | Mahjong-Stein-Bildgenerator",
+        "Die verrücktesten Hände aus Mudazumo Naki Kaikaku | Mahjong-Hände zeichnen und Punkte berechnen",
       description:
         "Die verrücktesten Hände des Mangas Mudazumo Naki Kaikaku mit Steinen, Yaku und Punkten, direkt im Rechner zu öffnen.",
     },
   },
   es: {
     home: {
-      title: "Generador de imágenes de fichas de mahjong",
+      title: "Diagramas y calculadora de puntos de mahjong",
       description:
-        "Crea hermosas imágenes de fichas de mahjong con notación personalizable. Compatible con temas monocromo y color.",
+        "Escribe una mano para dibujar sus fichas y calcular sus yaku, han, fu y puntos, para cuatro o tres jugadores. Guárdala como imagen o comparte el enlace.",
     },
     api: {
-      title: "Image API | Generador de imágenes de fichas de mahjong",
+      title: "Image API | Diagramas y calculadora de puntos de mahjong",
       description:
         "Introduce una notación de fichas en la ruta URL para obtener una imagen SVG incrustable. Los parámetros omitidos usan valores predeterminados.",
     },
     font: {
-      title: "Fuente | Generador de imágenes de fichas de mahjong",
+      title: "Fuente | Diagramas y calculadora de puntos de mahjong",
       description:
         "Descarga tres fuentes OpenType de mahjong y descubre cómo instalarlas, insertarlas en una web y cambiar entre 11 colores de ficha con CSS.",
     },
     about: {
-      title: "Acerca de | Generador de imágenes de fichas de mahjong",
+      title: "Acerca de | Diagramas y calculadora de puntos de mahjong",
       description:
         "Una plataforma para dibujar manos de riichi mahjong y calcular sus puntos a partir de una breve línea de notación.",
     },
     mudazumo: {
       title:
-        "Las manos más disparatadas de Mudazumo Naki Kaikaku | Generador de imágenes de fichas de mahjong",
+        "Las manos más disparatadas de Mudazumo Naki Kaikaku | Diagramas y calculadora de puntos de mahjong",
       description:
         "Las manos más disparatadas del manga Mudazumo Naki Kaikaku, con fichas, yaku y puntos, listas para abrir en la calculadora.",
     },
   },
   pt: {
     home: {
-      title: "Gerador de imagens de peças de mahjong",
+      title: "Diagramas e calculadora de pontos de mahjong",
       description:
-        "Crie belas imagens de peças de mahjong com notação personalizável. Suporta temas a preto e branco e colorido.",
+        "Escreva uma mão para desenhar as peças e calcular os yaku, han, fu e pontos, para quatro ou três jogadores. Guarde-a como imagem ou partilhe a ligação.",
     },
     api: {
-      title: "Image API | Gerador de imagens de peças de mahjong",
+      title: "Image API | Diagramas e calculadora de pontos de mahjong",
       description:
         "Insira uma notação de peças no caminho do URL para obter uma imagem SVG incorporável. Parâmetros omitidos utilizam valores predefinidos.",
     },
     font: {
-      title: "Fonte | Gerador de imagens de peças de mahjong",
+      title: "Fonte | Diagramas e calculadora de pontos de mahjong",
       description:
         "Descarregue três fontes OpenType de mahjong e veja como instalá-las, incorporá-las numa página web e alternar entre 11 cores de peça com CSS.",
     },
     about: {
-      title: "Sobre | Gerador de imagens de peças de mahjong",
+      title: "Sobre | Diagramas e calculadora de pontos de mahjong",
       description:
         "Uma plataforma para desenhar mãos de riichi mahjong e calcular os seus pontos a partir de uma curta linha de notação.",
     },
     mudazumo: {
       title:
-        "As mãos mais absurdas de Mudazumo Naki Kaikaku | Gerador de imagens de peças de mahjong",
+        "As mãos mais absurdas de Mudazumo Naki Kaikaku | Diagramas e calculadora de pontos de mahjong",
       description:
         "As mãos mais absurdas do mangá Mudazumo Naki Kaikaku, com peças, yaku e pontos, prontas para abrir na calculadora.",
     },
   },
   nl: {
     home: {
-      title: "Mahjong-stenen afbeeldinggenerator",
+      title: "Mahjonghanden tekenen en punten berekenen",
       description:
-        "Maak prachtige afbeeldingen van mahjong-stenen met aanpasbare notatie. Ondersteunt zwart-wit en gekleurde thema's.",
+        "Typ een hand om de stenen te tekenen en de yaku, han, fu en punten te berekenen, voor vier of drie spelers. Sla de hand op als afbeelding of deel de link.",
     },
     api: {
-      title: "Image API | Mahjong-stenen afbeeldinggenerator",
+      title: "Image API | Mahjonghanden tekenen en punten berekenen",
       description:
         "Voeg een steennotatie toe aan het URL-pad om een insluitbare SVG-afbeelding te krijgen. Weggelaten parameters gebruiken standaardwaarden.",
     },
     font: {
-      title: "Lettertype | Mahjong-stenen afbeeldinggenerator",
+      title: "Lettertype | Mahjonghanden tekenen en punten berekenen",
       description:
         "Download drie OpenType-mahjonglettertypen en lees hoe u ze installeert, op een webpagina gebruikt en met CSS wisselt tussen 11 steenkleuren.",
     },
     about: {
-      title: "Over | Mahjong-stenen afbeeldinggenerator",
+      title: "Over | Mahjonghanden tekenen en punten berekenen",
       description:
         "Een platform om riichi-mahjonghanden te tekenen en hun punten te berekenen, met één korte regel notatie.",
     },
     mudazumo: {
       title:
-        "De bizarste handen uit Mudazumo Naki Kaikaku | Mahjong-stenen afbeeldinggenerator",
+        "De bizarste handen uit Mudazumo Naki Kaikaku | Mahjonghanden tekenen en punten berekenen",
       description:
         "De bizarste handen uit de manga Mudazumo Naki Kaikaku, met stenen, yaku en punten, direct te openen in de rekenmachine.",
     },
   },
   id: {
     home: {
-      title: "Pembuat Gambar Batu Mahjong",
+      title: "Diagram dan Kalkulator Poin Mahjong",
       description:
-        "Buat gambar batu mahjong yang indah dengan notasi yang dapat disesuaikan. Mendukung tema monokrom dan warna.",
+        "Ketik susunan untuk menggambar batunya dan menghitung yaku, han, fu, dan poinnya, untuk empat atau tiga pemain. Simpan sebagai gambar atau bagikan tautannya.",
     },
     api: {
-      title: "Image API | Pembuat Gambar Batu Mahjong",
+      title: "Image API | Diagram dan Kalkulator Poin Mahjong",
       description:
         "Masukkan notasi batu di jalur URL untuk mendapatkan gambar SVG yang bisa disematkan. Parameter yang dihilangkan menggunakan nilai default.",
     },
     font: {
-      title: "Font | Pembuat Gambar Batu Mahjong",
+      title: "Font | Diagram dan Kalkulator Poin Mahjong",
       description:
         "Unduh tiga font mahjong OpenType, serta lihat cara memasang, menyematkannya di halaman web, dan mengganti 11 warna batu dengan CSS.",
     },
     about: {
-      title: "Tentang | Pembuat Gambar Batu Mahjong",
+      title: "Tentang | Diagram dan Kalkulator Poin Mahjong",
       description:
         "Platform untuk menggambar susunan riichi mahjong dan menghitung poinnya, cukup dari satu baris notasi singkat.",
     },
     mudazumo: {
       title:
-        "Susunan tergila dari Mudazumo Naki Kaikaku | Pembuat Gambar Batu Mahjong",
+        "Susunan tergila dari Mudazumo Naki Kaikaku | Diagram dan Kalkulator Poin Mahjong",
       description:
         "Susunan tergila dari manga Mudazumo Naki Kaikaku, lengkap dengan ubin, yaku, dan poin, siap dibuka di kalkulator.",
     },
   },
   vi: {
     home: {
-      title: "Công cụ tạo hình quân mạt chược",
+      title: "Vẽ bài và tính điểm mạt chược",
       description:
-        "Tạo hình ảnh quân mạt chược đẹp mắt với ký hiệu tùy chỉnh. Hỗ trợ chế độ đen trắng và màu.",
+        "Nhập một tay bài để vẽ các quân và tính yaku, han, fu cùng số điểm, cho bốn hoặc ba người chơi. Lưu thành hình ảnh hoặc chia sẻ liên kết.",
     },
     api: {
-      title: "Image API | Công cụ tạo hình quân mạt chược",
+      title: "Image API | Vẽ bài và tính điểm mạt chược",
       description:
         "Nhập chuỗi ký hiệu vào đường dẫn URL để nhận hình ảnh SVG có thể nhúng. Các tham số bỏ qua sẽ dùng giá trị mặc định.",
     },
     font: {
-      title: "Phông chữ | Công cụ tạo hình quân mạt chược",
+      title: "Phông chữ | Vẽ bài và tính điểm mạt chược",
       description:
         "Tải ba phông chữ mạt chược OpenType, xem cách cài đặt, nhúng vào trang web và đổi giữa 11 màu quân bài bằng CSS.",
     },
     about: {
-      title: "Giới thiệu | Công cụ tạo hình quân mạt chược",
+      title: "Giới thiệu | Vẽ bài và tính điểm mạt chược",
       description:
         "Nền tảng vẽ bài riichi mạt chược và tính điểm, chỉ từ một dòng ký hiệu ngắn.",
     },
     mudazumo: {
       title:
-        "Những tay bài kỳ quặc trong Mudazumo Naki Kaikaku | Công cụ tạo hình quân mạt chược",
+        "Những tay bài kỳ quặc trong Mudazumo Naki Kaikaku | Vẽ bài và tính điểm mạt chược",
       description:
         "Những tay bài kỳ quặc nhất của manga Mudazumo Naki Kaikaku, kèm quân bài, yaku và điểm, mở được trong máy tính điểm.",
     },

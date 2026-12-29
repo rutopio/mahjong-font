@@ -13,7 +13,7 @@
     "colorfulFont": "彩色麻雀牌",
     "colorfulDotsFont": "彩色麻雀牌（赤五带点）",
     "language": "语言",
-    "toolTitle": "麻雀牌图制作工具",
+    "toolTitle": "麻将牌图与点数计算",
     "placeholder": "可以换行来显示多行的牌谱...",
     "clearInput": "清除所有输入",
     "emptyHint": "输入牌谱或点选键盘，这里就会画出牌图",
