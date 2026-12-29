@@ -78,9 +78,9 @@
   "about": {
     "title": "À propos",
     "actionsLabel": "Actions de la page À propos",
-    "intro": "Mahjong Font est un outil qui transforme des chaînes de notation en diagrammes de tuiles de mahjong.",
+    "intro": "Une plateforme pour dessiner des mains de riichi mahjong et en calculer les points, à partir d'une courte ligne de notation.",
     "features": "Saisissez des caractères, cercles, bambous et honneurs pour afficher un diagramme en couleur ou monochrome et l'enregistrer en image. Vous pouvez aussi télécharger les polices OpenType.",
-    "scoring": "Il calcule aussi les points : saisissez une main gagnante pour voir ses yaku, han, fu et les paiements, à quatre ou trois joueurs, et avec les règles aotenjou ou Koizumi (Mudazumo) si vous le souhaitez.",
+    "scoring": "Pour calculer les points, saisissez une main gagnante pour voir ses yaku, han, fu et les paiements, à quatre ou trois joueurs, et avec les règles aotenjou ou Koizumi (Mudazumo) si vous le souhaitez.",
     "apiPrefix": "Pour intégrer un diagramme dans une page web, utilisez l'",
     "apiLink": "Image API",
     "apiSuffix": ".",

@@ -1,23 +1,24 @@
-# Japanese Mahjong Font with OpenType
+# Riichi Mahjong Hand Diagrams and Score Calculator
 
-> A web playground and font for rendering Japanese (Riichi) Mahjong tile
-> diagrams. Tiles are written as a short notation string (e.g. `123m456p11z`)
-> and rendered as scalable color or monochrome SVG. The site also exposes an
-> Image API that turns any notation string into an embeddable image
-> (SVG by default; PNG or JPG optional), shields.io-style.
+> A web platform that draws Japanese (riichi) mahjong hands and calculates
+> their points. A hand is a short notation string (e.g. `444m222s7z 44z-4z 99m-9m 7z`)
+> rendered as scalable color or monochrome SVG, with its yaku, han, fu and
+> payments. The site also exposes an Image API that turns any notation string
+> into an embeddable image (SVG by default; PNG or JPG optional),
+> shields.io-style, and offers OpenType fonts that draw the same tiles.
 
 Site: https://mahjong.chingru.com
 Source: https://github.com/rutopio/mahjong-font
-License: SIL Open Font License 1.1
+License: MIT (code), SIL Open Font License 1.1 (fonts)
 
 ## Tile notation
 
-A tile string is a concatenation of tile tokens with no separators.
+A tile string is a sequence of tile tokens; gaps between groups are optional.
 
 - Man (manzu): `1m`–`9m`
 - Pin (pinzu): `1p`–`9p`
 - Sou (souzu): `1s`–`9s`
-- Zi (honor tiles): `1z`–`9z`. Order is winds then dragons:
+- Zi (honor tiles): `1z`–`7z`. Order is winds then dragons:
   `1z` East, `2z` South, `3z` West, `4z` North, `5z` White, `6z` Green, `7z` Red.
 - Dice: `1.`–`6.`
 - Red five (aka-dora): append `*`, e.g. `5m*`, `5p*`, `5s*`.
@@ -26,16 +27,33 @@ A tile string is a concatenation of tile tokens with no separators.
 - Added kan (ka-kan): append `=`, e.g. `3m3m3m-3m=`.
 - Closed kan (an-kan): use `0m`, `0p`, `0s`, `0z` for the face-down tiles, e.g. `0p5p5p*0p`.
 - Face down, still known: append `!`, e.g. `1z!1z1z1z!` or `5p*!`. It draws the back of the tile.
-- Gap / spacing: `_` inserts a gap, e.g. `123m456p_5z`.
+- Gaps: a space is half a tile wide and separates the hand, the melds and the
+  winning tile, in that order; `_` is a whole tile wide. In URLs `_` is easier
+  to read, e.g. `123m456p_5z`.
+- Tiles of one suit can share the letter: `123m` is `1m2m3m`.
 
 Example string: `7m7m7m2p3p4p8p8p8p4s5s6s8s_8s`
+
+## Points
+
+The generator scores a complete hand of 14 tiles (a quad counts as three) for
+four or three players: yaku, han, fu and who pays what. The last tile is the
+winning tile unless another one is selected.
+
+- Conditions: tsumo or ron, seat and round wind, riichi, situational yaku, dora
+  and ura-dora indicators, honba, riichi sticks.
+- Scoring: standard, aotenjou (no limit), or Koizumi (aotenjou with any number
+  of copies of a tile, after the manga Mudazumo Naki Kaikaku).
+- House rules such as open tanyao, counted yakuman and rounding up to mangan.
+
+Points are calculated in the browser. The Image API draws tiles only.
 
 ## Image API
 
 Put a tile notation string in the URL path to get an image you can embed anywhere
 (Markdown, HTML, GitHub READMEs, chat). Default response is SVG (vector, freely
 resizable). Use `format=png` or `format=jpg` for raster output with the same
-canvas rules as the playground save dialog. Output is a pure function of the URL
+canvas rules as the save dialog of the site. Output is a pure function of the URL
 and is cached aggressively at the edge.
 
 ### Endpoint
@@ -98,7 +116,7 @@ HTML:
 
 ### Tip
 
-Any share URL from the playground can be turned into an image by swapping the
+Any share URL from the generator can be turned into an image by swapping the
 `?tile=` query for the `/img/` path (add `size` / `format` from the save dialog
 when needed):
 
@@ -109,7 +127,7 @@ https://mahjong.chingru.com/img/123m456p_5z?theme=color&color=AA7942&size=defaul
 
 ## Pages
 
-- [Playground](https://mahjong.chingru.com/): Interactive tile editor.
+- [Generator](https://mahjong.chingru.com/): Draw a hand and calculate its points.
 - [Mudazumo hands](https://mahjong.chingru.com/mudazumo): The outlandish named hands of the manga Mudazumo Naki Kaikaku, with yaku and points.
 - [Font](https://mahjong.chingru.com/font): Downloads, installation, web embedding and the CSS color palettes of the fonts.
 - [Image API docs](https://mahjong.chingru.com/api): Live examples and the parameter reference.

@@ -78,9 +78,9 @@
   "about": {
     "title": "Over",
     "actionsLabel": "Acties op de Over-pagina",
-    "intro": "Mahjong Font is een tool die notatietekens omzet in diagrammen van mahjong-stenen.",
+    "intro": "Een platform om riichi-mahjonghanden te tekenen en hun punten te berekenen, met één korte regel notatie.",
     "features": "Voer teken-, cirkel-, bamboe- en eernotatie in om een gekleurd of zwart-wit diagram te bekijken en als afbeelding op te slaan. U kunt ook de OpenType-lettertypen downloaden.",
-    "scoring": "Je kunt ook punten berekenen: voer een winnende hand in en zie de yaku, han, fu en betalingen, voor vier of drie spelers en desgewenst met aotenjou- of Koizumi-regels.",
+    "scoring": "Voor de punten: voer een winnende hand in en zie de yaku, han, fu en betalingen, voor vier of drie spelers en desgewenst met aotenjou- of Koizumi-regels.",
     "apiPrefix": "Gebruik de ",
     "apiLink": "Image API",
     "apiSuffix": " om steendiagrammen in een webpagina in te sluiten.",

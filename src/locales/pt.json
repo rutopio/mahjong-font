@@ -78,9 +78,9 @@
   "about": {
     "title": "Sobre",
     "actionsLabel": "Ações da página Sobre",
-    "intro": "Mahjong Font é uma ferramenta que converte cadeias de notação em diagramas de peças de mahjong.",
+    "intro": "Uma plataforma para desenhar mãos de riichi mahjong e calcular os seus pontos a partir de uma curta linha de notação.",
     "features": "Introduza notação de caracteres, círculos, bambus e honras para pré-visualizar diagramas coloridos ou a preto e branco e guardá-los como imagem. Também pode descarregar as fontes OpenType.",
-    "scoring": "Também calcula os pontos: introduza uma mão vencedora para ver os yaku, han, fu e quem paga quanto, para quatro ou três jogadores e, se quiser, com regras aotenjou ou Koizumi (Mudazumo).",
+    "scoring": "Para calcular os pontos, introduza uma mão vencedora para ver os yaku, han, fu e quem paga quanto, para quatro ou três jogadores e, se quiser, com regras aotenjou ou Koizumi (Mudazumo).",
     "apiPrefix": "Para incorporar diagramas de peças numa página web, utilize a ",
     "apiLink": "Image API",
     "apiSuffix": ".",

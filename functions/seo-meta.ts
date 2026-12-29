@@ -47,7 +47,7 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
     about: {
       title: "このツールについて | 麻雀牌図作成ツール",
       description:
-        "Mahjong Font は、牌譜の文字列からカラーまたは白黒の麻雀牌図を作成できるツールです。",
+        "短い文字列で麻雀の牌図を作成し、点数を計算できるサイトです。",
     },
     mudazumo: {
       title: "ムダヅモ無き改革の珍牌譜 | 麻雀牌図作成ツール",
@@ -74,7 +74,7 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
     about: {
       title: "About | Mahjong Tile Image Generator",
       description:
-        "Mahjong Font creates color and monochrome mahjong tile diagrams from notation strings.",
+        "A platform for drawing riichi mahjong hands and calculating their points, all from a short line of notation.",
     },
     mudazumo: {
       title:
@@ -101,7 +101,8 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
     },
     about: {
       title: "關於 | 麻將牌圖產生器",
-      description: "Mahjong Font 能用牌譜文字製作彩色或黑白麻將牌圖。",
+      description:
+        "這是一個繪製麻將牌譜圖並計算點數的平台，用簡短的牌譜文字就能完成。",
     },
     mudazumo: {
       title: "小泉麻將傳說的奇葩牌譜 | 麻將牌圖產生器",
@@ -127,7 +128,8 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
     },
     about: {
       title: "关于 | 麻将牌图生成器",
-      description: "Mahjong Font 能用牌谱文字制作彩色或黑白麻将牌图。",
+      description:
+        "这是一个绘制麻将牌谱图并计算点数的平台，用简短的牌谱文字就能完成。",
     },
     mudazumo: {
       title: "小泉麻将传说的奇葩牌谱 | 麻将牌图生成器",
@@ -154,7 +156,7 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
     about: {
       title: "소개 | 마작패 이미지 제작 도구",
       description:
-        "Mahjong Font는 패보 문자열로 컬러 또는 흑백 마작패 이미지를 제작하는 도구입니다.",
+        "짧은 패보 문자열로 마작 패보를 그리고 점수를 계산하는 플랫폼입니다.",
     },
     mudazumo: {
       title: "무다즈모 없는 개혁의 기상천외한 패보 | 마작패 이미지 제작 도구",
@@ -181,7 +183,7 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
     about: {
       title: "À propos | Générateur d'images de tuiles de mahjong",
       description:
-        "Mahjong Font crée des diagrammes de tuiles de mahjong en couleur ou en noir et blanc à partir de chaînes de notation.",
+        "Une plateforme pour dessiner des mains de riichi mahjong et en calculer les points, à partir d'une courte ligne de notation.",
     },
     mudazumo: {
       title:
@@ -209,7 +211,7 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
     about: {
       title: "Über | Mahjong-Stein-Bildgenerator",
       description:
-        "Mahjong Font erstellt farbige oder schwarz-weiße Mahjong-Stein-Diagramme aus Notationszeichenketten.",
+        "Eine Plattform, die Riichi-Mahjong-Hände zeichnet und ihre Punkte berechnet, aus einer kurzen Zeile Notation.",
     },
     mudazumo: {
       title:
@@ -237,7 +239,7 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
     about: {
       title: "Acerca de | Generador de imágenes de fichas de mahjong",
       description:
-        "Mahjong Font crea diagramas de fichas de mahjong en color o blanco y negro a partir de cadenas de notación.",
+        "Una plataforma para dibujar manos de riichi mahjong y calcular sus puntos a partir de una breve línea de notación.",
     },
     mudazumo: {
       title:
@@ -265,7 +267,7 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
     about: {
       title: "Sobre | Gerador de imagens de peças de mahjong",
       description:
-        "Mahjong Font cria diagramas de peças de mahjong a cores ou a preto e branco a partir de cadeias de notação.",
+        "Uma plataforma para desenhar mãos de riichi mahjong e calcular os seus pontos a partir de uma curta linha de notação.",
     },
     mudazumo: {
       title:
@@ -293,7 +295,7 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
     about: {
       title: "Over | Mahjong-stenen afbeeldinggenerator",
       description:
-        "Mahjong Font maakt gekleurde of zwart-witte mahjong-steendiagrammen van notatietekens.",
+        "Een platform om riichi-mahjonghanden te tekenen en hun punten te berekenen, met één korte regel notatie.",
     },
     mudazumo: {
       title:
@@ -321,7 +323,7 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
     about: {
       title: "Tentang | Pembuat Gambar Batu Mahjong",
       description:
-        "Mahjong Font membuat diagram batu mahjong berwarna atau hitam-putih dari string notasi.",
+        "Platform untuk menggambar susunan riichi mahjong dan menghitung poinnya, cukup dari satu baris notasi singkat.",
     },
     mudazumo: {
       title:
@@ -349,7 +351,7 @@ const COPY: Record<Lang, Record<Page, Copy>> = {
     about: {
       title: "Giới thiệu | Công cụ tạo hình quân mạt chược",
       description:
-        "Mahjong Font tạo sơ đồ quân mạt chược màu hoặc đen trắng từ chuỗi ký hiệu.",
+        "Nền tảng vẽ bài riichi mạt chược và tính điểm, chỉ từ một dòng ký hiệu ngắn.",
     },
     mudazumo: {
       title:

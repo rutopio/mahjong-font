@@ -78,9 +78,9 @@
   "about": {
     "title": "About",
     "actionsLabel": "About page actions",
-    "intro": "Mahjong Font is a tool that turns notation strings into mahjong tile diagrams.",
+    "intro": "A platform for drawing riichi mahjong hands and calculating their points, all from a short line of notation.",
     "features": "Enter manzu, pinzu, souzu, and honor tile notation to preview a color or monochrome diagram and save it as an image. You can also download the OpenType fonts.",
-    "scoring": "It also calculates points: enter a winning hand to see its yaku, han, fu, and who pays what, for four or three players and with aotenjou or Koizumi (Mudazumo) rules if you like.",
+    "scoring": "To calculate points, enter a winning hand to see its yaku, han, fu, and who pays what, for four or three players and with aotenjou or Koizumi (Mudazumo) rules if you like.",
     "apiPrefix": "To embed a tile diagram on a web page, use the ",
     "apiLink": "Image API",
     "apiSuffix": ".",

@@ -78,9 +78,9 @@
   "about": {
     "title": "Über",
     "actionsLabel": "Aktionen der Über-Seite",
-    "intro": "Mahjong Font ist ein Werkzeug, das Notationszeichenfolgen in Mahjong-Stein-Diagramme umwandelt.",
+    "intro": "Eine Plattform, die Riichi-Mahjong-Hände zeichnet und ihre Punkte berechnet, aus einer kurzen Zeile Notation.",
     "features": "Gib Zeichen-, Münz-, Bambus- und Ehren-Notation ein, um ein farbiges oder schwarz-weißes Diagramm anzuzeigen und es als Bild zu speichern. Du kannst auch die OpenType-Schriften herunterladen.",
-    "scoring": "Auch Punkte lassen sich berechnen: Gib eine Gewinnhand ein, um Yaku, Han, Fu und die Zahlungen zu sehen, für vier oder drei Spieler und auf Wunsch mit Aotenjou- oder Koizumi-Regeln.",
+    "scoring": "Für die Punkte: Gib eine Gewinnhand ein, um Yaku, Han, Fu und die Zahlungen zu sehen, für vier oder drei Spieler und auf Wunsch mit Aotenjou- oder Koizumi-Regeln.",
     "apiPrefix": "Um ein Steindiagramm in eine Webseite einzubetten, verwende die ",
     "apiLink": "Image API",
     "apiSuffix": ".",
