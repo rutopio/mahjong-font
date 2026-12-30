@@ -57,6 +57,30 @@
   const showError = () => {
     failure.hidden = false;
   };
+  // Right after a deployment a page and its files can briefly not match, so
+  // the first failure within a minute loads the page again by itself.
+  const RETRY_KEY = "mahjong-startup-retry";
+  let isRetrying = false;
+  const canRetry = () => {
+    // A new page would lose what was typed or pressed on this one.
+    if (early.edited || early.clicks.length > 0 || !navigator.onLine)
+      return false;
+    try {
+      const last = Number(sessionStorage.getItem(RETRY_KEY));
+      if (Date.now() - last < 60000) return false;
+      sessionStorage.setItem(RETRY_KEY, String(Date.now()));
+      return true;
+    } catch {
+      // Without storage nothing would stop it from loading again and again.
+      return false;
+    }
+  };
+  const handleFailure = () => {
+    if (isRetrying) return;
+    if (!canRetry()) return showError();
+    isRetrying = true;
+    setTimeout(() => location.reload(), 2000);
+  };
   failure.querySelector("button").onclick = () => location.reload();
   // A failed download reports itself above and below. This is for a connection
   // that hangs: slow ones keep finishing files, and are not an error.
@@ -85,7 +109,7 @@
       // Never guess when the action is absent or ambiguous.
       if (matches.length === 1) return matches[0];
     },
-    showError,
+    handleFailure,
     busy: false,
     field: null,
     edited: false,
@@ -114,7 +138,7 @@
   on("compositionstart", setBusy(true));
   on("compositionend", setBusy(false));
   on("error", (event) => {
-    if (event.target?.matches?.('script[type="module"][src]')) showError();
+    if (event.target?.matches?.('script[type="module"][src]')) handleFailure();
   });
   on("click", (event) => {
     // The native input click forwarded by a label is the same action.

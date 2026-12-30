@@ -9,7 +9,8 @@ import {
 interface EarlyInput {
   clicks: { region: string; key: string }[];
   find: (region: string, key: string) => HTMLElement | undefined;
-  showError: () => void;
+  /** Loads the page again once, then offers to. */
+  handleFailure: () => void;
   /** A press or text composition is in progress. */
   busy: boolean;
   /** The text field, readable even after React removed it from the page. */

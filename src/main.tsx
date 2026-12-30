@@ -144,7 +144,7 @@ if (entryState) {
 try {
   await Promise.all(loading);
 } catch (error) {
-  window.__earlyInput?.showError();
+  window.__earlyInput?.handleFailure();
   throw error;
 }
 await whenInputSettles();

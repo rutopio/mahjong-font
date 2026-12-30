@@ -18,8 +18,11 @@ const recorder = await readFile(
   "utf8"
 );
 
-async function setup(t, search = "", lastPage) {
+async function setup(t, search = "", lastPage, { retriedAt } = {}) {
   const window = new Window({ url: "https://mahjong.chingru.com/" });
+  if (retriedAt) {
+    window.sessionStorage.setItem("mahjong-startup-retry", String(retriedAt));
+  }
   if (lastPage) {
     window.localStorage.setItem("mahjong-last-page", JSON.stringify(lastPage));
   }
@@ -29,6 +32,7 @@ async function setup(t, search = "", lastPage) {
     '<div id="startup-error" hidden><button>Retry</button></div><div id="startup-loading"></div><div id="root"><main></main></div>';
   let retries = 0;
   let timeout;
+  let reload;
   let files = 0;
   runInNewContext(
     recorder.replace("__DEFAULT_QUERY__", "tile=1m&theme=color"),
@@ -40,7 +44,13 @@ async function setup(t, search = "", lastPage) {
       addEventListener: window.addEventListener.bind(window),
       location: { search, reload: () => retries++ },
       localStorage: window.localStorage,
-      setTimeout: (callback) => {
+      sessionStorage: window.sessionStorage,
+      navigator: { onLine: true },
+      setTimeout: (callback, delay) => {
+        if (delay === 2000) {
+          reload = callback;
+          return 2;
+        }
         timeout = callback;
         return 1;
       },
@@ -71,6 +81,14 @@ async function setup(t, search = "", lastPage) {
     replayEarlyInput,
     retries: () => retries,
     expire: () => timeout?.(),
+    reload: () => reload?.(),
+    failEntry: () => {
+      const entry = document.createElement("script");
+      entry.type = "module";
+      entry.src = "/entry.js";
+      document.head.append(entry);
+      entry.dispatchEvent(new window.Event("error"));
+    },
     download: () => files++,
   };
 }
@@ -96,8 +114,10 @@ test("early tile taps keep their identity across touch picker and control change
 });
 
 test("custom links offer explicit retry on module failure and recover after a slow start", async (t) => {
-  const { document, window, retries, expire, download, replayEarlyInput } =
-    await setup(t, "?tile=2m-&theme=mono");
+  const { document, retries, expire, download, failEntry, replayEarlyInput } =
+    await setup(t, "?tile=2m-&theme=mono", undefined, {
+      retriedAt: Date.now(),
+    });
   const failure = document.getElementById("startup-error");
   assert.equal(document.documentElement.hasAttribute("data-restoring"), true);
   assert.deepEqual(
@@ -105,11 +125,7 @@ test("custom links offer explicit retry on module failure and recover after a sl
     ["/core.js", "/mono.js", "/rotated.js"]
   );
   assert.equal(failure.hidden, true);
-  const entry = document.createElement("script");
-  entry.type = "module";
-  entry.src = "/entry.js";
-  document.head.append(entry);
-  entry.dispatchEvent(new window.Event("error"));
+  failEntry();
   assert.equal(failure.hidden, false);
   assert.equal(retries(), 0);
   failure.querySelector("button").click();
@@ -128,6 +144,31 @@ test("custom links offer explicit retry on module failure and recover after a sl
   assert.equal(document.documentElement.hasAttribute("data-restoring"), false);
   assert.equal(failure.isConnected, false);
   assert.equal(document.getElementById("startup-loading"), null);
+});
+
+test("the first failed download loads the page again by itself", async (t) => {
+  const first = await setup(t);
+  const failure = first.document.getElementById("startup-error");
+  first.failEntry();
+  first.failEntry();
+  assert.equal(failure.hidden, true);
+  first.reload();
+  assert.equal(first.retries(), 1);
+
+  // Long after the last one it may do so again.
+  const later = await setup(t, "", undefined, { retriedAt: 1 });
+  later.failEntry();
+  later.reload();
+  assert.equal(later.retries(), 1);
+
+  // Loading again would lose what was already pressed.
+  const used = await setup(t);
+  used.main.innerHTML = '<button title="1m"></button>';
+  used.main.querySelector("button").click();
+  used.failEntry();
+  used.reload();
+  assert.equal(used.retries(), 0);
+  assert.equal(used.document.getElementById("startup-error").hidden, false);
 });
 
 test("a bare address hides the default page when another one comes back", async (t) => {
