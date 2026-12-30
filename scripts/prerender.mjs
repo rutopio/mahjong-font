@@ -88,6 +88,8 @@ for (const route of routes) {
   const failure = `<div id="startup-error" role="alert" hidden style="padding:1rem;text-align:center">
     ${escapeText(ui.errorOccurred)} <button type="button" style="padding:.75rem;text-decoration:underline">${escapeText(ui.tryAgain)}</button>
   </div>`;
+  // Takes the place of a page that stays hidden until its own tiles are ready.
+  const loading = `<div id="startup-loading" role="status">${escapeText(ui.loading)}…</div>`;
   const narrow = await renderViewport(route, true);
   const wide = await renderViewport(route, false);
   // Only the header differs by viewport; include both and let CSS pick one.
@@ -105,7 +107,10 @@ for (const route of routes) {
     .replace("__TILE_CHUNKS__", JSON.stringify(tileChunks));
   const data = structuredData(ORIGIN, route);
   const head = [
-    "<style>html[data-restoring] :is(main,footer){visibility:hidden}</style>",
+    `<style>html[data-restoring] :is(main,footer){visibility:hidden}
+#startup-loading{display:none}
+html[data-restoring] #startup-error[hidden]~#startup-loading{display:grid;place-items:center;position:fixed;inset:0;z-index:10;pointer-events:none;color:var(--muted-foreground);animation:startup-loading .2s .6s backwards}
+@keyframes startup-loading{from{opacity:0}}</style>`,
     `<link rel="modulepreload" crossorigin href="${chunkUrl(new RegExp(`locales/${route.lang}\\.json$`))}">`,
     data &&
       `<script type="application/ld+json">${JSON.stringify(data).replaceAll("<", "\\u003c")}</script>`,
@@ -121,7 +126,7 @@ for (const route of routes) {
   html = replaceOnce(
     html,
     '<div id="root"></div>',
-    `${failure}<script>${script}</script><div id="root">${body}</div>`
+    `${failure}${isHome ? loading : ""}<script>${script}</script><div id="root">${body}</div>`
   );
   const file = `${DIST}${route.path === "/" ? "/index" : route.path}.html`;
   await mkdir(dirname(file), { recursive: true });

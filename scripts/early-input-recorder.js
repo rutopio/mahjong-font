@@ -58,7 +58,21 @@
     failure.hidden = false;
   };
   failure.querySelector("button").onclick = () => location.reload();
-  const timeout = setTimeout(showError, 15000);
+  // A failed download reports itself above and below. This is for a connection
+  // that hangs: slow ones keep finishing files, and are not an error.
+  const STALLED_MS = 30000;
+  const countFiles = () => performance.getEntriesByType("resource").length;
+  let files = countFiles();
+  let timeout;
+  const watch = () => {
+    timeout = setTimeout(() => {
+      const count = countFiles();
+      if (count === files) return showError();
+      files = count;
+      watch();
+    }, STALLED_MS);
+  };
+  watch();
   const controller = new AbortController();
   const early = {
     clicks: [],
@@ -80,6 +94,7 @@
       controller.abort();
       clearTimeout(timeout);
       failure.remove();
+      document.getElementById("startup-loading")?.remove();
     },
   };
   window.__earlyInput = early;

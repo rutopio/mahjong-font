@@ -131,7 +131,7 @@ export function Header() {
               },
             ]}
             label={t("ui.navMenu")}
-            title="Mahjong Font"
+            title={t("ui.toolTitle")}
             menuIcon={<ListIcon aria-hidden="true" />}
             selectedIcon={<CheckIcon aria-hidden="true" />}
             renderLink={(item, props) => {

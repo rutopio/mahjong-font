@@ -373,7 +373,15 @@ export function InputSection({
             onClick={() => {
               // Phones only raise their keyboard for a focus during the press.
               flushSync(() => setIsTextOpen(!isTextOpen));
-              if (!isTextOpen) textareaRef.current?.focus();
+              const field = textareaRef.current;
+              if (isTextOpen || !field) return;
+              field.focus();
+              // A field that never had the focus starts at its first letter.
+              const offset = offsetWithBreakPoints(
+                removeBreakPoints(field.value),
+                caret
+              );
+              field.setSelectionRange(offset, offset);
             }}
           >
             <TextTIcon aria-hidden="true" />

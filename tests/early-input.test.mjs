@@ -26,9 +26,10 @@ async function setup(t, search = "", lastPage) {
   t.after(() => window.close());
   const { document } = window;
   document.body.innerHTML =
-    '<div id="startup-error" hidden><button>Retry</button></div><div id="root"><main></main></div>';
+    '<div id="startup-error" hidden><button>Retry</button></div><div id="startup-loading"></div><div id="root"><main></main></div>';
   let retries = 0;
   let timeout;
+  let files = 0;
   runInNewContext(
     recorder.replace("__DEFAULT_QUERY__", "tile=1m&theme=color"),
     {
@@ -43,6 +44,7 @@ async function setup(t, search = "", lastPage) {
         timeout = callback;
         return 1;
       },
+      performance: { getEntriesByType: () => ({ length: files }) },
       clearTimeout: () => {
         timeout = undefined;
       },
@@ -69,6 +71,7 @@ async function setup(t, search = "", lastPage) {
     replayEarlyInput,
     retries: () => retries,
     expire: () => timeout?.(),
+    download: () => files++,
   };
 }
 
@@ -93,10 +96,8 @@ test("early tile taps keep their identity across touch picker and control change
 });
 
 test("custom links offer explicit retry on module failure and recover after a slow start", async (t) => {
-  const { document, window, retries, expire, replayEarlyInput } = await setup(
-    t,
-    "?tile=2m-&theme=mono"
-  );
+  const { document, window, retries, expire, download, replayEarlyInput } =
+    await setup(t, "?tile=2m-&theme=mono");
   const failure = document.getElementById("startup-error");
   assert.equal(document.documentElement.hasAttribute("data-restoring"), true);
   assert.deepEqual(
@@ -114,11 +115,19 @@ test("custom links offer explicit retry on module failure and recover after a sl
   failure.querySelector("button").click();
   assert.equal(retries(), 1);
   failure.hidden = true;
+  // Slow, but files still arrive.
+  for (let i = 0; i < 3; i++) {
+    download();
+    expire();
+    assert.equal(failure.hidden, true);
+  }
+  // Nothing arrived since the last look.
   expire();
   assert.equal(failure.hidden, false);
   await replayEarlyInput();
   assert.equal(document.documentElement.hasAttribute("data-restoring"), false);
   assert.equal(failure.isConnected, false);
+  assert.equal(document.getElementById("startup-loading"), null);
 });
 
 test("a bare address hides the default page when another one comes back", async (t) => {
