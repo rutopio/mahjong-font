@@ -1,6 +1,6 @@
 import { useMountEffect } from "@rutopio/ui/use-mount-effect";
 import { useNavigate } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useEffectEvent, useRef, useState } from "react";
 
 import type { InputPanel } from "@/components/mahjong/input-section";
 import { yakuExamples } from "@/lib/constants";
@@ -9,7 +9,9 @@ import { stripLocale } from "@/lib/locale";
 import { expandMahjongNotation } from "@/lib/mahjong-notation";
 import {
   readSavedRules,
+  rebaseRules,
   type SavedRules,
+  watchSavedRules,
   withChangedRules,
   writeSavedRules,
 } from "@/lib/saved-rules";
@@ -24,6 +26,7 @@ import {
   decodeFromQuery,
   encodePageQuery,
   hasPageState,
+  readPageColor,
   readScoreParam,
 } from "@/lib/url-state";
 
@@ -93,7 +96,10 @@ const MAX_UNDO = 100;
 const TYPING_PAUSE_MS = 1000;
 
 function readTiles(search: string) {
-  const initial = decodeFromQuery(search);
+  const initial = {
+    ...decodeFromQuery(search),
+    tileColor: readPageColor(search),
+  };
   if (new URLSearchParams(search).has("theme")) return initial;
   return readRedIndicatorPreference()
     ? { ...initial, theme: "colorful-dots" }
@@ -246,6 +252,20 @@ export function useMahjongState(showsPoints = false) {
     setFuture(later);
     restore(next);
   };
+
+  // The rules in use stay, but this tab must not write old ones back.
+  const adoptSavedRules = useEffectEvent((latest: SavedRules) => {
+    const adopt = (snapshot: Snapshot) => ({
+      ...snapshot,
+      savedRules: rebaseRules(snapshot.savedRules, state.savedRules, latest),
+    });
+    setPast(past.map(adopt));
+    setFuture(future.map(adopt));
+    const next = { ...state, savedRules: latest };
+    setState(next);
+    syncUrl(next, false);
+  });
+  useMountEffect(() => watchSavedRules((latest) => adoptSavedRules(latest)));
 
   useMountEffect(() => {
     // Leaving with the back button mounts the page once more under the address

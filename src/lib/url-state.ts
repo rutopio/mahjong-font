@@ -66,8 +66,21 @@ export function hasPageState(search: string) {
   return ["tile", "theme", "color", "score"].some((key) => params.has(key));
 }
 
-/** The query of a generator page; images leave the points out. */
+/**
+ * The query of a generator page. Images do without the points, and without the
+ * color that waits behind black and white tiles.
+ */
 export function encodePageQuery(state: MahjongUrlState, score?: string) {
-  const query = encodeToQuery(state);
-  return score ? `${query}&score=${score}` : query;
+  const parts = [encodeToQuery(state)];
+  if (state.theme === "monochrome" && state.tileColor !== DEFAULT_TILE_COLOR) {
+    parts.push(`color=${state.tileColor.replace("#", "")}`);
+  }
+  if (score) parts.push(`score=${score}`);
+  return parts.join("&");
+}
+
+/** The color of a generator page, in use or not. */
+export function readPageColor(search: string) {
+  const color = new URLSearchParams(search).get("color");
+  return color && HEX_COLOR.test(color) ? `#${color}` : DEFAULT_TILE_COLOR;
 }

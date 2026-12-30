@@ -641,3 +641,61 @@ test("the picked row stays picked while it is edited", async () => {
   await React.act(() => root.unmount());
   await window.happyDOM.abort();
 });
+
+test("tabs keep the rules that were changed in each other", async () => {
+  const window = new Window({
+    url: "https://mahjong.chingru.com/?tile=1m&theme=color",
+  });
+  const saved = () =>
+    JSON.parse(window.localStorage.getItem("mahjong-score-rules"));
+  const changeRule = (s, rule) =>
+    s.setScoreSettings(
+      withConditions(s.settings, {
+        rules: { ...s.settings.conditions.rules, ...rule },
+      })
+    );
+  const { root, latest, act } = await mountGenerator(window);
+  await act((s) => changeRule(s, { roundUpMangan: true }));
+  // Another tab.
+  await React.act(() => {
+    window.localStorage.setItem(
+      "mahjong-score-rules",
+      '{"roundUpMangan":true,"openTanyao":false}'
+    );
+    window.dispatchEvent(
+      new window.StorageEvent("storage", { key: "mahjong-score-rules" })
+    );
+  });
+  // The points on screen do not change, and a reload keeps them.
+  assert.equal(latest.state.settings.conditions.rules.openTanyao, true);
+  assert.match(window.location.search, /score=o01110110/);
+
+  await act((s) => changeRule(s, { doubleYakuman: true }));
+  assert.deepEqual(saved(), {
+    roundUpMangan: true,
+    openTanyao: false,
+    doubleYakuman: true,
+  });
+  await act((s) => s.undo());
+  await act((s) => s.undo());
+  assert.deepEqual(saved(), { openTanyao: false });
+  await act((s) => s.redo());
+  assert.deepEqual(saved(), { openTanyao: false, roundUpMangan: true });
+  await React.act(() => root.unmount());
+  await window.happyDOM.abort();
+});
+
+test("the color comes back after black and white", async () => {
+  const window = new Window({
+    url: "https://mahjong.chingru.com/?tile=1m&theme=color&color=336699",
+  });
+  const first = await mountGenerator(window);
+  await first.act((s) => s.setTheme("monochrome"));
+  assert.equal(window.location.search, "?tile=1m&theme=mono&color=336699");
+  await React.act(() => first.root.unmount());
+  const second = await mountGenerator(window);
+  await second.act((s) => s.setTheme("colorful"));
+  assert.equal(second.latest.state.tileColor, "#336699");
+  await React.act(() => second.root.unmount());
+  await window.happyDOM.abort();
+});
