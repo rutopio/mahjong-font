@@ -32,7 +32,7 @@ const trackClass = "bg-muted inline-flex h-9 shrink-0 rounded-lg p-[3px]";
 const listClass =
   "group/segmented relative inline-grid auto-cols-fr grid-flow-col gap-0";
 const itemClass =
-  "text-quiet hover:text-foreground data-active:text-foreground relative z-10 inline-flex h-full items-center justify-center px-3 text-base font-semibold whitespace-nowrap transition-colors outline-none select-none";
+  "text-muted-foreground hover:text-foreground data-active:text-foreground relative z-10 inline-flex h-full items-center justify-center px-3 text-base font-semibold whitespace-nowrap transition-colors outline-none select-none";
 
 /** The background that slides to the selected option. */
 function Thumb<T extends string>({

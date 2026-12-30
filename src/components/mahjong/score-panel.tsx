@@ -136,7 +136,7 @@ function Payment({
       // biome-ignore lint/suspicious/noArrayIndexKey: the number of a line rolls on when who pays changes
       key={index}
       className={cn(
-        "text-quiet flex justify-end text-base wrap-anywhere",
+        "text-muted-foreground flex justify-end text-base wrap-anywhere",
         !isMasked && isHuge(score) && "phone:text-sm"
       )}
     >
@@ -192,7 +192,7 @@ function Breakdown({
                 />
                 {label}
               </span>
-              <span className="text-quiet shrink-0">{value}</span>
+              <span className="text-muted-foreground shrink-0">{value}</span>
             </CopyButton>
           </li>
         ))}
@@ -246,7 +246,7 @@ function ScoreSummary({
       </p>
       <div className="md:not-short:basis-52 lg:not-short:max-xl:basis-36 flex min-w-0 flex-1 basis-44 flex-col gap-0.5 text-right">
         <p className="flex flex-wrap items-center justify-end gap-x-2 text-base font-semibold">
-          <span className="text-quiet text-base font-medium">
+          <span className="text-muted-foreground text-base font-medium">
             {t(closed ? "score.closedHand" : "score.openHand")}
           </span>
           {!isYakuman && (
@@ -368,7 +368,7 @@ function ScoreDetails({
 }
 
 function Problem({ children }: { children: React.ReactNode }) {
-  return <p className="text-muted-foreground p-4 text-base">{children}</p>;
+  return <p className="p-4 text-base">{children}</p>;
 }
 
 interface ScorePanelProps extends TileStyle {

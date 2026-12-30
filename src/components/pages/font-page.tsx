@@ -114,7 +114,9 @@ export function FontPage() {
               >
                 <h3 className="flex flex-wrap items-center gap-2 text-base font-bold">
                   {t(font.labelKey)}
-                  <Badge variant="secondary">v{FONT_VERSION}</Badge>
+                  <Badge variant="secondary" className="text-sm">
+                    v{FONT_VERSION}
+                  </Badge>
                 </h3>
                 <Tiles text={SAMPLE_TILES} theme={font.theme} />
                 <p className="flex gap-4">

@@ -96,7 +96,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
                   lang={lang}
                   data-depth={depth}
                   aria-current={id === current ? "location" : undefined}
-                  className="text-quiet hover:text-foreground focus-visible:outline-ring aria-[current]:text-foreground aria-[current]:border-foreground -ml-px block border-l-2 border-transparent py-1 pr-3 pl-3 text-sm leading-5 wrap-anywhere transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 data-[depth=3]:pl-6"
+                  className="text-muted-foreground hover:text-foreground focus-visible:outline-ring aria-[current]:text-foreground aria-[current]:border-foreground -ml-px block border-l-2 border-transparent py-1 pr-3 pl-3 text-sm leading-5 wrap-anywhere transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 data-[depth=3]:pl-6"
                 >
                   {label}
                 </a>

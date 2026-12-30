@@ -114,13 +114,13 @@
     "dots": "Círculos",
     "redFive": "Cinco rojo",
     "faceDown": "Poner boca abajo",
-    "faceDownShort": "Voltear",
+    "faceDownShort": "Girar",
     "fuuro": "Marcar la ficha anterior como cantada (de lado)",
     "fuuroShort": "Canto",
     "kakan": "Marcar la ficha anterior como kan añadido",
     "kakanShort": "Kakan",
     "removeLast": "Eliminar la última ficha o espacio",
-    "removeLastShort": "Eliminar",
+    "removeLastShort": "Borrar",
     "newLine": "Nueva línea"
   },
   "groups": {

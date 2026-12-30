@@ -2,7 +2,6 @@ import { BookmarkSimpleIcon } from "@phosphor-icons/react";
 import { Button } from "@rutopio/ui/button";
 import {
   Dialog,
-  DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
@@ -22,6 +21,7 @@ import { useIsNarrowViewport } from "@rutopio/ui/use-is-narrow-viewport";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { TileSvg } from "@/components/mahjong/tile-svg";
+import { DialogContent } from "@/components/ui/dialog-content";
 import { SearchList } from "@/components/ui/search-list";
 import { yakuExamples } from "@/lib/constants";
 import { expandMahjongNotation } from "@/lib/mahjong-notation";

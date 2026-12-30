@@ -92,7 +92,7 @@ export function ActionButtons({
           variant="ghost"
           className={cn(
             textActionClass,
-            "phone:inline-flex phone:size-11 phone:p-0 phone:[&_svg]:size-5 hidden"
+            "phone:inline-flex phone:size-11 phone:p-0 phone:[&_svg]:size-5! hidden"
           )}
           disabled={isEmpty}
           aria-label={t("share.share")}

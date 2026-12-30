@@ -16,9 +16,12 @@ const CONTROL_CELL_CLASS = cn(
   CELL_CLASS,
   "text-foreground disabled:bg-background aria-pressed:bg-accent phone:gap-0.5 flex-col gap-1.5 disabled:cursor-not-allowed disabled:*:opacity-40"
 );
+/** Other scripts can break between any two letters. */
+const LONG_WORD = /\p{Script=Latin}{6}/u;
 const ROW_CLASS = "grid w-full grid-cols-10 gap-px";
+// Smaller where a word would not fit the narrower keys, for the whole keyboard.
 const CONTROL_LABEL_CLASS =
-  "text-center text-[11px] leading-tight wrap-anywhere phone:text-[9px] phone:leading-none phone:tracking-tight max-[22rem]:text-[8px] lg:not-short:max-xl:text-xs xl:text-sm";
+  "text-center text-sm leading-tight hyphens-auto wrap-anywhere phone:leading-none phone:tracking-tight max-[22rem]:text-xs phone:group-data-long/keys:text-xs lg:not-short:max-xl:group-data-long/keys:text-xs";
 const ROWS = [
   { labelKey: "tilePicker.honors", suit: "z", count: 7 },
   { labelKey: "tilePicker.characters", suit: "m", count: 9 },
@@ -172,6 +175,16 @@ export function TilePicker({
   const isFaceDown = endsFaceDown(input.slice(0, cursorStart));
   const isKnownTile = Boolean(lastTile && !lastTile.startsWith("0"));
 
+  const hasLongLabel = [
+    "tilePicker.faceDownShort",
+    "tilePicker.fuuroShort",
+    "tilePicker.kakanShort",
+    "tilePicker.removeLastShort",
+    "tilePicker.newLine",
+    "notation.space",
+    "notation.big-gap",
+  ].some((key) => LONG_WORD.test(t(key)));
+
   const fuuroButton = (
     <NotationButton
       key="fuuro"
@@ -245,7 +258,11 @@ export function TilePicker({
   );
 
   return (
-    <section aria-label={t("tilePicker.title")} className="flex w-full">
+    <section
+      aria-label={t("tilePicker.title")}
+      data-long={hasLongLabel || undefined}
+      className="group/keys flex w-full"
+    >
       {/* Its full height from the start, as the rows arrive one by one. */}
       <div className="border-border bg-hairline md:not-short:min-h-[calc(20rem+6px)] md:not-short:overflow-hidden md:not-short:rounded-md md:not-short:border md:not-short:shadow-xs flex w-full flex-col gap-px">
         {ROWS.map((row) => (

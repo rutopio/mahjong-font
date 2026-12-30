@@ -80,7 +80,6 @@ test("links are shared as shown, and only a copy that worked is reported", async
         ...common,
         "@rutopio/ui/dialog": boxes(
           "Dialog",
-          "DialogContent",
           "DialogDescription",
           "DialogHeader",
           "DialogTitle"
@@ -91,6 +90,7 @@ test("links are shared as shown, and only a copy that worked is reported", async
             success: (text) => reported.push(text),
           },
         },
+        "@/components/ui/dialog-content": boxes("DialogContent"),
         "@/components/mahjong/color-picker": { ColorPicker: Empty },
         "@/components/ui/checkbox": { Checkbox: Empty },
         "@/components/ui/radio-group": {

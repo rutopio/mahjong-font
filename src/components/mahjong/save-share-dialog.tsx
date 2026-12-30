@@ -10,7 +10,6 @@ import {
 import { Button } from "@rutopio/ui/button";
 import {
   Dialog,
-  DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
@@ -20,6 +19,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { ColorPicker } from "@/components/mahjong/color-picker";
 import { Checkbox } from "@/components/ui/checkbox";
+import { DialogContent } from "@/components/ui/dialog-content";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import {
@@ -371,7 +371,7 @@ export function SaveShareDialog({
                   {t(option.labelKey)}
                 </span>
                 {size ? (
-                  <span className="text-muted-foreground text-xs font-normal">
+                  <span className="text-muted-foreground text-sm font-normal">
                     {t("ui.exportLayoutSize", {
                       ratio: size.ratioKey,
                       width: size.width,

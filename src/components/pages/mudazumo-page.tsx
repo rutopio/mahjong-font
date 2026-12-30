@@ -79,7 +79,7 @@ function Hand({ hand }: { hand: MudazumoHand }) {
         >
           {hand.name}
         </h3>
-        <p className="text-quiet text-base">
+        <p className="text-muted-foreground text-base">
           {lang === "ja" ? player : `${hand.english} · ${player}`}
         </p>
       </div>
@@ -98,9 +98,9 @@ function Hand({ hand }: { hand: MudazumoHand }) {
       <div className="text-base tabular-nums">
         <p>
           <strong className="wrap-anywhere">{sheet.points}</strong>{" "}
-          <span className="text-quiet">{sheet.summary[0]}</span>
+          <span className="text-muted-foreground">{sheet.summary[0]}</span>
         </p>
-        <p className="text-quiet text-pretty">
+        <p className="text-muted-foreground text-pretty">
           {sheet.tables[0]?.items
             .map(({ label, value }) => `${label} ${value}`)
             .join(" · ")}
@@ -172,7 +172,9 @@ export function MudazumoPage() {
               </li>
             ))}
           </ul>
-          <p className="text-quiet text-pretty">{t("mudazumo.disclaimer")}</p>
+          <p className="text-muted-foreground text-pretty">
+            {t("mudazumo.disclaimer")}
+          </p>
         </ArticleSection>
       </Article>
       <TableOfContents

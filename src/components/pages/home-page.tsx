@@ -75,7 +75,7 @@ const panelClass =
 const quietPanelClass = cn(panelClass, "[--border:var(--hairline)]");
 
 const hintClass =
-  "bg-foreground/4 text-quiet flex items-center gap-1.5 rounded-full px-3 py-1 text-center";
+  "bg-foreground/4 text-muted-foreground flex items-center gap-1.5 rounded-full px-3 py-1 text-center";
 
 /**
  * Where the tile styles go in the top page margin: at the middle, above the
@@ -502,7 +502,7 @@ export function HomePage() {
               <Button
                 type="button"
                 variant="ghost"
-                className="phone:inline-flex hidden size-11 rounded-lg [&_svg]:size-5"
+                className="phone:inline-flex hidden size-11 rounded-lg [&_svg]:size-5!"
                 aria-label={t("ui.undo")}
                 title={t("ui.undo")}
                 disabled={!canUndo}
@@ -522,7 +522,7 @@ export function HomePage() {
               >
                 {/* As close to share as undo is; elsewhere the header has it. */}
                 <div className="phone:flex min-[360px]:phone:-ml-2 hidden">
-                  <LanguageMenu className="size-11 rounded-lg [&_svg]:size-5" />
+                  <LanguageMenu className="size-11 rounded-lg [&_svg]:size-5!" />
                 </div>
               </ActionButtons>
             </div>
@@ -683,7 +683,7 @@ export function HomePage() {
             <Button
               type="button"
               variant="ghost"
-              className="h-9 w-11 rounded-lg [&_svg]:size-5"
+              className="h-9 w-11 rounded-lg [&_svg]:size-5!"
               aria-label={t(showsScore ? "score.hide" : "score.show")}
               title={t(showsScore ? "score.hide" : "score.show")}
               onClick={() => {

@@ -114,13 +114,13 @@
     "dots": "Cirkels",
     "redFive": "Rode vijf",
     "faceDown": "Steen omdraaien",
-    "faceDownShort": "Omkeren",
+    "faceDownShort": "Draai",
     "fuuro": "Vorige steen als roep markeren (liggend)",
     "fuuroShort": "Roep",
     "kakan": "Vorige steen als kakan markeren",
     "kakanShort": "Kakan",
     "removeLast": "Laatste steen of tussenruimte verwijderen",
-    "removeLastShort": "Wissen",
+    "removeLastShort": "Wis",
     "newLine": "Nieuwe regel"
   },
   "groups": {

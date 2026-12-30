@@ -7,7 +7,6 @@ import {
 import { Button } from "@rutopio/ui/button";
 import {
   Dialog,
-  DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
@@ -16,6 +15,7 @@ import { Input } from "@rutopio/ui/input";
 import { openShareWindow, usePageShare } from "@rutopio/ui/page-share";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import { DialogContent } from "@/components/ui/dialog-content";
 import { textActionClass } from "@/lib/text-action";
 
 export function ApiShareButton() {

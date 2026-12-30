@@ -120,8 +120,8 @@
     "kakan": "Đánh dấu quân trước là kan thêm",
     "kakanShort": "Kan thêm",
     "removeLast": "Xóa quân hoặc khoảng cách cuối cùng",
-    "removeLastShort": "Xóa một",
-    "newLine": "Xuống dòng"
+    "removeLastShort": "Xóa",
+    "newLine": "Dòng mới"
   },
   "groups": {
     "one_han": "1 han",

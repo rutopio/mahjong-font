@@ -4,6 +4,7 @@ import { ScrollArea } from "@rutopio/ui/scroll-area";
 import { Toaster } from "@rutopio/ui/sonner";
 import { createRootRoute, Outlet, useLocation } from "@tanstack/react-router";
 import { lazy, Suspense, use, useLayoutEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import "@/styles/globals.css";
 
@@ -99,6 +100,19 @@ function AnimatedOutlet({ animate }: { animate: boolean }) {
   );
 }
 
+function Toasts() {
+  const { t } = useTranslation();
+  return (
+    <Toaster
+      theme="light"
+      expand={false}
+      closeButton
+      position="top-center"
+      toastOptions={{ closeButtonAriaLabel: t("ui.close") }}
+    />
+  );
+}
+
 function RootComponent() {
   const lang = useLangSync();
   const page = useLocation({ select: currentPage });
@@ -143,7 +157,7 @@ function RootComponent() {
           </main>
         </ScrollArea>
       </div>
-      <Toaster theme="light" expand={false} closeButton position="top-center" />
+      <Toasts />
       {import.meta.env.DEV && (
         <div className="phone:[&>div]:bottom-20 contents">
           <BreakpointIndicator />

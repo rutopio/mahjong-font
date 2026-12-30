@@ -18,7 +18,6 @@
 @theme inline {
   --color-frame: var(--frame);
   --color-hairline: var(--hairline);
-  --color-quiet: var(--quiet);
   --font-mono:
     "Paper Mono", "Paper Mono Fallback", ui-monospace, monospace;
 }
@@ -142,7 +141,7 @@
     /* Lines inside a pane, quieter than the ones around it. */
     --hairline: oklch(0.955 0 0);
     /* Secondary text and choices not taken; 4.5:1 or more on every surface. */
-    --quiet: oklch(0.51 0 0);
+    --muted-foreground: oklch(0.51 0 0);
     color-scheme: light;
   }
 

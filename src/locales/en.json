@@ -120,7 +120,7 @@
     "kakan": "Mark the previous tile as kakan",
     "kakanShort": "Kakan",
     "removeLast": "Remove the last tile or gap",
-    "removeLastShort": "Remove",
+    "removeLastShort": "Delete",
     "newLine": "New line"
   },
   "groups": {

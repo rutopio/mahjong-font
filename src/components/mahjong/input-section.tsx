@@ -291,7 +291,7 @@ export function InputSection({
           aria-describedby="input-unknown"
           className={cn(
             textClass,
-            "caret-foreground selection:bg-primary/20 placeholder:text-quiet absolute inset-0 h-full resize-none bg-transparent text-transparent outline-none selection:text-transparent"
+            "caret-foreground selection:bg-primary/20 placeholder:text-muted-foreground absolute inset-0 h-full resize-none bg-transparent text-transparent outline-none selection:text-transparent"
           )}
           value={fieldText}
           onChange={handleChange}

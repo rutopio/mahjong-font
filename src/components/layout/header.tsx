@@ -36,7 +36,7 @@ const GITHUB_LABEL: Record<Locale, string> = {
 
 // Slim bar in the top page margin; the shared header's own top space is removed.
 const barClass =
-  "font-heading border-border relative z-20 h-12 phone:[&>nav_button]:min-h-11 phone:[&>nav_button]:min-w-11 shrink-0 md:not-short:h-14 border-b px-2 md:not-short:border-b-0 [&>nav]:h-full [&>nav]:pt-0 sm:[&>nav]:pt-0";
+  "font-heading border-border relative z-20 h-12 phone:[&>nav_button]:min-h-11 phone:[&>nav_button]:min-w-11 phone:[&>nav_button_svg]:size-5! shrink-0 md:not-short:h-14 border-b px-2 md:not-short:border-b-0 [&>nav]:h-full [&>nav]:pt-0 sm:[&>nav]:pt-0";
 
 const drawerItemClass =
   "text-foreground focus-visible:outline-ring flex min-h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-base focus-visible:outline-2";
@@ -213,7 +213,7 @@ export function Header() {
           <LanguageMenu
             className={cn(
               // As much space around the icon as around the text buttons.
-              !isNarrowViewport && "h-9 w-11 rounded-lg [&_svg]:size-5",
+              !isNarrowViewport && "h-9 w-11 rounded-lg [&_svg]:size-5!",
               // The generator has it among its own buttons there.
               isHome && "phone:hidden"
             )}

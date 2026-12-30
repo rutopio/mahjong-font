@@ -120,7 +120,7 @@
     "kakan": "直前の牌を加槓にする",
     "kakanShort": "加槓",
     "removeLast": "最後の牌または間隔を削除",
-    "removeLastShort": "一つ削除",
+    "removeLastShort": "削除",
     "newLine": "改行"
   },
   "groups": {
