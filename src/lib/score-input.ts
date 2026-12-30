@@ -79,6 +79,24 @@ export function scoreInput(input: string, settings: ScoreSettings) {
   };
 }
 
+/** The settings after an edit of the input, still about the row picked before. */
+export function keepRow(
+  settings: ScoreSettings,
+  input: string,
+  next: string
+): ScoreSettings {
+  const { row } = settings;
+  if (settings.input !== input || row === 0) return settings;
+  const { koizumi } = settings.conditions.rules;
+  const before = readRows(input, koizumi);
+  const after = readRows(next, koizumi);
+  const isSameRow =
+    before.length === after.length ||
+    (row < after.length &&
+      before.slice(0, row).every((text, index) => text === after[index]));
+  return isSameRow ? { ...settings, input: next, winningTile: null } : settings;
+}
+
 interface ArrangedRow {
   text: string;
   /** What the row's tiles are; undefined unless it is a complete hand. */

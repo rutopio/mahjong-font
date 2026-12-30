@@ -14,7 +14,11 @@ import {
   writeSavedRules,
 } from "@/lib/saved-rules";
 import type { Players } from "@/lib/score-hand";
-import { INITIAL_SCORE_SETTINGS, type ScoreSettings } from "@/lib/score-input";
+import {
+  INITIAL_SCORE_SETTINGS,
+  keepRow,
+  type ScoreSettings,
+} from "@/lib/score-input";
 import { decodeScore, encodeScore } from "@/lib/score-url";
 import {
   decodeFromQuery,
@@ -62,6 +66,20 @@ interface Snapshot {
   savedRules: SavedRules;
   /** Whether the points tab puts the loose tiles in order. */
   autoSort: boolean;
+}
+
+/** The same text for snapshots that no one could tell apart. */
+function describeSnapshot({ settings, ...rest }: Snapshot) {
+  const picks =
+    settings.input === rest.input ? [settings.row, settings.winningTile] : [];
+  return JSON.stringify(
+    [rest, settings.conditions, picks.some(Boolean) ? picks : []],
+    // Objects by sorted keys, whatever order they were put together in.
+    (_, value) =>
+      value && typeof value === "object" && !Array.isArray(value)
+        ? Object.entries(value).sort(([a], [b]) => (a < b ? -1 : 1))
+        : value
+  );
 }
 
 interface GeneratorState extends Snapshot {
@@ -120,11 +138,13 @@ export const scoreParamOf = ({
   isFree,
   players,
   settings,
+  savedRules,
   input,
 }: GeneratorState) =>
   encodeScore(
     { isScoring: panel === "score", isFree, players, settings },
-    input
+    input,
+    { ...INITIAL_SCORE_SETTINGS.conditions.rules, ...savedRules }
   );
 
 // `showsPoints` says that the points are in view whichever tab is open.
@@ -164,6 +184,12 @@ export function useMahjongState(showsPoints = false) {
 
   const update = (change: Partial<GeneratorState>) => {
     const next = { ...state, ...change };
+    // Pictures have no points. Two columns show either of them, and the tab
+    // only waits for a narrower screen; elsewhere opening it asks for points.
+    if (next.isFree && next.panel === "score") {
+      if (showsPoints) next.panel = "keyboard";
+      else next.isFree = false;
+    }
     setState(next);
     syncUrl(next);
     if (next.savedRules !== state.savedRules) writeSavedRules(next.savedRules);
@@ -181,6 +207,11 @@ export function useMahjongState(showsPoints = false) {
 
   /** An update that undo can take back. */
   const edit = (change: Partial<Snapshot>, isTyping = false) => {
+    // Nothing for undo to take back.
+    if (
+      describeSnapshot({ ...current, ...change }) === describeSnapshot(current)
+    )
+      return;
     const now = Date.now();
     const continues = isTyping && now - lastTyped.current < TYPING_PAUSE_MS;
     lastTyped.current = isTyping ? now : 0;
@@ -222,13 +253,17 @@ export function useMahjongState(showsPoints = false) {
     if (stripLocale(window.location.pathname) === "/") syncUrl(state, false);
   });
 
-  const setInput = (value: string) => {
-    if (value !== input) edit({ input: value });
+  const changeInput = (text: string, isTyping = false) => {
+    // The URL writes line ends this way.
+    const value = text.replaceAll("~", "\n");
+    if (value === input) return;
+    edit({ input: value, settings: keepRow(settings, input, value) }, isTyping);
   };
+  const setInput = (value: string) => changeInput(value);
   const typeInput = (value: string) => {
     // Clearing or replacing much at once is a step of its own.
     const isTyping = value !== "" && Math.abs(value.length - input.length) <= 2;
-    if (value !== input) edit({ input: value }, isTyping);
+    changeInput(value, isTyping);
   };
   const setTheme = (value: string) =>
     update({
@@ -257,7 +292,6 @@ export function useMahjongState(showsPoints = false) {
       ),
     });
   const setAutoSort = (value: boolean) => edit({ autoSort: value });
-  /** An order of the user's own, which sorting would undo at once. */
   /** Loose tiles put in order by hand would be sorted back at once. */
   const setTileOrder = (next: ScoreSettings, keepsSorting: boolean) =>
     edit({

@@ -176,7 +176,17 @@ export function Header() {
                   to={item.href}
                   activeOptions={{ exact: true }}
                   aria-current={props.ariaCurrent}
-                  onClick={props.onClick}
+                  onClick={(event) => {
+                    props.onClick?.();
+                    // The generator is open already, and its address has the hand.
+                    const isPlain = !(
+                      event.metaKey ||
+                      event.ctrlKey ||
+                      event.shiftKey
+                    );
+                    if (item.id === "home" && isHome && isPlain)
+                      event.preventDefault();
+                  }}
                   className={cn(
                     props.className,
                     // Translucent, so the sliding highlight still shows on the current page.

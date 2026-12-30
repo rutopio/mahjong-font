@@ -707,3 +707,34 @@ test("tiles that three players do not use are named once each", () => {
   assert.deepEqual(named("1m2m2m5m*9m5p\n8m-7z", 3), ["2m", "5m", "8m"]);
   assert.deepEqual(named("1m2m2m5m*9m5p", 4), []);
 });
+
+test("indicators and norths set aside never exceed four of a tile", () => {
+  const riichi = { riichi: "riichi" };
+  const dora = (text, conditions) =>
+    score(text, conditions).score.yaku.find((item) =>
+      item.key.endsWith(".dora")
+    )?.han ?? 0;
+  const four = Array(5).fill(kind("1m"));
+  const hand = "2222m34m567p33s678s";
+  // Only four 1m exist, and each makes four dora.
+  assert.equal(dora(hand, { ...riichi, doraIndicators: four }), 16);
+  assert.equal(
+    dora("1111m23m567p33s678s", { ...riichi, doraIndicators: four }),
+    0
+  );
+  const koizumi = { noLimit: true, koizumi: true };
+  assert.equal(
+    dora(hand, { ...riichi, doraIndicators: four, rules: koizumi }),
+    20
+  );
+  const norths = score("111m123456789p22z", {
+    ...riichi,
+    players: 3,
+    kita: 4,
+    doraIndicators: [kind("4z"), kind("4z")],
+  });
+  assert.equal(
+    norths.score.yaku.find((item) => item.key.endsWith(".kita")).han,
+    2
+  );
+});

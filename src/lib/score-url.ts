@@ -42,10 +42,14 @@ const MAX_INDICATORS = 5;
 const MAX_COUNT = 99;
 const MAX_KITA = 4;
 
-/** Undefined when there is nothing to share beyond the tiles. */
+/**
+ * Undefined when there is nothing to share beyond the tiles. `ownRules` are what
+ * a link without rules would mean to this visitor.
+ */
 export function encodeScore(
   { isScoring, isFree, players, settings }: SharedScore,
-  input: string
+  input: string,
+  ownRules: Rules = DEFAULT_CONDITIONS.rules
 ): string | undefined {
   const { conditions } = settings;
   const tokens: string[] = [];
@@ -74,8 +78,12 @@ export function encodeScore(
     if (settings.winningTile !== null)
       tokens.push(`w${tileNotation(settings.winningTile)}`);
   }
-  // The mode also decides what the keyboard allows, whichever tab is open.
-  if (tokens.length === 0 && !conditions.rules.noLimit) return;
+  const isUnderstood = RULE_ORDER.every(
+    (rule) =>
+      conditions.rules[rule] === DEFAULT_CONDITIONS.rules[rule] &&
+      conditions.rules[rule] === ownRules[rule]
+  );
+  if (tokens.length === 0 && isUnderstood) return;
 
   // Always spelled out, or the reader's own saved rules would change the points.
   tokens.push(
@@ -124,9 +132,11 @@ export function decodeScore(
     ),
   };
   const winningTile = readTiles(read(/^w([1-9][mpsz])$/) ?? "", players)[0];
+  const isScoring = has("tab");
   return {
-    isScoring: has("tab"),
-    isFree: has("free"),
+    isScoring,
+    // Pictures have no points.
+    isFree: has("free") && !isScoring,
     players,
     settings: {
       input,

@@ -561,3 +561,83 @@ test("changed rules are remembered, but a mangled link is not trusted", async ()
   await React.act(() => second.root.unmount());
   await window.happyDOM.abort();
 });
+
+test("undo skips changes that change nothing", async () => {
+  const window = new Window({
+    url: "https://mahjong.chingru.com/?tile=1m9m&theme=color",
+  });
+  const { root, latest, act } = await mountGenerator(window);
+  await act((s) => s.resetScore());
+  await act((s) => s.setAutoSort(true));
+  await act((s) => s.setScoreSettings({ ...s.settings, input: "1m9m" }));
+  assert.equal(latest.state.canUndo, false);
+  await act((s) =>
+    s.setScoreSettings(withConditions(s.settings, { honba: 1 }))
+  );
+  await act((s) => s.resetScore());
+  await act((s) => s.resetScore());
+  await act((s) => s.undo());
+  assert.equal(latest.state.settings.conditions.honba, 1);
+  await React.act(() => root.unmount());
+  await window.happyDOM.abort();
+});
+
+test("opening the points leaves free editing", async () => {
+  const window = new Window({
+    url: "https://mahjong.chingru.com/?tile=1m9m&theme=color&score=free",
+  });
+  const first = await mountGenerator(window);
+  await first.act((s) => s.setPanel("score"));
+  assert.equal(first.latest.state.isFree, false);
+  assert.doesNotMatch(window.location.search, /free/);
+  await React.act(() => first.root.unmount());
+
+  window.history.replaceState(null, "", "/?tile=1m&score=tab.free");
+  const second = await mountGenerator(window);
+  assert.deepEqual(
+    [second.latest.state.isFree, second.latest.state.panel],
+    [false, "score"]
+  );
+  await React.act(() => second.root.unmount());
+  await window.happyDOM.abort();
+});
+
+test("a link's rules stay in the URL where they differ from the reader's", async () => {
+  for (const [saved, flags] of [
+    ["{}", "00010110"],
+    ['{"openTanyao":false}', "01010110"],
+  ]) {
+    const window = new Window({
+      url: `https://mahjong.chingru.com/?tile=1m&theme=color&score=o${flags}`,
+    });
+    window.localStorage.setItem("mahjong-score-rules", saved);
+    const { root } = await mountGenerator(window);
+    const params = new URLSearchParams(window.location.search);
+    assert.equal(params.get("score"), `o${flags}`);
+    await React.act(() => root.unmount());
+    await window.happyDOM.abort();
+  }
+});
+
+test("the picked row stays picked while it is edited", async () => {
+  const window = new Window({
+    url: "https://mahjong.chingru.com/?tile=1m9m~2p3p~4s&theme=color",
+  });
+  const { root, latest, act } = await mountGenerator(window);
+  await act((s) =>
+    s.setScoreSettings({ ...s.settings, input: "1m9m\n2p3p\n4s", row: 1 })
+  );
+  const row = () => {
+    const { input, settings } = latest.state;
+    return settings.input === input ? settings.row : 0;
+  };
+  await act((s) => s.typeInput("1m9m\n2p3p4p\n4s"));
+  assert.equal(row(), 1);
+  await act((s) => s.setInput("1m9m\n2p3p4p"));
+  assert.equal(row(), 1);
+  // Another hand altogether starts from its first row.
+  await act((s) => s.setInput("5z~6z~7z~7z"));
+  assert.deepEqual([row(), latest.state.input], [0, "5z\n6z\n7z\n7z"]);
+  await React.act(() => root.unmount());
+  await window.happyDOM.abort();
+});

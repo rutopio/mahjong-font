@@ -31,6 +31,7 @@ import {
 import { cn } from "@/lib/utils";
 
 const TILE_KINDS = Array.from({ length: 34 }, (_, kind) => kind);
+const NORTH = 30;
 /** One revealed at the start and one for each of up to four quads. */
 const MAX_INDICATORS = 5;
 const MAX_COUNTER = 99;
@@ -478,7 +479,7 @@ function IndicatorsCell({
 
 interface ScoreConditionsProps extends TileStyle {
   conditions: Conditions;
-  onChange: (conditions: Conditions) => void;
+  onChange: (change: Partial<Conditions>) => void;
   /** What the hand permits after a change; null without a valid hand. */
   allowedWith:
     | ((change: Partial<Conditions>) => ReturnType<typeof allowedConditions>)
@@ -493,7 +494,7 @@ interface ScoreConditionsProps extends TileStyle {
 
 export function ScoreConditions({
   conditions,
-  onChange,
+  onChange: set,
   allowedWith,
   handCopies,
   isOpen,
@@ -501,8 +502,6 @@ export function ScoreConditions({
   ...style
 }: ScoreConditionsProps) {
   const { t } = useTranslation();
-  const set = (change: Partial<Conditions>) =>
-    onChange({ ...conditions, ...change });
   const allowed = allowedWith?.({});
   const { tsumo, seatWind, riichi } = conditions;
   const isDealer = seatWind === 0;
@@ -513,7 +512,9 @@ export function ScoreConditions({
   const { noLimit, koizumi } = conditions.rules;
   const copies = koizumi ? null : [...handCopies];
   if (copies) {
+    const kita = isThree ? Math.min(conditions.kita, maxKita) : 0;
     for (const kind of [
+      ...Array<TileKind>(kita).fill(NORTH),
       ...conditions.doraIndicators,
       ...(hasRiichi ? conditions.uraIndicators : []),
     ]) {

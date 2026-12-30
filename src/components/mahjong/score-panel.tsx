@@ -16,7 +16,12 @@ import {
 } from "@/components/mahjong/score-conditions";
 import { TileSvg } from "@/components/mahjong/tile-svg";
 import { RollingNumber } from "@/components/ui/rolling-number";
-import { allowedConditions, type Conditions, type Score } from "@/lib/score";
+import {
+  allowedConditions,
+  type Conditions,
+  possibleIndicators,
+  type Score,
+} from "@/lib/score";
 import {
   countCopies,
   type HandProblem,
@@ -389,10 +394,19 @@ export function ScorePanel({
 }: ScorePanelProps) {
   const { t } = useTranslation();
   const [isSheetOpen, setIsSheetOpen] = useState(false);
-  const { conditions } = settings;
   const { picks, rows, row, outcome, problem } = scoreInput(input, settings);
+  const handCopies = countCopies(rows[row] ?? "");
+  const conditions = {
+    ...settings.conditions,
+    ...possibleIndicators(handCopies, settings.conditions),
+  };
   const pick = (change: Partial<ScoreSettings>) =>
-    onSettingsChange({ conditions, ...picks, ...change, input });
+    onSettingsChange({
+      conditions: settings.conditions,
+      ...picks,
+      ...change,
+      input,
+    });
 
   const describe = (issue: HandProblem) =>
     "tiles" in issue
@@ -402,8 +416,9 @@ export function ScorePanel({
   const conditionProps = {
     ...style,
     conditions,
-    onChange: (next: Conditions) => pick({ conditions: next }),
-    handCopies: countCopies(rows[row] ?? ""),
+    onChange: (change: Partial<Conditions>) =>
+      pick({ conditions: { ...settings.conditions, ...change } }),
+    handCopies,
     isOpen: hasCalls(rows[row] ?? ""),
     allowedWith: outcome
       ? (change: Partial<Conditions>) =>

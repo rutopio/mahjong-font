@@ -278,13 +278,15 @@ export function HomePage() {
       pressed,
       order: pressed ? undefined : { group: line, place: glyph },
       label: `${t("score.winningTile")}: ${tileNotation(kind)}`,
-      onPress: () =>
+      onPress: () => {
+        if (pressed && line === scored?.row) return;
         setScoreSettings({
           ...scoreSettings,
           input,
           row: line,
           winningTile: kind,
-        }),
+        });
+      },
     });
     return [
       ...hand.loose.map((kind, glyph) => target(kind, glyph, false)),

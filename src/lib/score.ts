@@ -3,6 +3,7 @@
 import {
   countTiles,
   type Hand,
+  MAX_COPIES,
   type Meld,
   type Players,
   type TileKind,
@@ -183,6 +184,32 @@ const isTerminal = (kind: TileKind) =>
 const isOrphan = (kind: TileKind) => isHonor(kind) || isTerminal(kind);
 const isGreen = (kind: TileKind) => [19, 20, 21, 23, 25, HATSU].includes(kind);
 
+/**
+ * Leaves out indicators that there is no tile left for, which happens when the
+ * hand or the rules change after they were picked. `copies` are the hand's.
+ */
+export function possibleIndicators(
+  copies: number[],
+  {
+    doraIndicators,
+    uraIndicators,
+    rules,
+  }: Pick<Conditions, "doraIndicators" | "uraIndicators" | "rules">
+) {
+  if (rules.koizumi) return { doraIndicators, uraIndicators };
+  const used = [...copies];
+  const take = (kind: TileKind) => {
+    const count = (used[kind] ?? 0) + 1;
+    if (count > MAX_COPIES) return false;
+    used[kind] = count;
+    return true;
+  };
+  return {
+    doraIndicators: doraIndicators.filter(take),
+    uraIndicators: uraIndicators.filter(take),
+  };
+}
+
 /** Which conditions this hand and the other conditions allow. */
 export function allowedConditions(
   hand: Hand,
@@ -193,8 +220,15 @@ export function allowedConditions(
   const riichi = closed;
   const hasRiichi = riichi && conditions.riichi !== "none";
   const { koizumi } = conditions.rules;
-  const norths = koizumi ? 0 : (countTiles(hand)[NORTH] ?? 0);
-  const maxKita = conditions.players === 3 ? 4 - norths : 0;
+  const norths = koizumi
+    ? 0
+    : (countTiles(hand)[NORTH] ?? 0) +
+      [
+        ...conditions.doraIndicators,
+        ...(hasRiichi ? conditions.uraIndicators : []),
+      ].filter((kind) => kind === NORTH).length;
+  const maxKita =
+    conditions.players === 3 ? Math.max(MAX_COPIES - norths, 0) : 0;
   const hasKita = Math.min(conditions.kita, maxKita) > 0;
   // A north set aside is replaced from the dead wall, as a quad is.
   const rinshan =
@@ -225,8 +259,12 @@ export function allowedConditions(
 function applyAllowed(
   hand: Hand,
   winningTile: TileKind,
-  conditions: Conditions
+  requested: Conditions
 ): Conditions {
+  const conditions = {
+    ...requested,
+    ...possibleIndicators(countTiles(hand), requested),
+  };
   const allowed = allowedConditions(hand, winningTile, conditions);
   return {
     ...conditions,
