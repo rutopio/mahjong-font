@@ -75,7 +75,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
     <div className="xl:not-short:block absolute inset-y-0 left-full ml-8 hidden w-48">
       <nav
         aria-label={t("ui.onThisPage")}
-        className="sticky top-0 flex h-[calc(100dvh-7rem)] flex-col py-12"
+        className="sticky top-0 flex h-[calc(100dvh-2*var(--spacing-margin))] flex-col py-12"
       >
         <ScrollArea
           className="min-h-0 flex-1 [&>[data-slot=scroll-area-scrollbar]]:hidden"
@@ -96,7 +96,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
                   lang={lang}
                   data-depth={depth}
                   aria-current={id === current ? "location" : undefined}
-                  className="text-muted-foreground hover:text-foreground focus-visible:outline-ring aria-[current]:text-foreground aria-[current]:border-foreground -ml-px block border-l-2 border-transparent py-1 pr-3 pl-3 text-sm leading-5 wrap-anywhere transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 data-[depth=3]:pl-6"
+                  className="text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 aria-[current]:text-foreground aria-[current]:border-foreground -ml-px block border-l-2 border-transparent py-1 pr-3 pl-3 text-sm leading-5 wrap-anywhere transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-inset data-[depth=3]:pl-6"
                 >
                   {label}
                 </a>

@@ -20,7 +20,7 @@ export function StylePopover(props: ComponentProps<typeof ThemeSelector>) {
         render={
           <Button
             variant="ghost"
-            className={cn(textActionClass, "aria-expanded:bg-foreground/6")}
+            className={cn(textActionClass, "aria-expanded:bg-selected")}
           />
         }
       >

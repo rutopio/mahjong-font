@@ -75,19 +75,21 @@ const panelClass =
 const quietPanelClass = cn(panelClass, "[--border:var(--hairline)]");
 
 const hintClass =
-  "bg-foreground/4 text-muted-foreground flex items-center gap-1.5 rounded-full px-3 py-1 text-center";
+  "bg-foreground/4 text-muted-foreground flex items-center gap-2 rounded-full px-3 py-1 text-center";
 
 /**
  * Where the tile styles go in the top page margin: at the middle, above the
  * reset button, or at its end where the navigation reaches past the middle.
  */
 const BESIDE_SHORT_NAV = {
-  place: "lg:not-short:max-[1080px]:right-14 min-[1080px]:not-short:left-1/2",
+  place:
+    "lg:not-short:max-[1080px]:right-margin min-[1080px]:not-short:left-1/2",
   button: "lg:hidden",
   controls: "max-lg:hidden",
 };
 const BESIDE_LONG_NAV = {
-  place: "lg:not-short:max-[1380px]:right-14 min-[1380px]:not-short:left-1/2",
+  place:
+    "lg:not-short:max-[1380px]:right-margin min-[1380px]:not-short:left-1/2",
   button: "min-[1160px]:hidden",
   controls: "max-[1160px]:hidden",
 };
@@ -385,7 +387,7 @@ export function HomePage() {
         className={cn(
           "bg-table phone:px-4 phone:py-3 short:pb-17 lg:not-short:col-start-2 lg:not-short:row-start-1 flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto overscroll-contain p-4",
           hasScorePane
-            ? "lg:not-short:max-h-[calc((100dvh-7rem)/2)]"
+            ? "lg:not-short:max-h-[calc((100dvh-2*var(--spacing-margin))/2)]"
             : "lg:not-short:row-span-2"
         )}
       >
@@ -479,7 +481,7 @@ export function HomePage() {
                   <label
                     className={cn(
                       hintClass,
-                      "hover:bg-foreground/8 phone:min-h-9 cursor-pointer transition-colors select-none"
+                      "hover:bg-press phone:min-h-9 cursor-pointer transition-colors select-none"
                     )}
                   >
                     <Checkbox
@@ -530,7 +532,7 @@ export function HomePage() {
           {/* In the top page margin; stacked, in the one at the bottom. */}
           <div
             className={cn(
-              "md:not-short:fixed md:not-short:max-lg:bottom-0 md:not-short:max-lg:left-[38%] lg:not-short:top-0 md:not-short:z-20 md:not-short:flex md:not-short:h-14 hidden items-center gap-2 px-2",
+              "md:not-short:fixed md:not-short:max-lg:bottom-0 md:not-short:max-lg:left-[38%] lg:not-short:top-0 md:not-short:z-20 md:not-short:flex md:not-short:h-margin hidden items-center gap-2 px-2",
               styleFit.place
             )}
           >
@@ -556,7 +558,7 @@ export function HomePage() {
         <FrameDot className="lg:not-short:-right-[4.5px] lg:not-short:left-auto -top-[4.5px] -left-1" />
         <FrameDot className="lg:not-short:top-auto lg:not-short:-right-[4.5px] lg:not-short:-bottom-1 -top-[4.5px] -right-1" />
         {/* The input stays put and only the pane below it scrolls. */}
-        <div className="phone:max-h-1/2 lg:not-short:max-h-[calc((100dvh-7rem)/2)] flex max-h-[65%] shrink-0 flex-col overflow-y-auto overscroll-contain">
+        <div className="phone:max-h-1/2 lg:not-short:max-h-[calc((100dvh-2*var(--spacing-margin))/2)] flex max-h-[65%] shrink-0 flex-col overflow-y-auto overscroll-contain">
           <InputSection
             input={input}
             onInputChange={handleInputChange}
@@ -659,7 +661,7 @@ export function HomePage() {
       {(hasScorePane || isScoreTab) && (
         <div
           className={cn(
-            "phone:hidden fixed right-14 bottom-0 z-10 flex h-14 items-center px-2",
+            "phone:hidden right-margin h-margin fixed bottom-0 z-10 flex items-center px-2",
             // Before the screen is known: only wide ones show the points.
             !isScoreTab && "max-lg:hidden"
           )}
@@ -671,7 +673,7 @@ export function HomePage() {
       {(hasScorePane || isScoreTab) && (
         <div
           className={cn(
-            "phone:hidden fixed right-0 bottom-0 z-10 flex size-14 items-center justify-center",
+            "phone:hidden size-margin fixed right-0 bottom-0 z-10 flex items-center justify-center",
             !isScoreTab && "max-lg:hidden"
           )}
         >

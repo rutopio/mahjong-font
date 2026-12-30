@@ -110,7 +110,7 @@ export function FontPage() {
             {fontDownloads.map((font) => (
               <li
                 key={font.labelKey}
-                className="flex max-w-none! flex-col gap-3 py-5"
+                className="flex max-w-none! flex-col gap-3 py-6"
               >
                 <h3 className="flex flex-wrap items-center gap-2 text-base font-bold">
                   {t(font.labelKey)}
@@ -166,7 +166,7 @@ export function FontPage() {
           <p className="text-pretty">{t("font.colors")}</p>
           <fieldset
             aria-label={t("font.colorsHeading")}
-            className="-mx-1.5 flex flex-wrap gap-1"
+            className="-mx-2 flex flex-wrap gap-1"
           >
             {PRESET_COLORS.map((color, index) => (
               <button
@@ -174,8 +174,8 @@ export function FontPage() {
                 type="button"
                 aria-pressed={index === palette}
                 className={cn(
-                  "hover:bg-accent focus-visible:ring-ring/50 flex h-11 items-center gap-1.5 rounded-md px-2 font-mono text-base tabular-nums transition-colors outline-none focus-visible:ring-[3px] sm:h-9",
-                  index === palette && "bg-foreground/6 font-semibold"
+                  "hover:bg-hover focus-visible:ring-ring/50 flex h-11 items-center gap-2 rounded-lg px-2 font-mono text-base tabular-nums transition-colors outline-none focus-visible:ring-[3px] sm:h-9",
+                  index === palette && "bg-selected font-bold"
                 )}
                 onClick={() => setPalette(index)}
               >

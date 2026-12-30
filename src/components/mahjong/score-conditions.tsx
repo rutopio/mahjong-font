@@ -58,7 +58,7 @@ const LIMIT_RULES: ReadonlySet<keyof Rules> = new Set([
 const focusClass =
   "focus-visible:ring-ring/50 outline-none focus-visible:ring-[3px]";
 const stepClass = cn(
-  "hover:bg-accent active:bg-foreground/10 phone:-my-2 phone:size-11 flex size-8 items-center justify-center rounded-md transition-colors active:duration-0 disabled:pointer-events-none disabled:opacity-40",
+  "hover:bg-hover active:bg-press phone:-my-2 phone:size-11 flex size-8 items-center justify-center rounded-md transition-colors active:duration-0 disabled:pointer-events-none disabled:opacity-50",
   focusClass
 );
 
@@ -68,7 +68,7 @@ export interface TileStyle {
 }
 
 const cellClass = cn(
-  "hover:bg-accent active:bg-foreground/10 flex size-full min-w-0 flex-col gap-0.5 px-4 py-2.5 text-left transition-colors focus-visible:ring-inset active:duration-0 disabled:pointer-events-none",
+  "hover:bg-hover active:bg-press flex size-full min-w-0 flex-col gap-1 px-4 py-2 text-left transition-colors focus-visible:ring-inset active:duration-0 disabled:pointer-events-none",
   focusClass
 );
 
@@ -85,13 +85,13 @@ function CellContent({
 }) {
   return (
     <>
-      <span className="text-muted-foreground w-full text-center text-sm font-medium text-pretty">
+      <span className="text-muted-foreground w-full text-center text-sm text-pretty">
         {label}
       </span>
       <span
         className={cn(
           "relative mt-auto flex min-h-6 w-full items-center justify-center px-5 text-center text-base font-semibold",
-          disabled && "text-muted-foreground/60 px-0"
+          disabled && "text-muted-foreground/50 px-0"
         )}
       >
         <span className="min-w-0 wrap-anywhere">{value}</span>
@@ -161,15 +161,15 @@ function ToggleCell({
         }}
       >
         {showLabel && (
-          <span className="text-muted-foreground text-center text-sm font-medium text-pretty">
+          <span className="text-muted-foreground text-center text-sm text-pretty">
             {label}
           </span>
         )}
         <span
           className={cn(
-            "md:not-short:gap-x-4 max-w-full items-center justify-center gap-x-2.5 gap-y-0.5 text-center text-base",
+            "md:not-short:gap-x-4 max-w-full items-center justify-center gap-x-2 gap-y-1 text-center text-base",
             isSquare
-              ? "md:not-short:gap-x-2.5 grid grid-cols-2"
+              ? "md:not-short:gap-x-2 grid grid-cols-2"
               : "flex flex-wrap"
           )}
         >
@@ -180,7 +180,7 @@ function ToggleCell({
                 "phone:py-1 grid min-w-0 wrap-anywhere transition-colors",
                 index === selected ? "font-bold" : "font-normal",
                 (index !== selected || disabled) && "text-muted-foreground",
-                disabled && "opacity-60"
+                disabled && "opacity-50"
               )}
             >
               <span className="[grid-area:1/1]">{option}</span>
@@ -229,7 +229,7 @@ function PopoverCell({
   return (
     <Cell isWide={isWide}>
       <Popover>
-        <PopoverTrigger className={cn(cellClass, "aria-expanded:bg-accent")}>
+        <PopoverTrigger className={cn(cellClass, "aria-expanded:bg-selected")}>
           <CellContent label={label} value={value} icon={<CaretDownIcon />} />
         </PopoverTrigger>
         <PopoverContent
@@ -281,7 +281,7 @@ function Option({
 }: Omit<CheckOption, "key">) {
   const id = useId();
   return (
-    <div className="phone:gap-3 md:not-short:py-1.5 flex items-center gap-2">
+    <div className="phone:gap-3 md:not-short:py-2 flex items-center gap-2">
       <Checkbox
         id={id}
         checked={checked && !disabled}
@@ -291,8 +291,8 @@ function Option({
       <label
         htmlFor={id}
         className={cn(
-          "phone:grow phone:py-2.5 text-base font-medium",
-          disabled ? "text-muted-foreground/60" : "cursor-pointer"
+          "phone:grow phone:py-3 text-base",
+          disabled ? "text-muted-foreground/50" : "cursor-pointer"
         )}
       >
         {label}
@@ -317,11 +317,11 @@ function CounterCell({
     <Cell>
       <fieldset
         aria-label={label}
-        className="flex size-full min-w-0 flex-col gap-0.5 px-4 py-2.5"
+        className="flex size-full min-w-0 flex-col gap-1 px-4 py-2"
       >
         <span
           aria-hidden="true"
-          className="text-muted-foreground text-center text-sm font-medium text-pretty"
+          className="text-muted-foreground text-center text-sm text-pretty"
         >
           {label}
         </span>
@@ -375,8 +375,8 @@ export function TileButton({
       disabled={disabled}
       title={label}
       className={cn(
-        "hover:bg-accent active:bg-foreground/10 flex h-10 w-8 items-center justify-center rounded-md p-1 transition-colors active:duration-0 disabled:pointer-events-none disabled:opacity-40",
-        pressed && "bg-accent ring-foreground ring-2 ring-inset",
+        "hover:bg-hover active:bg-press flex h-10 w-8 items-center justify-center rounded-md p-1 transition-colors active:duration-0 disabled:pointer-events-none disabled:opacity-50",
+        pressed && "bg-selected ring-foreground ring-2 ring-inset",
         focusClass
       )}
       onClick={onClick}
@@ -621,7 +621,7 @@ export function ScoreConditions({
     ].filter((label) => typeof label === "string");
     return (
       <section aria-label={t("score.conditions")} className="overflow-hidden">
-        <div className="short:grid-cols-[1.1fr_0.9fr_1.8fr_1.4fr] short:**:[button]:px-1.5 -mr-px -mb-px grid grid-cols-2">
+        <div className="short:grid-cols-[1.1fr_0.9fr_1.8fr_1.4fr] short:**:[button]:px-1 -mr-px -mb-px grid grid-cols-2">
           {everyHand}
           <Cell>
             <button

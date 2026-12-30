@@ -110,7 +110,7 @@ function CopyButton({
       type="button"
       title={t("ui.copyImageShort")}
       className={cn(
-        "hover:bg-foreground/8 active:bg-foreground/12 focus-visible:outline-ring block min-w-0 cursor-pointer rounded-md transition-colors focus-visible:outline-2",
+        "hover:bg-hover active:bg-press focus-visible:ring-ring/50 block min-w-0 cursor-pointer rounded-md transition-colors outline-none focus-visible:ring-[3px]",
         className
       )}
       onClick={copy}
@@ -140,10 +140,7 @@ function Payment({
         !isMasked && isHuge(score) && "phone:text-sm"
       )}
     >
-      <CopyButton
-        text={String(line.value)}
-        className="-mx-1.5 px-1.5 text-right"
-      >
+      <CopyButton text={String(line.value)} className="-mx-2 px-2 text-right">
         <NumberPhrase {...line} />
         {deposits > 0 && index === lines.length - 1 && (
           <>
@@ -225,7 +222,7 @@ function ScoreSummary({
   ].join(" ");
 
   return (
-    <div className="phone:gap-x-3 phone:py-1 flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2.5">
+    <div className="phone:gap-x-3 phone:py-1 flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2">
       <p
         className={cn(
           "text-3xl font-bold tracking-tight wrap-anywhere",
@@ -244,13 +241,13 @@ function ScoreSummary({
           />
         </CopyButton>
       </p>
-      <div className="md:not-short:basis-52 lg:not-short:max-xl:basis-36 flex min-w-0 flex-1 basis-44 flex-col gap-0.5 text-right">
+      <div className="md:not-short:basis-52 lg:not-short:max-xl:basis-36 flex min-w-0 flex-1 basis-44 flex-col gap-1 text-right">
         <p className="flex flex-wrap items-center justify-end gap-x-2 text-base font-semibold">
-          <span className="text-muted-foreground text-base font-medium">
+          <span className="text-muted-foreground text-base font-normal">
             {t(closed ? "score.closedHand" : "score.openHand")}
           </span>
           {!isYakuman && (
-            <CopyButton text={hanAndFu} className="-mx-1.5 px-1.5">
+            <CopyButton text={hanAndFu} className="-mx-2 px-2">
               <Han value={score.han} /> <Fu value={score.fu} />
             </CopyButton>
           )}
@@ -453,7 +450,7 @@ export function ScorePanel({
           aria-live="polite"
           // Holds the three lines of a split payment, so that changing the
           // conditions does not move what is below.
-          className="border-border relative z-10 flex min-h-[97px] shrink-0 flex-col justify-center border-b"
+          className="border-border min-h-score relative z-10 flex shrink-0 flex-col justify-center border-b"
         >
           {result}
         </section>
@@ -473,7 +470,7 @@ export function ScorePanel({
 
                   {rows.length > 1 && (
                     <div className="flex flex-col gap-2 p-4">
-                      <h2 className="text-muted-foreground text-base font-medium">
+                      <h2 className="text-muted-foreground text-base font-normal">
                         {t("score.pickRow")}
                       </h2>
                       <div className="flex flex-col gap-1">
@@ -484,8 +481,8 @@ export function ScorePanel({
                             type="button"
                             aria-pressed={index === row}
                             className={cn(
-                              "hover:bg-accent focus-visible:ring-ring/50 truncate rounded-md px-3 py-1.5 text-left font-mono text-base transition-colors outline-none focus-visible:ring-[3px]",
-                              index === row && "bg-accent font-semibold"
+                              "hover:bg-hover focus-visible:ring-ring/50 truncate rounded-lg px-3 py-2 text-left font-mono text-base transition-colors outline-none focus-visible:ring-[3px]",
+                              index === row && "bg-selected font-bold"
                             )}
                             onClick={() =>
                               pick({ row: index, winningTile: null })
@@ -524,7 +521,7 @@ export function ScorePanel({
                     {t("score.conditions")}
                   </DrawerTitle>
                   {/* What the changes come to. */}
-                  <div className="flex min-h-[97px] flex-col justify-center text-left">
+                  <div className="min-h-score flex flex-col justify-center text-left">
                     {result}
                   </div>
                 </DrawerHeader>

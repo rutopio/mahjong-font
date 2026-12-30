@@ -185,7 +185,7 @@ export function SearchList({
                     role="option"
                     tabIndex={undefined}
                     aria-selected={isActive}
-                    className="aria-selected:bg-muted aria-selected:text-foreground relative flex flex-col items-start gap-2.5 rounded-sm px-3 py-3 text-base outline-hidden select-none in-data-[slot=dialog-content]:rounded-lg! [&_svg]:pointer-events-none"
+                    className="aria-selected:bg-selected aria-selected:text-foreground relative flex flex-col items-start gap-3 rounded-lg px-3 py-3 text-base outline-hidden select-none [&_svg]:pointer-events-none"
                     onPointerMove={() => setActiveId(item.id)}
                     onClick={() => onSelect(item.id)}
                   >
@@ -212,7 +212,7 @@ export function SearchList({
       onKeyDown={onKeyDown}
     >
       <div className="p-2 pb-0">
-        <InputGroup className="border-input/30 bg-input/30 h-8! rounded-lg! shadow-none! *:data-[slot=input-group-addon]:pl-2!">
+        <InputGroup className="border-input/30 bg-input/30 h-9! rounded-lg! shadow-none! *:data-[slot=input-group-addon]:pl-2!">
           <input
             ref={inputRef}
             type="text"

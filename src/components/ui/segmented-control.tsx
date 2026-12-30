@@ -45,7 +45,7 @@ function Thumb<T extends string>({
     <span
       aria-hidden="true"
       className={cn(
-        "bg-background group-has-focus-visible/segmented:ring-ring/50 absolute inset-y-0 left-0 rounded-md shadow-sm transition-[translate] duration-200 ease-out group-has-focus-visible/segmented:ring-[3px] motion-reduce:transition-none",
+        "bg-background group-has-focus-visible/segmented:ring-ring/50 absolute inset-y-0 left-0 rounded-md shadow-xs transition-[translate] duration-200 ease-out group-has-focus-visible/segmented:ring-[3px] motion-reduce:transition-none",
         className
       )}
       style={{
@@ -144,9 +144,9 @@ export function SegmentedTabs<T extends string>({
             data-early-action={earlyAction && `${earlyAction}-${option.value}`}
             className={cn(
               "text-muted-foreground data-active:text-foreground relative z-10 inline-flex h-full items-center justify-center px-3 text-base font-semibold whitespace-nowrap transition-colors outline-none select-none",
-              "phone:focus-visible:ring-ring/50 phone:data-active:bg-foreground/6 phone:m-1 phone:h-auto phone:flex-col phone:gap-0.5 phone:rounded-lg phone:text-sm phone:focus-visible:ring-[3px] phone:focus-visible:ring-inset",
+              "phone:focus-visible:ring-ring/50 phone:data-active:bg-selected phone:m-1 phone:h-auto phone:flex-col phone:gap-1 phone:rounded-lg phone:text-sm phone:focus-visible:ring-[3px] phone:focus-visible:ring-inset",
               // Translucent, so the sliding highlight still shows on the current tab.
-              "md:not-short:text-foreground md:not-short:data-active:bg-foreground/6 md:not-short:focus-visible:outline-ring md:not-short:rounded-lg md:not-short:focus-visible:outline-2",
+              "md:not-short:text-foreground md:not-short:data-active:bg-selected md:not-short:focus-visible:ring-ring/50 md:not-short:rounded-lg md:not-short:focus-visible:ring-[3px]",
               itemClassName,
               option.className
             )}

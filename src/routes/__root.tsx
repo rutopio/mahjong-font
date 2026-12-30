@@ -121,10 +121,10 @@ function RootComponent() {
   if (entryPage !== null && entryPage !== page) setEntryPage(null);
   return (
     <I18nProvider>
-      <div className="bg-frame md:not-short:px-14 md:not-short:pb-14 relative flex h-dvh flex-col">
+      <div className="bg-frame md:not-short:px-margin md:not-short:pb-margin relative flex h-dvh flex-col">
         <a
           href="#main-content"
-          className="focus:bg-background focus:outline-ring sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:px-3 focus:py-2 focus:outline-2"
+          className="focus:bg-background focus:ring-ring/50 sr-only outline-none focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:px-3 focus:py-2 focus:ring-[3px]"
         >
           {SKIP_LABEL[lang]}
         </a>

@@ -32,10 +32,7 @@ function ColorArea({ className, ...props }: AriaColorAreaProps) {
   return (
     <AriaColorArea
       className={composeRenderProps(className, (className) =>
-        cn(
-          "border-border size-[192px] shrink-0 rounded-md border shadow-md",
-          className
-        )
+        cn("border-border size-[192px] shrink-0 rounded-md border", className)
       )}
       {...props}
     />
@@ -46,7 +43,7 @@ function SliderTrack({ className, ...props }: AriaSliderTrackProps) {
   return (
     <AriaSliderTrack
       className={composeRenderProps(className, (className) =>
-        cn("border-border h-7 w-[192px] rounded-md border", className)
+        cn("border-border h-8 w-[192px] rounded-md border", className)
       )}
       {...props}
     />
@@ -93,7 +90,7 @@ function ColorSwatchPickerItem({
           "border-border ring-offset-background size-8 overflow-hidden rounded-md border transition-colors",
           "data-selected:ring-ring data-selected:ring-2 data-selected:ring-offset-1",
           "data-disabled:pointer-events-none data-disabled:opacity-50",
-          "data-focus-visible:ring-ring data-focus-visible:ring-2 data-focus-visible:outline-none",
+          "data-focus-visible:ring-ring/50 data-focus-visible:ring-[3px] data-focus-visible:outline-none",
           className
         )
       )}

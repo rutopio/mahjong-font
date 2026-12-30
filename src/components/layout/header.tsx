@@ -36,10 +36,10 @@ const GITHUB_LABEL: Record<Locale, string> = {
 
 // Slim bar in the top page margin; the shared header's own top space is removed.
 const barClass =
-  "font-heading border-border relative z-20 h-12 phone:[&>nav_button]:min-h-11 phone:[&>nav_button]:min-w-11 phone:[&>nav_button_svg]:size-5! shrink-0 md:not-short:h-14 border-b px-2 md:not-short:border-b-0 [&>nav]:h-full [&>nav]:pt-0 sm:[&>nav]:pt-0";
+  "font-heading border-border relative z-20 h-12 phone:[&>nav_button]:min-h-11 phone:[&>nav_button]:min-w-11 phone:[&>nav_button_svg]:size-5! shrink-0 md:not-short:h-margin border-b px-2 md:not-short:border-b-0 [&>nav]:h-full [&>nav]:pt-0 sm:[&>nav]:pt-0";
 
 const drawerItemClass =
-  "text-foreground focus-visible:outline-ring flex min-h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-base focus-visible:outline-2";
+  "text-foreground focus-visible:ring-ring/50 outline-none focus-visible:ring-[3px] flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-base";
 
 export function Header() {
   const { t } = useTranslation();
@@ -190,7 +190,7 @@ export function Header() {
                   className={cn(
                     props.className,
                     // Translucent, so the sliding highlight still shows on the current page.
-                    "md:not-short:aria-[current=page]:bg-foreground/6 md:not-short:h-9 md:not-short:px-3 md:not-short:text-base md:short:max-[52rem]:px-2!"
+                    "focus-visible:ring-ring/50 md:not-short:aria-[current=page]:bg-selected md:not-short:h-9 md:not-short:px-3 md:not-short:text-base md:short:max-[52rem]:px-2! focus-visible:ring-[3px] focus-visible:outline-none"
                   )}
                 >
                   {props.children}

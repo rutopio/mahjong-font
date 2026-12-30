@@ -17,7 +17,7 @@ function parseDescription(text: string): ReactNode {
         <code
           // biome-ignore lint/suspicious/noArrayIndexKey: static split, stable order
           key={i}
-          className="bg-muted rounded px-1 py-0.5 font-mono text-base"
+          className="bg-muted rounded-md px-1 py-0.5 font-mono text-base"
         >
           {part.slice(1, -1)}
         </code>
@@ -213,7 +213,7 @@ export function ApiDocsPage() {
             {PARAMS.map((param) => (
               <div
                 key={param.name}
-                className="flex flex-col gap-2 py-5 first:pt-0"
+                className="flex flex-col gap-2 py-6 first:pt-0"
               >
                 <dt className="flex flex-wrap items-center gap-x-3 gap-y-2">
                   <code className="font-mono text-base font-semibold">
@@ -223,13 +223,13 @@ export function ApiDocsPage() {
                     {param.type.map((type) => (
                       <code
                         key={type}
-                        className="bg-muted text-muted-foreground rounded px-1.5 py-0.5 font-mono text-sm"
+                        className="bg-muted text-muted-foreground rounded-md px-2 py-0.5 font-mono text-sm"
                       >
                         {type}
                       </code>
                     ))}
                   </span>
-                  <span className="text-muted-foreground flex items-center gap-1.5 text-sm sm:ml-auto">
+                  <span className="text-muted-foreground flex items-center gap-2 text-sm sm:ml-auto">
                     {param.required ? (
                       <span className="text-destructive font-semibold">
                         {t("imgApi.required")}
@@ -287,7 +287,7 @@ export function ApiDocsPage() {
                       alt={label}
                       className={
                         ex.id === "example-wide-jpg"
-                          ? "h-auto max-h-72 w-auto max-w-full rounded-md border"
+                          ? "h-auto max-h-72 w-auto max-w-full rounded-lg border"
                           : "h-auto max-h-20 w-auto max-w-full"
                       }
                     />

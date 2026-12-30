@@ -18,6 +18,15 @@
 @theme inline {
   --color-frame: var(--frame);
   --color-hairline: var(--hairline);
+  /* Translucent, so they show on every surface and over a sliding highlight. */
+  --color-hover: color-mix(in oklab, var(--foreground) 6%, transparent);
+  --color-selected: var(--color-hover);
+  --color-press: color-mix(in oklab, var(--foreground) 10%, transparent);
+  --color-error: oklch(0.577 0.245 27.325);
+  /* The page margins, where the bars and their buttons are. */
+  --spacing-margin: 3.5rem;
+  /* Three lines of a split payment, so the points never change in height. */
+  --spacing-score: 97px;
   --font-mono:
     "Paper Mono", "Paper Mono Fallback", ui-monospace, monospace;
 }
@@ -138,11 +147,20 @@
 
   :root {
     --frame: var(--muted);
+    /* The hover color on white, for the shared menus and buttons. */
+    --accent: oklch(0.949 0 0);
     /* Lines inside a pane, quieter than the ones around it. */
     --hairline: oklch(0.955 0 0);
     /* Secondary text and choices not taken; 4.5:1 or more on every surface. */
     --muted-foreground: oklch(0.51 0 0);
     color-scheme: light;
+  }
+
+  /* Links in the text get the same focus ring as every control. */
+  a:focus-visible {
+    outline: none;
+    border-radius: var(--radius-md);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
   }
 
   /* The content panel scrolls, so the page itself needs no scrollbar gutter. */

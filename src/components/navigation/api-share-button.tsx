@@ -47,7 +47,7 @@ export function ApiShareButton() {
           <div className="grid grid-cols-4 gap-2">
             <Button
               variant="outline"
-              className="h-auto flex-col gap-1.5 py-3 [&_svg:not([class*='size-'])]:size-6"
+              className="h-auto flex-col gap-2 py-3 [&_svg:not([class*='size-'])]:size-6"
               onClick={() => openShareWindow(targets[0].url)}
             >
               <FacebookLogoIcon aria-hidden="true" />
@@ -55,7 +55,7 @@ export function ApiShareButton() {
             </Button>
             <Button
               variant="outline"
-              className="h-auto flex-col gap-1.5 py-3 [&_svg:not([class*='size-'])]:size-6"
+              className="h-auto flex-col gap-2 py-3 [&_svg:not([class*='size-'])]:size-6"
               onClick={() => openShareWindow(targets[1].url)}
             >
               <XLogoIcon aria-hidden="true" />
@@ -63,7 +63,7 @@ export function ApiShareButton() {
             </Button>
             <Button
               variant="outline"
-              className="h-auto flex-col gap-1.5 py-3 [&_svg:not([class*='size-'])]:size-6"
+              className="h-auto flex-col gap-2 py-3 [&_svg:not([class*='size-'])]:size-6"
               onClick={() => openShareWindow(targets[2].url)}
             >
               <ThreadsLogoIcon aria-hidden="true" />
@@ -71,7 +71,7 @@ export function ApiShareButton() {
             </Button>
             <Button
               variant="outline"
-              className="h-auto flex-col gap-1.5 py-3 [&_svg:not([class*='size-'])]:size-6"
+              className="h-auto flex-col gap-2 py-3 [&_svg:not([class*='size-'])]:size-6"
               onClick={copy}
             >
               <LinkIcon aria-hidden="true" />

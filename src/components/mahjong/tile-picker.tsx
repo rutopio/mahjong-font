@@ -11,10 +11,10 @@ const MODIFIABLE_TILE_AT_END = /(?:0[mpsz]|[1-9][mps]|[1-7]z|5[mps]\*)$/i;
 // On phones the five rows share the height of the pane.
 // Cells have no border: the 1px gaps of the table show through as its lines.
 const CELL_CLASS =
-  "bg-background hover:bg-accent active:bg-foreground/10 *:transition-transform *:duration-150 *:ease-out active:*:scale-[0.96] active:duration-0 focus-visible:ring-ring/50 flex h-[clamp(2.5rem,(100cqh-4px)/5,3.75rem)] min-w-0 items-center justify-center transition-colors duration-150 outline-none focus-visible:ring-[3px] focus-visible:ring-inset md:not-short:h-16";
+  "bg-background hover:bg-accent active:bg-press *:transition-transform *:duration-150 *:ease-out active:*:scale-[0.96] active:duration-0 focus-visible:ring-ring/50 flex h-[clamp(2.5rem,(100cqh-4px)/5,3.75rem)] min-w-0 items-center justify-center transition-colors duration-150 outline-none focus-visible:ring-[3px] focus-visible:ring-inset md:not-short:h-16";
 const CONTROL_CELL_CLASS = cn(
   CELL_CLASS,
-  "text-foreground disabled:bg-background aria-pressed:bg-accent phone:gap-0.5 flex-col gap-1.5 disabled:cursor-not-allowed disabled:*:opacity-40"
+  "text-foreground disabled:bg-background aria-pressed:bg-accent phone:gap-0.5 flex-col gap-1 disabled:cursor-not-allowed disabled:*:opacity-50"
 );
 /** Other scripts can break between any two letters. */
 const LONG_WORD = /\p{Script=Latin}{6}/u;
@@ -264,7 +264,7 @@ export function TilePicker({
       className="group/keys flex w-full"
     >
       {/* Its full height from the start, as the rows arrive one by one. */}
-      <div className="border-border bg-hairline md:not-short:min-h-[calc(20rem+6px)] md:not-short:overflow-hidden md:not-short:rounded-md md:not-short:border md:not-short:shadow-xs flex w-full flex-col gap-px">
+      <div className="border-border bg-hairline md:not-short:min-h-[calc(20rem+6px)] md:not-short:overflow-hidden md:not-short:rounded-lg md:not-short:border flex w-full flex-col gap-px">
         {ROWS.map((row) => (
           <fieldset
             key={row.suit}

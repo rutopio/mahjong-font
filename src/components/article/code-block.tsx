@@ -26,7 +26,7 @@ export function CodeBlock({ children }: { children: ReactNode }) {
   };
 
   return (
-    <div className="bg-muted flex items-start gap-1 rounded-md">
+    <div className="bg-muted flex items-start gap-1 rounded-lg">
       <code
         ref={codeRef}
         className="min-w-0 flex-1 py-3 pl-4 font-mono text-base wrap-anywhere"
@@ -38,7 +38,7 @@ export function CodeBlock({ children }: { children: ReactNode }) {
         variant="ghost"
         size="icon-sm"
         // The usual hover color is the one behind the code.
-        className="hover:bg-foreground/8 active:bg-foreground/12 m-1.5 size-9 shrink-0"
+        className="hover:bg-hover active:bg-press m-1 size-9 shrink-0"
         aria-label={t("ui.copyImageShort")}
         title={t("ui.copyImageShort")}
         onClick={copy}

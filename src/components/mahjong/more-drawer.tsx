@@ -75,7 +75,7 @@ export function MoreDrawer({
           <DrawerHeader className="border-border border-b pb-4">
             <DrawerTitle>{t("ui.more")}</DrawerTitle>
           </DrawerHeader>
-          <div className="flex flex-col gap-5 overflow-y-auto px-4 pt-4 pb-6">
+          <div className="flex flex-col gap-6 overflow-y-auto px-4 pt-4 pb-6">
             <PlayersControl
               className="flex h-11 w-full *:w-full"
               players={players}
@@ -94,7 +94,7 @@ export function MoreDrawer({
             {isColorful && (
               <>
                 <fieldset className="min-w-0">
-                  <legend className="mb-2 text-base font-medium">
+                  <legend className="mb-2 text-base font-semibold">
                     {t("ui.tileColor")}
                   </legend>
                   <div className="grid grid-cols-6 gap-2">
@@ -156,7 +156,7 @@ export function MoreDrawer({
                 <div className="flex min-h-11 items-center justify-between gap-3">
                   <label
                     htmlFor={`${id}-red`}
-                    className="flex-1 text-base font-medium"
+                    className="flex-1 text-base font-semibold"
                   >
                     {t("ui.showRedIndicator")}
                   </label>
@@ -170,7 +170,7 @@ export function MoreDrawer({
             )}
             <button
               type="button"
-              className="border-border hover:bg-accent focus-visible:ring-ring/50 -mx-4 flex min-h-12 items-center justify-between border-t px-4 pt-3 text-base font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-inset"
+              className="border-border hover:bg-hover focus-visible:ring-ring/50 -mx-4 flex min-h-12 items-center justify-between border-t px-4 pt-3 text-base font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-inset"
               onClick={() => {
                 setOpen(false);
                 setShowsNotation(true);

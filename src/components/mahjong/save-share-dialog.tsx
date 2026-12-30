@@ -81,7 +81,7 @@ const SITES = [
 ];
 
 const layoutRadioClass =
-  "h-auto flex-col gap-1.5 py-3 [&_svg:not([class*='size-'])]:size-6";
+  "h-auto flex-col gap-2 py-3 [&_svg:not([class*='size-'])]:size-6";
 
 const LAYOUTS: {
   value: ExportLayout;
@@ -356,7 +356,7 @@ export function SaveShareDialog({
                 htmlFor={`${layoutId}-${option.value}`}
                 className={cn(
                   layoutRadioClass,
-                  "border-input bg-background hover:bg-muted/60 flex cursor-pointer flex-col items-center justify-center rounded-md border text-center shadow-xs transition-colors",
+                  "border-input bg-background hover:bg-hover flex cursor-pointer flex-col items-center justify-center rounded-lg border text-center transition-colors",
                   selected &&
                     "border-primary ring-primary/30 text-foreground ring-[3px]"
                 )}
@@ -367,7 +367,7 @@ export function SaveShareDialog({
                     canvasHeight={size.height}
                   />
                 )}
-                <span className="text-sm font-medium">
+                <span className="text-sm font-semibold">
                   {t(option.labelKey)}
                 </span>
                 {size ? (
@@ -417,12 +417,12 @@ export function SaveShareDialog({
         <div className="flex shrink-0 flex-wrap gap-2">
           <SegmentedControl
             aria-label={t("ui.exportFormat")}
-            itemClassName="min-w-11 px-2.5 text-sm uppercase"
+            itemClassName="min-w-11 px-3 text-sm uppercase"
             onValueChange={handleFormatChange}
             options={FORMATS.map((value) => ({ value, label: value }))}
             value={format}
           />
-          <div className="border-input flex h-9 shrink-0 items-center rounded-md border px-0.5">
+          <div className="border-input flex h-9 shrink-0 items-center rounded-lg border px-0.5">
             <ColorPicker
               color={backgroundColor}
               onColorChange={(color) => {

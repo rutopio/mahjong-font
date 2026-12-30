@@ -45,7 +45,7 @@ function EyeDropperButton() {
   return (
     <AriaButton
       aria-label={labels.eyedropper}
-      className="border-input bg-background hover:bg-accent hover:text-accent-foreground inline-flex size-8 items-center justify-center rounded-md border text-sm font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+      className="border-input bg-background hover:bg-hover focus-visible:ring-ring/50 inline-flex size-8 items-center justify-center rounded-md border text-sm font-semibold transition-colors outline-none focus-visible:ring-[3px]"
       onPress={() => {
         // @ts-expect-error - EyeDropper API may not be available
         new EyeDropper()
@@ -142,7 +142,7 @@ export function ColorPickerPopover({
           <ColorField className="flex w-full gap-2">
             <AriaLabel className="sr-only">{labels.hex}</AriaLabel>
             <AriaInput
-              className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-9 w-full rounded-md border bg-transparent px-2.5 py-1 font-mono text-sm shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px]"
+              className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-9 w-full rounded-lg border bg-transparent px-3 py-1 font-mono text-sm shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px]"
               placeholder="Hex"
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
@@ -172,7 +172,7 @@ export function ColorPickerPopover({
                 type="button"
                 aria-label={labels.transparent}
                 aria-pressed={isTransparent}
-                className="aria-pressed:ring-ring ring-offset-background focus-visible:ring-ring inline-flex size-8 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-offset-1 aria-pressed:ring-2 aria-pressed:ring-offset-1"
+                className="aria-pressed:ring-ring ring-offset-background focus-visible:ring-ring/50 inline-flex size-8 rounded-md outline-none focus-visible:ring-[3px] aria-pressed:ring-2 aria-pressed:ring-offset-1"
                 onClick={() => onColorChange(TRANSPARENT)}
               >
                 <Swatch color={TRANSPARENT} />

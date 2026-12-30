@@ -270,7 +270,7 @@ export function InputSection({
                       key={partIndex}
                       className={cn(
                         part.isUnknown &&
-                          "text-red-600 underline decoration-wavy decoration-1 underline-offset-4"
+                          "text-error underline decoration-wavy decoration-1 underline-offset-4"
                       )}
                     >
                       {part.text}
@@ -316,7 +316,7 @@ export function InputSection({
             type="button"
             variant="ghost"
             size="icon-sm"
-            className="absolute top-2 right-2 size-9"
+            className="hover:bg-hover absolute top-2 right-2 size-9"
             aria-label={t("ui.clearInput")}
             title={t("ui.clearInput")}
             onClick={() => onInputChange("")}
@@ -330,7 +330,7 @@ export function InputSection({
         id="input-unknown"
         role="status"
         className={cn(
-          "truncate px-4 text-base text-red-600 empty:hidden",
+          "text-error truncate px-4 text-base empty:hidden",
           panel === "score" && "phone:hidden"
         )}
       >
@@ -352,7 +352,7 @@ export function InputSection({
 
       <div
         className={cn(
-          "phone:px-2 phone:py-1.5 flex w-full flex-wrap items-center justify-between gap-2 px-4 pt-2 pb-4",
+          "phone:px-2 phone:py-2 flex w-full flex-wrap items-center justify-between gap-2 px-4 pt-2 pb-4",
           panel === "score" && "phone:p-0"
         )}
       >
@@ -368,7 +368,7 @@ export function InputSection({
             aria-expanded={isTextOpen}
             className={cn(
               toolClass,
-              "aria-expanded:bg-foreground/6 phone:inline-flex hidden"
+              "aria-expanded:bg-selected phone:inline-flex hidden"
             )}
             onClick={() => {
               // Phones only raise their keyboard for a focus during the press.
@@ -404,7 +404,7 @@ export function InputSection({
           <Button
             type="button"
             variant="ghost"
-            className="phone:hidden md:not-short:px-3 -mr-2 ml-auto h-9 shrink-0 px-2 text-base"
+            className="hover:bg-hover phone:hidden md:not-short:px-3 -mr-2 ml-auto h-9 shrink-0 px-2 text-base"
             aria-keyshortcuts="Meta+Z Control+Z"
             title={t("ui.undo")}
             disabled={!canUndo}
@@ -416,7 +416,7 @@ export function InputSection({
         </div>
         {/* Beside the result, the tabs sit in the bottom page margin; on phones
             they are a bar at the bottom of the screen. */}
-        <div className="phone:border-border phone:bg-frame short:right-1/2 phone:fixed phone:left-0 phone:right-0 phone:bottom-0 phone:z-20 phone:h-14 phone:border-t lg:not-short:fixed lg:not-short:bottom-0 lg:not-short:left-14 lg:not-short:z-20 lg:not-short:flex lg:not-short:h-14 lg:not-short:items-center lg:not-short:px-2">
+        <div className="phone:border-border phone:bg-frame short:right-1/2 phone:fixed phone:left-0 phone:right-0 phone:bottom-0 phone:z-20 phone:h-14 phone:border-t lg:not-short:fixed lg:not-short:bottom-0 lg:not-short:left-margin lg:not-short:z-20 lg:not-short:flex lg:not-short:h-margin lg:not-short:items-center lg:not-short:px-2">
           <SegmentedTabs
             aria-label={[
               t("ui.keyboard"),
