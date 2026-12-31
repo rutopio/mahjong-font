@@ -70,6 +70,7 @@ function TileButton({
         CELL_CLASS,
         "disabled:bg-background md:not-short:p-1.5 p-0.5 disabled:cursor-not-allowed disabled:*:opacity-20"
       )}
+      data-sound="tile"
       onClick={() => onSelect(tile)}
     >
       <TileSvg
@@ -130,12 +131,14 @@ function ActionButton({
   label,
   shortLabel,
   disabled,
+  sound,
   onClick,
 }: {
   icon: React.ReactNode;
   label: string;
   shortLabel: string;
   disabled: boolean;
+  sound?: string;
   onClick: () => void;
 }) {
   return (
@@ -144,6 +147,7 @@ function ActionButton({
       title={label}
       disabled={disabled}
       className={CONTROL_CELL_CLASS}
+      data-sound={sound}
       onClick={onClick}
     >
       {icon}
@@ -243,6 +247,7 @@ export function TilePicker({
         label={t("tilePicker.removeLast")}
         shortLabel={t("tilePicker.removeLastShort")}
         disabled={cursorStart === 0 && cursorEnd === 0}
+        sound="delete"
         onClick={onRemoveLast}
       />
       <ActionButton

@@ -14,6 +14,7 @@ import { ScrollArea } from "@rutopio/ui/scroll-area";
 import { useMountEffect } from "@rutopio/ui/use-mount-effect";
 import { useEffectEvent, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { play } from "tonette";
 
 import { FrameDot } from "@/components/layout/frame";
 import { ActionButtons } from "@/components/mahjong/action-buttons";
@@ -189,7 +190,10 @@ export function HomePage() {
     event.preventDefault();
     setSelection(null);
     if (isRedo) redo();
-    else undo();
+    else {
+      if (canUndo) play("undo");
+      undo();
+    }
   });
   useMountEffect(() => {
     const listener = (event: KeyboardEvent) => handleUndoKeys(event);
@@ -370,7 +374,12 @@ export function HomePage() {
       label={t("score.conditions")}
       className="base-site-header-actions"
     >
-      <Button variant="ghost" className={textActionClass} onClick={resetScore}>
+      <Button
+        variant="ghost"
+        className={textActionClass}
+        data-sound="undo"
+        onClick={resetScore}
+      >
         {t("score.reset")}
       </Button>
     </FluidHoverControls>
@@ -508,6 +517,7 @@ export function HomePage() {
                 aria-label={t("ui.undo")}
                 title={t("ui.undo")}
                 disabled={!canUndo}
+                data-sound="undo"
                 onClick={handleUndo}
               >
                 <ArrowUUpLeftIcon aria-hidden="true" />
@@ -688,6 +698,7 @@ export function HomePage() {
               className="h-9 w-11 rounded-lg [&_svg]:size-5!"
               aria-label={t(showsScore ? "score.hide" : "score.show")}
               title={t(showsScore ? "score.hide" : "score.show")}
+              data-sound="toggle"
               onClick={() => {
                 setShowsScore(!showsScore);
                 writeShowScore(!showsScore);

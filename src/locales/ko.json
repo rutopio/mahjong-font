@@ -73,7 +73,9 @@
     "errorOccurred": "오류가 발생했습니다",
     "tryAgain": "다시 시도",
     "loading": "로딩 중",
-    "onThisPage": "이 페이지의 내용"
+    "onThisPage": "이 페이지의 내용",
+    "muteSounds": "효과음 끄기",
+    "unmuteSounds": "효과음 켜기"
   },
   "about": {
     "title": "소개",

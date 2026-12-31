@@ -10,7 +10,7 @@ import {
   ColorPickerStateContext,
   parseColor,
 } from "react-aria-components";
-import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 import { COLOR_PICKER_LABELS } from "@/components/mahjong/color-picker-labels";
 import { Swatch, swatchButtonClass } from "@/components/mahjong/swatch";
 import {
@@ -31,6 +31,7 @@ import {
 } from "@/components/ui/popover";
 import { useLang } from "@/hooks/use-lang";
 import { PRESET_COLORS } from "@/lib/constants";
+import { reportCopied, reportFailed } from "@/lib/feedback";
 import { TRANSPARENT } from "@/lib/image-background";
 
 function EyeDropperButton() {
@@ -77,6 +78,7 @@ export function ColorPickerPopover({
   allowTransparent,
   label,
 }: ColorPickerPopoverProps) {
+  const { t } = useTranslation();
   const labels = COLOR_PICKER_LABELS[useLang()];
   const pickerLabel = label ?? labels.picker;
   const isTransparent = color === TRANSPARENT;
@@ -154,11 +156,16 @@ export function ColorPickerPopover({
               className="size-9"
               variant="ghost"
               aria-label={labels.copy}
-              onClick={() => {
-                navigator.clipboard.writeText(colorValue.toString("hex"));
-                toast.success(labels.copied, {
-                  description: `${colorValue.toString("hex")}`,
-                });
+              data-sound="none"
+              data-plays="copy failure"
+              onClick={async () => {
+                const hex = colorValue.toString("hex");
+                try {
+                  await navigator.clipboard.writeText(hex);
+                  reportCopied(labels.copied, { description: hex });
+                } catch {
+                  reportFailed(t("imgApi.copyFailed"));
+                }
               }}
             >
               <CopyIcon aria-hidden="true" />

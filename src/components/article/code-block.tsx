@@ -2,7 +2,7 @@ import { CopyIcon } from "@phosphor-icons/react";
 import { Button } from "@rutopio/ui/button";
 import { type ReactNode, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { reportCopied, reportFailed } from "@/lib/feedback";
 
 /** Code that wraps instead of running out of view, with a copy button. */
 export function CodeBlock({ children }: { children: ReactNode }) {
@@ -13,7 +13,7 @@ export function CodeBlock({ children }: { children: ReactNode }) {
     const code = codeRef.current?.textContent ?? "";
     try {
       await navigator.clipboard.writeText(code);
-      toast.success(t("ui.codeCopied"), {
+      reportCopied(t("ui.codeCopied"), {
         description: (
           <code className="line-clamp-8 font-mono wrap-anywhere whitespace-pre-wrap">
             {code}
@@ -21,7 +21,7 @@ export function CodeBlock({ children }: { children: ReactNode }) {
         ),
       });
     } catch {
-      toast.error(t("imgApi.copyFailed"));
+      reportFailed(t("imgApi.copyFailed"));
     }
   };
 
@@ -41,6 +41,8 @@ export function CodeBlock({ children }: { children: ReactNode }) {
         className="hover:bg-hover active:bg-press m-1 size-9 shrink-0"
         aria-label={t("ui.copyImageShort")}
         title={t("ui.copyImageShort")}
+        data-sound="none"
+        data-plays="copy failure"
         onClick={copy}
       >
         <CopyIcon aria-hidden="true" />

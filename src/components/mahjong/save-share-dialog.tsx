@@ -16,7 +16,7 @@ import {
 } from "@rutopio/ui/dialog";
 import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { play } from "tonette";
 import { ColorPicker } from "@/components/mahjong/color-picker";
 import { Checkbox } from "@/components/ui/checkbox";
 import { DialogContent } from "@/components/ui/dialog-content";
@@ -32,6 +32,7 @@ import {
   writeExportLayout,
   writeExportsScore,
 } from "@/lib/export-preferences";
+import { reportCopied, reportFailed } from "@/lib/feedback";
 import { appendImageApiOptions } from "@/lib/image-api-params";
 import { BACKGROUND_PRESETS, parseBackground } from "@/lib/image-background";
 import { encodeImageTilePath } from "@/lib/image-input";
@@ -281,9 +282,10 @@ export function SaveShareDialog({
 
   const handleDownload = async () => {
     try {
-      await downloadExport(exportOpts, format, filename);
+      const isSaved = await downloadExport(exportOpts, format, filename);
+      if (isSaved) play("success");
     } catch {
-      toast.error(t("ui.saveAndShare"));
+      reportFailed(t("ui.saveAndShare"));
     }
   };
 
@@ -303,11 +305,11 @@ export function SaveShareDialog({
   const handleCopyImage = async () => {
     try {
       await copyExport(exportOpts, format);
-      toast.success(
+      reportCopied(
         format === "svg" ? t("ui.exportSvgCopied") : t("ui.imageCopied")
       );
     } catch {
-      toast.error(t("ui.imageCopyFailed"));
+      reportFailed(t("ui.imageCopyFailed"));
     }
   };
 
@@ -315,9 +317,9 @@ export function SaveShareDialog({
     const url = getImageApiUrl();
     try {
       await copyLink(url);
-      toast.success(t("ui.imageLinkCopied"), { description: url });
+      reportCopied(t("ui.imageLinkCopied"), { description: url });
     } catch {
-      toast.error(t("imgApi.copyFailed"));
+      reportFailed(t("imgApi.copyFailed"));
     }
   };
 
@@ -437,6 +439,7 @@ export function SaveShareDialog({
           <Button
             type="button"
             className="min-w-fit flex-1 gap-2"
+            data-plays="success failure"
             onClick={handleDownload}
           >
             <DownloadSimpleIcon aria-hidden="true" />
@@ -446,6 +449,8 @@ export function SaveShareDialog({
             type="button"
             variant="outline"
             className="hidden min-w-fit flex-1 gap-2 sm:inline-flex"
+            data-sound="none"
+            data-plays="copy failure"
             onClick={handleCopyImage}
           >
             <CopyIcon aria-hidden="true" />
@@ -461,6 +466,8 @@ export function SaveShareDialog({
                 className="hidden sm:inline-flex"
                 aria-label={t("ui.copyTileImageUrl")}
                 title={t("ui.copyTileImageUrl")}
+                data-sound="none"
+                data-plays="copy failure"
                 onClick={handleCopyImageLink}
               >
                 <LinkIcon aria-hidden="true" />

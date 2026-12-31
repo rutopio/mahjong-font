@@ -66,6 +66,7 @@ export function EmptyPreview({
                 "md:not-short:py-3 h-auto flex-col gap-2 px-4 py-2 text-base",
                 isCompact && "lg:not-short:py-2"
               )}
+              data-sound="select"
               onClick={() => onSelect(key)}
             >
               {t(key).replace(PARENTHETICAL_SUFFIX_RE, "")}

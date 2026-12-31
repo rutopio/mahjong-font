@@ -14,16 +14,16 @@ import {
 import { Input } from "@rutopio/ui/input";
 import { openShareWindow, usePageShare } from "@rutopio/ui/page-share";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import { DialogContent } from "@/components/ui/dialog-content";
+import { reportCopied, reportFailed } from "@/lib/feedback";
 import { textActionClass } from "@/lib/text-action";
 
 export function ApiShareButton() {
   const { t } = useTranslation();
   const { open, setOpen, shareUrl, targets, copy, share } = usePageShare({
     onCopied: (url) =>
-      toast.success(t("share.linkCopied"), { description: url }),
-    onCopyError: () => toast.error(t("imgApi.copyFailed")),
+      reportCopied(t("share.linkCopied"), { description: url }),
+    onCopyError: () => reportFailed(t("imgApi.copyFailed")),
   });
 
   return (
@@ -72,6 +72,8 @@ export function ApiShareButton() {
             <Button
               variant="outline"
               className="h-auto flex-col gap-2 py-3 [&_svg:not([class*='size-'])]:size-6"
+              data-sound="none"
+              data-plays="copy failure"
               onClick={copy}
             >
               <LinkIcon aria-hidden="true" />

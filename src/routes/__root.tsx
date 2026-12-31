@@ -8,10 +8,12 @@ import { useTranslation } from "react-i18next";
 
 import "@/styles/globals.css";
 
+import { AppSounds } from "@/components/layout/app-sounds";
 import { CornerLogo } from "@/components/layout/corner-logo";
 import { Frame } from "@/components/layout/frame";
 import { Header } from "@/components/layout/header";
 import { NotFound } from "@/components/layout/not-found";
+import { CornerSoundButton } from "@/components/navigation/sound-button";
 import { useLang } from "@/hooks/use-lang";
 import i18n, { isLanguageLoaded, loadLanguage } from "@/lib/i18n";
 import { stripLocale } from "@/lib/locale";
@@ -130,6 +132,7 @@ function RootComponent() {
         </a>
         <Frame />
         <CornerLogo />
+        <CornerSoundButton />
         <Header />
         <ScrollArea
           id={MAIN_SCROLL_ID}
@@ -158,6 +161,7 @@ function RootComponent() {
         </ScrollArea>
       </div>
       <Toasts />
+      <AppSounds />
       {import.meta.env.DEV && (
         <div className="phone:[&>div]:bottom-20 contents">
           <BreakpointIndicator />

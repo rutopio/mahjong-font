@@ -1,7 +1,7 @@
 import { SectionHeading } from "@rutopio/ui/section-heading";
 import { copySectionLink } from "@rutopio/ui/section-navigation";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { reportCopied, reportFailed } from "@/lib/feedback";
 
 export function ArticleHeading({
   id,
@@ -18,10 +18,10 @@ export function ArticleHeading({
     void copySectionLink(
       id,
       () =>
-        toast.success(t("imgApi.copied"), {
+        reportCopied(t("imgApi.copied"), {
           description: new URL(`#${id}`, window.location.href).href,
         }),
-      () => toast.error(t("imgApi.copyFailed"))
+      () => reportFailed(t("imgApi.copyFailed"))
     );
   };
 

@@ -73,7 +73,9 @@
     "errorOccurred": "Đã xảy ra lỗi",
     "tryAgain": "Thử lại",
     "loading": "Đang tải",
-    "onThisPage": "Trên trang này"
+    "onThisPage": "Trên trang này",
+    "muteSounds": "Tắt âm thanh",
+    "unmuteSounds": "Bật âm thanh"
   },
   "about": {
     "title": "Giới thiệu",

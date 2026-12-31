@@ -159,6 +159,7 @@ async function svgToPng(svg: string): Promise<Blob> {
   }
 }
 
+/** False when the share sheet was dismissed. */
 async function deliverPng(blob: Blob, filename: string) {
   const file = new File([blob], filename, { type: PNG });
 
@@ -169,13 +170,14 @@ async function deliverPng(blob: Blob, filename: string) {
   ) {
     try {
       await navigator.share({ files: [file], title: file.name });
-      return;
+      return true;
     } catch (err) {
-      if (err instanceof Error && err.name === "AbortError") return;
+      if (err instanceof Error && err.name === "AbortError") return false;
     }
   }
 
   triggerDownload(blob, filename);
+  return true;
 }
 
 function downloadFilename(base: string, layout: ExportLayout, ext: string) {
@@ -183,6 +185,7 @@ function downloadFilename(base: string, layout: ExportLayout, ext: string) {
   return `${stem}.${ext}`;
 }
 
+/** False when nothing was saved after all, as the share sheet was dismissed. */
 export async function downloadExport(
   opts: ExportOptions,
   format: ExportFormat,
@@ -194,9 +197,9 @@ export async function downloadExport(
   const name = downloadFilename(filename, opts.layout, format);
   if (format === "svg") {
     triggerDownload(new Blob([svg], { type: "image/svg+xml" }), name);
-  } else {
-    await deliverPng(await svgToPng(svg), name);
+    return true;
   }
+  return deliverPng(await svgToPng(svg), name);
 }
 
 export async function copyExport(opts: ExportOptions, format: ExportFormat) {

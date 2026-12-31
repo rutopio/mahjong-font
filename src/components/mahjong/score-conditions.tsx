@@ -6,6 +6,7 @@ import {
 } from "@phosphor-icons/react";
 import { type ReactNode, useId } from "react";
 import { useTranslation } from "react-i18next";
+import { play } from "tonette";
 
 import { TileSvg } from "@/components/mahjong/tile-svg";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -156,6 +157,7 @@ function ToggleCell({
           "phone:min-h-14 min-h-17 items-center justify-center",
           disabled && "cursor-default hover:bg-transparent"
         )}
+        data-sound="select"
         onClick={() => {
           if (!disabled) onSelect((selected + 1) % options.length);
         }}
@@ -332,7 +334,12 @@ function CounterCell({
             aria-label={t("score.decrease")}
             disabled={value === 0}
             className={stepClass}
-            onClick={() => onChange(value - 1)}
+            data-sound="none"
+            data-plays="step"
+            onClick={() => {
+              play("step", { transpose: -4 });
+              onChange(value - 1);
+            }}
           >
             <MinusIcon aria-hidden="true" />
           </button>
@@ -342,7 +349,12 @@ function CounterCell({
             aria-label={t("score.increase")}
             disabled={value >= max}
             className={stepClass}
-            onClick={() => onChange(value + 1)}
+            data-sound="none"
+            data-plays="step"
+            onClick={() => {
+              play("step");
+              onChange(value + 1);
+            }}
           >
             <PlusIcon aria-hidden="true" />
           </button>
@@ -357,6 +369,7 @@ export function TileButton({
   label,
   pressed,
   disabled,
+  sound,
   onClick,
   theme,
   tileColor,
@@ -365,6 +378,7 @@ export function TileButton({
   label: string;
   pressed?: boolean;
   disabled?: boolean;
+  sound: string;
   onClick: () => void;
 }) {
   return (
@@ -379,6 +393,7 @@ export function TileButton({
         pressed && "bg-selected ring-foreground ring-2 ring-inset",
         focusClass
       )}
+      data-sound={sound}
       onClick={onClick}
     >
       <TileSvg
@@ -451,6 +466,7 @@ function IndicatorsCell({
               key={index}
               kind={kind}
               label={t("score.removeTile", { tile: tileNotation(kind) })}
+              sound="delete"
               onClick={() => onChange(kinds.filter((_, i) => i !== index))}
               {...style}
             />
@@ -467,6 +483,7 @@ function IndicatorsCell({
                 !isTileInPlay(kind, players) ||
                 (copies?.[kind] ?? 0) >= MAX_COPIES
               }
+              sound="add"
               onClick={() => onChange([...kinds, kind])}
               {...style}
             />

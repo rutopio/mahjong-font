@@ -265,6 +265,11 @@ Vite splits it into one download per theme and tile orientation
   Japanese are served from `public/fonts/` and declared in `src/styles/`.
   `python scripts/optimize-fonts.py` rebuilds them.
 
+- Sounds: [Tonette](https://github.com/maybepratikk/tonette) makes them as they
+  play, without audio files. `src/components/layout/app-sounds.tsx` holds the
+  site's own changes; `data-sound` on an element or `play()` names a sound. In
+  development, the button at the bottom right opens a panel to tune them.
+
 - Font features: features, palettes and the version are defined in `fonts/Riichi-Mahjong.glyphs`.
   `python scripts/build-font-features.py` compiles them into the built fonts when
   no outline has changed (it needs `scripts/requirements-fonts.txt`).

@@ -73,7 +73,9 @@
     "errorOccurred": "Ocorreu um erro",
     "tryAgain": "Tentar novamente",
     "loading": "A carregar",
-    "onThisPage": "Nesta página"
+    "onThisPage": "Nesta página",
+    "muteSounds": "Desativar sons",
+    "unmuteSounds": "Ativar sons"
   },
   "about": {
     "title": "Sobre",

@@ -319,6 +319,7 @@ export function InputSection({
             className="hover:bg-hover absolute top-2 right-2 size-9"
             aria-label={t("ui.clearInput")}
             title={t("ui.clearInput")}
+            data-sound="delete"
             onClick={() => onInputChange("")}
           >
             <XIcon aria-hidden="true" />
@@ -416,6 +417,7 @@ export function InputSection({
             aria-keyshortcuts="Meta+Z Control+Z"
             title={t("ui.undo")}
             disabled={!canUndo}
+            data-sound="undo"
             onClick={onUndo}
           >
             <ArrowUUpLeftIcon aria-hidden="true" />

@@ -10,6 +10,7 @@ import { useIsNarrowViewport } from "@rutopio/ui/use-is-narrow-viewport";
 import { Link, useLocation } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { LanguageMenu } from "@/components/navigation/language-menu";
+import { MenuSoundButton } from "@/components/navigation/sound-button";
 import { useLang } from "@/hooks/use-lang";
 import { GITHUB_REPO_URL } from "@/lib/constants";
 import { type Locale, stripLocale, withLocale } from "@/lib/locale";
@@ -150,6 +151,7 @@ export function Header() {
                       <span className="flex-1">{item.label}</span>
                       <ArrowUpRightIcon className="size-4" aria-hidden="true" />
                     </a>
+                    <MenuSoundButton className={drawerItemClass} />
                   </div>
                 ) : (
                   <a

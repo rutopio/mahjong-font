@@ -73,7 +73,9 @@
     "errorOccurred": "Er is een fout opgetreden",
     "tryAgain": "Opnieuw proberen",
     "loading": "Laden",
-    "onThisPage": "Op deze pagina"
+    "onThisPage": "Op deze pagina",
+    "muteSounds": "Geluiden uitzetten",
+    "unmuteSounds": "Geluiden aanzetten"
   },
   "about": {
     "title": "Over",

@@ -3,6 +3,7 @@ import path from "node:path";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
+import { tonette } from "tonette/vite";
 import { defineConfig, type Plugin } from "vite";
 import { tilesPartsPlugin } from "./scripts/tiles-parts-plugin.ts";
 import type { TilesData } from "./src/lib/tiles-data";
@@ -112,6 +113,8 @@ export default defineConfig({
     tanstackRouter(),
     react(),
     fontPreloadPlugin(),
+    // Development only: lets the sound panel save into the source.
+    tonette(),
   ],
   resolve: {
     alias: { "@": path.resolve(import.meta.dirname, "./src") },

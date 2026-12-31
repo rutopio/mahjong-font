@@ -84,11 +84,10 @@ test("links are shared as shown, and only a copy that worked is reported", async
           "DialogHeader",
           "DialogTitle"
         ),
-        sonner: {
-          toast: {
-            error: (text) => reported.push(text),
-            success: (text) => reported.push(text),
-          },
+        tonette: { play: Empty },
+        "@/lib/feedback": {
+          reportCopied: (text) => reported.push(text),
+          reportFailed: (text) => reported.push(text),
         },
         "@/components/ui/dialog-content": boxes("DialogContent"),
         "@/components/mahjong/color-picker": { ColorPicker: Empty },

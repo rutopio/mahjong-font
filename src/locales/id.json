@@ -73,7 +73,9 @@
     "errorOccurred": "Terjadi kesalahan",
     "tryAgain": "Coba lagi",
     "loading": "Memuat",
-    "onThisPage": "Di halaman ini"
+    "onThisPage": "Di halaman ini",
+    "muteSounds": "Matikan suara",
+    "unmuteSounds": "Nyalakan suara"
   },
   "about": {
     "title": "Tentang",

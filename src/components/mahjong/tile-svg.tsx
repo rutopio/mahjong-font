@@ -8,6 +8,7 @@ import {
   useState,
 } from "react";
 import { flushSync } from "react-dom";
+import { play } from "tonette";
 
 import { DEFAULT_TILE_COLOR } from "@/lib/constants";
 import {
@@ -236,6 +237,7 @@ function TileSvgContent({
     if (!(press && box && content && svgWidth)) return;
     const [dx, dy] = [event.clientX - press.x, event.clientY - press.y];
     if (!wasDraggedRef.current && Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
+    if (!wasDraggedRef.current) play("lift");
     wasDraggedRef.current = true;
     const scale = content.width / svgWidth;
     const x = dx * scale;
@@ -265,6 +267,7 @@ function TileSvgContent({
     pressRef.current = null;
     setDragging(null);
     if (!(drag && slot && isDropped)) return;
+    play("drop");
     const { target, over } = drag;
     if (!(target.order && over.order)) return;
     setLanding({
@@ -373,6 +376,13 @@ function TileSvgContent({
                     tabIndex={0}
                     aria-label={label}
                     aria-pressed={pressed}
+                    // The winning tile is chosen, the caret only moved.
+                    data-sound={
+                      (onPress &&
+                        (pressed === undefined ? "tick" : "select")) ??
+                      "none"
+                    }
+                    data-plays={isMovable ? "lift drop" : undefined}
                     aria-keyshortcuts={
                       isMovable ? "ArrowLeft ArrowRight" : undefined
                     }
@@ -411,6 +421,7 @@ function TileSvgContent({
                           `[data-place="${order.group}/${order.place + step}"]`
                         );
                         if (!next) return;
+                        play("drop");
                         onMove(order.group, order.place, order.place + step);
                         // The tile will be drawn there.
                         next.focus();

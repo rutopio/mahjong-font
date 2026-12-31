@@ -8,7 +8,6 @@ import {
 import { ScrollArea } from "@rutopio/ui/scroll-area";
 import { createContext, useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import { PlayersControl } from "@/components/mahjong/players-control";
 import {
   ScoreConditions,
@@ -16,6 +15,7 @@ import {
 } from "@/components/mahjong/score-conditions";
 import { TileSvg } from "@/components/mahjong/tile-svg";
 import { RollingNumber } from "@/components/ui/rolling-number";
+import { reportCopied, reportFailed } from "@/lib/feedback";
 import {
   allowedConditions,
   type Conditions,
@@ -94,11 +94,11 @@ function CopyButton({
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(text);
-      toast.success(t("ui.codeCopied"), {
+      reportCopied(t("ui.codeCopied"), {
         description: <span className="wrap-anywhere">{text}</span>,
       });
     } catch {
-      toast.error(t("imgApi.copyFailed"));
+      reportFailed(t("imgApi.copyFailed"));
     }
   };
 
@@ -113,6 +113,8 @@ function CopyButton({
         "hover:bg-hover active:bg-press focus-visible:ring-ring/50 block min-w-0 cursor-pointer rounded-md transition-colors outline-none focus-visible:ring-[3px]",
         className
       )}
+      data-sound="none"
+      data-plays="copy failure"
       onClick={copy}
     >
       {children}
@@ -484,6 +486,7 @@ export function ScorePanel({
                               "hover:bg-hover focus-visible:ring-ring/50 truncate rounded-lg px-3 py-2 text-left font-mono text-base transition-colors outline-none focus-visible:ring-[3px]",
                               index === row && "bg-selected font-bold"
                             )}
+                            data-sound="select"
                             onClick={() =>
                               pick({ row: index, winningTile: null })
                             }
@@ -536,6 +539,7 @@ export function ScorePanel({
                     <Button
                       variant="outline"
                       className="h-11 w-full text-base font-semibold"
+                      data-sound="undo"
                       onClick={onReset}
                     >
                       {t("score.reset")}

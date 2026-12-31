@@ -73,7 +73,9 @@
     "errorOccurred": "Ein Fehler ist aufgetreten",
     "tryAgain": "Erneut versuchen",
     "loading": "Wird geladen",
-    "onThisPage": "Auf dieser Seite"
+    "onThisPage": "Auf dieser Seite",
+    "muteSounds": "Töne ausschalten",
+    "unmuteSounds": "Töne einschalten"
   },
   "about": {
     "title": "Über",
