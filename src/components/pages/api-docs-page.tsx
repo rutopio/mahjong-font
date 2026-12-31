@@ -285,6 +285,12 @@ export function ApiDocsPage() {
                     <img
                       src={ex.path}
                       alt={label}
+                      loading="lazy"
+                      // Holds its place, as it is the only tall one.
+                      {...(ex.id === "example-wide-jpg" && {
+                        width: 1440,
+                        height: 1080,
+                      })}
                       className={
                         ex.id === "example-wide-jpg"
                           ? "h-auto max-h-72 w-auto max-w-full rounded-lg border"

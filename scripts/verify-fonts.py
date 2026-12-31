@@ -22,18 +22,24 @@ def expand_ranges(value: str) -> set[int]:
 
 def main() -> None:
     blocks = re.findall(r"@font-face\s*\{([^}]*)\}", CSS, re.S)
-    if len(blocks) != 2:
-        raise ValueError(f"Expected two generated Noto faces, got {len(blocks)}")
-    for family, block in zip(("tc", "jp"), blocks, strict=True):
-        match = re.search(rf'/fonts/ui/(noto-{family}-static\.woff2)', block)
+    if not blocks:
+        raise ValueError("No generated Noto faces")
+    seen: dict[str, set[int]] = {}
+    for block in blocks:
+        match = re.search(r"/fonts/ui/(noto-(tc|jp)-[a-z]+\.woff2)", block)
         declared = re.search(r'unicode-range:\s*([^;]+);', block)
         if not match or not declared or "font-display: swap;" not in block:
-            raise ValueError(f"Incomplete Noto {family} face")
+            raise ValueError(f"Incomplete Noto face: {block[:200]}")
         path = ROOT / "public/fonts/ui" / match.group(1)
         font = TTFont(path)
         actual = set(font.getBestCmap())
         if actual != expand_ranges(declared.group(1)):
             raise ValueError(f"Incorrect unicode-range: {path}")
+        # A character in two files of a family would be downloaded twice.
+        family = seen.setdefault(match.group(2), set())
+        if family & actual:
+            raise ValueError(f"Characters repeated: {path}")
+        family |= actual
         if any(tag in font for tag in ("fpgm", "prep", "cvt ")):
             raise ValueError(f"Unexpected hinting: {path}")
         print(f"{path.relative_to(ROOT)}: {path.stat().st_size} bytes, {len(actual)} codepoints")

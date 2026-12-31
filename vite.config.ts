@@ -73,6 +73,33 @@ const PUBLIC_PRELOAD_FONTS = [
   "/fonts/PaperMono%5Bwght%5D.woff2?v=8b020518",
 ];
 
+const ICON_DEFINITION_RE = /@phosphor-icons\/react\/dist\/defs\/\w+\.es\.js$/;
+const ICON_WEIGHT_RE =
+  /\[\s*"(bold|duotone|fill|light|regular|thin)",[\s\S]*?\n {2}\],?/g;
+
+// Every icon comes in six weights; the site and its shared parts draw two.
+const ICON_WEIGHTS = ["regular", "bold"];
+
+function iconWeightsPlugin(): Plugin {
+  return {
+    name: "icon-weights",
+    apply: "build",
+    transform: {
+      filter: { id: ICON_DEFINITION_RE },
+      handler(code) {
+        const weights = [...code.matchAll(ICON_WEIGHT_RE)];
+        if (weights.length !== 6) this.error("Icon definitions have changed");
+        return {
+          code: code.replace(ICON_WEIGHT_RE, (entry, weight) =>
+            ICON_WEIGHTS.includes(weight) ? entry : ""
+          ),
+          map: null,
+        };
+      },
+    },
+  };
+}
+
 function fontPreloadPlugin(): Plugin {
   return {
     name: "font-preload",
@@ -113,6 +140,7 @@ export default defineConfig({
     tanstackRouter(),
     react(),
     fontPreloadPlugin(),
+    iconWeightsPlugin(),
     // Development only: lets the sound panel save into the source.
     tonette(),
   ],

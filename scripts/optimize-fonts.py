@@ -6,6 +6,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import io
+import json
 import re
 import urllib.request
 from pathlib import Path
@@ -75,10 +76,75 @@ def content_codepoints() -> set[int]:
     return chars
 
 
+# Texts of pages other than the generator.
+PAGE_SECTIONS = {"about", "font", "imgApi", "mudazumo"}
+
+
+def locale_codepoints(language: str, generator_only: bool = False) -> set[int]:
+    texts = json.loads(
+        (ROOT / f"src/locales/{language}.json").read_text(encoding="utf-8")
+    )
+    return {
+        ord(char)
+        for section, values in texts.items()
+        if not (generator_only and section in PAGE_SECTIONS)
+        for char in json.dumps(values, ensure_ascii=False)
+    }
+
+
+def slices(family: str, wanted: set[int]) -> dict[str, set[int]]:
+    """Split by who needs what, so a page downloads little it does not show."""
+    groups = [("latin", {cp for cp in wanted if cp < 0x2E80})]
+    # Kana and punctuation stay together, or they would lose their kerning.
+    kana_end = 0x3040 if family == "tc" else 0x3100
+    kana = {cp for cp in wanted if 0x3000 <= cp < kana_end or cp >= 0xFF00}
+    # Names that are the same in every language.
+    hands = {
+        ord(char)
+        for file in ("lib/mudazumo-hands.ts", "components/pages/mudazumo-page.tsx")
+        for char in (ROOT / "src" / file).read_text("utf-8")
+    }
+    if family == "tc":
+        traditional = locale_codepoints("zh-TW")
+        # With the few that would need another file on the simplified one.
+        generator = locale_codepoints("zh-TW", generator_only=True) | (
+            locale_codepoints("zh-CN", generator_only=True) & traditional
+        )
+        groups += [
+            ("generator", generator | kana),
+            ("pages", traditional | hands),
+            ("simplified", locale_codepoints("zh-CN")),
+        ]
+    else:
+        # What the Chinese pages take from here, as the other font lacks it.
+        covered = set(TTFont(source("tc")).getBestCmap())
+        chinese = locale_codepoints("zh-TW") | locale_codepoints("zh-CN")
+        groups += [
+            ("chinese", chinese - covered),
+            ("generator", locale_codepoints("ja", generator_only=True) | kana),
+            ("pages", locale_codepoints("ja") | hands),
+        ]
+    groups.append(("other", wanted))
+    result = {}
+    left = set(wanted)
+    for name, codepoints in groups:
+        if left & codepoints:
+            result[name] = left & codepoints
+        left -= codepoints
+    return result
+
+
 def save_noto(family: str, content: set[int], inter: set[int]) -> str:
-    font = TTFont(source(family))
-    wanted = (content - inter) & set(font.getBestCmap())
+    wanted = (content - inter) & set(TTFont(source(family)).getBestCmap())
     wanted = {cp for cp in wanted if cp >= 0xA0}
+    return "\n\n".join(
+        save_slice(family, name, codepoints)
+        for name, codepoints in slices(family, wanted).items()
+    )
+
+
+def save_slice(family: str, name: str, wanted: set[int]) -> str:
+    font = TTFont(source(family))
     options = subset.Options()
     options.hinting = False
     options.layout_features = ["kern", "halt", "palt"]
@@ -95,7 +161,7 @@ def save_noto(family: str, content: set[int], inter: set[int]) -> str:
     font.flavor = "woff2"
     font.recalcTimestamp = False
     font["head"].modified = 3600000000
-    path = OUTPUT / f"noto-{family}-static.woff2"
+    path = OUTPUT / f"noto-{family}-{name}.woff2"
     font.save(path)
     actual = set(TTFont(path).getBestCmap())
     if actual != wanted:
@@ -106,7 +172,7 @@ def save_noto(family: str, content: set[int], inter: set[int]) -> str:
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
-  src: url("/fonts/ui/noto-{family}-static.woff2?v={sha(path)[:8]}") format("woff2");
+  src: url("/fonts/ui/noto-{family}-{name}.woff2?v={sha(path)[:8]}") format("woff2");
   unicode-range: {unicode_range(actual)};
 }}'''
 
@@ -173,6 +239,8 @@ def replace_exact(path: Path, pattern: str, replacement: str) -> None:
 
 def main() -> None:
     OUTPUT.mkdir(exist_ok=True)
+    for path in OUTPUT.glob("noto-*.woff2"):
+        path.unlink()
     content = content_codepoints()
     inter = set().union(*(
         set(TTFont(path).getBestCmap())

@@ -124,10 +124,6 @@
       content="麻雀牌の画像、牌譜：7m7m7m2p3p4p8p8p8p4s5s6s8s_8s"
     />
 
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-8GTTB3S2GB"
-    ></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
@@ -137,6 +133,13 @@
       gtag("js", new Date());
       // page_view is sent manually on each route resolve (see src/main.tsx).
       gtag("config", "G-8GTTB3S2GB", { send_page_view: false });
+      // Calls wait in the queue, so the page itself downloads first.
+      addEventListener("load", () => {
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = "https://www.googletagmanager.com/gtag/js?id=G-8GTTB3S2GB";
+        setTimeout(() => document.head.append(script), 1000);
+      });
     </script>
   </head>
   <body>
